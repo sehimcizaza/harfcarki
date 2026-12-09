@@ -8914,7 +8914,9 @@ function tickTimer() {
 }
 
 // ---- Bölüm ----
+var bootLvPending = false;
 function startLevel(i, keep) {
+  bootLvPending = false;
   stopTimer(); catSetCur = null; endEventSkin();
   S.lv = clamp(i, 0, N - 1);
   if (!keep) { S.filled = []; S.bonus = []; S.done = false; S.hu = 0; S.wr = 0; S.bm = 0; S.bomb = null; S.dart = null; S.mv = 0; }
@@ -9895,7 +9897,7 @@ document.addEventListener('visibilitychange', () => {
     }
   } catch (e) { /* çark yok */ }
 });
-$('homePlay').addEventListener('click', () => { sfx.ok(); hideHome(); if (mode === 'level' && S.done && doneEl.hidden && spinEl.hidden) startLevel(S.lv, true); });
+$('homePlay').addEventListener('click', () => { sfx.ok(); if (bootLvPending) startLevel(clamp(S.lv, 0, N - 1), true); hideHome(); if (mode === 'level' && S.done && doneEl.hidden && spinEl.hidden) startLevel(S.lv, true); });
 $('homeDaily').addEventListener('click', () => { hideHome(); startDaily(); });
 homeEl.addEventListener('click', e => {
   const b = e.target.closest ? e.target.closest('[data-h]') : null;
@@ -10501,7 +10503,13 @@ if (!S.opens && S.bestStreak) S.opens = S.bestStreak;
 if (S.lastOpen !== String(todayKey())) { S.lastOpen = String(todayKey()); S.opens = (S.opens || 0) + 1; }
 checkThemes(); saveState();
 applyTheme();
-startLevel(clamp(S.lv, 0, N - 1), true);
+// Bölüm önbellekte yoksa (ilk kurulum, yeni bölüm) bulmaca üretimi ana iş parçacığını uzun süre kilitleyip ana sayfadaki çarkı donduruyordu:
+// ana sayfa kilitlenmeden açılır; bulmaca gerçekten gerektiğinde (Oyna'ya basılınca ya da bir bölüm işlemi yapılınca) üretilir.
+{
+  const bl = clamp(S.lv, 0, N - 1), ck = bl + ':' + (S.bm | 0);
+  if (S.done || (S.pzc && S.pzc.k === ck && S.pzc.pz && Array.isArray(S.pzc.pz.w))) startLevel(bl, true);
+  else bootLvPending = true;
+}
 showHome();
 try { rmResume(); } catch (e) { /* oda yok */ }
 versionToast();
