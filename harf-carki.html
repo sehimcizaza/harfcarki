@@ -983,7 +983,14 @@ body.acc-nocard #scene { display: none !important; }
 .chbig { width: 100%; margin: 0 0 10px; box-sizing: border-box; } .chbig .chnew { margin-left: 6px; background: #fff; color: var(--accent); }
 .chtabs.ch5 button { padding: 8px 1px; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .chtabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 2px 0 10px; padding: 3px; border-radius: 12px; background: var(--tile); }
-.chtabs button { min-width: 0; padding: 8px 4px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font: 700 13.5px var(--f-display); cursor: pointer; } .chtabs button.on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px rgba(0, 0, 0, .14); }
+.chtabs button { min-width: 0; padding: 8px 4px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font: 700 13.5px var(--f-display); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; } .chtabs button.on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px rgba(0, 0, 0, .14); }
+.chtabs.rkmode { grid-template-columns: repeat(2, 1fr); max-width: 280px; margin: 0 auto 12px; padding: 4px; border-radius: 999px; background: var(--tile); box-shadow: inset 0 0 0 1.5px var(--line); }
+.chtabs.rkmode button { border-radius: 999px; font: 800 14px var(--f-display); padding: 9px 6px; }
+.chtabs.rkmode button.on { background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 55%, #ff9a3d)); color: #fff; box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 45%, transparent); }
+.rkic { display: inline-flex; width: 16px; height: 16px; flex: none; }
+.rkic svg { display: block; width: 100%; height: 100%; }
+.rkic-p { color: #e8a500; } .rkic-s { color: #f5b70a; } .rkic-a { color: #19b3a6; }
+.chtabs button.on .rkic-p { color: #b5730a; } .chtabs button.on .rkic-s { color: #c98f00; } .chtabs button.on .rkic-a { color: #0e7f78; }
 .chinv { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px; border-radius: 14px; background: var(--tile); text-align: left; min-width: 0; } .chinv.nw { box-shadow: inset 0 0 0 1.5px var(--accent); }
 .chav.sm { width: 40px; height: 40px; flex: none; font-size: 18px; background: color-mix(in srgb, var(--accent) 22%, var(--surface)); color: var(--accent); font-weight: 800; }
 .chit { flex: 1 1 120px; min-width: 0; display: grid; line-height: 1.25; text-align: left; } .chit b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 14.5px var(--f-display); } .chit small { color: var(--muted); font-size: 12px; }
@@ -1574,11 +1581,27 @@ body.hamon #grid > :not(.on) { transform: scale(1.1); box-shadow: 0 0 0 2.5px #e
 .pflv { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0 2px; position: relative; z-index: 1; }
 .pflp { position: relative; overflow: hidden; display: flex; align-items: center; gap: 8px; min-width: 0; padding: 8px 10px; border: 0; border-radius: 14px; text-align: left; font: inherit; color: #fff; cursor: pointer; }
 span.pflp { cursor: default; }
-.pflp.kl { background: var(--kf); color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.35), 0 3px 10px rgba(0,0,0,.2); }
-.pflp.kl.kf3, .pflp.kl.kf5, .pflp.kl.kf9, .pflp.kl.kf4 { color: #2b2b3a; }
+.pflp.kl { box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.35), 0 3px 10px rgba(0,0,0,.2); }
 .pflp.sz { background: linear-gradient(135deg, #2f9e44, #94c93d); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.3), 0 3px 10px rgba(0,0,0,.2); }
 .pflp.sz.g { background: linear-gradient(135deg, #5a3510, #b8860b 45%, #f5c542); }
 .pflp::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, rgba(255,255,255,0) 35%, rgba(255,255,255,.3) 50%, rgba(255,255,255,0) 65%); transform: translateX(-130%); animation: pkSw 5s ease-in-out infinite; pointer-events: none; }
+.pflp.kl .pflt b, .pflp.kl .pflt small { text-shadow: 0 1px 3px rgba(0,0,0,.35); }
+/* ===== Klasik seviye kurdelesi + animasyon kademeleri (ribbon ve kutular ortak kullanır) ===== */
+.pfavcol { display: flex; flex-direction: column; align-items: center; flex: none; gap: 0; }
+.krib { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 46px; height: 19px; padding: 0 10px; margin-top: -6px; clip-path: polygon(10% 0, 90% 0, 100% 50%, 90% 100%, 10% 100%, 0 50%); font: 900 11.5px/1 var(--f-display); letter-spacing: .02em; white-space: nowrap; box-shadow: 0 2px 5px rgba(0,0,0,.35); z-index: 2; }
+.krib.big { height: 25px; padding: 0 15px; font-size: 14px; }
+.krib b { position: relative; z-index: 1; }
+.k-shine { overflow: hidden; }
+.k-shine::before { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 40%, rgba(255,255,255,.55) 50%, transparent 60%); background-size: 250% 100%; animation: krSweep 3.2s ease-in-out infinite; pointer-events: none; }
+@keyframes krSweep { 0% { background-position: 160% 0; } 60%, 100% { background-position: -160% 0; } }
+.k-glow { animation: krGlow 2.4s ease-in-out infinite; }
+@keyframes krGlow { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.12); box-shadow: 0 0 14px var(--krg, rgba(255,255,255,.6)); } }
+.k-wave { animation: krWave 3.6s ease-in-out infinite; }
+@keyframes krWave { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-2px) rotate(-1.2deg); } }
+.k-neon b { animation: krNeon 1.8s ease-in-out infinite; }
+@keyframes krNeon { 0%, 100% { text-shadow: 0 0 4px var(--krg, currentColor), 0 0 9px var(--krg, currentColor); } 50% { text-shadow: 0 0 8px var(--krg, currentColor), 0 0 18px var(--krg, currentColor); } }
+.krspk { position: absolute; top: 8%; font-style: normal; color: var(--krg, #fff); opacity: 0; animation: krTw 1.6s ease-in-out infinite; text-shadow: 0 0 6px currentColor; pointer-events: none; font-size: 9px; }
+@keyframes krTw { 0%, 100% { opacity: 0; transform: scale(.5); } 50% { opacity: 1; transform: scale(1); } }
 .pfli { flex: none; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: rgba(0,0,0,.2); font-size: 16px; }
 .pflt { min-width: 0; display: grid; gap: 1px; flex: 1; }
 .pflt small { font: 800 9.5px/1 var(--f-ui); letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
@@ -1615,7 +1638,8 @@ span.pflp { cursor: default; }
 .qbi { font-size: 26px; flex: none; }
 .qr.wk { background: linear-gradient(135deg, color-mix(in srgb, #5b5bd6 16%, var(--tile)), var(--tile)); }
 /* Klasik Yol ekranı */
-.klh { display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 18px; margin-bottom: 10px; background: linear-gradient(135deg, #1d2340, #3b3f6b); color: #fff; text-align: left; }
+.klh { position: relative; overflow: hidden; display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 18px; margin-bottom: 10px; background: linear-gradient(135deg, #1d2340, #3b3f6b); color: #fff; text-align: left; box-shadow: 0 6px 16px rgba(0,0,0,.25); }
+.szintro { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 4px 2px 10px; } .szintro small { display: block; font-size: 12px; color: var(--muted); } .szintro b { font: 900 17px var(--f-display); display: block; } .szintro .qlink { margin: 0; white-space: nowrap; }
 .klh .klbig { flex: none; padding: 4px; }
 .klt { flex: 1; min-width: 0; display: grid; gap: 4px; } .klt small { font: 700 11.5px/1.2 var(--f-ui); opacity: .9; } .klt b { font: 900 30px/1 var(--f-display); } .klt b em { font-size: 14px; font-style: normal; opacity: .7; }
 .klbar { display: block; height: 9px; border-radius: 5px; background: rgba(255,255,255,.2); overflow: hidden; } .klbar i { display: block; height: 100%; background: var(--kf); }
@@ -1623,9 +1647,10 @@ span.pflp { cursor: default; }
 .klc { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .klci { display: grid; gap: 3px; justify-items: center; text-align: center; min-width: 0; } .klci b { font: 700 10.5px/1.15 var(--f-display); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .klci small { font: 800 10px var(--f-ui); color: var(--muted); }
 .klct { position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; border-radius: 9px; overflow: hidden; background: #ccd; } .klci:not(.on) .klct .scn-in { filter: grayscale(1) brightness(.6); } .klct > i { position: absolute; inset: 0; display: grid; place-items: center; font-style: normal; font-size: 18px; z-index: 2; }
-.klf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-.klfi { display: grid; justify-items: center; gap: 4px; text-align: center; } .klfi i { width: 40px; height: 40px; border-radius: 50%; background: var(--kf); box-shadow: inset 0 0 0 7px rgba(0,0,0,0), 0 2px 6px rgba(0,0,0,.25); position: relative; } .klfi i::after { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: var(--surface); }
-.klfi small { font: 700 10.5px/1.2 var(--f-ui); color: var(--muted); } .klfi.on small { color: var(--ink); font-weight: 900; } .klfi.on i { box-shadow: 0 0 0 3px var(--accent), 0 2px 6px rgba(0,0,0,.25); }
+.klf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 6px; }
+.klfi { display: grid; justify-items: center; gap: 4px; text-align: center; min-width: 0; }
+.klf .krib { min-width: 0; height: 17px; padding: 0 7px; font-size: 10px; margin-top: 2px; }
+.klfi small { font: 700 9.5px/1.2 var(--f-ui); color: var(--muted); display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .klfi.on small { color: var(--ink); font-weight: 900; } .klfi.on .krib { box-shadow: 0 0 0 2.5px var(--accent), 0 2px 6px rgba(0,0,0,.3); }
 
 /* Sonuç penceresi: kazanımlar */
 .dgain { display: grid; gap: 4px; margin: -4px 0 12px; padding: 9px 12px; border-radius: 14px; background: linear-gradient(135deg, #fff6d6, #f7dc8c); color: #4a2a00; text-align: left; box-shadow: inset 0 0 0 1.5px #e9c25a; } .dgain[hidden] { display: none; }
@@ -1830,6 +1855,17 @@ span.pflp { cursor: default; }
 .szsec { margin: 10px 0; padding: 10px 12px; border-radius: 16px; background: var(--tile); min-width: 0; } .szh { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 8px; margin-bottom: 6px; } .szh b { font: 800 16px var(--f-display); } .szh small { font-size: 11.5px; color: var(--muted); }
 .szrw { display: flex; align-items: center; gap: 10px; padding: 6px 0; min-width: 0; } .szrw > span:last-child { min-width: 0; } .szrw b { display: block; font-size: 14px; } .szrw small { display: block; font-size: 11.5px; color: var(--muted); } .szrwc { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 20px; }
 .szres { margin: 4px 0 0; font-size: 12.5px; font-weight: 700; }
+.szsec.cur { background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 16%, var(--tile)), var(--tile) 75%); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 35%, transparent); }
+.szsec.cer { background: linear-gradient(135deg, color-mix(in srgb, #e0556b 14%, var(--tile)), var(--tile) 75%); }
+.cerlist { display: grid; gap: 6px; }
+.cerrow { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 14px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--line); min-width: 0; }
+.cerrow b { flex: none; width: 32px; text-align: center; font: 900 13px var(--f-display); color: var(--accent); }
+.cerrow span { flex: 1; min-width: 0; font-weight: 700; font-size: 12.5px; }
+.cerrow em { font-style: normal; color: var(--accent); font-weight: 800; }
+.cerrow.mine { box-shadow: inset 0 0 0 2px var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
+.szrw.anim { animation: krWave 4s ease-in-out infinite; }
+.szrw.anim .szrwc.shine { position: relative; overflow: hidden; }
+.szrw.anim .szrwc.shine::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, rgba(255,255,255,0) 35%, rgba(255,255,255,.6) 50%, rgba(255,255,255,0) 65%); transform: translateX(-130%); animation: pkSw 3.4s ease-in-out infinite; }
 .pfav { padding: 0; position: relative; cursor: default; color: inherit; font: inherit; } button.pfav { cursor: pointer; } .pfavb { position: absolute; left: 0; right: 0; bottom: 0; height: 22px; border-radius: 0; background: var(--pfac); color: #111; font-style: normal; font-size: 12px; display: grid; place-items: center; }
 .pfidr { display: flex; align-items: center; gap: 4px; margin-bottom: 1px; } .pfid { opacity: .75; font-size: 10.5px; letter-spacing: .04em; } .pfcp { border: 0; background: none; color: inherit; opacity: .7; padding: 2px; cursor: pointer; display: grid; place-items: center; }
 .pfnr { display: flex; align-items: center; gap: 6px; min-width: 0; flex-wrap: wrap; } .pfnr input { flex: 1 1 100px; min-width: 0; box-sizing: border-box; padding: 7px 9px; font-size: 16px; border-radius: 10px; border: 0; background: #fff; color: #111; } .pfedit { border: 0; background: rgba(0,0,0,.28); color: inherit; width: 26px; height: 26px; border-radius: 50%; font-size: 13px; cursor: pointer; flex: none; }
@@ -3238,8 +3274,11 @@ function layout() {
   gridEl.style.setProperty('--cell', cell + 'px');
   layoutWheel();
 }
+let _lwRetries = 0;
 function layoutWheel() {
   const n = letters.length, size = wheelEl.clientWidth;
+  if (!size) { if (_lwRetries++ < 20) requestAnimationFrame(layoutWheel); return; }   // ekran arka plandan dönerken genişlik anlık 0 ölçülebilir; sıfır geometriyi kalıcı yazma, birkaç kare sonra tekrar dene (üst sınırlı)
+  _lwRetries = 0;
   const f = n <= 4 ? .25 : n === 5 ? .22 : n === 6 ? .2 : n === 7 ? .185 : .165;
   Lpx = size * f;
   const r = size / 2 - Lpx / 2 - size * .045;
@@ -7818,7 +7857,7 @@ document.addEventListener('input', e => {
 }
 
 // ===== Sıralama: Puan (oda puanları), Yıldız (toplam), Ortalama (3 hane). Sunucu yok: botlar + tanıştığın oyuncular + sen =====
-const RK_EPOCH = Date.UTC(2026, 10, 2), RK_BOTS = 400, RK_TOP = 100, RK_MINAVG = 10;
+const RK_EPOCH = Date.UTC(2026, 10, 2), RK_BOTS = 400, RK_TOP = 100, RK_MINAVG = 50;
 const RK_DB = 'https://harfcarki-default-rtdb.europe-west1.firebasedatabase.app', RK_GAP = 15 * 60000;
 let rkTab = 'p', rkMode = 's', rkCache = null, rkCacheG = null;
 const rkK = (k, md) => ((md || rkMode) === 'g' ? 'g' : szNow()) + k, rkNet = {}, rkBusy = {};   // rkNet[rkK(k)] = { at, list, above } son indirilen çevrimiçi liste
@@ -7925,9 +7964,13 @@ function rkRows() {
   if (myIdx >= 0 && net) myIdx = bots.filter(x => ok(x) && x[key] > me[key]).length + net.above;   // çevrimiçi: benden yüksek herkes sayılır
   return { L, me, myIdx, net };
 }
+// Sıralama sekme ikonları: puan = kupa, yıldız = yıldız kümesi (toplam), ortalama = ibreli yıldız (kalite ölçütü)
+const RK_TROPHY = '<i class="rkic rkic-p"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 3h10v4a5 5 0 0 1-10 0zM5 4H3.5A2.5 2.5 0 0 0 6 8.3M19 4h1.5A2.5 2.5 0 0 1 18 8.3M10.5 15.5h3M12 12v3.5M8.5 20h7"/></svg></i>';
+const RK_STARS = '<i class="rkic rkic-s"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" opacity=".55" d="M7 2l1.3 2.9L11 5.4 8.7 7.6l.6 3.1L7 9.3 4.7 10.7l.6-3.1L3 5.4l2.7-.5z"/><path fill="currentColor" d="M15.5 5.5l1.8 3.8 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6z"/></svg></i>';
+const RK_GAUGE = '<i class="rkic rkic-a"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="38 18" stroke-linecap="round"/><path fill="currentColor" d="M12 7.4l1.3 2.6 2.9.4-2.1 2 .5 2.9-2.6-1.4-2.6 1.4.5-2.9-2.1-2 2.9-.4z"/></svg></i>';
 const rkFmt = (x) => rkTab === 'p' ? (rkMode === 'g' ? 'Sv ' + klOf(x.p) : x.p.toLocaleString('tr-TR')) : rkTab === 's' ? '★ ' + x.s.toLocaleString('tr-TR') : x.a.toFixed(3).replace('.', ',');
 function rankHTML() {
-  const T = [['p', rkMode === 'g' ? '⚜ Seviye' : '💎 Oda puanı'], ['s', '⭐ Yıldız'], ['a', '🎯 Ortalama']];
+  const T = [['p', RK_TROPHY + (rkMode === 'g' ? 'Seviye' : 'Oda puanı')], ['s', RK_STARS + 'Yıldız'], ['a', RK_GAUGE + 'Ortalama']];
   rkFetch(rkTab);
   let h = '<div class="chtabs rkmode">' + [['s', 'Sezon'], ['g', 'Klasik']].map(t => '<button type="button" class="' + (rkMode === t[0] ? 'on' : '') + '" data-a="rkmode" data-v="' + t[0] + '">' + t[1] + '</button>').join('') + '</div>' + (rkMode === 's' ? szBanner() : '');
   h += '<div class="chtabs">' + T.map(t => '<button type="button" class="' + (rkTab === t[0] ? 'on' : '') + '" data-a="rktab" data-v="' + t[0] + '">' + t[1] + '</button>').join('') + '</div>';
@@ -8609,15 +8652,17 @@ function pfLvHTML(r, mine) {
     const kl = mine ? klMine() : (r.kl | 0), sl = mine ? slMine() : (r.sl | 0), g = sl >= 1000, sv = sl % 1000, tag = mine ? 'button type="button"' : 'span', end = mine ? 'button' : 'span';
     let kp = '', sp = '';
     if (mine) { const xp = S.xp || 0, a = KL_PTS(kl), b = KL_PTS(Math.min(KL_MAX, kl + 1)); kp = '<span class="pflb"><i style="width:' + (kl >= KL_MAX ? 100 : Math.round((xp - a) / Math.max(1, b - a) * 100)) + '%"></i></span>'; sp = '<span class="pflb"><i style="width:' + sgProg(S.season || { pts: 0, steps: 0 }).pct + '%"></i></span>'; }
-    return '<div class="pflv"><' + tag + ' class="pflp kl ' + klKf(kl) + '"' + (mine ? ' data-a="klv"' : '') + '><span class="pfli">⚜</span><span class="pflt"><small>Klasik</small><b>' + kl + '</b><em>' + klName(kl) + '</em>' + kp + '</span></' + end + '>' +
-      '<' + tag + ' class="pflp sz' + (g ? ' g' : '') + '"' + (mine ? ' data-a="season"' : '') + '><span class="pfli">' + (g ? GP_I : '🗺️') + '</span><span class="pflt"><small>Sezon</small><b>' + sv + '</b><em>' + (g ? 'Altın hat' : szNm(szNow())) + '</em>' + sp + '</span></' + end + '></div>';
+    const kt = KR_TIERS[krBand(kl)], kan = (kt.an || '').split(' ').filter(x => x && x !== 'shine' && x !== 'spk').map(x => 'k-' + x).join(' ');
+    const sg = sl >= 300 ? 3 : sl >= 90 ? 2 : sl >= 20 ? 1 : 0, san = ['', 'k-glow', 'k-glow k-wave', 'k-glow k-neon'][sg];
+    return '<div class="pflv"><' + tag + ' class="pflp kl ' + kan + '" style="background:linear-gradient(135deg,' + kt.c[0] + ',' + kt.c[1] + ');color:' + kt.ink + ';--krg:' + (kt.g || kt.c[1]) + '"' + (mine ? ' data-a="klv"' : '') + '><span class="pfli">⚜</span><span class="pflt"><small>Klasik</small><b>' + kl + '</b><em>' + klName(kl) + '</em>' + kp + '</span></' + end + '>' +
+      '<' + tag + ' class="pflp sz' + (g ? ' g' : '') + ' ' + san + '"' + (mine ? ' data-a="season"' : '') + '><span class="pfli">' + (g ? GP_I : '🗺️') + '</span><span class="pflt"><small>Sezon</small><b>' + sv + '</b><em>' + (g ? 'Altın hat' : szNm(szNow())) + '</em>' + sp + '</span></' + end + '></div>';
   } catch (e) { return ''; }
 }
 function pfCardHTML(r, mine) {
   const t = mine ? pfTh(pfSet().th) : (PFT_BY[r.th] || PFT[0]), a = r.ac ? r.as / r.ac : (r.c ? r.s / r.c : 0), medals = r.bd.filter(e => e.charAt(0) === 'S');
   const av = avHas(r.av) ? avatarSvg(r.av, 76) : '<b>?</b>';
   let h = '<div class="pfcard' + (mine ? ' mine' : '') + (t.sc ? ' pfg tl-' + t.tl + ' pcf-' + t.fr : '') + '" style="background:' + t.bg + ';color:' + t.ink + ';--pfac:' + t.ac + '">' + (t.sc ? pfgScene(t) + pfgFrame(t) : t.deco ? pfDeco(t.deco, t.id.length * 977 + 5, t.dc) : '') + (mine ? '<button type="button" class="pfgear" data-a="pfmy" aria-label="Koleksiyonum: temalar, isim stilleri, ünvanlar">' + GEAR_ICO + '</button>' : '') +
-    '<div class="pfhead"><span class="pfavw ' + klKf(mine ? klMine() : (r.kl | 0)) + (((mine ? slMine() : r.sl) | 0) >= 1000 ? ' gd' : '') + '">' + (mine ? '<button type="button" class="pfav" data-a="avpick" aria-label="Profil resmini değiştir">' + av + '<i class="pfavb">✎</i></button>' : '<span class="pfav">' + av + '</span>') + (t.sc && t.rg ? '<i class="pfrg rg-' + t.rg + '"></i>' : '') + '</span>' +
+    '<div class="pfhead"><div class="pfavcol"><span class="pfavw ckf" style="--kf:linear-gradient(135deg,color-mix(in srgb,' + t.ac + ' 55%,#fff),' + t.ac + ')">' + (mine ? '<button type="button" class="pfav" data-a="avpick" aria-label="Profil resmini değiştir">' + av + '<i class="pfavb">✎</i></button>' : '<span class="pfav">' + av + '</span>') + (t.sc && t.rg ? '<i class="pfrg rg-' + t.rg + '"></i>' : '') + '</span>' + krRibbon(mine ? klMine() : (r.kl | 0)) + '</div>' +
     '<div class="pfwho"><div class="pfidr"><small class="pfid">ID ' + rmEsc(r.pid) + '</small><button type="button" class="pfcp" data-a="pfcopy" data-v="' + rmEsc(r.pid) + '" aria-label="ID kopyala">' + pfCopyIco + '</button></div>';
   if (mine && nickEdit) h += '<div class="pfnr"><input id="nickIn" type="text" maxlength="14" autocomplete="off" placeholder="Takma adın" value="' + (nickDraft !== null ? nickDraft : (S.nick || '')).replace(/"/g, '&quot;') + '"><button type="button" class="btn sm" data-a="savenick">Kaydet</button></div>';
   else h += '<div class="pfnr"><b class="pfnm">' + nsHTML(rmEsc(r.n), mine ? nsCur() : r.ns) + '</b>' + (mine ? '<button type="button" class="pfedit" data-a="nickedit" aria-label="Takma adı düzenle">✎</button>' : '') + '</div>';
@@ -8759,24 +8804,25 @@ function rmCerCheck() {
   });
   found.sort((a, b) => b.c.r - a.c.r).forEach(f => cerShow(f.c, f.name, f.av, f.ns));   // en iyi sıra en son (öne çıkar)
 }
+const CER_INFO = '<p class="empty" style="text-align:left;margin:0">Sezon sonunda Puan, Yıldız veya Ortalama sıralamasında ilk 10\'a giren oyuncu bir odaya katıldığında herkese "<b>1. Sezon puan şampiyonu …</b> oyuna katıldı" gibi bir duyuru çıkar. Sıra yükseldikçe seremoni görkemlenir.</p>';
+const SZ_INFO = '<p class="empty" style="text-align:left;margin:0 0 10px">Her sezon 2 ay sürer ve evrensel takvime (UTC) göre başlar. Yalnızca o sezonda oynadığın oyunlar sayılır. <b>Puan, Yıldız ve Ortalama</b> sıralamalarının her birinde <b>ilk 10</b> ödül kazanır; sonuçlar sezon bittikten 1 gün sonra açıklanır. <b>İlk 100</b>\'e girenler ünvan kazanır.</p><p class="empty" style="text-align:left;margin:0">Ödül paketi: sıralama madalyası + ünvan + 10 ipucu. İlk 10 → sezonun bulmaca kartı · İlk 3 → sezonun profil teması · İlk 10 → oda seremonisi.</p>';
 function cerListHTML() {
   const mine = cerBest();
-  let h = '<div class="szsec"><div class="szh"><b>Seremoni ödülü</b><small>Odaya girince duyurulur</small></div><p class="empty" style="text-align:left">Sezon sonunda Puan, Yıldız veya Ortalama sıralamasında ilk 10\'a giren oyuncu bir odaya katıldığında herkese "<b>' + (mine ? mine.id : 1) + '. Sezon puan şampiyonu …</b> oyuna katıldı" gibi bir duyuru çıkar. Sıra yükseldikçe seremoni görkemlenir.</p><div class="cerlist">';
+  let h = '<div class="szsec cer"><div class="szh"><b>🎉 Seremoni ödülü</b><button type="button" class="qlink" data-a="cerinfo">❓ Nasıl işler?</button></div><div class="cerlist">';
   for (const r of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 100]) h += '<div class="cerrow' + (mine && ttIdx(mine.r) === ttIdx(r) ? ' mine' : '') + '"><b>' + (r > SZ_TOP ? '11+' : r + '.') + '</b><span>' + CER_NAME[ttIdx(r)] + (mine && ttIdx(mine.r) === ttIdx(r) ? ' <em>senin</em>' : '') + '</span><button type="button" class="btn ghost sm" data-a="cerpv" data-v="' + r + '">Önizle</button></div>';
   return h + '</div></div>';
 }
 function szrwHTML() {
   const now = szNow(), z = szS(), N = now; setTimeout(szSettle, 50);
-  let h = '<p class="rksub" style="text-align:left">Her sezon 2 ay sürer ve evrensel takvime (UTC) göre başlar. Yalnızca o sezonda oynadığın oyunlar sayılır. <b>Puan, Yıldız ve Ortalama</b> sıralamalarının her birinde <b>ilk 10</b> ödül kazanır; sonuçlar sezon bittikten 1 gün sonra açıklanır. <b>İlk 100</b>\'e girenler ünvan kazanır.</p>';
+  let h = '<div class="szintro"><b>🏆 Sezon Ödülleri</b><button type="button" class="qlink" data-a="szinfo">❓ Nasıl işler?</button></div>';
   h += '<div class="szleg"><div>' + szMedal(0, 'p', 1, 1) + '<small>1. · Şampiyon</small></div><div>' + szMedal(0, 's', 2, 1) + '<small>2–3. · Podyum</small></div><div>' + szMedal(0, 'a', 4, 1) + '<small>4–10. · İlk 10</small></div></div>';
-  h += '<p class="rksub" style="text-align:left">Ödül paketi: sıralama madalyası + ünvan + 10 ipucu. İlk 10 → sezonun bulmaca kartı · İlk 3 → sezonun profil teması · İlk 10 → oda seremonisi.</p>';
   h += cerListHTML();
   for (let id = N; id >= 1; id--) {
     const card = THEME_BY['szc' + id], th = PFT_BY['sz' + id], aw = z.aw[id] || {}, h0 = z.h[id], cur = id === now, past = id < now;
-    h += '<div class="szsec"><div class="szh"><b>' + szNm(id) + '</b><small>' + szRange(id) + (cur ? ' · şu an' : '') + '</small></div>';
-    if (card && cur) h += '<div class="szrw"><span class="szrwc" style="background:linear-gradient(135deg,' + card.c[0] + ',' + card.c[1] + ')">🎴</span><span><b>' + card.name + '</b><small>Bulmaca kartı · ilk 10 · ' + (thOpen(card) ? 'kazanıldı ✓' : 'kilitli') + '</small></span></div>';
-    if (th && cur) h += '<div class="szrw"><span class="szrwc" style="background:' + th.bg + '">🪪</span><span><b>' + th.name + '</b><small>Profil teması · ilk 3 · ' + (th.open() ? 'kazanıldı ✓' : 'kilitli') + '</small></span></div>';
-    if (cur && !card) h += '<p class="empty">Bu sezonun özel kart ve teması sezon yaklaşırken duyurulacak. Madalya, ünvan ve ipuçları şimdiden geçerli.</p>';
+    h += '<div class="szsec' + (cur ? ' cur' : '') + '"><div class="szh"><b>' + szNm(id) + '</b><small>' + szRange(id) + (cur ? ' · şu an' : '') + '</small></div>';
+    if (card && cur) h += '<div class="szrw anim"><span class="szrwc shine" style="background:linear-gradient(135deg,' + card.c[0] + ',' + card.c[1] + ')">🎴</span><span><b>' + card.name + '</b><small>Bulmaca kartı · ilk 10 · ' + (thOpen(card) ? 'kazanıldı ✓' : 'kilitli') + '</small></span></div>';
+    if (th && cur) h += '<div class="szrw anim"><span class="szrwc shine" style="background:' + th.bg + '">🪪</span><span><b>' + th.name + '</b><small>Profil teması · ilk 3 · ' + (th.open() ? 'kazanıldı ✓' : 'kilitli') + '</small></span></div>';
+    if (cur && !card) h += '<p class="empty">Özel kart ve tema sezon yaklaşırken duyurulacak. Madalya, ünvan ve ipuçları şimdiden geçerli.</p>';
     if (past) h += '<p class="szres">' + (Object.keys(aw).length ? Object.keys(aw).map(k => SZ_K[k][0] + ' #' + aw[k]).join(' · ') : (h0 && h0.fin ? 'Sıralamaya girilemedi' : h0 ? 'Sonuçlar hesaplanıyor…' : 'Bu sezon oynanmadı')) + '</p>';
     h += '</div>';
   }
@@ -8799,6 +8845,9 @@ XV_T.pf = ['Profil', pfHTML]; XV_T.pfbd = ['Rozetler', pfBdHTML]; XV_T.szrw = ['
     if (a === 'avpick') { const ok = pavOk(); miniWin('Profil resmi seç', '<div class="pavh pavh0"><b>🐉 Fantastik profil resimleri</b><small>Sezon sıralaması ve Klasik Yol\'dan kazanılır</small></div><div class="avgrid pavgrid">' + PAVS.map((x, k) => x.c ? '' : '<button type="button" class="avopt pavopt' + (PAV_BASE + k === S.avatar ? ' on' : '') + (pavCan(PAV_BASE + k) ? '' : ' lock') + '" data-a="avatar" data-v="' + (PAV_BASE + k) + '" aria-label="' + x.n + '">' + avatarSvg(PAV_BASE + k, 44) + (pavCan(PAV_BASE + k) ? '' : '<i class="pavlk">🔒</i>') + '</button>').join('') + '</div><div class="pavh"><b>' + (admUse() ? '🎁 Ödül resimleri (tüm havuzlar)' : '🎁 Ödül resimlerim') + '</b><small>' + (admUse() || PAVS.some((x, k) => x.c && pavCan(PAV_BASE + k)) ? 'Görev, yol ve ödüllerden kazanılır' : 'Henüz ödül resmin yok · görev ve ödüllerden kazanılır') + '</small></div><div class="avgrid">' + PAVS.map((x, k) => !x.c || !(admUse() || pavCan(PAV_BASE + k)) ? '' : '<button type="button" class="avopt' + (PAV_BASE + k === S.avatar ? ' on' : '') + (pavCan(PAV_BASE + k) ? '' : ' lock') + '" data-a="avatar" data-v="' + (PAV_BASE + k) + '" aria-label="' + x.n + '">' + avatarSvg(PAV_BASE + k, 44) + (pavCan(PAV_BASE + k) ? '' : '<i class="pavlk">🔒</i>') + '</button>').join('') + '</div><div class="pavh"><b>Standart profil resimleri</b></div><div class="avgrid">' + AVATARS.map((x, i) => '<button type="button" class="avopt' + (i === S.avatar ? ' on' : '') + '" data-a="avatar" data-v="' + i + '" aria-label="Profil resmi ' + (i + 1) + '">' + avatarSvg(i, 44) + '</button>').join('') + '</div>'); return true; }
     if (a === 'qinfo') { miniWin('Kart kaliteleri', Q_INFO()); return true; }
     if (a === 'starinfo') { miniWin('Yıldızlar nasıl verilir?', STAR_INFO); return true; }
+    if (a === 'klinfo') { miniWin('Klasik Yol nasıl işler?', '<p class="empty" style="text-align:left;margin:0">' + KL_INFO + '</p>'); return true; }
+    if (a === 'szinfo') { miniWin('Sezon ödülleri nasıl işler?', SZ_INFO); return true; }
+    if (a === 'cerinfo') { miniWin('Seremoni ödülü nedir?', CER_INFO); return true; }
     if (a === 'pfbn') { const f = bdInfo(v); if (f) toast(f.name + ' · ' + f.desc, 3000); return true; }
     if (a === 'pfttog') { pfTtOpen = !pfTtOpen; renderSheet(); return true; }
     if (a === 'pftitle') { pfSet().tt = v || ''; pfTtOpen = false; saveState(); try { pfSync(true); } catch (e) { /* profil */ } renderSheet(); return true; }
@@ -8975,6 +9024,8 @@ function doAction(a) {
     if (a === 'evgreet') { makeGreeting(eventRun); return; }
     if (a === 'home' || a === 'back' || a === 'next') { doneEl.hidden = true; startLevel(S.lv, true); showHome(); return; }
   }
+  // Günün bulmacası klasik seviye akışına dahil değil: kapatınca startLevel çağrılmamalı (yoksa bekleyen çark yanlışlıkla açılır)
+  if (mode === 'daily' && (a === 'home' || a === 'back' || a === 'next')) { doneEl.hidden = true; showHome(); return; }
   if (a === 'next') { doneEl.hidden = true; startLevel(S.lv + 1, false); }
   else if (a === 'restart') { doneEl.hidden = true; S.seed = newSeed(); startLevel(0, false); }
   else if (a === 'spin') openSpin();
@@ -9118,11 +9169,20 @@ function startDaily() {
   modeName.textContent = 'Günün bulmacası · ipucu yok';
   startTimer(DAILY_SECS * 1000);
 }
+// Bulunan kelimelerin puanı (taban dahil, bulunan oranında) — tamamlanmamış turda da kullanılır
+function dailyPts(dif) {
+  let p = 0, got = 0; const tot = words.length;
+  words.forEach(w => { if (wpGot.has(w.w)) { p += wpGot.get(w.w); got++; } });
+  if (got) p += 30 * got / tot;
+  return Math.round(p * ptsMul(dif));
+}
 function solveDaily() {
-  const used = DAILY_SECS * 1000 - Math.max(0, deadline - Date.now());
+  const remain = Math.max(0, deadline - Date.now()), used = DAILY_SECS * 1000 - remain;
   stopTimer();
-  const st = starsDaily(used / 1000, words.length, difficulty(words));
-  try { xpAdd(soloPts(difficulty(words))); } catch (e) { /* klasik */ }
+  const dif = difficulty(words), base = dailyPts(dif);
+  const tb = Math.round(base * Math.min(RM_TIMECAP, remain / (DAILY_SECS * 1000) * RM_TIMEK));   // kalan süre yalnız BONUS olarak eklenir, puanı asla eksiltmez
+  try { xpAdd(base + tb); } catch (e) { /* klasik */ }
+  const st = starsFor(0, wrongs, words.length, dif, cellMap.size);   // klasikle aynı kural: hız değil, ipucu/hata sayar
   S.daily = { date: todayKey(), status: 'done', secs: Math.round(used / 1000), found: words.length, total: words.length, stars: st };
   S.dailyWins++;
   if (st >= 5) S.daily5 = (S.daily5 | 0) + 1;
@@ -9167,7 +9227,10 @@ function onTimeUp() {
       primary: [(S.lv + 2) + '. bulmacaya geç', 'next']
     }), 500);
   } else if (mode === 'daily') {
-    S.daily = { date: todayKey(), status: 'fail', secs: DAILY_SECS, found: n, total: words.length, stars: 0 };
+    const dif = difficulty(words), pts = dailyPts(dif);
+    if (pts) try { xpAdd(pts); } catch (e) { /* klasik */ }   // tamamlanamasa da bulunan kelimelerin puanı sayılır
+    const b = n ? starsFor(0, wrongs, words.length, dif, cellMap.size) : 0, st = n ? Math.floor(b * Math.min(1, n / words.length)) : 0;
+    S.daily = { date: todayKey(), status: 'fail', secs: DAILY_SECS, found: n, total: words.length, stars: st };
     saveState();
     doneTimer = setTimeout(showDailyResult, 500);
   }
@@ -9819,6 +9882,13 @@ document.addEventListener('visibilitychange', () => {
     if (!h) return;
     h.style.display = 'none'; void h.offsetHeight; h.style.display = '';
   });
+  // Harf çarkı da aynı arka plan/ön plan geçişinde boş/yerleşimsiz kalabiliyor: zorla yeniden yerleştir
+  try {
+    if (cur && typeof wheelEl !== 'undefined' && wheelEl) {
+      wheelEl.style.display = 'none'; void wheelEl.offsetHeight; wheelEl.style.display = '';
+      requestAnimationFrame(() => requestAnimationFrame(() => { try { layout(); } catch (e) { /* ekran yok */ } }));
+    }
+  } catch (e) { /* çark yok */ }
 });
 $('homePlay').addEventListener('click', () => { sfx.ok(); hideHome(); if (mode === 'level' && S.done && doneEl.hidden && spinEl.hidden) startLevel(S.lv, true); });
 $('homeDaily').addEventListener('click', () => { hideHome(); startDaily(); });
@@ -10267,6 +10337,33 @@ function xpAdd(n) {
 }
 // ===== Avatar çerçevesi (klasik) + iç halka/etiket (sezon) =====
 const klKf = l => 'kf' + klBand(l);
+// ===== Klasik seviye kurdelesi: avatarın altında, çerçeveden bağımsız 16 kademe =====
+// Kademe arttıkça: renk/doku zenginleşir ve animasyon katmanı birikir (yok → parıltı → parıltı+parlama → +dalgalanma → +neon → efsane: hepsi bir arada)
+const KR_BT = [1, 10, 25, 50, 90, 140, 200, 270, 350, 440, 540, 650, 760, 850, 930, 1000];
+const KR_TIERS = [
+  { n: 'Parşömen', c: ['#e9d6ab', '#b98a4a'], ink: '#4a3414', an: '' },
+  { n: 'Deri & Kemik', c: ['#cdb48d', '#7c5a36'], ink: '#2c1e0c', an: '' },
+  { n: 'Bakır', c: ['#eaa968', '#a4551f'], ink: '#391c08', an: '' },
+  { n: 'Bronz Nişan', c: ['#f3c781', '#9c5a1c'], ink: '#331c08', an: 'shine' },
+  { n: 'Gümüş Kanat', c: ['#eef2f8', '#9aa6b6'], ink: '#242c38', an: 'shine' },
+  { n: 'Buz Kristali', c: ['#d8f3ff', '#4fb6e6'], ink: '#0b3450', an: 'glow', g: '#8fe0ff' },
+  { n: 'Mücevher', c: ['#e9d6ff', '#9450d8'], ink: '#2e1050', an: 'glow', g: '#c79bff' },
+  { n: 'Altın Yıldız', c: ['#fff1b0', '#e2a512'], ink: '#4a2e00', an: 'shine glow', g: '#ffd866' },
+  { n: 'Mekanik Çark', c: ['#d8c088', '#5a4326'], ink: '#241a0c', an: 'shine glow', g: '#e8c87a' },
+  { n: 'Gotik Alaca', c: ['#4a1620', '#1a0408'], ink: '#ffd9da', an: 'glow', g: '#ff3c52' },
+  { n: 'Mısır Kanadı', c: ['#ffe9a0', '#1a8f82'], ink: '#153028', an: 'shine glow', g: '#6fe8d0' },
+  { n: 'Korsan Hazinesi', c: ['#c99a5c', '#1c6e6a'], ink: '#0e2422', an: 'wave', g: '#7fe8cf' },
+  { n: 'Dalga', c: ['#bfe9ff', '#1565c0'], ink: '#062844', an: 'wave glow', g: '#8fd4ff' },
+  { n: 'Neon Sentez', c: ['#14121f', '#2a1a4a'], ink: '#7fe3ff', an: 'neon', g: '#ff5ad1' },
+  { n: 'Kristal Galaksi', c: ['#241038', '#5a1a7a'], ink: '#ffd8ff', an: 'neon glow spk', g: '#c07bff' },
+  { n: 'Efsane Zafer', c: ['#ffd24a', '#9a1d1d'], ink: '#fff6d8', an: 'shine glow neon spk', g: '#ffb347' }
+];
+const krBand = l => { let b = 0; for (let i = 1; i < KR_BT.length; i++) if ((l | 0) >= KR_BT[i]) b = i; return b; };
+function krRibbon(level, big) {
+  const t = KR_TIERS[krBand(level)], an = t.an ? t.an.split(' ').map(x => 'k-' + x).join(' ') : '';
+  const spk = t.an && t.an.includes('spk') ? [0, 1, 2, 3].map(i => '<i class="krspk" style="left:' + (14 + i * 24) + '%;animation-delay:' + (i * .35).toFixed(2) + 's">✦</i>').join('') : '';
+  return '<div class="krib ' + an + (big ? ' big' : '') + '" style="background:linear-gradient(135deg,' + t.c[0] + ',' + t.c[1] + ');color:' + t.ink + ';--krg:' + (t.g || t.c[1]) + '" title="' + t.n + '">' + spk + '<b>' + (level | 0) + '</b></div>';
+}
 // ===== Günlük görevler =====
 // [kimlik, metin, olay, hedef, ödül]
 const Q_POOL = [
@@ -10342,18 +10439,20 @@ function qBoxOpen() { const Q = qState(); if (Q.box || !qList().every(q => Q.c[q
 function qWeekClaim() { const Q = qState(); if (Q.wc || (Q.wp | 0) < Q_WEEK[3]) return; Q.wc = 1; rwApply(Q_WEEK[4]); rvSet('Haftalık görev sandığı', 'chest'); rvPush({ res: rvRes(Q_WEEK[4]), qt: 'Sandıktan çıkanlar', nm: 'Haftalık görev tamam!' }); slotGive(SLOTS.haftalik); saveState(); qRe(); }
 function qRe() { try { renderHome(); } catch (e) { /* ana sayfa */ } if (!sheetEl.hidden && view === 'quest') { const c = sheetEl.querySelector('.card'), y = c ? c.scrollTop : 0; renderSheet(); if (c) c.scrollTop = y; } }
 // ===== Klasik Yol ekranı =====
+const KL_INFO = 'Klasik puan; klasik bulmaca, çark ve günlük bulmacada kazandığın kelime puanları ile <b>oda puanlarından</b> oluşur. Her seviye 2 🧩, her 5 seviye 📜, her 10 seviye 🔨 verir.<br><br>Seviye ilerledikçe kurdelenin rengi ve animasyonu değişir; <b>ödül paketlerinin kalitesi de bu kademeyi izler</b>: 5–20 Klasik, 30–50 Gold, 60–90 Elite, 100–460 Premium paketleri; 500, 775 ve 1000\'de Fantastik paketi, arada tek Fantastik kartlar.';
 function klvHTML() {
   const l = klMine(), xp = S.xp || 0, a = KL_PTS(l), b = KL_PTS(Math.min(KL_MAX, l + 1)), pct = l >= KL_MAX ? 100 : Math.round((xp - a) / Math.max(1, b - a) * 100);
-  let h = '<div class="klh ' + klKf(l) + '"><span class="klbig">' + avW('<span class="slav">' + (Number.isInteger(S.avatar) && avHas(S.avatar) ? avatarSvg(S.avatar, 52) : '') + '</span>', slMine(), 'lg', l) + '</span><span class="klt"><small>⚜ Klasik seviye · ' + klName(l) + '</small><b>' + l + '<em>/' + KL_MAX + '</em></b><span class="klbar"><i style="width:' + pct + '%"></i></span><small>' + (l >= KL_MAX ? 'Zirvedesin!' : (l + 1) + '. seviyeye ' + (b - xp).toLocaleString('tr-TR') + ' puan') + ' · toplam ' + xp.toLocaleString('tr-TR') + '</small></span></div>';
+  const kt = KR_TIERS[krBand(l)], kan = (kt.an || '').split(' ').filter(x => x && x !== 'spk').map(x => 'k-' + x).join(' ');
+  let h = '<div class="klh ' + kan + '" style="background:linear-gradient(135deg,' + kt.c[0] + ',' + kt.c[1] + ');color:' + kt.ink + ';--krg:' + (kt.g || kt.c[1]) + ';--kf:linear-gradient(135deg,' + kt.c[0] + ',' + kt.c[1] + ')"><span class="klbig">' + avW('<span class="slav">' + (Number.isInteger(S.avatar) && avHas(S.avatar) ? avatarSvg(S.avatar, 52) : '') + '</span>', slMine(), 'lg', l) + '</span><span class="klt"><small>⚜ Klasik seviye · ' + kt.n + '</small><b>' + l + '<em>/' + KL_MAX + '</em></b><span class="klbar"><i style="width:' + pct + '%"></i></span><small>' + (l >= KL_MAX ? 'Zirvedesin!' : (l + 1) + '. seviyeye ' + (b - xp).toLocaleString('tr-TR') + ' puan') + ' · toplam ' + xp.toLocaleString('tr-TR') + '</small></span></div>';
   { const n = (S.st && S.st.p) | 0, sn = Object.keys(S.stars || {}).length, st = thStars(), avg = sn ? (st / sn).toFixed(2).replace('.', ',') : '–';
     h += '<div class="klst"><div><b>' + n.toLocaleString('tr-TR') + '</b><small>bulmaca</small></div><div><b>★ ' + st.toLocaleString('tr-TR') + '</b><small>yıldız</small></div><div><b>' + avg + '</b><small>yıldız ort.</small></div></div><button type="button" class="btn ghost sm klsb" data-a="stats">📊 Ayrıntılı istatistikler</button>'; }
-  h += '<p class="empty" style="text-align:left">Klasik puan; klasik bulmaca, çark ve günlük bulmacada kazandığın kelime puanları ile <b>oda puanlarından</b> oluşur. Her seviye 2 🧩, her 5 seviye 📜, her 10 seviye 🔨 verir. Seviye ilerledikçe profil çerçeven yeni bir malzemeye geçer; <b>ödül paketlerinin kalitesi de çerçeveni izler</b>: 5–20 Klasik, 30–50 Gold, 60–90 Elite, 100–460 Premium paketleri; 500, 775 ve 1000\'de Fantastik paketi, arada tek Fantastik kartlar.</p>';
+  h += '<div class="szintro" style="margin:2px 2px 10px"><small>Puan, ödül ve kurdele nasıl kazanılır?</small><button type="button" class="qlink" data-a="klinfo">❓ Detaylar</button></div>';
   h += '<p class="shh">Sıradaki seviyeler</p><div class="kll">';
   for (let L = l + 1; L <= Math.min(KL_MAX, l + 10); L++) { const r = klRw(L); h += '<div class="klr' + (r.slot || r.pkg ? ' big' : '') + '"><b>' + L + '</b><span>' + klRwTxt(r) + '</span></div>'; }
   h += '</div><p class="shh">Paket ve kart ödülleri <button type="button" class="qlink" data-a="qinfo">ⓘ Kaliteler</button></p><div class="klc">';
   KL_SLOT_LV.forEach(L => { const r = KL_SLOT_AT[L], on = l >= L, q = (r.pkg || r.slot)[0];
     h += '<div class="klci q-' + q + (on ? ' on' : '') + '"><span class="klct sgi sl">' + (r.pkg ? POOL_NAMES[q][1] + '<i class="sgpn">' + r.pkg[1] + '</i>' : POOL_KINDS[r.slot[1]][1]) + (on ? '' : '<i>🔒</i>') + '</span><b>' + Q_NAME[q] + (r.pkg ? ' ' + r.pkg[1] : '') + '</b><small>' + (r.pkg ? PKG_K[r.pkg[1]].map(k => POOL_KINDS[k][1]).join('') : POOL_KINDS[r.slot[1]][0]) + '<br>Sv ' + L + '</small></div>'; });
-  h += '</div><p class="shh">Çerçeveler</p><div class="klf">' + KL_MAT.map((m, i) => '<span class="klfi kf' + i + (klBand(l) === i ? ' on' : '') + '"><i></i><small>' + m + '<br>' + (KL_BT[i] || 1) + '</small></span>').join('') + '</div>';
+  h += '</div><p class="shh">Seviye kurdeleleri</p><div class="klf">' + KR_TIERS.map((t, i) => '<span class="klfi' + (krBand(l) === i ? ' on' : '') + '">' + krRibbon(KR_BT[i], false) + '<small>' + t.n + '<br>Sv ' + KR_BT[i] + '</small></span>').join('') + '</div>';
   return h;
 }
 // ===== Ana sayfa: Klasik ve Görevler kutuları =====
