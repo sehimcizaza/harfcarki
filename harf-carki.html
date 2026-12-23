@@ -1,5 +1,5 @@
 <!doctype html><html lang="tr" data-theme="light"><head>
-<!-- HTML_VERSION = 441 --><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#FBF6F2"><style>*,*::before,*::after{box-sizing:border-box}html,body{margin:0;padding:0}html{-webkit-text-size-adjust:100%}
+<!-- HTML_VERSION = 442 --><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#FBF6F2"><style>*,*::before,*::after{box-sizing:border-box}html,body{margin:0;padding:0}html{-webkit-text-size-adjust:100%}
 /* ===== Parlama sadeleştirme (v407): süs amaçlı sürekli parlama/ışıltı kaldırıldı. Bilerek KALANLAR: ana sayfa Oyna düğmesi ışıltısı (.play::after),
    giriş ödülü hazır halkası (hotPulse), görev ödülü hazır uyarısı (.qready), sezon 1.'si altın parlaması (.ttb.r1). Tema, isim stili, çerçeve, seremoni ve ödül açılış efektlerine dokunulmadı. ===== */
 .badge.t3 .bdisc::after, .tier3:not(.locked) .thprev::after, .tier4:not(.locked) .thprev::after,
@@ -3792,7 +3792,7 @@ const _W = i => { const b = atob(window.HCR['w' + i]), u = new Uint8Array(b.leng
 
 (function () {
   'use strict';
-  const HTML_VERSION = 441;
+  const HTML_VERSION = 442;
 const MEAN = _W(0);
 const EXTRA = _W(1);
 const DICT = _W(2);
@@ -13731,6 +13731,7 @@ function renderSheet() {
     h += '<div class="setsec"><button type="button" class="setrow" data-a="guide1"><span>Nasıl oynanır? <small style="color:var(--muted)">1 dakikalık deneme</small></span><em class="chev">›</em></button><button type="button" class="setrow" data-a="starinfo"><span>Yıldızlar nasıl verilir?</span><em class="chev">›</em></button></div>';
     let appV = ''; try { if (window.AndroidBridge && AndroidBridge.appVersion) appV = ' · uygulama ' + AndroidBridge.appVersion(); } catch (e) { /* köprü yok */ }
     h += '<div class="setsec"><h3>Sürüm</h3><p class="empty" data-a="vertap" style="cursor:pointer">Oyun sürümü: <b>v' + HTML_VERSION + '</b>' + appV + '</p>' + (recOpen && !(typeof isAdmin === 'function' && isAdmin()) ? admRecoverHTML() : '') + '</div>';
+    try { if (window.AndroidBridge && AndroidBridge.adPrivacyRequired && AndroidBridge.adPrivacyRequired()) h += '<div class="setsec"><button type="button" class="setrow" data-a="adpriv"><span>Reklam gizlilik ayarları</span><em class="chev">›</em></button></div>'; } catch (e) { /* köprü yok */ }
     h += '<div class="setsec"><h3>Tehlikeli alan</h3><button type="button" class="btn danger" data-a="reset">İlerlemeyi sıfırla</button></div>';
   } else if (view === 'reset' || view === 'unlock') {
     const rs = view === 'reset';
@@ -14088,6 +14089,10 @@ const isPrem = () => { if (S.prem) return true; try { seasonSync(); } catch (e) 
 let adBusy = false;
 const AD_SLIDES = [['🎯', 'Örnek reklam', 'Gerçek reklam burada oynayacak'], ['📢', 'Reklam alanı', 'Uygulama yayına girince reklam ağı bağlanır'], ['⭐', 'Reklamsız oyna', 'Premium: tek seferlik ' + PREM_TL]];
 let adEndNow = null;
+// Uygulamadaki gerçek reklam (AdMob) köprüsü
+let adCb = null;
+window.hcAdDone = shown => { const f = adCb; adCb = null; if (f) f(shown); };
+try { if (window.AndroidBridge && AndroidBridge.showAd) window.HC_SHOW_AD = done => { adCb = done; AndroidBridge.showAd(); }; } catch (e) { /* köprü yok */ }
 const adOffer = () => '<button type="button" class="adprem" data-adprem>⭐ ' + PREM_TL + ' · Ömür boyu reklamsız oyna</button>';
 function adOfferBind(o) { const b = o.querySelector('[data-adprem]'); if (b) b.onclick = () => { try { sfx.ok(); } catch (e) { /* ses yok */ } document.body.classList.add('adpay'); premBuy(); }; }
 // Gerçek reklam kapandıktan sonraki teklif kartı
@@ -14102,7 +14107,7 @@ function adShow(done) {
   adEndNow = end;
   let o = $('adOv');
   if (!o) { o = document.createElement('div'); o.id = 'adOv'; o.className = 'adov'; o.hidden = true; document.body.appendChild(o); }
-  try { if (typeof window.HC_SHOW_AD === 'function') { window.HC_SHOW_AD(() => adAfter(o, end)); return; } } catch (e) { /* köprü yok: örnek reklam */ }
+  try { if (typeof window.HC_SHOW_AD === 'function') { window.HC_SHOW_AD(shown => { if (shown === false) end(); else adAfter(o, end); }); return; } } catch (e) { /* köprü yok: örnek reklam */ }
   const sec = Math.max(1, +window.__HC_ADSEC || AD_SEC);
   o.innerHTML = '<div class="adbox" role="dialog" aria-modal="true"><div class="adtop"><span class="adtag">Reklam</span><span class="adcd" id="adCd">' + sec + '</span></div><div class="adart">' +
     AD_SLIDES.map((x, i) => '<div class="adslide' + (i ? '' : ' on') + '"><span>' + x[0] + '</span><b>' + x[1] + '</b><small>' + x[2] + '</small></div>').join('') +
@@ -16337,7 +16342,8 @@ function admRecoverHTML() {
 {
   const _xr = XA;
   XA = function (a, v) {
-    if (a === 'vertap') {
+    if (a === 'adpriv') { try { AndroidBridge.showAdPrivacy(); } catch (e) { /* köprü yok */ } }
+  else if (a === 'vertap') {
       const t = Date.now(); if (t - recTapT > 2500) recTap = 0; recTapT = t; recTap++;
       if (recTap >= 7) { recTap = 0; recOpen = true; recMsg = ''; renderSheet(); }
       return true;
