@@ -1,5 +1,5 @@
 <!doctype html><html lang="tr" data-theme="light"><head>
-<!-- HTML_VERSION = 440 --><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#FBF6F2"><style>*,*::before,*::after{box-sizing:border-box}html,body{margin:0;padding:0}html{-webkit-text-size-adjust:100%}
+<!-- HTML_VERSION = 441 --><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#FBF6F2"><style>*,*::before,*::after{box-sizing:border-box}html,body{margin:0;padding:0}html{-webkit-text-size-adjust:100%}
 /* ===== Parlama sadeleştirme (v407): süs amaçlı sürekli parlama/ışıltı kaldırıldı. Bilerek KALANLAR: ana sayfa Oyna düğmesi ışıltısı (.play::after),
    giriş ödülü hazır halkası (hotPulse), görev ödülü hazır uyarısı (.qready), sezon 1.'si altın parlaması (.ttb.r1). Tema, isim stili, çerçeve, seremoni ve ödül açılış efektlerine dokunulmadı. ===== */
 .badge.t3 .bdisc::after, .tier3:not(.locked) .thprev::after, .tier4:not(.locked) .thprev::after,
@@ -2020,6 +2020,8 @@ span.pflp { cursor: default; }
 .adart b { display: block; font: 800 22px/1.15 var(--f-display); margin: 8px 0 6px; } .adart span { font-size: 54px; display: block; animation: adBob 1.6s ease-in-out infinite; } .adart small { display: block; font-size: 13px; line-height: 1.35; opacity: .92; }
 .adslide { grid-area: 1 / 1; opacity: 0; transition: opacity .5s; } .adslide.on { opacity: 1; }
 .adbar { height: 6px; border-radius: 99px; background: rgba(255,255,255,.2); overflow: hidden; } .adbar i { display: block; height: 100%; width: 0; background: #ffd43b; }
+.adprem { width: 100%; min-height: 44px; padding: 10px 12px; border: 0; border-radius: 14px; font: inherit; font-weight: 800; font-size: 14px; color: #4a2a00; background: linear-gradient(180deg, #ffe38a, #ffb41f); cursor: pointer; }
+body.adpay #cfmOv, body.adpay #miniOv, body.adpay .toast { z-index: 250 !important; }
 .adgo { width: 100%; } .adgo[disabled] { opacity: .45; }
 .adnote { margin: 0; text-align: center; color: rgba(255,255,255,.7); font-size: 11.5px; }
 @keyframes adBg { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } } @keyframes adBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
@@ -3790,7 +3792,7 @@ const _W = i => { const b = atob(window.HCR['w' + i]), u = new Uint8Array(b.leng
 
 (function () {
   'use strict';
-  const HTML_VERSION = 440;
+  const HTML_VERSION = 441;
 const MEAN = _W(0);
 const EXTRA = _W(1);
 const DICT = _W(2);
@@ -9253,8 +9255,8 @@ function rmClick(e) {
   else if (a === 'close') { rmOv().hidden = true; }
   else if (a === 'cancel') rmFinish('menu', '');
   else if (a === 'leave') rmLeaveAsk();
-  else if (a === 'home') rmLeave();
-  else if (a === 'again2') { const rc2 = rmIsSc(R.code) ? 'sc' : rmIsRc(R.code); rmLeave(); setTimeout(() => { rmQuickTry = true; adGate(() => rmQuick(rc2)); }, 450); }
+  else if (a === 'home') { const played = !!R.g; rmLeave(); if (played) adEnd(); }
+  else if (a === 'again2') { const rc2 = rmIsSc(R.code) ? 'sc' : rmIsRc(R.code); const played = !!R.g; rmLeave(); const again = () => setTimeout(() => { rmQuickTry = true; rmQuick(rc2); }, 450); if (played) adEnd(again); else again(); }
   else if (a === 'rd') { const k = +b.dataset.v; R.rdSel = R.rdSel === k ? 0 : k; rmRender(); }
   else if (a === 'qo') rmEsOpen(true);
   else if (a === 're') rmReSet(b.dataset.v);
@@ -14021,7 +14023,7 @@ const SH_TABS = [['th', 'Tema'], ['ns', 'İsim'], ['pf', 'Profil'], ['av', 'Resi
 const SH_PACKS = [['h3', 3, 5], ['h10', 10, 15]];
 // [kod, parşömen, fiyat, ad, kurdele]
 // Taban kur: 1500 📜 (1 Altın Parşömen) = ₺249 → ₺1 = 6 📜. İlk paket tabandır, büyük paketlerde bonus artar
-const SH_PK = [['sc90', 90, '₺14,99', 'Bir tutam', ''], ['sc220', 220, '₺32,99', 'Deste', '+%10 değer'], ['sc520', 520, '₺74,99', 'Sandık', 'Popüler'], ['sc1130', 1130, '₺149,99', 'Hazine', '+%25 değer'], ['sc2630', 2630, '₺324,99', 'Kraliyet hazinesi', '+%35 değer'], ['sc5850', 5850, '₺649,99', 'Efsane hazine', 'En iyi değer']];
+const SH_PK = [['sc180', 180, '₺29,99', 'Bir tutam', ''], ['sc400', 400, '₺59,99', 'Deste', '+%10 değer'], ['sc700', 700, '₺99,99', 'Sandık', 'Popüler'], ['sc1130', 1130, '₺149,99', 'Hazine', '+%25 değer'], ['sc2450', 2450, '₺299,99', 'Kraliyet hazinesi', '+%35 değer'], ['sc5400', 5400, '₺599,99', 'Efsane hazine', 'En iyi değer']];
 // Haftanın kampanyası: her pazartesi Gold → Elite → Premium sırasıyla bir ödül paketi (3 → 2 → 1 büyüklüğünde döner), toplam yarı fiyatına
 const SH_WK = 6048e5;
 const shWeek = () => Math.floor((szT() + 3 * 864e5) / SH_WK);
@@ -14080,25 +14082,34 @@ function shPacksHTML() {
   }).join('') + '</div><p class="shnote">Ödeme sistemi yakında açılacak. Parşömeni oynayarak da kazanabilirsin: bonus kelimeler, dart tahtası ve giriş ödülleri.</p>';
 }
 // ===== Premium üyelik + reklam =====
-// Premium: tek seferlik (S.prem) ya da sezonda Altın Parşömen açıksa o sezon boyunca. Premium olmayan: her 3 klasik bulmacadan sonra ve her oda girişinde reklam.
-const PREM_TL = '₺29,99', AD_SEC = 15, AD_EVERY = 3;
+// Premium: tek seferlik (S.prem) ya da sezonda Altın Parşömen açıksa o sezon boyunca. Premium olmayan: her 3 klasik bulmacadan sonra, oda oyunu ve Anagram bittikten sonra reklam (düğmeye basıp girerken değil: mağaza kuralı).
+const PREM_TL = '₺39,99', AD_SEC = 15, AD_EVERY = 3;
 const isPrem = () => { if (S.prem) return true; try { seasonSync(); } catch (e) { /* sezon */ } return !!(S.season && S.season.gold); };
 let adBusy = false;
 const AD_SLIDES = [['🎯', 'Örnek reklam', 'Gerçek reklam burada oynayacak'], ['📢', 'Reklam alanı', 'Uygulama yayına girince reklam ağı bağlanır'], ['⭐', 'Reklamsız oyna', 'Premium: tek seferlik ' + PREM_TL]];
+let adEndNow = null;
+const adOffer = () => '<button type="button" class="adprem" data-adprem>⭐ ' + PREM_TL + ' · Ömür boyu reklamsız oyna</button>';
+function adOfferBind(o) { const b = o.querySelector('[data-adprem]'); if (b) b.onclick = () => { try { sfx.ok(); } catch (e) { /* ses yok */ } document.body.classList.add('adpay'); premBuy(); }; }
+// Gerçek reklam kapandıktan sonraki teklif kartı
+function adAfter(o, end) {
+  o.innerHTML = '<div class="adbox" role="dialog" aria-modal="true"><div class="adart"><div class="adslide on"><span>⭐</span><b>Reklamsız oyna</b><small>Tek seferlik ödeme, abonelik yok</small></div></div>' + adOffer() + '<button type="button" class="btn adgo" id="adGo">Devam et</button></div>';
+  o.hidden = false; $('adGo').onclick = end; adOfferBind(o);
+}
 function adShow(done) {
   if (adBusy) return; adBusy = true;
   let fin = false;
-  const end = () => { if (fin) return; fin = true; adBusy = false; const o = $('adOv'); if (o) o.hidden = true; try { done && done(); } catch (e) { /* akış */ } };
-  try { if (typeof window.HC_SHOW_AD === 'function') { window.HC_SHOW_AD(end); return; } } catch (e) { /* köprü yok: örnek reklam */ }
+  const end = () => { if (fin) return; fin = true; adBusy = false; adEndNow = null; document.body.classList.remove('adpay'); const o = $('adOv'); if (o) o.hidden = true; try { done && done(); } catch (e) { /* akış */ } };
+  adEndNow = end;
   let o = $('adOv');
   if (!o) { o = document.createElement('div'); o.id = 'adOv'; o.className = 'adov'; o.hidden = true; document.body.appendChild(o); }
+  try { if (typeof window.HC_SHOW_AD === 'function') { window.HC_SHOW_AD(() => adAfter(o, end)); return; } } catch (e) { /* köprü yok: örnek reklam */ }
   const sec = Math.max(1, +window.__HC_ADSEC || AD_SEC);
   o.innerHTML = '<div class="adbox" role="dialog" aria-modal="true"><div class="adtop"><span class="adtag">Reklam</span><span class="adcd" id="adCd">' + sec + '</span></div><div class="adart">' +
     AD_SLIDES.map((x, i) => '<div class="adslide' + (i ? '' : ' on') + '"><span>' + x[0] + '</span><b>' + x[1] + '</b><small>' + x[2] + '</small></div>').join('') +
-    '</div><div class="adbar"><i id="adBar"></i></div><button type="button" class="btn adgo" id="adGo" disabled>Devam et</button><p class="adnote">Örnek reklam · Premium ile reklamsız oyna</p></div>';
+    '</div><div class="adbar"><i id="adBar"></i></div><button type="button" class="btn adgo" id="adGo" disabled>Devam et</button>' + adOffer() + '<p class="adnote">Örnek reklam</p></div>';
   o.hidden = false;
   const t0 = Date.now(), cd = $('adCd'), bar = $('adBar'), go = $('adGo'), sl = o.querySelectorAll('.adslide');
-  go.onclick = end;
+  go.onclick = end; adOfferBind(o);
   const tk = setInterval(() => {
     const el = (Date.now() - t0) / 1000, left = Math.max(0, Math.ceil(sec - el));
     if (bar) bar.style.width = Math.min(100, el / sec * 100) + '%';
@@ -14106,18 +14117,19 @@ function adShow(done) {
     if (el >= sec) { clearInterval(tk); if (cd) cd.textContent = '✓'; go.disabled = false; try { go.focus({ preventScroll: true }); } catch (e) { /* odak */ } } else if (cd) cd.textContent = left;
   }, 200);
 }
-const adGate = fn => { if (isPrem()) fn(); else adShow(fn); };
+const adGate = fn => fn();   // girişte reklam yok
+const adEnd = fn => { const go = fn || (() => {}); if (isPrem()) go(); else adShow(go); };   // oyun sonu reklamı
 const adDue = () => !isPrem() && (S.adc | 0) >= AD_EVERY;
 function adThen(fn) { if (!adDue()) { fn(); return; } S.adc = 0; saveState(); adShow(fn); }
 function premHTML() {
-  if (S.prem) return '<div class="prw"><div class="prok">⭐ Premium üyesin</div><p>Tek seferlik üyeliğin hesabına yazıldı: klasik bulmacalarda ve oda girişlerinde reklam çıkmaz.</p></div>';
+  if (S.prem) return '<div class="prw"><div class="prok">⭐ Premium üyesin</div><p>Tek seferlik üyeliğin hesabına yazıldı: klasik bulmacalarda, oda ve Anagram oyunlarında reklam çıkmaz.</p></div>';
   const sg = isPrem();
   return '<div class="prw">' + (sg ? '<div class="prok">⭐ Bu sezon Altın Parşömen ile premiumsun</div>' : '') +
-    '<ul><li>Her 3 klasik bulmacadan sonra reklam çıkmaz</li><li>Çok oyunculu odalara girerken reklam izlemezsin</li><li>Tek seferlik ödeme, abonelik yok</li><li>Sezonda Altın Parşömen alan, o sezon boyunca premium sayılır</li></ul>' +
+    '<ul><li>Her 3 klasik bulmacadan sonra reklam çıkmaz</li><li>Oda ve Anagram oyunlarından sonra reklam çıkmaz</li><li>Tek seferlik ödeme, abonelik yok</li><li>Sezonda Altın Parşömen alan, o sezon boyunca premium sayılır</li></ul>' +
     '<div class="prp">' + PREM_TL + '</div><button type="button" class="btn" data-a="prbuy">Premium ol</button></div>';
 }
 function premOpen() { miniWin('Premium üyelik', premHTML()); }
-function premGranted() { S.prem = 1; saveState(); try { shRe(); } catch (e) { /* mağaza kapalı */ } if (!$('miniOv').hidden) miniWin('Premium üyelik', premHTML()); toast('Premium aktif ⭐', 3000); }
+function premGranted() { S.prem = 1; saveState(); if (adEndNow) adEndNow(); try { shRe(); } catch (e) { /* mağaza kapalı */ } if (!$('miniOv').hidden) miniWin('Premium üyelik', premHTML()); toast('Premium aktif ⭐', 3000); }
 window.hcPremiumResult = ok => { if (ok) premGranted(); else toast('Satın alma tamamlanmadı', 3000); };
 function premBuy() {
   if (S.prem) return;
@@ -16977,8 +16989,8 @@ function anProfile(pid) {
 function anClick(e) {
   const b = e.target.closest('[data-an]'); if (!b) return; const a = b.dataset.an;
   if (a === 'k') anKey(b.dataset.v); else if (a === 'bk') anBack(); else if (a === 'go') anSubmit();
-  else if (a === 'start') { if (AN.view === 'over' && AN_ADON()) adGate(anStart); else anStart(); } else if (a === 'shuf') anShuf(); else if (a === 'pass') anPass();
-  else if (a === 'close') anClose();
+  else if (a === 'start') { if (AN.view === 'over' && AN_ADON()) adEnd(anStart); else anStart(); } else if (a === 'shuf') anShuf(); else if (a === 'pass') anPass();
+  else if (a === 'close') { const over = AN.view === 'over' && AN_ADON(); anClose(); if (over) { AN.view = 'intro'; adEnd(); } }
   else if (a === 'pf') anProfile(b.dataset.pid);
   else if (a === 'quit') askConfirm({ title: 'Oyunu bitir?', text: 'Şimdiye kadarki puanın (' + (AR ? AR.score : 0) + ') kaydedilir.', yes: 'Bitir', danger: true }, () => { if (AR && !AR.over) anEnd(); });
   else if (a === 'how') { const hw = document.getElementById('anHow'), bt = e.target.closest('[data-an=how]'); if (hw) { const op = hw.classList.toggle('open'); if (bt) { bt.classList.toggle('open', op); bt.setAttribute('aria-expanded', op); } try { sfx.ok(); } catch (x) { /* ses yok */ } } } else if (a === 'rank') { AN.prevView = AN.view; AN.view = 'rank'; anRender(); anFetch(false); }
