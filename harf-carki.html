@@ -1,5 +1,5 @@
 <!doctype html><html lang="tr" data-theme="light"><head>
-<!-- HTML_VERSION = 459 --><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#FBF6F2"><style>*,*::before,*::after{box-sizing:border-box}html,body{margin:0;padding:0}html{-webkit-text-size-adjust:100%}
+<!-- HTML_VERSION = 460 --><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#FBF6F2"><style>*,*::before,*::after{box-sizing:border-box}html,body{margin:0;padding:0}html{-webkit-text-size-adjust:100%}
 /* ===== Parlama sadeleştirme (v407): süs amaçlı sürekli parlama/ışıltı kaldırıldı. Bilerek KALANLAR: ana sayfa Oyna düğmesi ışıltısı (.play::after),
    giriş ödülü hazır halkası (hotPulse), görev ödülü hazır uyarısı (.qready), sezon 1.'si altın parlaması (.ttb.r1). Tema, isim stili, çerçeve, seremoni ve ödül açılış efektlerine dokunulmadı. ===== */
 .badge.t3 .bdisc::after, .tier3:not(.locked) .thprev::after, .tier4:not(.locked) .thprev::after,
@@ -3851,13 +3851,14 @@ body.gfon #miniOv * { animation-play-state: paused !important; }
 .lkcap { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 2px 0 0; font: 700 13px/1.2 var(--f-ui); color: var(--rk); } .lkcap .lki { font-size: 16px; color: #2f6bff; } :root[data-theme="dark"] .lkcap .lki { color: #9cc0ff; }
 .rk3h.lkhd { background: radial-gradient(circle at 16% 20%, rgba(255,255,255,.2), transparent 45%), linear-gradient(115deg, var(--h1), var(--h2)); }
 .rmemo.lke { width: 54px; height: 54px; top: 50%; margin-top: -30px; right: auto; left: 42px; } .rmemo.lke::before, .rmemo.lke::after { display: none; }
-.pfcard .pflkw { padding-bottom: 6px; } .rk4mk { margin-right: 4px; } .rk4me .rk4mt { padding-left: 2px; }
-.bd4i.t5 { display: grid; width: 100%; min-width: 0; max-width: 100%; margin: 0; padding: 5%; border: 0; border-radius: 14px; } .bd4i.t5::before, .bd4i.t5::after { content: none; }
+.pfcard .bd4i.t5 { display: grid; width: 100%; min-width: 0; max-width: 100%; margin: 0; padding: 5%; border: 0; border-radius: 14px; } .bd4i.t5::before, .bd4i.t5::after { content: none; }
 .rmemo .lkem { width: 100%; height: 100%; object-fit: contain; animation: lkUp .5s cubic-bezier(.3,1.7,.5,1) both; } @keyframes lkUp { from { transform: rotate(-35deg) scale(.3); } to { transform: none; } }
 .rmnote.like > i { background: #2f6bff; color: #fff; }
 .pflkw { display: flex; justify-content: center; margin-top: 8px; }
-.pflk { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 5px 13px; border: 0; border-radius: 999px; background: #fff; color: #1c4fe0; font: 700 13.5px/1 var(--f-display); box-shadow: 0 2px 7px rgba(0,0,0,.28); cursor: pointer; touch-action: manipulation; } .pflk .lki { font-size: 17px; } .pflk b { font: 800 14px/1 var(--f-display); } .pflk em { font: 800 13px/1 var(--f-display); font-style: normal; padding-left: 7px; border-left: 1.5px solid currentColor; }
-.pflk.me { cursor: default; min-height: 28px; gap: 5px; } .pflk.on { background: linear-gradient(160deg, #4d8dff, #1c4fe0); color: #fff; } .pflk.pop .lki { animation: lkUp .5s cubic-bezier(.3,1.7,.5,1); }
+.pflk { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; box-sizing: border-box; padding: 5px 13px; border: 0; border-radius: 999px; background: #fff; color: #1c4fe0; box-shadow: 0 2px 7px rgba(0,0,0,.28); cursor: pointer; touch-action: manipulation; } .pflk .lki { font-size: 18px; } .pflk i { font: 800 14px/1 var(--f-display); font-style: normal; } .pflk b { font: 900 15px/1 var(--f-display); } .pflk:not(.me) i + b { padding-left: 7px; border-left: 1.5px solid currentColor; }
+.pflk.me { cursor: default; }
+.pfcard .pfttw { align-items: center; gap: 12px; flex-wrap: nowrap; } .pfttw > .pftx { min-width: 0; display: flex; } .pfttw.two .pflk i { display: none; } .pfttw.two .pflk i + b { padding-left: 0; border-left: 0; } .pfttw.two .t5 { max-width: 100%; }
+.pflk.on { background: linear-gradient(160deg, #4d8dff, #1c4fe0); color: #fff; } .pflk.pop .lki { animation: lkUp .5s cubic-bezier(.3,1.7,.5,1); }
 .rk3h .rk3me { display: none; }
 .rk3sw.x4 { flex: 0 1 auto; min-width: 0; } @media (max-width: 380px) { .rk3sw.x4 button { padding-inline: 7px; font-size: 12.5px; } } @media (max-width: 345px) { .rk3sw.x4 { gap: 0; } .rk3sw.x4 button { padding-inline: 5px; font-size: 12px; } }
 .rk3m.x2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -3866,6 +3867,10 @@ body.gfon #miniOv * { animation-play-state: paused !important; }
 .szst3.x4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .pkinfo + .pkinfo { margin-top: 18px; }
 @media (prefers-reduced-motion: reduce) { .rmemo .lkem, .pflk.pop .lki { animation: none; } }
+@media (max-width: 370px) { .pfcard .pfttw.two { gap: 8px; margin-inline: -4px; max-width: none; } .pfttw.two .pflk { padding-inline: 9px; gap: 5px; } .pfttw.two .pflk b { font-size: 14px; } .pfttw.two .t5t small { font-size: 7.2px; letter-spacing: -.01em; } }
+.pfcard .pfavcol .pfav { width: 88px; height: 88px; }
+.pfcard[class*="tl-"] .pfst, .pfcard[class*="tl-"] .pfst * { color: inherit !important; }
+.pfsc[data-k="evmayis19"], .pfsc[data-k="evzafer30"] { filter: brightness(.52) saturate(1.15); }
 </style>
 
 <div id="scene" aria-hidden="true"></div>
@@ -4012,7 +4017,7 @@ const _W = i => { const b = atob(window.HCR['w' + i]), u = new Uint8Array(b.leng
 
 (function () {
   'use strict';
-  const HTML_VERSION = 459;
+  const HTML_VERSION = 460;
 const MEAN = _W(0);
 const EXTRA = _W(1);
 const DICT = _W(2);
@@ -5570,7 +5575,7 @@ const BADGE_FAM = [
   { id: 'nevt', name: 'Etkinlik Yıldızı', desc: 'Etkinlik bulmacası tamamla', t: [100, 200, 400], v: evTotal },
   { id: 'nlvl', name: 'Zirve Yolu', desc: 'Klasik Yol seviyesine ulaş', t: [250, 500, 1000], v: () => klMine() },
   { id: 'nszn', name: 'Sezon Efsanesi', desc: 'Sezon sıralamasında en iyi derecen', t: [10, 3, 1], v: () => szBestRank(), inv: true },
-  { id: 'nbeg', name: 'Sevilen Oyuncu', desc: 'Rastgele odalarda rakiplerinden beğeni al', t: [50, 250, 1000], v: () => (S.lk && S.lk.gt) | 0 }
+  { id: 'nbeg', name: 'Sevilen Oyuncu', desc: 'Rastgele odalarda ve profilinden beğeni al', t: [50, 250, 1000], v: () => (S.lk && S.lk.gt) | 0 }
 ];
 // Efsane başarımlar: uzun soluklu, çok zor hedefler (hd). Sayaçları S.bx içinde tutulur
 const bxS = () => S.bx && typeof S.bx === 'object' ? S.bx : (S.bx = { k5: 0, k5b: 0, nh: 0, ft: 0, sg: 0, qb: 0, da: 0 });
@@ -10754,8 +10759,8 @@ const pfgFrame = t => t && t.sc ? (t.fc ? '<i class="pff fr-tier" style="--f1:' 
     PFT.push(t); PFT_BY[id] = t; poolAdd(pool, 'pf', id);
   });
   // Etkinlik profil kartları (10): özel günün kendi tema sahnesi + hat halkası (yeni sahne çizmeye gerek yok)
-  mk([['yilbasi', 'yilbasi', 'Yılbaşı Gecesi', 1, '#2a6ac8', '#fff4c0', '#eef4ff'], ['nisan23', 'nisan23', '23 Nisan Şenliği', 0, '#e8403a', '#fff4a0', '#3a1210'], ['mayis19', 'mayis19', '19 Mayıs Gençlik', 0, '#d8202a', '#fff0c0', '#3a1012'], ['zafer30', 'zafer30', '30 Ağustos Zafer', 0, '#c8701a', '#fff0c0', '#3a2410'], ['cumhuriyet', 'cumhuriyet', 'Cumhuriyet Bayramı', 0, '#e30a17', '#ffffff', '#3a0a0e'],
-    ['anma10', 'anma10', '10 Kasım Saygı', 0, '#4a5a72', '#e8eef8', '#1c2430'], ['ogretmen24', 'ogretmen24', 'Öğretmenler Günü', 0, '#2a7a4a', '#f4f4e8', '#102a1a'], ['ramazan', 'ramazan', 'Ramazan Gecesi', 1, '#1a6a7a', '#ffe8a0', '#eafbff'], ['ramazanb', 'ramazanb', 'Ramazan Bayramı', 0, '#c84a7a', '#fff0c0', '#3a1a28'], ['kurban', 'kurban', 'Kurban Bayramı', 0, '#1a7a8a', '#ffe8b0', '#102a2e']], 'event', 'ev', 600);
+  mk([['yilbasi', 'yilbasi', 'Yılbaşı Gecesi', 1, '#2a6ac8', '#fff4c0', '#eef4ff'], ['nisan23', 'nisan23', '23 Nisan Şenliği', 0, '#e8403a', '#fff4a0', '#3a1210'], ['mayis19', 'mayis19', '19 Mayıs Gençlik', 0, '#d8202a', '#fff0c0', '#fffaf0'], ['zafer30', 'zafer30', '30 Ağustos Zafer', 0, '#c8701a', '#fff0c0', '#fffaf0'], ['cumhuriyet', 'cumhuriyet', 'Cumhuriyet Bayramı', 0, '#e30a17', '#ffffff', '#fff3f3'],
+    ['anma10', 'anma10', '10 Kasım Saygı', 0, '#4a5a72', '#e8eef8', '#f1f5fb'], ['ogretmen24', 'ogretmen24', 'Öğretmenler Günü', 0, '#2a7a4a', '#f4f4e8', '#fffaf0'], ['ramazan', 'ramazan', 'Ramazan Gecesi', 1, '#1a6a7a', '#ffe8a0', '#eafbff'], ['ramazanb', 'ramazanb', 'Ramazan Bayramı', 0, '#c84a7a', '#fff0c0', '#3a1a28'], ['kurban', 'kurban', 'Kurban Bayramı', 0, '#1a7a8a', '#ffe8b0', '#fffaf0']], 'event', 'ev', 600);
 }
 // ===== Yeni nesil temalar (TH2): sahne + çark nesnesi + bulmaca çerçevesi + arayüz renkleri + eş profil kartı =====
 // Klasik havuz: düz renkler, gradyan/animasyon yok; her temanın bir konusu var ve ekrandaki öğeleri sarar.
@@ -12309,15 +12314,14 @@ function pfCardHTML(r, mine) {
   const t = mine ? pfTh(pfSet().th) : (PFT_BY[r.th] || PFT[0]), a = r.ac ? r.as / r.ac : (r.c ? r.s / r.c : 0), medals = r.bd.filter(e => e.charAt(0) === 'S');
   const av = avHas(r.av) ? avatarSvg(r.av, 76) : '<b>?</b>';
   let h = '<div class="pfcard' + (mine ? ' mine' : '') + (t.sc ? ' pfg tl-' + t.tl + ' pcf-' + t.fr : '') + '" style="background:' + t.bg + ';color:' + t.ink + ';--pfac:' + t.ac + '">' + (t.sc ? pfgScene(t) + pfgFrame(t) : t.deco ? pfDeco(t.deco, t.id.length * 977 + 5, t.dc) : '') + (mine ? '<button type="button" class="pfgear" data-a="pfmy" aria-label="Koleksiyonum: temalar, isim stilleri, unvanlar">' + GEAR_ICO + '</button>' : '') +
-    '<div class="pfhead"><div class="pfavcol"><span class="pfavw">' + '<span class="pfav">' + av + '</span>' + (t.sc && t.rg ? '<i class="pfrg rg-' + t.rg + '"></i>' : '') + '</span>' + krRibbon(mine ? klMine() : (r.kl | 0)) + '</div>' +
+    '<div class="pfhead"><div class="pfavcol"><span class="pfavw">' + '<span class="pfav">' + av + '</span>' + (t.sc && t.rg ? '<i class="pfrg rg-' + t.rg + '"></i>' : '') + '</span></div>' +
     '<div class="pfwho"><div class="pfidr"><small class="pfid">ID ' + rmEsc(r.pid) + '</small><button type="button" class="pfcp" data-a="pfcopy" data-v="' + rmEsc(r.pid) + '" aria-label="ID kopyala">' + pfCopyIco + '</button></div>';
   if (mine && nickEdit) h += '<div class="pfnr"><input id="nickIn" type="text" maxlength="10" autocomplete="off" placeholder="Takma adın" value="' + (nickDraft !== null ? nickDraft : (S.nick || '')).replace(/"/g, '&quot;') + '"><button type="button" class="btn sm" data-a="savenick">Kaydet</button></div>';
   else h += '<div class="pfnr"><b class="pfnm">' + nsHTML(rmEsc(r.n), mine ? nsCur() : r.ns) + '</b>' + '</div>';
-  h += lkPfH(r, mine);
   const ctr = false;
   if (ctr && r.tt) h += '<div class="pfttw ctr">' + ttBadge(rmEsc(r.tt), ttRankOf(r.tr, r.tq)) + '</div>';
   h += '</div></div>';
-  if (!ctr && r.tt) h += '<div class="pfttw">' + ttBadge(rmEsc(r.tt), ttRankOf(r.tr, r.tq)) + '</div>';
+  { const lk = lkPfH(r, mine); if (r.tt || lk) h += '<div class="pfttw' + (r.tt && lk ? ' two' : '') + '">' + (r.tt ? '<span class="pftx">' + ttBadge(rmEsc(r.tt), ttRankOf(r.tr, r.tq)) + '</span>' : '') + lk + '</div>'; }
   h += pfLvHTML(r, mine);
   if (medals.length) h += '<div class="pfmed">' + medals.slice(0, 6).map(e => { const q = e.split('|'); return szMedal(+q[1], q[2], +q[3], 1); }).join('') + (medals.length > 6 ? '<small>+' + (medals.length - 6) + '</small>' : '') + '</div>';
   h += '<div class="pfgrid">' + pfStat('Oda puanı', fmtN(r.p || r.sp)) + pfStat('Toplam yıldız', '★ ' + fmtN(r.s)) + pfStat('Ortalama', (r.ac || r.c) ? fmtA(a) : '–', (r.ac || r.c) + ' bulmaca') + pfStat('Bu sezon', fmtN(r.sp | 0) + ' puan', '★ ' + fmtN(r.ss | 0)) + '</div>';
@@ -12464,7 +12468,7 @@ function rmCerCheck() {
   found.sort((a, b) => b.c.r - a.c.r).forEach(f => cerShow(f.c, f.name, f.av, f.ns));   // en iyi sıra en son (öne çıkar)
 }
 const CER_INFO = '<p class="empty" style="text-align:left;margin:0">Sezon sonunda Puan, Yıldız, Ortalama veya Popülerlik sıralamasında ilk 10\'a giren oyuncu bir odaya katıldığında herkese "<b>1. Sezon puan şampiyonu …</b> oyuna katıldı" gibi bir duyuru çıkar. Sıra yükseldikçe seremoni görkemlenir.</p>';
-const SZ_INFO = () => '<div class="gdl"><p>Her sezon <b>' + SZ_ACT + ' gün</b> sürer, ardından ' + (SZ_LEN - SZ_ACT) + ' gün hazırlık gelir. Yalnız o sezonda oynadığın <b>Çok Oyunculu</b> (rastgele oda) oyunlar sayılır.</p><p><b>Puan, Yıldız ve Ortalama</b> üç ayrı sıralamadır; her birindeki sıran için <b>ayrı paket</b> kazanırsın. Ortalama için sezonda en az ' + RK_MINAVG + ' bulmaca gerekir.</p><p><b>Popülerlik</b> dördüncü sıralamadır: rastgele odalarda aldığın beğenileri sayar, ödülü için en az ' + LK_MIN + ' beğeni gerekir.</p><p>Sonuçlar sezon bittikten 1 gün sonra açıklanır ve ödüller kendiliğinden hesabına eklenir.</p><ul><li><b>İlk 10:</b> madalya, sıra unvanı, renkli oda seremonisi</li><li><b>11–100:</b> "İlk 100" unvanı ve sade duyuru</li></ul></div>';
+const SZ_INFO = () => '<div class="gdl"><p>Her sezon <b>' + SZ_ACT + ' gün</b> sürer, ardından ' + (SZ_LEN - SZ_ACT) + ' gün hazırlık gelir. Yalnız o sezonda oynadığın <b>Çok Oyunculu</b> (rastgele oda) oyunlar sayılır.</p><p><b>Puan, Yıldız ve Ortalama</b> üç ayrı sıralamadır; her birindeki sıran için <b>ayrı paket</b> kazanırsın. Ortalama için sezonda en az ' + RK_MINAVG + ' bulmaca gerekir.</p><p><b>Popülerlik</b> dördüncü sıralamadır: rastgele odalarda ve profilinden aldığın beğenileri sayar, ödülü için en az ' + LK_MIN + ' beğeni gerekir.</p><p>Sonuçlar sezon bittikten 1 gün sonra açıklanır ve ödüller kendiliğinden hesabına eklenir.</p><ul><li><b>İlk 10:</b> madalya, sıra unvanı, renkli oda seremonisi</li><li><b>11–100:</b> "İlk 100" unvanı ve sade duyuru</li></ul></div>';
 // Sezondaki güncel sıram (k: p/s/a); ekrandaki sekmeyi değiştirmez
 function szStand(k) { const t = rkTab, m = rkMode; try { rkTab = k; rkMode = 's'; const r = rkRows(); return { i: r.myIdx, me: r.me, L: r.L }; } finally { rkTab = t; rkMode = m; } }
 const cerLabel = r => r > SZ_TOP ? '11–100' : r + '.';
@@ -15417,7 +15421,7 @@ function klvHTML() {
   h += '</div><p class="shh">Paket ve kart ödülleri <button type="button" class="qlink" data-a="qinfo">ⓘ Kaliteler</button></p><div class="klc">';
   KL_SLOT_LV.forEach(L => { const r = KL_SLOT_AT[L], on = l >= L, q = (r.pkg || r.slot)[0];
     h += '<div class="klci q-' + q + (on ? ' on' : L === nl ? ' nx' : '') + '"><span class="klct sgi sl">' + (r.pkg ? POOL_NAMES[q][1] + '<i class="sgpn">' + r.pkg[1] + '</i>' : POOL_KINDS[r.slot[1]][1]) + '<i class="kl4k">' + (on ? '✓' : '🔒') + '</i></span><b>' + Q_NAME[q] + (r.pkg ? ' ' + r.pkg[1] : '') + '</b><small>' + (r.pkg ? PKG_K[r.pkg[1]].map(k => POOL_KINDS[k][1]).join('') : POOL_KINDS[r.slot[1]][0]) + '<br>Sv ' + L + '</small></div>'; });
-  h += '</div><p class="shh">Seviye kurdeleleri</p><div class="klf">' + KR_TIERS.map((t, i) => '<span class="klfi' + (krBand(l) === i ? ' on' : '') + '">' + krRibbon(KR_BT[i], false) + '<small>' + t.n + '<br>Sv ' + KR_BT[i] + '</small></span>').join('') + '</div>';
+  h += '</div>';
   return h;
 }
 
@@ -15727,7 +15731,7 @@ function qBoxOpen() { const Q = qState(); if (Q.box || !qList().every(q => Q.c[q
 function qWeekClaim() { const Q = qState(); if (Q.wc || (Q.wp | 0) < Q_WEEK[3]) return; Q.wc = 1; rwApply(Q_WEEK[4]); rvSet('Haftalık görev sandığı', 'chest'); rvPush({ res: rvRes(Q_WEEK[4]), qt: 'Sandıktan çıkanlar', nm: 'Haftalık görev tamam!' }); slotGive(SLOTS.haftalik); saveState(); qRe(); }
 function qRe() { try { renderHome(); } catch (e) { /* ana sayfa */ } if (!sheetEl.hidden && view === 'quest') { const c = sheetEl.querySelector('.card'), y = c ? c.scrollTop : 0; renderSheet(); if (c) c.scrollTop = y; } }
 // ===== Klasik Yol ekranı =====
-const KL_INFO = 'Klasik puan; klasik bulmaca, çark ve günlük bulmacada kazandığın kelime puanları ile <b>oda puanlarından</b> oluşur. Her seviye 5 🧩, her 5 seviye 📜, her 10 seviye 🔨 verir.<br><br>Seviye ilerledikçe kurdelenin rengi ve animasyonu değişir; <b>ödül paketlerinin kalitesi de bu kademeyi izler</b>: 5–20 Klasik, 30–50 Gold, 60–90 Elite, 100–460 Premium paketleri; 500, 775 ve 1000\'de Fantastik paketi, arada tek Fantastik kartlar.';
+const KL_INFO = 'Klasik puan; klasik bulmaca, çark ve günlük bulmacada kazandığın kelime puanları ile <b>oda puanlarından</b> oluşur. Her seviye 5 🧩, her 5 seviye 📜, her 10 seviye 🔨 verir.<br><br><b>Seviye ilerledikçe ödül paketlerinin kalitesi artar</b>: 5–20 Klasik, 30–50 Gold, 60–90 Elite, 100–460 Premium paketleri; 500, 775 ve 1000\'de Fantastik paketi, arada tek Fantastik kartlar.';
 
 // ===== Ana sayfa: Klasik ve Görevler kutuları =====
 function renderHomeQ() {
@@ -17904,11 +17908,11 @@ $('homeAn').addEventListener('click', () => { if (AN_ADON()) adGate(anOpen); els
 const LK_B64 = "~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".slice(1);
 // ===== Beğeni ve popülerlik =====
 // Oyun sonunda her rakibe yarışma başına 1, profil kartından aynı kişiye günde 1 beğeni.
-// Sunucu: /lkr/{alan}/{veren_yarışma} tek tek kayıt · /lk/a toplam (profil) · /lk/g genel · /lk/{sezon} sezon. Sıralamaya yalnız rastgele oda beğenileri girer.
+// Sunucu: /lkr/{alan}/{veren_yarışma} tek tek kayıt · /lk/a toplam (profil) · /lk/g genel · /lk/{sezon} sezon. Sıralamaya rastgele oda ve profil beğenileri girer; arkadaş odası beğenileri yalnız profil toplamında (r: 1 = sıralamaya sayılır).
 const LK_MIN = 10, LK_GAP = 180000;
 const lkSvg = '<svg class="lki" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.8" y="10.2" width="5" height="11" rx="1.7"/><path d="M8.6 11.1c1.9-1.5 3-3.7 3.4-6.500C12.2 3 13.1 2 14.4 2c1.9 0 2.9 1.7 2.6 3.9-.2 1.2-.5 2.2-.9 3.200h3.700c1.7 0 2.8 1.5 2.4 3.100l-1.7 6.700c-.4 1.4-1.5 2.3-2.9 2.300h-5.400c-1.3 0-2.5-.3-3.6-1z"/></svg>';
 const lkPic = c => '<img class="' + (c || 'lkpic') + '" alt="" draggable="false" src="data:image/webp;base64,' + LK_B64 + '">';
-function lkS() { const z = S.lk && typeof S.lk === 'object' ? S.lk : (S.lk = {}); ['k', 'sn', 'q'].forEach(x => { if (!Array.isArray(z[x])) z[x] = []; }); if (!z.d || typeof z.d !== 'object') z.d = {}; return z; }
+function lkS() { const z = S.lk && typeof S.lk === 'object' ? S.lk : (S.lk = {}); ['k', 'sn', 'q'].forEach(x => { if (!Array.isArray(z[x])) z[x] = []; }); if (!z.pd || typeof z.pd !== 'object') z.pd = {}; return z; }
 const lkNm = n => String(n || 'Oyuncu').replace(/[<>&"]/g, '').slice(0, 14);
 const lkDay = () => Math.floor((szT() + 3 * 36e5) / 864e5);
 const lkKey = () => myPid() + '_' + (R.g.gid >>> 0).toString(36);
@@ -17957,21 +17961,21 @@ function lkOnMsg(d) {
   if (d.to === R.me) { const z = lkS(), n = (R.recs[d.p] && R.recs[d.p].name) || m.name; z.sn.push(d.k); saveState(); rmNote('<b>' + rmEsc(lkNm(n)) + '</b> seni beğendi', 'like'); try { sfx.ok(); } catch (e) { /* ses yok */ } }
 }
 // ---- Profil kartı ----
-function lkPfH(r, mine) {
+function lkPfH(r, mine) {   // ünvanla aynı satırda durur; yan yana sığsın diye ünvan varken yalnız simge + sayı
   if (!/^[A-Z0-9]{6}$/.test(r.pid || '')) return '';
   const nf = v => (v | 0).toLocaleString('tr-TR');
-  if (mine) return '<div class="pflkw"><span class="pflk me">' + lkSvg + '<b>' + nf(lkS().tot) + '</b> beğeni</span></div>';
-  const on = lkS().d[r.pid] === lkDay(), c = pfCtx && pfCtx.pid === r.pid ? pfCtx.lk : undefined;
-  return '<div class="pflkw"><button type="button" class="pflk' + (on ? ' on' : '') + '" data-a="pflk" data-v="' + r.pid + '" aria-pressed="' + on + '">' + lkSvg + '<b>' + (on ? 'Beğendin' : 'Beğen') + '</b>' + (c === undefined ? '' : '<em>' + nf(c) + '</em>') + '</button></div>';
+  if (mine) return '<span class="pflk me" aria-label="' + nf(lkS().tot) + ' beğeni">' + lkSvg + '<b>' + nf(lkS().tot) + '</b><i>beğeni</i></span>';
+  const on = lkS().pd[r.pid] === lkDay(), c = pfCtx && pfCtx.pid === r.pid ? pfCtx.lk : undefined;
+  return '<button type="button" class="pflk' + (on ? ' on' : '') + '" data-a="pflk" data-v="' + r.pid + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Beğendin' : 'Beğen') + (c === undefined ? '' : ', ' + nf(c) + ' beğeni') + '">' + lkSvg + '<i>' + (on ? 'Beğendin' : 'Beğen') + '</i>' + (c === undefined ? '' : '<b>' + nf(c) + '</b>') + '</button>';
 }
 const lkPfRe = () => { if (pfCtx && pfCtx.mini) pfRe(); else if (!sheetEl.hidden && (view === 'pf' || view === 'pfbd')) renderKeep(); };
 async function lkLoad(pid) { try { const v = await rkReq(RK_DB + '/lk/a/' + pid + '/p.json'); if (pfCtx && pfCtx.pid === pid) { pfCtx.lk = Math.max(+v || 0, pfCtx.lk | 0); lkPfRe(); } } catch (e) { /* ağ yok */ } }
 { const _pl = pfLoad; pfLoad = function (pid) { if (rkOn()) lkLoad(pid); return _pl.apply(this, arguments); }; }
 function lkPfLike(pid) {
   const z = lkS(), d = lkDay(), r = pfCtx && pfCtx.pid === pid && pfCtx.rec; if (!r || pid === myPid()) return;
-  if (z.d[pid] === d) { toast('Bugün beğendin. Yarın yine beğenebilirsin.', 2400); return; }
-  Object.keys(z.d).forEach(k => { if (z.d[k] !== d) delete z.d[k]; }); z.d[pid] = d;
-  lkGive({ pid, n: r.n, av: r.av, ns: r.ns, bot: r.bot }, myPid() + '_d' + d.toString(36), 0); saveState();
+  if (z.pd[pid] === d) { toast('Bugün beğendin. Yarın yine beğenebilirsin.', 2400); return; }
+  Object.keys(z.pd).forEach(k => { if (z.pd[k] !== d) delete z.pd[k]; }); z.pd[pid] = d;
+  lkGive({ pid, n: r.n, av: r.av, ns: r.ns, bot: r.bot }, myPid() + '_p' + d.toString(36), 1); saveState();
   pfCtx.lk = (pfCtx.lk | 0) + 1; try { sfx.ok(); } catch (e) { /* ses yok */ }
   lkPfRe(); const b = document.querySelector('.pflk.on'); if (b) b.classList.add('pop');
 }
@@ -18028,17 +18032,17 @@ function lkHTML() {
   const pw = n => SZ_PACKS[n].n.replace(/^.*· /, '').replace(' Paketi', ''), dv = (a, t) => '<div class="rk4dv"><b>' + a + '</b><span>' + t + '</span></div>';
   let h = '<div class="rk3h lkhd" style="--h1:#0a3f9e;--h2:#1592d6">' + rkTopH(i >= 0 ? '#' + (i + 1) : '—') + '<div class="rk3s"><span class="rk3si lkh">' + lkSvg + ' <b>Popülerlik</b> · ' + (sz ? (szPrep() ? 'sonuçlar açıklanıyor' : szLeft() > 1 ? szLeft() + ' gün kaldı' : 'son gün') : 'tüm zamanlar') + '</span><button type="button" class="rk3rw" data-a="lkrw">🎁 Ödüller</button></div>' +
     '<div class="rk3m x2" role="tablist">' + [['s', 'Bu sezon'], ['g', 'Genel']].map(t => '<button type="button" role="tab" aria-selected="' + (lkTab === t[0]) + '" class="' + (lkTab === t[0] ? 'on' : '') + '" data-a="lktab" data-v="' + t[0] + '">' + t[1] + '</button>').join('') + '</div></div>';
-  if (!L.length) h += '<div class="lkemp">' + lkPic() + (ok || !rkOn() ? '<b>Henüz beğeni alan yok</b><span>Rastgele bir oda oyna. Oyun sonunda rakiplerin seni beğenirse listeye ilk sen girersin.</span><button type="button" class="btn sm" data-a="lgplay" data-v="r">🏆 Rastgele oda</button>' : lkEr[per] ? '<b>Sıralamaya ulaşılamadı</b><span>İnternet bağlantını kontrol edip yeniden dene.</span><button type="button" class="btn sm" data-a="lkre">Yeniden dene</button>' : '<b>Yükleniyor…</b>') + '</div>';
+  if (!L.length) h += '<div class="lkemp">' + lkPic() + (ok || !rkOn() ? '<b>Henüz beğeni alan yok</b><span>Rastgele bir oda oyna. Oyun sonunda ya da profilinden beğenilirsen listeye ilk sen girersin.</span><button type="button" class="btn sm" data-a="lgplay" data-v="r">🏆 Rastgele oda</button>' : lkEr[per] ? '<b>Sıralamaya ulaşılamadı</b><span>İnternet bağlantını kontrol edip yeniden dene.</span><button type="button" class="btn sm" data-a="lkre">Yeniden dene</button>' : '<b>Yükleniyor…</b>') + '</div>';
   const row = (x, k) => (sz && k === 0 ? dv('1–3. sıra', '🐉 Fantastik ve Premium') : sz && k === 3 ? dv('4–10. sıra', SZ_PACKS.l4.i + ' ' + pw('l4')) : sz && k === 10 ? dv('11–100. sıra', SZ_PACKS.l5.i + ' ' + pw('l5')) : '') +
     '<div class="rk3r e5' + (x.me ? ' me' : '') + (k < 10 ? ' t10' : '') + (k < 3 ? ' top top' + (k + 1) : '') + '" data-a="lkpf" data-v="' + rmEsc(x.pid) + '"' + (x.me ? ' id="rkMeRow"' : '') + '><span class="rk3k">' + (k < 3 ? '<span role="img" aria-label="' + (k + 1) + '. sıra">' + ['🥇', '🥈', '🥉'][k] + '</span>' : k + 1) + '</span><span class="rk3a">' + (avHas(x.av) ? avatarSvg(x.av, 46) : '<i class="rkini">?</i>') + '</span><span class="rk5c"><span class="rk3nm">' + nsHTML(x.n, x.ns, !x.me) + '</span></span><span class="rk3v lkv">' + lkSvg + nf(x.p) + '</span></div>';
   h += '<div class="rk3l">' + L.slice(0, 100).map(row).join('') + '</div>';
   const up = i > 0 ? L[Math.min(i, L.length) - 1] : null;
-  const t = !me.p ? 'Rastgele odada oyna, rakiplerin beğensin' : sz && me.p < LK_MIN ? 'Sezon ödülü için ' + (LK_MIN - me.p) + ' beğeni daha' : i === 0 ? 'Zirvedesin!' : up ? 'Üst sıraya ' + nf(Math.max(1, up.p - me.p + 1)) + ' beğeni' : nf(me.p) + ' beğeni';
+  const t = !me.p ? 'Rastgele odada oyna, beğeni topla' : sz && me.p < LK_MIN ? 'Sezon ödülü için ' + (LK_MIN - me.p) + ' beğeni daha' : i === 0 ? 'Zirvedesin!' : up ? 'Üst sıraya ' + nf(Math.max(1, up.p - me.p + 1)) + ' beğeni' : nf(me.p) + ' beğeni';
   const pct = !me.p ? 0 : sz && me.p < LK_MIN ? me.p / LK_MIN * 100 : i === 0 ? 100 : up ? Math.min(98, me.p / Math.max(1, up.p) * 100) : 50;
   return h + '<div class="rk4me" data-a="rkme"><span class="rk4mk">' + (i >= 0 ? '#' + (i + 1) : '–') + '</span><span class="rk3a">' + (avHas(me.av) ? avatarSvg(me.av, 46) : '<i class="rkini">?</i>') + '</span><span class="rk4mt"><b>' + nsHTML(me.n, nsCur(), false) + '</b><small>' + t + '</small><i class="rk4mb"><u style="width:' + pct.toFixed(0) + '%"></u></i></span><span class="rk3v lkv">' + (me.p ? lkSvg + nf(me.p) : '') + '</span></div>';
 }
 function lkInfoH() {
-  return '<div class="gdl"><p>Oyun bitince rakibinin yanındaki beğeni tuşuna bas. <b>Her yarışmada</b> bir rakibi bir kez beğenebilirsin.</p><ul><li>Sıralamaya yalnız <b>rastgele odalarda</b> alınan beğeniler girer.</li><li>Arkadaş odası ve profil kartı beğenileri yalnız profildeki toplamda görünür.</li><li>Profil kartından aynı oyuncuyu <b>günde bir kez</b> beğenebilirsin.</li><li>Sezon ödülü için en az <b>' + LK_MIN + ' beğeni</b> gerekir.</li></ul></div>' + pkInfoHTML('l');
+  return '<div class="gdl"><p>Oyun bitince rakibinin yanındaki beğeni tuşuna bas. <b>Her yarışmada</b> bir rakibi bir kez beğenebilirsin.</p><ul><li>Profil kartından aynı oyuncuyu <b>günde bir kez</b> beğenebilirsin. Her gün gir, arkadaşlarını yukarı taşı!</li><li>Sıralamaya <b>rastgele oda</b> ve <b>profil</b> beğenileri girer.</li><li>Arkadaş odasındaki beğeniler yalnız profildeki toplamda görünür.</li><li>Sezon ödülü için en az <b>' + LK_MIN + ' beğeni</b> gerekir.</li></ul></div>' + pkInfoHTML('l');
 }
 // ---- Sezon sonu: popülerlik sırası (eşit beğeni aynı sırayı paylaşır) ----
 async function lkRankOf(id) {
@@ -18056,7 +18060,7 @@ function lkStand() { const per = lkPer('s'); lkFetch(per); const r = lkRows(per)
   if (a === 'pflk') { lkPfLike(v); return true; }
   if (a === 'szgo' && v === 'l') { rkMode = 'k'; lkTab = 's'; view = 'rank'; renderSheet(); const c = sheetEl.querySelector('.card'); if (c) c.scrollTop = 0; return true; }
   if (a === 'lkpf') { const x = lkRows(lkPer()).L.find(y => y.pid === v); if (!x) return true; pfCtx = x.me ? { pid: myPid(), rec: pfMine(), mine: 1, mini: 1 } : { pid: v, rec: pfClean({ n: x.n, av: x.av, ns: x.ns, fr: 1, ch: 1 }, v), busy: rkOn() ? 1 : 0, mini: 1 }; miniWin('Profil', pfHTML()); if (!x.me && rkOn()) pfLoad(v); return true; }
-  if (a === 'rkme' && rkMode === 'k' && !$('rkMeRow')) { toast('Rastgele odada beğeni alınca listeye girersin', 2600); return true; }
+  if (a === 'rkme' && rkMode === 'k' && !$('rkMeRow')) { toast('İlk beğenini alınca listeye girersin', 2600); return true; }
   return _xl.apply(this, arguments); }; }
 
 // ===== Puan ve ödül rehberi: bütün sistemler tek ekranda; sayılar oyundaki sabitlerden okunur =====
