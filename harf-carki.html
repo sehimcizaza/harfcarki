@@ -1,5 +1,5 @@
 <!doctype html><html lang="tr" data-theme="light"><head>
-<!-- HTML_VERSION = 462 --><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#FBF6F2"><style>*,*::before,*::after{box-sizing:border-box}html,body{margin:0;padding:0}html{-webkit-text-size-adjust:100%}
+<!-- HTML_VERSION = 463 --><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#FBF6F2"><style>*,*::before,*::after{box-sizing:border-box}html,body{margin:0;padding:0}html{-webkit-text-size-adjust:100%}
 /* ===== Parlama sadeleştirme (v407): süs amaçlı sürekli parlama/ışıltı kaldırıldı. Bilerek KALANLAR: ana sayfa Oyna düğmesi ışıltısı (.play::after),
    giriş ödülü hazır halkası (hotPulse), görev ödülü hazır uyarısı (.qready), sezon 1.'si altın parlaması (.ttb.r1). Tema, isim stili, çerçeve, seremoni ve ödül açılış efektlerine dokunulmadı. ===== */
 .badge.t3 .bdisc::after, .tier3:not(.locked) .thprev::after, .tier4:not(.locked) .thprev::after,
@@ -3916,6 +3916,11 @@ body.bx.bx.bx.bfr.themed[data-bf="8"] #grid::before { border-radius: 16px; } bod
 .shpb i, .shpb u { min-width: 0; min-height: 0; } .shpb i { display: grid; place-items: center; border-radius: 5px; font: 800 12px/1 var(--f-display); font-style: normal; background: var(--t); box-shadow: inset 0 0 0 1.4px var(--b); } .shpb i.on { background: linear-gradient(180deg, rgba(255,255,255,.3), transparent 52%), var(--f); color: var(--i); box-shadow: 0 1px 2px rgba(0,0,0,.28); }
 .shphui.bxp .shphw { position: absolute; left: 50%; top: 78.1%; margin: -52px 0 0 -52px; }
 .shphui.whp.bxp .shphw { background: none; box-shadow: none; } .shphui.whp.bxp .shphw i { margin: -13px 0 0 -13px; width: 26px; height: 26px; transform: rotate(calc(var(--i) * 60deg)) translateY(-52px) rotate(calc(var(--i) * -60deg)); background: var(--pl, #fff); color: var(--pi, #14202e); box-shadow: inset 0 0 0 1.5px var(--pr, transparent), 0 1px 3px rgba(0,0,0,.3); }
+
+.owkeep, #thKeep, .gkeep, .shbuy.keep { background: linear-gradient(180deg, #fff3b0, #ffc61e 45%, #f59000) !important; color: #351c00 !important; border: 2px solid #fff8d2 !important; border-radius: 12px !important; font-weight: 900 !important; text-shadow: 0 1px 0 rgba(255,255,255,.55); box-shadow: 0 3px 0 #9a5800, 0 0 14px 2px rgba(255,180,0,.8) !important; opacity: 1 !important; }
+.owkeep, #thKeep, .gkeep { min-height: 42px; font-size: 14px !important; margin-bottom: 4px; }
+.owkeep.arm, #thKeep.arm, .gkeep.arm, .shbuy.keep.arm { background: linear-gradient(180deg, #ff6b5c, #d92d20) !important; color: #fff !important; text-shadow: none; box-shadow: 0 3px 0 #8f1a12, 0 0 14px 2px rgba(255,70,50,.75) !important; }
+.gkeep.okd { background: #7d756c !important; color: #fff !important; border-color: transparent !important; box-shadow: none !important; text-shadow: none; }
 </style>
 
 <div id="scene" aria-hidden="true"></div>
@@ -4051,7 +4056,7 @@ body.bx.bx.bx.bfr.themed[data-bf="8"] #grid::before { border-radius: 16px; } bod
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="resim-101.js"></script>
+<script src="resim-102.js"></script>
 <script src="resim-1.js"></script>
 <script src="resim-2.js"></script>
 <script src="resim-3.js"></script>
@@ -4062,7 +4067,7 @@ const _W = i => { const b = atob(window.HCR['w' + i]), u = new Uint8Array(b.leng
 
 (function () {
   'use strict';
-  const HTML_VERSION = 462;
+  const HTML_VERSION = 463;
 const MEAN = _W(0);
 const EXTRA = _W(1);
 const DICT = _W(2);
@@ -4255,9 +4260,9 @@ function makeGenerator(dict, cats, extraStr, scores, osm) {
     }
     return best;
   }
-  function novPick(rng, nov) {
+  function novPick(rng, nov, len) {
     // Çark uzunluğu doğal havuzdan gelir (sabit yüzde yok); payı hedef seviye (reyting) belirler.
-    const K = pickLen(rng());
+    const K = len || pickLen(rng());
     if (rng() < .8) {
       for (let t = 0; t < 30; t++) {
         const w = RARE.length && rng() < .3 ? RARE[Math.floor(rng() * RARE.length)] : TGT[Math.floor(rng() * TGT.length)];
@@ -4438,7 +4443,7 @@ function makeGenerator(dict, cats, extraStr, scores, osm) {
     if (nov) novInit();
     for (let tries = 0; tries < 80; tries++) {
       let root, must = null, must2 = null;
-      if (nov) { const pk = novPick(rng, nov); root = pk.root; must = pk.must; must2 = pk.must2; } else root = pickRoot(rng, rootSkip >= 60 ? 4 + Math.floor(rng() * 3) : tries < 40 ? Kw : 0);   // kolay kademede uygun kök bulunamazsa küçük çarklara (4-6) kay
+      if (nov) { const pk = novPick(rng, nov, fit && tries < 60 ? fit.len : 0); root = pk.root; if (fit && fit.len && root.length !== fit.len && tries < 60) continue; must = pk.must; must2 = pk.must2; } else root = pickRoot(rng, rootSkip >= 60 ? 4 + Math.floor(rng() * 3) : tries < 40 ? Kw : 0);   // kolay kademede uygun kök bulunamazsa küçük çarklara (4-6) kay
       if (hard && root.length < 5 + Math.min(hard, 2) && tries < 60) continue;
       let cands = gridCandsOf(root);
       if (wl !== undefined) {
@@ -4553,7 +4558,7 @@ function makeGenerator(dict, cats, extraStr, scores, osm) {
     throw new Error('Günün bulmacası üretilemedi');
   }
 
-  return { novTargets: () => { init(); novInit(); return TGT.length; }, isGrid: w => GENSET.has(w) && !catOnly.has(w) && !isVerbal(w), gridSize: () => GEN.filter(w => !isVerbal(w)).length, genLevel, genCategory, genDaily, hw0, catNames: CATS.map(c => c.name), catWordSet: ci => CATS[ci].set, catAllSet: ci => CATS[ci].all, candsOf: r => { init(); return candsOf(r); },
+  return { fromStored: e => { const g = new Set(e[3].map(x => x[0])); return { l: e[0], m: 3, R: e[1], C: e[2], w: e[3].map(x => x.slice()), b: candsOf(e[0]).filter(w => !g.has(w)).sort(), lp: 0, lf: 0 }; }, novTargets: () => { init(); novInit(); return TGT.length; }, isGrid: w => GENSET.has(w) && !catOnly.has(w) && !isVerbal(w), gridSize: () => GEN.filter(w => !isVerbal(w)).length, genLevel, genCategory, genDaily, hw0, catNames: CATS.map(c => c.name), catWordSet: ci => CATS[ci].set, catAllSet: ci => CATS[ci].all, candsOf: r => { init(); return candsOf(r); },
     catRootsDbg: ci => { init(); return catRoots(ci).map(x => [x.root, x.pref, x.cands.length]); },
     stats: () => { init(); return { daily: ROOTS8.length, cats: CATS.map(c => c.name + ':' + catRoots(CATS.indexOf(c)).length) }; }, rootCounts: () => { init(); return { 4: ROOTS[4].length, 5: ROOTS[5].length, 6: ROOTS[6].length, 7: ROOTS[7].length, 8: ROOTS[8].length, 'özel': SPECIAL[4].length + SPECIAL[5].length + SPECIAL[6].length + SPECIAL[7].length + SPECIAL[8].length, harf: Object.fromEntries(Object.entries(BY_LETTER).map(([c, o]) => [c, o[4].length + '/' + o[5].length + '/' + o[6].length + '/' + o[7].length + '/' + o[8].length])) }; } };
 }
@@ -6066,7 +6071,7 @@ function renderThemeBtn() {
   el.style.setProperty('--fy', t.fy === undefined ? .5 : t.fy);
   el.parentNode.classList.toggle('klasik', !t.bg);
   el.innerHTML = t.bg ? sceneHTML(t, true, true) : '';   // ana sayfadaki küçük önizleme durağan: SMIL animasyonları ana sayfayı yavaşlatıyordu
-  $('thName').textContent = t.name; $('thCount').textContent = owCardList().filter(thOpen).length + '/' + owCardList().length + ' kart açık · ' + thTierName(t);
+  $('thName').textContent = t.name; $('thCount').textContent = (admUse() ? owCardList().filter(thOpen).length + '/' + owCardList().length + ' kart açık' : owCardList().length + ' kart sende') + ' · ' + thTierName(t);
 }
 function renderThemes() {
   const g = $('thGrid'); if (!g) return;
@@ -7356,7 +7361,7 @@ function owNsHTML() {
   h += '<p class="owh">' + own.length + '/' + NS.length + ' stil sende · 🐉 Fantastikler sezon sıralaması ve Klasik Yol\'dan kazanılır</p><div class="nsgrid">';
   h += '<button type="button" class="nsc' + (!pk ? ' pick' : '') + (!cur ? ' on' : '') + '" data-owns=""><span class="nsprev">' + nm + '</span><small>Stil yok</small></button>';
   const cell = x => '<button type="button" class="nsc' + (x[0] === pk ? ' pick' : '') + (x[0] === cur ? ' on' : '') + (nsOwn(x[0]) ? '' : ' nsgl') + '" data-owns="' + x[0] + '">' + (nsOwn(x[0]) ? '' : '<i class="nslk">🔒</i>') + (gTemp('ns', x[0]) ? '<i class="nsdur">' + gShort(gLeft('ns', x[0])) + '</i>' : '') + '<span class="nsprev">' + nsHTML(nm, x[0]) + '</span><small>' + x[1] + (x[0] === cur ? ' · kullanılıyor' : '') + '</small></button>';
-  ['prem', 'event', 'gold', 'silver', 'bronze', 'klasik'].forEach(q => { const a = q === 'prem' ? NS.filter(x => x[5] === q) : own.filter(x => x[5] === q), n = a.filter(x => nsOwn(x[0])).length; if (!a.length) return; if (q === 'prem') a.sort((x, y) => (nsOwn(y[0]) ? 2 : 0) + (/^f6/.test(y[0]) ? 1 : 0) - (nsOwn(x[0]) ? 2 : 0) - (/^f6/.test(x[0]) ? 1 : 0)); h += '<div class="nsgh q-' + q + '"><b>' + qTag(q) + '</b><em>' + n + '/' + NS.filter(x => x[5] === q).length + '</em></div>' + a.map(cell).join(''); });
+  ['prem', 'event', 'gold', 'silver', 'bronze', 'klasik'].forEach(q => { const a = own.filter(x => x[5] === q), n = a.filter(x => nsOwn(x[0])).length; if (!a.length) return; if (q === 'prem') a.sort((x, y) => (nsOwn(y[0]) ? 2 : 0) + (/^f6/.test(y[0]) ? 1 : 0) - (nsOwn(x[0]) ? 2 : 0) - (/^f6/.test(x[0]) ? 1 : 0)); h += '<div class="nsgh q-' + q + '"><b>' + qTag(q) + '</b><em>' + n + '/' + NS.filter(x => x[5] === q).length + '</em></div>' + a.map(cell).join(''); });
   return h + '</div>';
 }
 function owCerHTML() {
@@ -8565,7 +8570,7 @@ function rmBotSync(g, now) {
     }
   }
 }
-const rmMyRec = () => { const r = R.recs[R.me] || (R.recs[R.me] = { pid: R.me, name: rmNick(), av: rmAv(), v: 1, alive: rnow(), left: false, gid: 0, r: {}, again: 0, againAt: 0 }); r.ver = HTML_VERSION; r.ht = rmHeat(); { const av = rmAv(), nk = rmNick(); if ((r.av | 0) !== av) { r.av = av; r.v++; } if (r.name !== nk) { r.name = nk; r.v++; } } { const c = cerBest(), sg = c ? c.id + c.k + c.r + (c.st || '') : ''; if ((r.cs || '') !== sg) { r.cs = sg; r.cer = c || null; r.v++; } } { const nn = nsCur(); if ((r.ns || '') !== nn) { r.ns = nn; r.v++; } } { const sl = slMine(); if ((r.sl | 0) !== sl) { r.sl = sl; r.v++; } } { try { const tt = THEME_BY[S.theme], th = tt && tt.bg && thUse(tt) ? S.theme : '', z = szS(), sp = z.id === szNow() ? (z.p | 0) : 0; if ((r.th || '') !== th) { r.th = th; r.v++; } if ((r.sp | 0) !== sp) { r.sp = sp; r.v++; } } catch (e) { /* tema/sezon yok */ } } { const kl = klMine(); if ((r.kl | 0) !== kl) { r.kl = kl; r.v++; } } try { const lg = lgS(), lv = lg.t > 0 || lg.p > 0 ? lg.t + 1 : 0, wf = wfCur(); if ((r.lg | 0) !== lv) { r.lg = lv; r.v++; } if ((r.wf || '') !== wf) { r.wf = wf; r.v++; } } catch (e) { /* lig */ } try { const vt = pfVtClean().map(b => pfBadges().find(e => bdBase(e) === b)).filter(Boolean).slice(0, 3); if ((r.vt || []).join() !== vt.join()) { r.vt = vt; r.v++; } } catch (e) { /* vitrin yok */ } try { const P = pfSet(), t = pfTitles().find(x => x.key === P.tt), tg = t ? t.txt + '|' + t.r : ''; if ((r.tts || '') !== tg) { r.tts = tg; r.tt = t ? t.txt : ''; r.tr = t ? t.r : 0; r.v++; } } catch (e) { /* unvan yok */ } try { r.st = rkMine(); } catch (e) { /* sıralama verisi yok */ } return r; };
+const rmMyRec = () => { const r = R.recs[R.me] || (R.recs[R.me] = { pid: R.me, name: rmNick(), av: rmAv(), v: 1, alive: rnow(), left: false, gid: 0, r: {}, again: 0, againAt: 0 }); r.ver = HTML_VERSION; r.ht = rmHeat(); r.sw = rmWordList(S.rw).slice(-150); { const av = rmAv(), nk = rmNick(); if ((r.av | 0) !== av) { r.av = av; r.v++; } if (r.name !== nk) { r.name = nk; r.v++; } } { const c = cerBest(), sg = c ? c.id + c.k + c.r + (c.st || '') : ''; if ((r.cs || '') !== sg) { r.cs = sg; r.cer = c || null; r.v++; } } { const nn = nsCur(); if ((r.ns || '') !== nn) { r.ns = nn; r.v++; } } { const sl = slMine(); if ((r.sl | 0) !== sl) { r.sl = sl; r.v++; } } { try { const tt = THEME_BY[S.theme], th = tt && tt.bg && thUse(tt) ? S.theme : '', z = szS(), sp = z.id === szNow() ? (z.p | 0) : 0; if ((r.th || '') !== th) { r.th = th; r.v++; } if ((r.sp | 0) !== sp) { r.sp = sp; r.v++; } } catch (e) { /* tema/sezon yok */ } } { const kl = klMine(); if ((r.kl | 0) !== kl) { r.kl = kl; r.v++; } } try { const lg = lgS(), lv = lg.t > 0 || lg.p > 0 ? lg.t + 1 : 0, wf = wfCur(); if ((r.lg | 0) !== lv) { r.lg = lv; r.v++; } if ((r.wf || '') !== wf) { r.wf = wf; r.v++; } } catch (e) { /* lig */ } try { const vt = pfVtClean().map(b => pfBadges().find(e => bdBase(e) === b)).filter(Boolean).slice(0, 3); if ((r.vt || []).join() !== vt.join()) { r.vt = vt; r.v++; } } catch (e) { /* vitrin yok */ } try { const P = pfSet(), t = pfTitles().find(x => x.key === P.tt), tg = t ? t.txt + '|' + t.r : ''; if ((r.tts || '') !== tg) { r.tts = tg; r.tt = t ? t.txt : ''; r.tr = t ? t.r : 0; r.v++; } } catch (e) { /* unvan yok */ } try { r.st = rkMine(); } catch (e) { /* sıralama verisi yok */ } return r; };
 function rmBump(rec) { rec.v++; rmSaveLocal(); rmGossip(); }
 function rmMergeRec(x) {
   if (!x || typeof x !== 'object' || !x.pid || !/^[A-Z0-9]{6}$/.test(x.pid) || x.bot || rmIsBot(x.pid)) return false;
@@ -8703,7 +8708,7 @@ function rmQmWin() {
   let h = '<div class="qew"><div class="qet"><button type="button" data-a="qetab" data-v="e" class="' + (qeTab === 'e' ? 'on' : '') + '">Smileylerim</button><button type="button" data-a="qetab" data-v="m" class="' + (qeTab === 'm' ? 'on' : '') + '">Mesajlarım</button></div>';
   if (qeTab === 'e') {
     let sl = ''; for (let i = 0; i < QE_N; i++) sl += es[i] === undefined ? '<span class="qes e">' + (i + 1) + '</span>' : '<button type="button" class="qes" data-a="qeset" data-v="' + es[i] + '" aria-label="' + RM_EMS[es[i]].n + ' çıkar">' + RM_EM[es[i]] + '<u>×</u></button>';
-    h += '<p class="shnote">Odada hızlı çubukta duracak 6 smileyi seç. Çıkarmak için yukarıdakine dokun.</p><div class="qesl">' + sl + '</div><div class="qeg">' + emOrd().map(i => { const x = RM_EMS[i]; const k = es.indexOf(i), own = emHas(i); return '<button type="button" data-a="' + (own ? 'qeset' : 'qebuy') + '" data-v="' + (own ? i : x.k) + '" class="' + (k >= 0 ? 'on' : '') + (own ? '' : ' lk') + '" aria-label="' + x.n + '" aria-pressed="' + (k >= 0) + '">' + RM_EM[i] + (k >= 0 ? '<u>' + (k + 1) + '</u>' : own ? '' : '<small>' + EM3_BY[x.k].p + ' 📜</small>') + '</button>'; }).join('') + '</div>';
+    h += '<p class="shnote">Odada hızlı çubukta duracak 6 smileyi seç. Çıkarmak için yukarıdakine dokun.</p><div class="qesl">' + sl + '</div><div class="qeg">' + emOrd().filter(i => emHas(i) || admUse()).map(i => { const x = RM_EMS[i]; const k = es.indexOf(i), own = emHas(i); return '<button type="button" data-a="' + (own ? 'qeset' : 'qebuy') + '" data-v="' + (own ? i : x.k) + '" class="' + (k >= 0 ? 'on' : '') + (own ? '' : ' lk') + '" aria-label="' + x.n + '" aria-pressed="' + (k >= 0) + '">' + RM_EM[i] + (k >= 0 ? '<u>' + (k + 1) + '</u>' : own ? '' : '<small>' + EM3_BY[x.k].p + ' 📜</small>') + '</button>'; }).join('') + '</div>';
   } else h += '<p class="shnote">Tek dokunuşla göndereceğin 3 mesajı seç.</p><div class="qmg">' + RM_MSGS.map((m, i) => '<button type="button" data-a="qmset" data-v="' + i + '" class="' + (ms.includes(i) ? 'on' : '') + '" style="--mc:' + m[2] + '">' + (ms.includes(i) ? '✓ ' : '') + m[1] + '</button>').join('') + '</div>';
   miniWin('Hızlı çubuğum', h + '<div class="pvfoot"><button type="button" class="btn" data-a="qmdone">Tamam</button></div></div>');
   const nb = document.querySelector('#miniOv .minibd'); if (nb) nb.scrollTop = y;
@@ -8740,7 +8745,7 @@ function rmEsH() {
   const tb = (k, t) => '<button type="button" class="' + (rmQTab === k ? 'on' : '') + '" data-es="tab" data-v="' + k + '" aria-pressed="' + (rmQTab === k) + '">' + t + '</button>', b = i => '<button type="button" data-es="em" data-v="' + i + '" aria-label="' + RM_EMS[i].n + '">' + RM_EM[i] + '</button>';
   let h = '<div class="rmesb" role="dialog" aria-label="Smileyler"><div class="rmesh"><div class="rmqt t3">' + tb('e', 'Smileyler') + tb('x', '✨ 3B') + tb('m', 'Mesajlar') + '</div><button type="button" class="rmesx" data-es="x" aria-label="Kapat">✕</button></div>';
   if (rmQTab === 'm') h += '<div class="rmmsg">' + RM_MSG.map((x, i) => '<button type="button" data-es="em" data-v="' + (100 + i) + '" style="--mc:' + RM_MSGS[i][2] + '">' + x + '</button>').join('') + '</div>';
-  else if (rmQTab === 'x') h += '<div class="rmem x3">' + EM3.map((x, j) => emHas(24 + j) ? b(24 + j).replace('</button>', '<small>' + x[1] + '</small></button>') : '<button type="button" class="lk" data-es="buy" data-v="' + x[0] + '" aria-label="' + x[1] + ' satın al">' + RM_EM[24 + j] + '<small>' + x[2] + ' 📜</small></button>').join('') + '</div><p class="rmesn">Sende ' + scrollsOf() + ' 📜 · satın aldığın smiley kalıcıdır ve hareketli gider.</p>';
+  else if (rmQTab === 'x') h += '<div class="rmem x3">' + EM3.map((x, j) => !emHas(24 + j) && !admUse() ? '' : emHas(24 + j) ? b(24 + j).replace('</button>', '<small>' + x[1] + '</small></button>') : '<button type="button" class="lk" data-es="buy" data-v="' + x[0] + '" aria-label="' + x[1] + ' satın al">' + RM_EM[24 + j] + '<small>' + x[2] + ' 📜</small></button>').join('') + '</div><p class="rmesn">Sende ' + scrollsOf() + ' 📜 · satın aldığın smiley kalıcıdır ve hareketli gider.</p>';
   else h += '<div class="rmem">' + emOrd().map(i => RM_EMS[i].k ? '' : b(i)).join('') + '</div>';
   h += '<button type="button" class="btn ghost sm rmesed" data-es="ed">✎ Hızlı çubuğumdakileri seç</button>';
   return h + '</div>';
@@ -8932,13 +8937,49 @@ function rmLtSync() {
   if (themeOv === lt.id) { rmLtOwn = true; return; }
   themeOv = lt.id; rmLtOwn = true; try { applyTheme(); } catch (e) { /* tema yok */ }
 }
+const RM_LEN = [{ 5: 33, 6: 67 }, { 4: 3, 5: 24, 6: 73 }, { 4: 2, 5: 10, 6: 25, 7: 37, 8: 26 }, { 6: 27, 7: 42, 8: 31 }, { 6: 36, 7: 32, 8: 32 }];
+const rmLenPick = k => { let u = Math.random() * 100; for (const [l, v] of Object.entries(RM_LEN[k])) if ((u -= v) < 0) return +l; return 6; };
+const rmWordList = a => Array.isArray(a) ? a.filter(w => typeof w === 'string').slice(-200) : [];
+// cand: tur başına en çok aday; ms: tur başına süre sınırı (yavaş telefonda bekletmesin)
+function rmFresh(rounds, mem, cand, ms) {
+  const mine = rmWordList(S.rw).length ? S.rw : [], age = new Map();
+  mine.forEach((w, i) => age.set(w, mine.length - i));
+  (mem || []).forEach(m => { const r = R.recs[m.pid]; if (r && m.pid !== R.me) rmWordList(r.sw).forEach(w => age.set(w, Math.min(age.get(w) || 1e9, 60))); });
+  const wm = S.wm || {}, keys = new Set(S.wk || []), inGame = new Set(), out = [], key = l => [...l].sort().join('');
+  const nov = { cnt: w => (wm[w] | 0) + (age.has(w) ? 3 : 0) + (inGame.has(w) ? 9 : 0), recent: keys };
+  const dif = a => difficulty(a.map(x => ({ w: x[0], cells: cellsOf(x[0], x[1], x[2], x[3]) })));
+  for (let k = 0; k < rounds; k++) {
+    const f = rounds > 1 ? k / (rounds - 1) : 0, T = RM_DIFF0 + f * (RM_DIFF1 - RM_DIFF0), WL = rmLenPick(Math.round(f * 4)), t0 = performance.now();
+    let best = null, bs = 1e18;
+    for (let j = 0; j < cand * 4; j++) {
+      if (best && j >= 3 && (performance.now() - t0 > ms || (j >= cand && best.ok))) break;
+      const fit = q => Math.abs(dif(q.w) - T) <= .2; fit.wl = T; fit.len = WL;
+      let pz; try { pz = gen.genLevel((Math.random() * 4294967296) >>> 0, 0, 0, fit, nov); } catch (e) { continue; }
+      const d = dif(pz.w); if (d > RM_DIFF1 + .2 || (d < 2.6 && pz.w.some(x => OSM.has(x[0])))) continue;
+      const dd = Math.abs(d - T), L = pz.l.length, len = pz.w.length;
+      let sc = (dd > .2 ? 300 + 2000 * (dd - .2) : dd * 10) + 150 * Math.abs(L - WL) + 3 * Math.max(0, Math.abs(len - 6.4) - .6) + (keys.has(key(pz.l)) ? 200 : 0);
+      for (const x of pz.w) { const w = x[0], a = age.get(w), c = wm[w] | 0; if (inGame.has(w)) sc += 600; if (a) sc += a <= 100 ? 80 : a <= 400 ? 30 : 10; if (c) sc += 4 * c * c; else if (!a) sc -= 1.5; }
+      if (sc < bs) { bs = sc; best = { pz, ok: dd <= .2 && L === WL }; }
+    }
+    if (!best) return null;
+    best.pz.w.forEach(x => inGame.add(x[0])); keys.add(key(best.pz.l));
+    out.push([[...best.pz.l].join(''), best.pz.R, best.pz.C, best.pz.w.map(x => x.slice())]);
+  }
+  return out;
+}
+function rmAttach(g) { if (g.sc) return; try { const p = rmFresh(g.rounds, g.mem, 24, 260); if (p) g.pz = p; } catch (e) { /* eski yöntem: herkes gid'den üretir */ } g.S[1] = rnow() + rmCfg().lead; }
+// oynanan oda kelimeleri hatırlanır: sonraki oyunlar bunlardan kaçınır
+function rmSeen(g, n) {
+  if (g.sc) return; const k = g.gid + ':' + n; if (R.seenPz === k) return; R.seenPz = k;
+  try { const pz = rmPuzzleFor(g, n); if (!Array.isArray(S.rw)) S.rw = []; S.rw.push(...pz.w.map(x => x[0])); if (S.rw.length > 1500) S.rw.splice(0, S.rw.length - 1500); novRecord(pz); saveState(); } catch (e) { /* sonra */ }
+}
 function rmStart(bots) {
   if (!R.door || R.g) return;
   bots = bots || [];
   if (R.mem.length + bots.length < rmCfg().min) { R.err = 'Başlamak için en az 2 kişi gerekli.'; rmRender(); return; }
   const c = rmCfg();
   R.g = { k: 1, gid: (Math.random() * 4e9) >>> 0 || 7, mem: R.mem.map(m => Object.assign({}, m)).concat(bots), heat: rmRoomHeat(), lt: rmLeadTheme(R.mem), rc: rmIsRc(R.code) ? 1 : 0, sc: rmIsSc(R.code) ? 1 : 0, rounds: rmIsSc(R.code) ? RM_SC_ROUNDS : (rmIsRc(R.code) && !(window.__HC_RM && window.__HC_RM.rounds)) ? RM_RC_ROUNDS : c.rounds, cd: c.cd, cd1: 15 + c.lead / 1000, play: c.play, early: c.early, S: { 1: rnow() + c.lead } };
-  rmGossip(true); rmStep();
+  rmAttach(R.g); rmGossip(true); rmStep();
 }
 
 // ---------- Takvim ----------
@@ -8985,6 +9026,7 @@ function rmSchedule(g, now) {
 // Bu turun bulmacası: oyun kimliğinden herkes AYNI bulmacayı hesaplar; bir oyunda aynı harfler tekrar gelmez
 function rmPuzzleFor(g, n) {
   let c = R.cache[g.gid]; if (!c) { R.cache = {}; c = R.cache[g.gid] = { used: [], p: {} }; }
+  if (Array.isArray(g.pz) && g.pz.length) { for (let k = 1; k <= n; k++) if (!c.p[k]) c.p[k] = gen.fromStored(g.pz[(k - 1) % g.pz.length]); return c.p[n]; }
   for (let k = 1; k <= n; k++) {
     if (c.p[k]) continue;
     const f = g.rounds > 1 ? (k - 1) / (g.rounds - 1) : 0, target = RM_DIFF0 + f * (RM_DIFF1 - RM_DIFF0), h = 0;
@@ -9033,6 +9075,7 @@ function rmStep() {
   rmUpdateBar();
 }
 function rmEnterRound(g, n, now) {
+  rmSeen(g, n);
   const me = rmMyRec();
   // önceki tur bitmeden yeni tura çekildiysem: o anki puanımla kapat
   if (R.cur && R.curGid === g.gid && R.cur < n) { const px = me.r[R.cur]; if (px && !px.fin) { px.fin = true; px.finAt = Math.min(now, rmEnd(g, R.cur)); rmBump(me); } }
@@ -9246,7 +9289,7 @@ function rmReGo(I) {
   const c = rmCfg(), me = rmMyRec();
   R.mem = keep.map(m => Object.assign({}, m)); R.lv++;
   R.g = { k: (g.k | 0) + 1, gid: (Math.random() * 4e9) >>> 0 || 7, mem: keep.map(m => Object.assign({}, m)), heat: rmRoomHeat(), lt: rmLeadTheme(keep), rc: g.rc ? 1 : 0, sc: g.sc ? 1 : 0, rounds: g.sc ? RM_SC_ROUNDS : (g.rc && !(window.__HC_RM && window.__HC_RM.rounds)) ? RM_RC_ROUNDS : c.rounds, cd: c.cd, cd1: 15 + c.lead / 1000, play: c.play, early: c.early, S: { 1: rnow() + c.lead } };
-  me.again = 0; me.againAt = 0; me.agNo = 0;
+  rmAttach(R.g); me.again = 0; me.againAt = 0; me.agNo = 0;
   rmGossip(true); rmStep();
 }
 function rmReTick() {
@@ -12554,7 +12597,7 @@ XV_T.pf = ['Profil', pfHTML]; XV_T.pfbd = ['Rozetler', pfBdHTML]; XV_T.szrw = ['
     if (a === 'pf') { pfOpen(v, false); return true; }
     if (a === 'mypf') { view = 'settings'; renderSheet(); return true; }
     if (a === 'nickedit') { nickEdit = !nickEdit; nickDraft = null; renderSheet(); if (nickEdit) setTimeout(() => { const i = $('nickIn'); if (i) i.focus(); }, 50); return true; }
-    if (a === 'avpick') { const ok = pavOk(); miniWin('Profil resmi seç', goBtn('shop', 'av', '🛍️ Mağazada profil resimleri') + '<div class="pavh pavh0"><b>🐉 Fantastik profil resimleri</b><small>Sezon sıralaması ve Klasik Yol\'dan kazanılır</small></div><div class="avgrid pavgrid">' + PAVS.map((x, k) => x.c ? '' : '<button type="button" class="avopt pavopt' + (PAV_BASE + k === S.avatar ? ' on' : '') + (pavCan(PAV_BASE + k) ? '' : ' lock') + '" data-a="avpv" data-v="' + (PAV_BASE + k) + '" aria-label="' + x.n + '">' + avatarSvg(PAV_BASE + k, 44) + (pavCan(PAV_BASE + k) ? '' : '<i class="pavlk">🔒</i>') + '</button>').join('') + '</div><div class="pavh"><b>' + (admUse() ? '🎁 Ödül resimleri (tüm havuzlar)' : '🎁 Ödül resimlerim') + '</b><small>' + (admUse() || PAVS.some((x, k) => x.c && pavCan(PAV_BASE + k)) ? 'Görev, yol ve ödüllerden kazanılır' : 'Henüz ödül resmin yok · görev ve ödüllerden kazanılır') + '</small></div><div class="avgrid">' + PAVS.map((x, k) => !x.c || !(admUse() || pavCan(PAV_BASE + k)) ? '' : '<button type="button" class="avopt' + (PAV_BASE + k === S.avatar ? ' on' : '') + (pavCan(PAV_BASE + k) ? '' : ' lock') + '" data-a="avpv" data-v="' + (PAV_BASE + k) + '" aria-label="' + x.n + '">' + avatarSvg(PAV_BASE + k, 44) + (pavCan(PAV_BASE + k) ? '' : '<i class="pavlk">🔒</i>') + '</button>').join('') + '</div><div class="pavh"><b>Standart profil resimleri</b></div><div class="avgrid">' + AVATARS.map((x, i) => '<button type="button" class="avopt' + (i === S.avatar ? ' on' : '') + '" data-a="avpv" data-v="' + i + '" aria-label="Profil resmi ' + (i + 1) + '">' + avatarSvg(i, 44) + '</button>').join('') + '</div>'); return true; }
+    if (a === 'avpick') { const ok = pavOk(); miniWin('Profil resmi seç', goBtn('shop', 'av', '🛍️ Mağazada profil resimleri') + '' + (PAVS.some((x, k) => !x.c && pavCan(PAV_BASE + k)) ? '<div class="pavh pavh0"><b>🐉 Fantastik profil resimleri</b></div>' : '') + '<div class="avgrid pavgrid">' + PAVS.map((x, k) => x.c || !pavCan(PAV_BASE + k) ? '' : '<button type="button" class="avopt pavopt' + (PAV_BASE + k === S.avatar ? ' on' : '') + (pavCan(PAV_BASE + k) ? '' : ' lock') + '" data-a="avpv" data-v="' + (PAV_BASE + k) + '" aria-label="' + x.n + '">' + avatarSvg(PAV_BASE + k, 44) + (pavCan(PAV_BASE + k) ? '' : '<i class="pavlk">🔒</i>') + '</button>').join('') + '</div><div class="pavh"><b>' + (admUse() ? '🎁 Ödül resimleri (tüm havuzlar)' : '🎁 Ödül resimlerim') + '</b><small>' + (admUse() || PAVS.some((x, k) => x.c && pavCan(PAV_BASE + k)) ? 'Görev, yol ve ödüllerden kazanılır' : 'Henüz ödül resmin yok · görev ve ödüllerden kazanılır') + '</small></div><div class="avgrid">' + PAVS.map((x, k) => !x.c || !(admUse() || pavCan(PAV_BASE + k)) ? '' : '<button type="button" class="avopt' + (PAV_BASE + k === S.avatar ? ' on' : '') + (pavCan(PAV_BASE + k) ? '' : ' lock') + '" data-a="avpv" data-v="' + (PAV_BASE + k) + '" aria-label="' + x.n + '">' + avatarSvg(PAV_BASE + k, 44) + (pavCan(PAV_BASE + k) ? '' : '<i class="pavlk">🔒</i>') + '</button>').join('') + '</div><div class="pavh"><b>Standart profil resimleri</b></div><div class="avgrid">' + AVATARS.map((x, i) => '<button type="button" class="avopt' + (i === S.avatar ? ' on' : '') + '" data-a="avpv" data-v="' + i + '" aria-label="Profil resmi ' + (i + 1) + '">' + avatarSvg(i, 44) + '</button>').join('') + '</div>'); return true; }
     if (a === 'qinfo') { miniWin('Kart kaliteleri', Q_INFO()); return true; }
     if (a === 'starinfo') { miniWin('Yıldızlar nasıl verilir?', STAR_INFO); return true; }
     if (a === 'klinfo') { miniWin('Klasik Yol nasıl işler?', '<p class="empty" style="text-align:left;margin:0">' + KL_INFO + '</p>'); return true; }
@@ -14596,7 +14639,7 @@ function shBtn(k, id) {
   const key = 'S' + k + id, cost = gPrice(k, id);
   if (gPermHas(k, id)) return '<button type="button" class="shbuy have" disabled>✓ Sahipsin</button>';
   const tmp = gTemp(k, id), arm = gArm === key, low = scrollsOf() < cost;
-  return '<button type="button" class="shbuy' + (arm ? ' arm' : low ? ' low' : '') + '" data-a="shbuy" data-v="' + k + ':' + id + '">' + (arm ? 'Onayla' : tmp ? 'Kalıcı yap' : '') + (arm || tmp ? ' · ' : '') + cost + ' 📜</button>';
+  return '<button type="button" class="shbuy' + (tmp ? ' keep' : '') + (arm ? ' arm' : low ? ' low' : '') + '" data-a="shbuy" data-v="' + k + ':' + id + '">' + (arm ? 'Onayla' : tmp ? 'Kalıcı yap' : '') + (arm || tmp ? ' · ' : '') + cost + ' 📜</button>';
 }
 function shCampBtn(c) {
   const left = shCampLeft(c);
@@ -16775,7 +16818,7 @@ var PRE = (() => {
   }
   // oda: 5 turun hepsi tek seferde; ilk tur en çok 2,2 sn beklenir (geri sayım zaten sürüyor)
   function hold(g) {
-    if (off || g.sc) return false; const key = 'R' + g.gid;
+    if (off || g.sc || g.pz) return false; const key = 'R' + g.gid;
     if (!room || room.key !== key) { room = { key, gid: g.gid, t: performance.now(), c: null }; if (R.cache[g.gid] && Object.keys(R.cache[g.gid].p).length >= g.rounds) return false; ask({ k: 'room', key, g: { gid: g.gid, rounds: g.rounds } }); }
     return !room.c && !off && !(R.cache[g.gid] && R.cache[g.gid].p[1]) && wait.has(key) && performance.now() - room.t < 2200;
   }
@@ -16997,7 +17040,7 @@ function owVisible(id, open) {
   } catch (e) { /* sezon kodu henüz yüklenmedi */ }
   return true;
 }
-function owCardList() { return owMine ? THEMES.filter(t => thUse(t)) : THEMES.filter(t => !t.gift && owVisible(t.id, thUse(t))); }
+function owCardList() { return owMine || !admUse() ? THEMES.filter(t => thUse(t)) : THEMES.filter(t => !t.gift && owVisible(t.id, thUse(t))); }
 const OW_TABS = [['cards', 'Bulmaca<br>Kartları'], ['pf', 'Profil<br>Kartları'], ['bd', 'Rozetler'], ['tt', 'Unvanlar']];
 function owScrollUpd() {
   const e = $('owScroll'); if (!e) return;
@@ -17017,7 +17060,7 @@ function owRender() {
 }
 function owPfHTML() {
   const cur = pfTh(pfSet().th);
-  return '<div class="owpfg">' + PFT.filter(t => (owMine || !t.gift) && owVisible(t.id, !!(window.__HC_ALLTH || t.open() || admUse())) && (!owMine || !!(window.__HC_ALLTH || t.open() || admUse()))).map(t => {
+  return '<div class="owpfg">' + PFT.filter(t => { const o = !!(window.__HC_ALLTH || t.open()); return admUse() ? (!owMine && !t.gift ? owVisible(t.id, true) : !!owMine) : o; }).map(t => {
     const ok = !!(window.__HC_ALLTH || t.open() || admUse()), on = cur.id === t.id;
     return '<div class="owpfw"><button type="button" class="owpf' + (on ? ' on' : '') + (ok ? '' : ' lock') + (t.sc ? ' pfg pcf-' + t.fr : '') + '" data-owpf="' + t.id + '" style="background:' + t.bg + ';color:' + t.ink + ';--pfac:' + t.ac + (t.pool && parseInt(t.ink.substr(1, 2), 16) < 150 ? ';--lc:' + t.ink + ';--lsh:0 0 5px rgba(255,255,255,.85)' : '') + '">' + (t.sc ? pfLz(t) : '') + '<b>' + t.name + '</b><small>' +
       (ok ? (on ? '✓ Kullanılıyor' : 'Kullanmak için dokun') + (gTemp('pf', t.id) ? ' · ⏳ ' + gLeftTxt(gLeft('pf', t.id)) : '') : '🔒 ' + t.desc + (t.prog ? ' · ' + t.prog() : '') + (admUse() ? (on ? ' · admin: kullanılıyor' : ' · admin: dokun') : '')) + '</small></button>' + gBtn('pf', t.id) + '</div>';
@@ -17045,7 +17088,7 @@ function owTtHTML() {
     const one = x => row(x.key, ttBadge(x.txt, x.r), cur === x.key), sz = tt.filter(x => !x.bt).sort((a, b) => b.id - a.id || a.r - b.r), bt = tt.filter(x => x.bt);
     h += '</div>' + (sz.length ? '<p class="shh">🏆 Sezon unvanları</p><div class="owtl">' + sz.map(one).join('') + '</div>' : '') + (bt.length ? '<p class="shh">🏅 Rozet unvanları</p><div class="owtl">' + bt.map(one).join('') + '</div>' : '');
   }
-  if (owMine) return h + (tt.length ? '' : '<p class="empty" style="text-align:left">Henüz unvanın yok. Sezon sıralamasında ilk 100\'e girerek ya da Ölümsüz rozet ve efsane başarımlarla unvan kazanırsın.</p>');
+  if (owMine || !admUse()) return h + (tt.length ? '' : '<p class="empty" style="text-align:left">Henüz unvanın yok. Sezon sıralamasında ilk 100\'e girerek ya da Ölümsüz rozet ve efsane başarımlarla unvan kazanırsın.</p>');
   { const lock = inner => '<div class="ttrow lock"><span class="ttrb">' + inner + '</span><span class="ttck">🔒</span></div>';
     const lsz = [1, 2, 3, 4, 7, 50].filter(rk => !tt.some(x => !x.bt && x.id === sid && x.r === rk)), lk = BTL.filter(x => tierOf(x.b) < x.b.t.length);
     if (lsz.length) h += '<p class="owh">Kazanılabilecek sezon unvanları · ' + szNm(sid) + ' sonunda</p><div class="owtl">' + lsz.map(rk => lock(ttBadge(szTitle(sid, 's', rk), rk))).join('') + '</div>';
