@@ -1,5 +1,5 @@
 <!doctype html><html lang="tr" data-theme="light"><head>
-<!-- HTML_VERSION = 463 --><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#FBF6F2"><style>*,*::before,*::after{box-sizing:border-box}html,body{margin:0;padding:0}html{-webkit-text-size-adjust:100%}
+<!-- HTML_VERSION = 468 --><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#FBF6F2"><style>*,*::before,*::after{box-sizing:border-box}html,body{margin:0;padding:0}html{-webkit-text-size-adjust:100%}
 /* ===== Parlama sadeleştirme (v407): süs amaçlı sürekli parlama/ışıltı kaldırıldı. Bilerek KALANLAR: ana sayfa Oyna düğmesi ışıltısı (.play::after),
    giriş ödülü hazır halkası (hotPulse), görev ödülü hazır uyarısı (.qready), sezon 1.'si altın parlaması (.ttb.r1). Tema, isim stili, çerçeve, seremoni ve ödül açılış efektlerine dokunulmadı. ===== */
 .badge.t3 .bdisc::after, .tier3:not(.locked) .thprev::after, .tier4:not(.locked) .thprev::after,
@@ -2375,6 +2375,7 @@ body.reduce-motion.th2a #grid .cell.on::after, body.acc-lp.th2a #grid .cell.on::
 .pavh0 { margin-top: 6px !important; } .pavh { margin: 14px 0 4px; display: grid; gap: 1px; } .pavh b { font: 800 14px var(--f-display); } .pavh small { font-size: 11.5px; opacity: .7; }
 .avopt.pavopt { position: relative; padding: 6px; } .avopt.pavopt.lock .pav { filter: grayscale(.6) brightness(.85); } .pavlk { position: absolute; right: 2px; bottom: 2px; font-style: normal; font-size: 13px; line-height: 1; } .avopt.lock:not(.pavopt) { position: relative; } .avopt.lock:not(.pavopt) svg { filter: grayscale(.85) brightness(.8); opacity: .75; }
 .avgrid.pavgrid { margin-top: 4px; }
+.avgrid.pvnm { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 4px; align-items: start; } .avgrid.pvnm .avopt { border-radius: 16px; min-width: 0; } .avopt .pvn { display: block; margin-top: 8px; font-size: 10.5px; letter-spacing: -.1px; line-height: 1.2; font-weight: 700; color: var(--ink, inherit); overflow-wrap: anywhere; } .avgrid.pvnm .pavlk { top: 2px; bottom: auto; }
 /* Profil kartı: premium resimde çerçeve/zemin/şerit yok */
 .pfavw[data-hv] .pfav { overflow: visible !important; background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
 .pfavw[data-hv] .pfav .pav { width: 100%; height: 100%; }
@@ -3921,6 +3922,17 @@ body.bx.bx.bx.bfr.themed[data-bf="8"] #grid::before { border-radius: 16px; } bod
 .owkeep, #thKeep, .gkeep { min-height: 42px; font-size: 14px !important; margin-bottom: 4px; }
 .owkeep.arm, #thKeep.arm, .gkeep.arm, .shbuy.keep.arm { background: linear-gradient(180deg, #ff6b5c, #d92d20) !important; color: #fff !important; text-shadow: none; box-shadow: 0 3px 0 #8f1a12, 0 0 14px 2px rgba(255,70,50,.75) !important; }
 .gkeep.okd { background: #7d756c !important; color: #fff !important; border-color: transparent !important; box-shadow: none !important; text-shadow: none; }
+
+/* köşe düğmeleri */
+.wheel-wrap { position: relative; }
+.wheel-wrap > .crnb { position: absolute; bottom: 6px; z-index: 6; width: 48px; height: 48px; padding: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: #fff;
+  border: 2px solid #f6d27a; background: radial-gradient(circle at 34% 26%, #6f86ff, #3442b8 52%, #1c2266); box-shadow: inset 0 2px 3px rgba(255,255,255,.45), inset 0 -4px 7px rgba(0,0,30,.4), 0 0 0 3px rgba(20,24,70,.28), 0 5px 12px rgba(0,0,0,.32); -webkit-tap-highlight-color: transparent; }
+.wheel-wrap > .crnb.crnL { left: 0; } .wheel-wrap > .crnb.crnR { right: 0; }
+.wheel-wrap > .crnb svg { width: 26px; height: 26px; display: block; filter: drop-shadow(0 1px 1px rgba(0,0,0,.45)); animation: none !important; }
+.wheel-wrap > .crnb:active { transform: scale(.92); }
+.wheel-wrap > .crnb.off { color: #c3c9d6; border-color: #aab2c2; background: radial-gradient(circle at 34% 26%, #7b8396, #4a5163 55%, #2b303d); }
+.wheel-wrap > .crnb.off::after { content: ""; position: absolute; left: 50%; top: 7px; bottom: 7px; width: 3.5px; margin-left: -1.75px; border-radius: 2px; background: #ff5a5f; box-shadow: 0 0 0 1.5px rgba(20,10,20,.55); transform: rotate(45deg); }
+@media (max-width: 360px) { .wheel-wrap > .crnb { width: 42px; height: 42px; } .wheel-wrap > .crnb.crnL { left: -6px; } .wheel-wrap > .crnb.crnR { right: -6px; } .wheel-wrap > .crnb svg { width: 22px; height: 22px; } }
 </style>
 
 <div id="scene" aria-hidden="true"></div>
@@ -4067,7 +4079,7 @@ const _W = i => { const b = atob(window.HCR['w' + i]), u = new Uint8Array(b.leng
 
 (function () {
   'use strict';
-  const HTML_VERSION = 463;
+  const HTML_VERSION = 468;
 const MEAN = _W(0);
 const EXTRA = _W(1);
 const DICT = _W(2);
@@ -6429,9 +6441,10 @@ const Q_ORD = ['klasik', 'bronze', 'silver', 'gold', 'prem'];
 const Q_NAME = { klasik: 'Klasik', bronze: 'Gold', silver: 'Elite', gold: 'Premium', prem: 'Fantastik', event: 'Etkinlik', yedek: 'Yedek' };
 const Q_LET = { klasik: 'D', bronze: 'C', silver: 'B', gold: 'A', prem: 'A+', event: 'E', yedek: '' };
 const Q_PRICE = { klasik: 30, bronze: 60, silver: 90, gold: 145, prem: 250, event: 100, yedek: 60 };   // mağaza fiyatı ve "kalıcı yap" bedeli (📜)
-const poolOf = (k, id) => { for (const q of Object.keys(POOLS)) if (POOLS[q][k] && POOLS[q][k].indexOf(id) >= 0) return q; return ''; };
+const ADM_ONLY = { th: { p2_ritim: 1, p2_idol: 1, s4_diva: 1 }, pf: { c4_ritim: 1 }, av: { 616: 1, 617: 1, 619: 1, 620: 1 } };   // yalnız admin hediyesi: havuza, çekilişe, mağazaya girmez
+const poolOf = (k, id) => { if (ADM_ONLY[k] && ADM_ONLY[k][id]) return 'prem'; for (const q of Object.keys(POOLS)) if (POOLS[q][k] && POOLS[q][k].indexOf(id) >= 0) return q; return ''; };
 const qTag = q => (POOL_NAMES[q] ? POOL_NAMES[q][1] + ' ' : '') + (Q_NAME[q] || '');
-const poolAdd = (pool, kind, ids) => { [].concat(ids).forEach(id => { if (POOLS[pool] && POOLS[pool][kind] && !POOLS[pool][kind].includes(id)) POOLS[pool][kind].push(id); }); };
+const poolAdd = (pool, kind, ids) => { [].concat(ids).forEach(id => { if (!(ADM_ONLY[kind] && ADM_ONLY[kind][id]) && POOLS[pool] && POOLS[pool][kind] && !POOLS[pool][kind].includes(id)) POOLS[pool][kind].push(id); }); };
 // Ödül noktaları (slotlar): [havuz, tür, seçenekler]  · tür: th/pf/av/ns ya da any (havuzdaki herhangi bir tür)
 // seçenekler: days = süreli kart (gün; 'r' = 3/7/30 rastgele), prem = Altın Parşömen hattı sahibi bu havuzdan çeker, chance = verilme olasılığı, fb = havuz boşsa parşömen
 const SLOTS = {
@@ -6753,7 +6766,7 @@ function myPid() {
   try { id = localStorage.getItem('hc-pid') || ''; } catch (e) { /* depolama yok */ }
   if (!/^[A-Z0-9]{6}$/.test(id)) id = /^[A-Z0-9]{6}$/.test(S.pid || '') ? S.pid : '';
   if (!id) { do { id = String(100000 + Math.floor(Math.random() * 900000)); } while (id === 'KSTBEB'); }   // admin ID'si rastgele üretilmez
-  S.pid = id; try { localStorage.setItem('hc-pid', id); } catch (e) { /* depolama yok */ }
+  S.pid = id; try { if (localStorage.getItem('hc-pid') !== id) localStorage.setItem('hc-pid', id); } catch (e) { /* depolama yok */ }
   return id;
 }
 myPid();
@@ -7317,7 +7330,7 @@ function owPv(k, id) {
   if (k === 'th') { const t = THEME_BY[id]; if (!t) return; title = t.name; body = shPhone(t); on = curTheme().id === id; if (!thUse(t)) lock = t.desc; }
   else if (k === 'pf') { const t = PFT_BY[id]; if (!t) return; title = t.name; body = shPfCard(id, nsCur()); on = pfTh(pfSet().th).id === id; if (!(window.__HC_ALLTH || t.open() || admUse())) lock = t.desc; }
   else if (k === 'ns') { title = id ? NS_BY[id][1] : 'Stil yok'; body = '<div class="shpvbig">' + (id ? nsHTML(nm, id) : nm) + '</div>' + shRoomRow(id) + shPfCard(pfTh(pfSet().th).id, id); on = nsCur() === id; if (id && !nsOwn(id)) lock = 'Sezon sıralaması ve Klasik Yol\'dan kazanılır'; }
-  else if (k === 'av') { const n = +id; title = 'Profil resmi'; body = '<div class="shpvbig">' + avatarSvg(n, 140) + '</div>'; on = S.avatar === n; if (n >= PAV_BASE && !pavCan(n)) lock = (PAVS[n - PAV_BASE] || {}).c ? 'Bu resim ödül olarak kazanılır' : 'Sezon sıralaması ve Klasik Yol\'dan kazanılır'; back = '<button type="button" class="btn ghost sm" data-a="avpick">‹ Diğer resimler</button>'; }
+  else if (k === 'av') { const n = +id; title = (PAVS[n - PAV_BASE] || {}).n || 'Profil resmi'; body = '<div class="shpvbig">' + avatarSvg(n, 140) + '</div>'; on = S.avatar === n; if (n >= PAV_BASE && !pavCan(n)) lock = (PAVS[n - PAV_BASE] || {}).c ? 'Bu resim ödül olarak kazanılır' : 'Sezon sıralaması ve Klasik Yol\'dan kazanılır'; back = '<button type="button" class="btn ghost sm" data-a="avpick">‹ Diğer resimler</button>'; }
   else if (k === 'tt') { const x = pfTitles().find(y => y.key === id); title = 'Unvan'; let r; try { r = Object.assign(pfMine(), { tt: x ? x.txt : '', tr: x ? x.r : 0, tq: x ? x.q : 0 }); } catch (e) { return; } body = (x ? '<div class="shpvbig">' + ttBadge(x.txt, x.r) + '</div>' : '') + '<div class="shpvpf">' + pfCardHTML(r, false) + '</div>'; const cur = pfTitles().some(y => y.key === pfSet().tt) ? pfSet().tt : ''; on = cur === id; }
   else if (k === 'cer') { const r = +id; title = CER_NAME[ttIdx(r)]; body = '<div class="shpvbig cerico">' + CER_ICON(r) + '</div><button type="button" class="btn ghost" data-a="mycerplay" data-v="' + r + '">▶ Duyuruyu izle</button>'; const cb = cerBest(); on = !!cb && ttIdx(cb.st || cb.r) === ttIdx(r); }
   const foot = lock ? '<p class="shnote">🔒 ' + lock + '</p>' + getBtns(k, id) : '<button type="button" class="btn" data-a="mysel" data-v="' + k + ':' + id + '"' + (on ? ' disabled' : '') + '>' + (on ? '✓ Kullanılıyor' : 'Uygula') + '</button>';
@@ -8332,7 +8345,7 @@ const R = {
 };
 const rmNsOf = pid => (pid === R.me ? nsCur() : ((R && R.recs && R.recs[pid] && R.recs[pid].ns) || (rmIsBot(pid) ? rkBotNs(pid) : '')));
 // GEÇİCİ: botlara rastgele isim stili (önizleme). 31.12.2026 sonrası kendiliğinden kapanır; kaldırmak için bu satırı ve rkBotNs çağrılarını sil.
-const rkBotNs = key => (szT() < Date.UTC(2026, 11, 31, 21, 0, 0) && NS.length) ? NS[rmHash(String(key).split('').reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7), 913) % NS.length][0] : '';
+const rkBotNs = key => botIx(key) >= 0 ? rmBotItems(botIx(key)).ns : (szT() < Date.UTC(2026, 11, 31, 21, 0, 0) && NS.length) ? NS[rmHash(String(key).split('').reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7), 913) % NS.length][0] : '';
 const rmSlOf = pid => { try { if (pid === R.me) return slMine(); const rc = R.recs && R.recs[pid]; if (rc && rc.sl !== undefined) return rc.sl | 0; return rmIsBot(pid) ? slBot(rmBotNm(pid)) : 0; } catch (e) { return 0; } };
 const rmBotNm = pid => { const m = R.g && R.g.mem.find(x => x.pid === pid); return m ? m.name : pid; };
 const rmKlOf = pid => { try { if (pid === R.me) return klMine(); const rc = R.recs && R.recs[pid]; if (rc && rc.kl !== undefined) return rc.kl | 0; return rmIsBot(pid) ? klBotOf(rmBotNm(pid)) : null; } catch (e) { return null; } };
@@ -8385,7 +8398,7 @@ function rmNetBanner(on, txt) {
 
 // ---------- Kayıtlar (her oyuncunun kendi kaydı; yalnızca sahibi yazar, sürümü büyüyen kazanır) ----------
 // ---------- Bot oyuncular: sonuçları oyun kimliğinden herkes AYNI hesaplar (ağ trafiği yok, kuran çıksa da sürer) ----------
-const RM_NICKS = 'aras alp baran berk bora burak caner doruk eren furkan gökay hakan halil kerem kutay levent mirza naz nil oğuz onur rüzgar selim serkan sinan tarık umut utku volkan yiğit yusuf zafer akın barış cenk derya dilan ebru esra fulya gamze gizem hande hazal irem jale kübra lale leyla merve miray nazlı nur özge pınar rana sena sevgi şeyma tuğba yaren yasemin zehra aylin buse damla kral ipek deniz gerilim bulut poyraz tufan kaan efe arda mert emre can cem ozan tuna ayşe ceren melis defne elif ecrin ela zeynep gül nehir yağmur karaca kurt bozkurt şimşek fırtına kartal şahin atmaca kaplan aslan pars yılan tilki sincap kedi minnoş tatlı şeker bal kiraz vişne çilek limon nane karpuz kahve çay ceviz fındık badem simit börek kebap gece güneş yıldız bahar rüzgar fırat dicle ege toros ağrı kaçkar erciyes uludağ nazlı cano reis abi kanka dayı koç boğa ikizler yengeç başak terazi akrep oğlak kova balık sevda umut hayal aşk gönül kuzey güney doğu batı mavi yeşil kırmızı sarı mor pembe turuncu siyah beyaz gri altın gümüş demir çelik taş toprak ateş hava crazzy blueee shadow ninja dragon wolf storm hunter ghost viper cobra phoenix titan zeus thor loki odin rex max leo luna nova star sky moon sun fox bear lion tiger panda koala eagle hawk raven falcon blaze frost ice fire ember spark flash bolt zap pixel gamer pro king queen lord boss chief ace joker rogue rider racer drift turbo nitro matrix cyber neo alpha beta delta omega sigma zen karma mojo vibe chill cool sweet candy cookie muffin cherry berry mango peach lemon coco mocha latte tea jazz rock pop disco techno salsa tango samba bella ana sofia maria lucas diego pablo carlos juan ivan sasha misha dmitri ahmed omar ali yusuf hasan sara lina nour mira kenji yuki hana sakura akira ryu kai ling wei chen jin min soo ben tom sam jack jake liam noah ethan mia emma ava zoe lily ruby jade pearl amber ivy rose daisy lotus sunny rainy snowy windy cloudy happy lucky crazy lazy sleepy dizzy funky zippy fuzzy bubbly sparky'.split(' ');   // takma ad tabanları (Türkiye + dünya), en çok 8 karakter
+const RM_NICKS = 'aras alp baran berk bora burak caner doruk eren furkan gökay hakan halil kerem kutay levent mirza naz nil oğuz onur rüzgar selim serkan sinan tarık umut utku volkan yiğit yusuf zafer akın barış cenk derya dilan ebru esra fulya gamze gizem hande hazal irem jale kübra lale leyla merve miray nazlı nur özge pınar rana sena sevgi şeyma tuğba yaren yasemin zehra aylin buse damla kral ipek deniz bulut poyraz tufan kaan efe arda mert emre can cem ozan tuna ayşe ceren melis defne elif ecrin ela zeynep gül nehir yağmur karaca kurt bozkurt şimşek fırtına kartal şahin atmaca kaplan aslan pars yılan tilki sincap kedi minnoş tatlı şeker bal kiraz vişne çilek limon nane karpuz kahve çay ceviz fındık badem simit börek kebap gece güneş yıldız bahar rüzgar fırat dicle ege toros ağrı kaçkar erciyes uludağ nazlı cano reis abi kanka dayı koç boğa ikizler yengeç başak terazi akrep oğlak kova balık sevda umut hayal aşk gönül kuzey güney doğu batı mavi yeşil kırmızı sarı mor pembe turuncu siyah beyaz gri altın gümüş demir çelik taş toprak ateş hava crazzy blueee shadow ninja dragon wolf storm hunter ghost viper cobra phoenix titan zeus thor loki odin rex max leo luna nova star sky moon sun fox bear lion tiger panda koala eagle hawk raven falcon blaze frost ice fire ember spark flash bolt zap pixel gamer pro king queen lord boss chief ace joker rogue rider racer drift turbo nitro matrix cyber neo alpha beta delta omega sigma zen karma mojo vibe chill cool sweet candy cookie muffin cherry berry mango peach lemon coco mocha latte tea jazz rock pop disco techno salsa tango samba bella ana sofia maria lucas diego pablo carlos juan ivan sasha misha dmitri ahmed omar ali yusuf hasan sara lina nour mira kenji yuki hana sakura akira ryu kai ling wei chen jin min soo ben tom sam jack jake liam noah ethan mia emma ava zoe lily ruby jade pearl amber ivy rose daisy lotus sunny rainy snowy windy cloudy happy lucky crazy lazy sleepy dizzy funky zippy fuzzy bubbly sparky'.split(' ');   // takma ad tabanları (Türkiye + dünya), en çok 8 karakter
 function rmBotNick(r) {
   const b = RM_NICKS[Math.floor(r() * RM_NICKS.length)], x = r(), cap = s => s.charAt(0).toLocaleUpperCase('tr') + s.slice(1);
   const dg = () => { const nd = 1 + Math.floor(r() * 2), v = String(Math.floor(r() * Math.pow(10, nd))); return v; };
@@ -8403,13 +8416,27 @@ function rmBotNick(r) {
 const RM_BOT_LV = { 1: [.2, .72, 1, .3, .25, 1], 2: [.45, .55, .92, .5, .25, 2], 3: [.7, .38, .72, .65, .25, 3], 4: [.9, .24, .55, .8, .2, 4] };
 const rmIsBot = pid => !!(R.g && R.g.mem.some(m => m.bot && m.pid === pid));
 // Deterministik bot kimliği: ad (takma ad, en çok 8 karakter), avatar; aynı tohum herkeste aynı sonucu verir
+// 400 sabit bot: oda, sıralama, lig ve günlük tablolarında hep aynı kimlikler. Sıra DEĞİŞTİRİLMEZ (beğeniler ID'ye yazılır).
+const BOT_ROSTER = 'racer Amberleo kırmızı7 mordemir crazy Saracoco Kebap0 ali Uludağ tiger başak6 Boğa1 sam Aceberk luna89 Misha Sevgi32 Fırtına6 neo Berry18 Cookie poyraz yağmur hawk reis doğu Tea5 berk89 frost Efe Bearluna Nur jin ice hazal Kuzey rana kedi42 Halil gizem boss Latte3 shadow5 kartal79 zehra ben6 Nitro69 windy Ozan63 Elifrose drift Tuğba boss96 pablo Pembe oğuz4 tilki Ayşekurt Rogue7 blueee Alibörek Taş Miray86 cenkdoğu ozan4 turunc88 Kedimoon hunter79 mavi23 ben0 Damla Acedemir liam falcon Mira0 Viper Akrep6 Yengeç panda queen yılan4 Terazi tuna30 nazlı0 merve sky Emma4 hande0 hakan sofia8 weichen Ahmed tango King lemon6 zafer gamze gökay8 kanka Bella Merve4 zap Tilki3 Eagle pınar Chief cenkumut arassena jale2 Akrep peach furkan0 utku caner50 Balık7 latte82 juan50 simit ateş kedi5 Miacano mira dilan Özge dayı akın cano star demir11 Çilek ethan85 berry95 max1 ben Tarık Mango Tea Lunasarı Turuncu Cano54 sena Ceviz lucas Kartal doğutom lord10 sinan Pixel özge8 Gri5 Kova Onurmojo dicle funky mavi nane İrem92 güney85 akira gümüş2 Çelik6 çilek0 Çaykarma loki fuzzy Dmitri Cenk Cano72 aylin49 Sasha yılan6 Emma6 naz salsa24 aras Tarık0 doğuaşk fox badem erciye18 can67 ahmed11 kaçkar3 ozan barış14 odin kebap3 crazzy Bahar6 Doğu26 Koala ipek9 hazal7 samba kingsun mert1 yusuf Cloudy nazlı Gümüş15 arda68 yılan Koala0 Aylin kaan5 Zeynep Ruby cobra kova7 Rüzgar70 happy62 Naz8 Kutay48 Zentufan baran wolf65 Bubbly berk dizzy şimşek flash kanka1 Disco6 titan balık miray Kanka44 Bozkurt Sarısky limon48 lion thor limon zippy33 boğa31 Cool Ayşesena can Selim sleepy Lemon67 maria55 Star7 bora ardaice sarı lazy beta0 umut volkan daisy yeşil şahin serkan5 Cem arda sara2 gizem4 naz4 bolt güneş Rainy Rexcano Lale34 oğuz melis4 Nehir shadow irem nil leoşeker kiraz hasan serkan Queen72 zippy2 kaan omega minnoş85 raven Özgenoah Mirza siyah Bozkur20 luna Uludağ17 chen36 caner7 Ateş49 latte73 Ela9 rose ana Nazlı90 Zen94 Mindelta burak Cem5 yiğit atmaca rüzgar pars rubycem Ling Şeyma kerem Simit59 wei lucas4 bal dizzy1 Gümüş82 leyla47 bubbly2 peach57 Kedi8 dragon Yusufice Emre coco disco39 Ember rider ruby7 maria9 Gümüş79 Zapaltın Sun75 vibe blaze Wei2 Foxyılan omega38 Thor65 ivy cem90 eren82 Zippy5 Siyah9 mert Reis6 muffin4 levent juan9 Baran80 batı ayşe66 Leyla crazy70 Nur97 demir fırtına techno9 discopop dmitri8 hande gamer Şeker82 kaplan90 kahve67 yengeç35 İvy8 Tom79 Kaplan Fulya Cobra8 yusuf5 nazlı58 Koala91 uludağ82 koçthor Elalion kübra candy leo cyber Jazz80 ege Gamze1 oğuz5 pop irem93 lemon87 karma2 lemon yuki9 Hazal3 pearl7 soo Fire4 fox82 Merve5 latte kral Phoenix toprak64 alpha ranaeren omega92 minnoş'.split(' ');
+const RM_BOT_N = BOT_ROSTER.length;
+let botQ = null;
+function rmBotItems(i) {
+  if (!botQ) {
+    const n = RM_BOT_N, cut = [['klasik', .8], ['bronze', .9], ['silver', .95], ['gold', 1]]; botQ = [];
+    [...Array(n).keys()].sort((x, y) => rmHash(x + 1, 70007) - rmHash(y + 1, 70007)).forEach((j, k) => { botQ[j] = cut.find(c => k < Math.round(n * c[1]))[0]; });
+  }
+  const q = botQ[i], P = POOLS[q], pick = (L, salt) => L && L.length ? L[rmHash(i + 1, salt) % L.length] : undefined;
+  return { q, av: pick(P.av, 811), ns: pick(P.ns, 812) || '', pf: pick(P.pf, 813) || 'klasik' };
+}
+const botIx = pid => /^ZB1\d{3}$/.test(pid) && +String(pid).slice(3) >= 100 && +String(pid).slice(3) - 100 < RM_BOT_N ? +String(pid).slice(3) - 100 : -1;
+function rmBotWho(i) {
+  i = ((i % RM_BOT_N) + RM_BOT_N) % RM_BOT_N;
+  const it = rmBotItems(i); return { pid: 'ZB1' + (100 + i), name: BOT_ROSTER[i], av: it.av === undefined ? rmHash(0x6d69786f, i + 1) % 26 : it.av };
+}
 function rmBotIdent(seed, lvl, used) {
-  let h = seed >>> 0; const r = () => { h = rmHash(h, 77); return h / 4294967296; };
-  let name, t = 0;
-  do {
-    name = rmBotNick(r);
-  } while (used.includes(name) && ++t < 30);
-  return { pid: 'ZB' + lvl + (100 + Math.floor(r() * 900)), name, av: Math.floor(r() * AVATARS.length), peer: '', bot: lvl };
+  let i = (seed >>> 0) % RM_BOT_N, w = rmBotWho(i), t = 0;
+  while (used.includes(w.name) && ++t < RM_BOT_N) w = rmBotWho(i = (i + 1) % RM_BOT_N);
+  return { pid: w.pid, name: w.name, av: w.av, peer: '', bot: lvl };
 }
 // Bot karakteri: 0 dengeli, 1 hızlı ama hatalı, 2 yavaş ama kusursuz, 3 bonus avcısı (kimlikten türer)
 const rmBotPers = m => rmHash(+String(m.pid).slice(3) || 1, 31337) % 4;
@@ -8417,7 +8444,27 @@ const rmBotPers = m => rmHash(+String(m.pid).slice(3) || 1, 31337) % 4;
 const rmBotLeaver = g => { const bots = g.mem.filter(m => m.bot); if (!bots.length || g.rounds < 3 || rmHash(g.gid, 4401) % 100 >= 14) return null; return { pid: bots[rmHash(g.gid, 4402) % bots.length].pid, n: 2 + rmHash(g.gid, 4403) % (g.rounds - 2) }; };
 // Dinamik zorluk: oyuncunun gizli 'ısı' değeri (0-100) botların seviyesini en fazla ±1 kaydırır; değer kurucunun cihazından g.heat ile gelir
 const rmHeat = () => { const h = S.heat; return h && typeof h.v === 'number' ? Math.max(0, Math.min(100, h.v)) : 50; };
-const rmBotLv = (g, m) => { const h = typeof g.heat === 'number' ? g.heat : 50; return Math.max(1, Math.min(4, (m.bot | 0 || 1) + (h >= 70 ? 1 : h <= 30 ? -1 : 0))); };
+let botSkills = null;
+function rmBotSkill(pid) {
+  if (!botSkills) {
+    const n = RM_BOT_N, a = Math.round(n * .1), b = Math.round(n * .5); botSkills = [];
+    [...Array(n).keys()].sort((x, y) => rmHash(x + 1, 90001) - rmHash(y + 1, 90001)).forEach((i, k) => {
+      const [lo, hi, at, len] = k < a ? [2.5, 3, k, a] : k < a + b ? [2, 2.5, k - a, b] : [1, 2, k - a - b, n - a - b];
+      botSkills[i] = lo + (hi - lo) * (at + .5) / len;
+    });
+  }
+  return botSkills[(+String(pid).slice(3) || 0) - 100] || 2;
+}
+const rmBotBand = pid => { const k = rmBotSkill(pid); return k > 2.5 ? 3 : k > 2 ? 2 : 1; };
+function rmBotPick(band, used) {
+  const start = Math.floor(Math.random() * RM_BOT_N);
+  for (let t = 0; t < RM_BOT_N; t++) { const w = rmBotWho(start + t); if (rmBotBand(w.pid) === band && !used.includes(w.name)) return { pid: w.pid, name: w.name, av: w.av, peer: '', bot: band }; }
+  return rmBotIdent(start, band, used);
+}
+// yetenek → oyun motoru seviyesi (1–4; yetenek 5 = seviye 4 olacak ölçekte)
+const rmBotLv = (g, m) => { const h = typeof g.heat === 'number' ? g.heat : 50, k = Math.max(1, Math.min(3, rmBotSkill(m.pid) + (h >= 70 ? .5 : h <= 30 ? -.5 : 0))); return 1 + (k - 1) * .75; };
+const rmLvMix = (A, L) => { const i = Math.max(0, Math.min(A.length - 1, Math.floor(L) - 1)), j = Math.min(A.length - 1, i + 1), f = L - Math.floor(L); return A[i] + (A[j] - A[i]) * f; };
+const rmLvP = L => [0, 1, 2, 3, 4, 5].map(k => rmLvMix([1, 2, 3, 4].map(q => RM_BOT_LV[q][k]), L));
 function rmHeatUpdate(ps, me) {
   if (!ps.some(p => p.bot) || !me) return;
   const day = Math.floor(Date.now() / 864e5), h = S.heat && typeof S.heat === 'object' ? S.heat : { v: 50, d: day, n: 0 };
@@ -8506,13 +8553,13 @@ function rmBotRoundRace(g, m, n, now) {
   const pz = rmPuzzleFor(g, n), lv = rmBotLv(g, m), pers = rmBotPers(m), start = g.S[n] + rmCdS(g, n) * 1000, play = rmPl(g, n) * 1000;
   if (now < start) return null;
   const h = rmHash(rmHash(g.gid, +String(m.pid).slice(3)), n * 7 + 3), rq = j => rmHash(h, j) / 4294967296;
-  const gap = [13, 9.5, 7, 5.2][lv - 1] * (pers === 1 ? .8 : pers === 2 ? 1.25 : 1) * 1000, pf = [.5, .66, .82, .93][lv - 1];
+  const gap = rmLvMix([13, 9.5, 7, 5.2], lv) * (pers === 1 ? .8 : pers === 2 ? 1.25 : 1) * 1000, pf = rmLvMix([.5, .66, .82, .93], lv);
   const order = pz.w.map((_, i) => i).sort((a, b) => rq(10 + a) - rq(10 + b)), el = now - start, ct = {}; let t = (3 + rq(1) * 5) * 1000, k = 0;
   for (const i of order) { t += gap * (.55 + rq(30 + i) * .9); if (t > play - 2500) break; if (rq(50 + i) < pf) { if (t <= el) { ct[pz.w[i][0]] = Math.round(t); k++; } } }
   return { pts: 0, found: k, total: pz.w.length, fin: false, finAt: 0, done: false, left: 0, w: [], b: [], ct };
 }
 function rmBotRound(g, m, n, now) {
-  const pz = rmPuzzleFor(g, n), P = RM_BOT_LV[rmBotLv(g, m)] || RM_BOT_LV[1];
+  const pz = rmPuzzleFor(g, n), P = rmLvP(rmBotLv(g, m));
   const h = rmHash(rmHash(g.gid, +m.pid.slice(3)), n * 7), rq = j => rmHash(h, j) / 4294967296;
   const play = rmPl(g, n) * 1000, start = g.S[n] + rmCdS(g, n) * 1000, E = g.S[n] + rmStep1(g, n), lens = pz.w.map(x => x[0].length), vals = wpFromTuples(pz.w).map(v => Math.round(v * .88));
   const pers = rmBotPers(m), done0 = rq(1) < .92 * (pers === 1 ? P[0] * .7 : pers === 2 ? Math.min(.97, P[0] * 1.2 + .1) : P[0]);
@@ -8543,7 +8590,7 @@ function scBotSync(g, now) {
     const rec = { pid: m.pid, name: m.name, av: m.av, v: 1, alive: now, left: false, gid: g.gid, r: {}, again: 0, againAt: 0, bot: true };
     for (let n = 1; n <= upto; n++) {
       const h = rmHash(rmHash(g.gid, +m.pid.slice(3) || 3), n * 7), rq = j => rmHash(h, j) / 4294967296;
-      const play = rmPl(g, n), st = g.S[n] + rmCdS(g, n) * 1000, E = g.S[n] + rmStep1(g, n), solve = rq(1) < [.92, .8, .68, .55, .45][n - 1] * (.8 + .4 * rq(9));
+      const play = rmPl(g, n), st = g.S[n] + rmCdS(g, n) * 1000, E = g.S[n] + rmStep1(g, n), solve = rq(1) < [.92, .8, .68, .55, .45][n - 1] * (.8 + .4 * rq(9)) * (.6 + .2 * rmBotSkill(m.pid));
       const q = .25 + .6 * rq(2), finAt = solve ? st + q * play * 1000 : E, pts = solve ? scRoundPts(n, 0, 1 - q) : scRoundPts(n, 1 + Math.floor(rq(3) * 8), 0, scRoomPz(g, n).target), over = now >= finAt;
       rec.r[n] = { pts: over ? pts : 0, found: over && solve ? 1 : 0, total: 1, fin: over, finAt: Math.round(finAt), done: over && solve, left: over && solve ? Math.round(play * (1 - q)) : 0 };
     }
@@ -8570,12 +8617,15 @@ function rmBotSync(g, now) {
     }
   }
 }
-const rmMyRec = () => { const r = R.recs[R.me] || (R.recs[R.me] = { pid: R.me, name: rmNick(), av: rmAv(), v: 1, alive: rnow(), left: false, gid: 0, r: {}, again: 0, againAt: 0 }); r.ver = HTML_VERSION; r.ht = rmHeat(); r.sw = rmWordList(S.rw).slice(-150); { const av = rmAv(), nk = rmNick(); if ((r.av | 0) !== av) { r.av = av; r.v++; } if (r.name !== nk) { r.name = nk; r.v++; } } { const c = cerBest(), sg = c ? c.id + c.k + c.r + (c.st || '') : ''; if ((r.cs || '') !== sg) { r.cs = sg; r.cer = c || null; r.v++; } } { const nn = nsCur(); if ((r.ns || '') !== nn) { r.ns = nn; r.v++; } } { const sl = slMine(); if ((r.sl | 0) !== sl) { r.sl = sl; r.v++; } } { try { const tt = THEME_BY[S.theme], th = tt && tt.bg && thUse(tt) ? S.theme : '', z = szS(), sp = z.id === szNow() ? (z.p | 0) : 0; if ((r.th || '') !== th) { r.th = th; r.v++; } if ((r.sp | 0) !== sp) { r.sp = sp; r.v++; } } catch (e) { /* tema/sezon yok */ } } { const kl = klMine(); if ((r.kl | 0) !== kl) { r.kl = kl; r.v++; } } try { const lg = lgS(), lv = lg.t > 0 || lg.p > 0 ? lg.t + 1 : 0, wf = wfCur(); if ((r.lg | 0) !== lv) { r.lg = lv; r.v++; } if ((r.wf || '') !== wf) { r.wf = wf; r.v++; } } catch (e) { /* lig */ } try { const vt = pfVtClean().map(b => pfBadges().find(e => bdBase(e) === b)).filter(Boolean).slice(0, 3); if ((r.vt || []).join() !== vt.join()) { r.vt = vt; r.v++; } } catch (e) { /* vitrin yok */ } try { const P = pfSet(), t = pfTitles().find(x => x.key === P.tt), tg = t ? t.txt + '|' + t.r : ''; if ((r.tts || '') !== tg) { r.tts = tg; r.tt = t ? t.txt : ''; r.tr = t ? t.r : 0; r.v++; } } catch (e) { /* unvan yok */ } try { r.st = rkMine(); } catch (e) { /* sıralama verisi yok */ } return r; };
+let rmSwKey = null, rmSwVal = [];
+const rmSwList = () => { if (S.rw !== rmSwKey) { rmSwKey = S.rw; rmSwVal = rmWordList(S.rw).slice(-150); } return rmSwVal; };
+const rmMyRec = () => { const r = R.recs[R.me] || (R.recs[R.me] = { pid: R.me, name: rmNick(), av: rmAv(), v: 1, alive: rnow(), left: false, gid: 0, r: {}, again: 0, againAt: 0 }); r.ver = HTML_VERSION; r.ht = rmHeat(); if (!R.g || R.view === 'final') r.sw = rmSwList(); { const av = rmAv(), nk = rmNick(); if ((r.av | 0) !== av) { r.av = av; r.v++; } if (r.name !== nk) { r.name = nk; r.v++; } } { const c = cerBest(), sg = c ? c.id + c.k + c.r + (c.st || '') : ''; if ((r.cs || '') !== sg) { r.cs = sg; r.cer = c || null; r.v++; } } { const nn = nsCur(); if ((r.ns || '') !== nn) { r.ns = nn; r.v++; } } { const sl = slMine(); if ((r.sl | 0) !== sl) { r.sl = sl; r.v++; } } { try { const tt = THEME_BY[S.theme], th = tt && tt.bg && thUse(tt) ? S.theme : '', z = szS(), sp = z.id === szNow() ? (z.p | 0) : 0; if ((r.th || '') !== th) { r.th = th; r.v++; } if ((r.sp | 0) !== sp) { r.sp = sp; r.v++; } } catch (e) { /* tema/sezon yok */ } } { const kl = klMine(); if ((r.kl | 0) !== kl) { r.kl = kl; r.v++; } } try { const lg = lgS(), lv = lg.t > 0 || lg.p > 0 ? lg.t + 1 : 0, wf = wfCur(); if ((r.lg | 0) !== lv) { r.lg = lv; r.v++; } if ((r.wf || '') !== wf) { r.wf = wf; r.v++; } } catch (e) { /* lig */ } try { const vt = pfVtClean().map(b => pfBadges().find(e => bdBase(e) === b)).filter(Boolean).slice(0, 3); if ((r.vt || []).join() !== vt.join()) { r.vt = vt; r.v++; } } catch (e) { /* vitrin yok */ } try { const P = pfSet(), t = pfTitles().find(x => x.key === P.tt), tg = t ? t.txt + '|' + t.r : ''; if ((r.tts || '') !== tg) { r.tts = tg; r.tt = t ? t.txt : ''; r.tr = t ? t.r : 0; r.v++; } } catch (e) { /* unvan yok */ } try { r.st = rkMine(); } catch (e) { /* sıralama verisi yok */ } return r; };
 function rmBump(rec) { rec.v++; rmSaveLocal(); rmGossip(); }
 function rmMergeRec(x) {
   if (!x || typeof x !== 'object' || !x.pid || !/^[A-Z0-9]{6}$/.test(x.pid) || x.bot || rmIsBot(x.pid)) return false;
   if (x.st && x.pid !== R.me) { try { rkSeen(x); } catch (e) { /* sıralama verisi yok */ } }
   const cur = R.recs[x.pid];
+  if (cur && cur.sw && !x.sw) x = Object.assign({}, x, { sw: cur.sw });
   if (x.pid === R.me && cur) {
     // kendi kaydım: başkasında daha yeni sürüm varsa (ör. sayfa yenilendi) onu al
     if ((x.v | 0) > cur.v) { R.recs[x.pid] = Object.assign({}, x, { name: rmNick(), av: rmAv(), r: Object.assign({}, x.r) }); return true; }
@@ -8602,7 +8652,7 @@ function rmMergeGame(g) {
   }
   return ch;
 }
-function rmState() { return { t: 'st', code: R.code, mem: R.mem, lv: R.lv, closed: R.closed, g: R.g, recs: Object.values(R.recs).filter(r => !r.bot), now: rnow(), synced: R.synced, la: R.lobbyAt || 0 }; }
+function rmState() { return { t: 'st', code: R.code, mem: R.mem, lv: R.lv, closed: R.closed, g: R.g, recs: Object.values(R.recs).filter(r => !r.bot).map(r => (R.g && R.view !== 'final' && r.sw) ? Object.assign({}, r, { sw: undefined }) : r), now: rnow(), synced: R.synced, la: R.lobbyAt || 0 }; }
 let rmGossipLast = 0;
 function rmGossip(force) {
   if (!R.mesh) return;
@@ -9105,7 +9155,7 @@ function rmEnterRound(g, n, now) {
 }
 function rmToFinal() {
   stopTimer(); locked = true; finished = true; R.view = 'final'; rmBar().hidden = true;
-  try { rmReward(); } catch (e) { /* ödül hatası sonuç ekranını engellemesin */ } try { rmReSeries(); } catch (e) { /* seri skoru */ } rmRender(); rmSaveLocal();
+  try { rmReward(); } catch (e) { /* ödül hatası sonuç ekranını engellemesin */ } try { rmBump(rmMyRec()); } catch (e) { /* kelime listesi */ } try { rmReSeries(); } catch (e) { /* seri skoru */ } rmRender(); rmSaveLocal();
 }
 // Görünüm için oyuncu listesi (eski arayüz alanlarıyla)
 // Çapraz doğrulama: bir oyuncunun bildirdiği puan, bildirdiği kelimelerle ve o bulmacayla uyuşuyor mu? Herkes aynı veriyi gördüğü için sonuç her telefonda aynıdır.
@@ -9354,8 +9404,8 @@ function rmResume() {
 const RM_BOT_AT = 60, RM_BOT_END = 75;
 function rmAutoStart() { setTimeout(() => { if (R.door && !R.g && R.mem.length >= RM_MAX) rmStart(); }, 800); }
 function rmBotJoin() {
-  const lvl = R.mem.filter(m => m.bot).length + 1;
-  const b = rmBotIdent((Math.random() * 4e9) >>> 0, lvl, R.mem.map(m => m.name));
+  const lvl = [1, 2, 3].find(k => !R.mem.some(m => m.bot && rmBotBand(m.pid) === k)) || 1;
+  const b = rmBotPick(lvl, R.mem.map(m => m.name));
   R.mem.push(b); R.lv++; rmNote(b.name + ' odaya katıldı', 'ok'); rmGossip(true); rmRender();
   if (R.mem.length >= RM_MAX) rmAutoStart();
 }
@@ -9371,8 +9421,9 @@ function rmLobbyCdH() {
 function rmLobbyCdTick() {
   const n = $('rmCdNum'), a = $('rmCdArc'), c = $('rmBotCd'); if (!n || !a) return;
   const v = rmLobbyCdVals();
-  a.setAttribute('stroke-dashoffset', (RM_RING * (1 - v.frac)).toFixed(1));
-  n.textContent = v.full ? '▶' : v.left; if (c) c.textContent = v.full ? 'Oyun başlıyor…' : v.left > 0 ? 'saniye içinde oyun başlayacak' : 'Oyun birazdan başlayacak';
+  const t1 = rmCfg().botEnd || RM_BOT_END, off = (RM_RING * (1 - Math.min(1, v.left / t1))).toFixed(1), num = String(v.full ? '▶' : v.left), cap = v.full ? 'Oyun başlıyor…' : v.left > 0 ? 'saniye içinde oyun başlayacak' : 'Oyun birazdan başlayacak';
+  if (a.getAttribute('stroke-dashoffset') !== off) a.setAttribute('stroke-dashoffset', off);
+  if (n.textContent !== num) n.textContent = num; if (c && c.textContent !== cap) c.textContent = cap;
 }
 function rmLobbyTick() {
   if (R.view !== 'lobby' || !R.mesh) return;
@@ -10326,11 +10377,11 @@ function rkPop(sid, day) {
   const eff = rkEff(szStart(sid), day, part, 54);
   const list = [];
   for (let i = 0; i < RK_BOTS; i++) {
-    const h = rmHash(i + 1, 4242 + sid * 7), rq = j => rmHash(h, j) / 4294967296, id = rmBotIdent(h, 1, []);
+    const h = rmHash(i + 1, 4242 + sid * 7), rq = j => rmHash(h, j) / 4294967296, id = rmBotWho(i);
     const a0 = 1 + rq(3) * 1 + rq(4) * .7, c = Math.floor(rq(6) * rq(6) * 12) + Math.floor((.004 + rq(7) * rq(7) * .07) * eff);
     const a = a0 + (rq(8) - .5) * .04 + Math.sin(Math.floor(day) * .7 + i) * .01, s = Math.round(c * a);
     const gm = rq(13) < .45 ? 0 : Math.floor(rq(9) * rq(9) * 4) + Math.floor(rq(10) * .012 * eff), p = gm ? Math.round(gm * (80 + rq(11) * 200) + rq(12) * 40) : 0;
-    list.push({ pid: id.pid, bot: 1, n: id.name, av: id.av, p, s, c, a: c ? s / c : 0, ns: rkBotNs(id.pid + i) });
+    list.push({ pid: id.pid, bot: 1, n: id.name, av: id.av, p, s, c, a: c ? s / c : 0, ns: rkBotNs(id.pid) });
   }
   rkCache = { key, list }; return list;
 }
@@ -10347,11 +10398,11 @@ function rkPopAll() {
   const eff = rkEff(RK_EPOCH, day, true, 0);
   const list = [];
   for (let i = 0; i < RK_BOTS; i++) {
-    const h = rmHash(i + 1, 4242), rq = j => rmHash(h, j) / 4294967296, id = rmBotIdent(h, 1, []);
+    const h = rmHash(i + 1, 4242), rq = j => rmHash(h, j) / 4294967296, id = rmBotWho(i);
     const a0 = 1 + rq(3) * 1.2 + rq(4) * .8, c = 2 + Math.floor(rq(6) * rq(6) * 60) + Math.floor((.004 + rq(7) * rq(7) * .08) * eff);
     const a = a0 + (rq(8) - .5) * .04 + Math.sin(day * .7 + i) * .01, s = Math.round(c * a);
     const gm = rq(13) < .35 ? 0 : Math.floor(rq(9) * rq(9) * 8) + Math.floor(rq(10) * .02 * eff), p = gm ? Math.round(gm * (80 + rq(11) * 220) + rq(12) * 40) : 0;
-    { const kl = klBotOf(id.name); list.push({ pid: id.pid, bot: 1, n: id.name, av: id.av, p: KL_PTS(kl) + (rmHash(h, 21) % Math.max(1, KL_PTS(kl + 1) - KL_PTS(kl))), s, c, a: c ? s / c : 0, ns: rkBotNs(id.pid + i) }); }
+    { const kl = klBotOf(id.name); list.push({ pid: id.pid, bot: 1, n: id.name, av: id.av, p: KL_PTS(kl) + (rmHash(h, 21) % Math.max(1, KL_PTS(kl + 1) - KL_PTS(kl))), s, c, a: c ? s / c : 0, ns: rkBotNs(id.pid) }); }
   }
   rkCacheG = { key, list }; return list;
 }
@@ -12339,12 +12390,13 @@ const pfClean = (v, pid) => {   // sunucudan gelen kayıt: türleri ve uzunlukla
   return { pid, n: str(v.n || 'Oyuncu', 14), av: num(v.av), p: num(v.p), s: num(v.s), c: num(v.c), as: num(v.as), ac: num(v.ac), sid: num(v.sid), sp: num(v.sp), ss: num(v.ss), sc: num(v.sc), bd: lst(v.bd, 40), vt: lst(v.vt, 4), tt: str(v.tt, 40), tr: Math.max(0, Math.min(100, num(v.tr) | 0)), tq: Math.max(1, Math.min(4, num(v.tq) || 1)), th: PFT_BY[v.th] ? v.th : 'klasik', ns: NS_BY[v.ns] ? v.ns : '', fr: v.fr === 0 ? 0 : 1, ch: v.ch === 0 ? 0 : 1, an: Math.max(0, num(v.an) | 0), anw: Math.max(0, num(v.anw) | 0), sy: Math.max(0, num(v.sy) | 0), sys: Math.max(0, num(v.sys) | 0) };
 };
 function pfBot(x) {
+  const bi = botIx(x.pid);
   const h = rmHash(String(x.pid || x.n).split('').reduce((a, c) => a * 31 + c.charCodeAt(0) | 0, 7), 9), rq = k => rmHash(h, k) / 4294967296;
   const ids = ['nbomb', 'nham', 'nhint', 'nword', 'nevt', 'ngame', 'ngday', 'ndwrd', 'nlvl', 'saf', 'simsek', 'nisan'], strong = Math.min(1, (x.c || 0) / 60 + (x.s || 0) / 400);
   const all = []; ids.forEach((id, i) => { const b = BADGES.find(q => q.id === id); if (!b) return; const t = rq(20 + i) < .35 + strong * .4 ? 1 + (rq(40 + i) < .3 + strong * .5 ? 1 : 0) + (rq(60 + i) < strong * .3 ? 1 : 0) : 0; if (t) all.push('b|' + id + '|' + Math.min(b.t.length, t)); });
   all.sort((a, b) => rmHash(h, a.length * 7 + a.charCodeAt(2)) - rmHash(h, b.length * 7 + b.charCodeAt(2)));
   const bd = all.slice(0, 2 + Math.floor(strong * 5)), th = rq(5) < .55 ? 'klasik' : ['yildiz', 'arena', 'seri', 'usta'][Math.floor(rq(6) * 4)];
-  return { pid: x.pid, n: x.n, av: x.av, p: x.p * 2 + (h % 90), s: x.s * 3 + (h % 40), c: x.c * 3 + 4, sid: szNow(), sp: x.p, ss: x.s, sc: x.c, bd, vt: bd.slice(0, Math.min(bd.length, 3)), tt: typeof x.tt === 'string' ? x.tt.slice(0, 40) : '', tr: +x.tr || 0, tq: 0, ns: x.ns, th, fr: 0, ch: 0, bot: 1 };
+  return { pid: x.pid, n: x.n, av: x.av, p: x.p * 2 + (h % 90), s: x.s * 3 + (h % 40), c: x.c * 3 + 4, sid: szNow(), sp: x.p, ss: x.s, sc: x.c, bd, vt: bd.slice(0, Math.min(bd.length, 3)), tt: typeof x.tt === 'string' ? x.tt.slice(0, 40) : '', tr: +x.tr || 0, tq: 0, ns: x.ns, th: bi >= 0 ? rmBotItems(bi).pf : th, fr: 0, ch: 0, bot: 1 };
 }
 let pfCtx = null, pfFrom = 'rank';
 // Oda satırına dokununca oyuncunun profili küçük pencerede açılır (arkadaşlık isteği oradan atılır)
@@ -12597,7 +12649,7 @@ XV_T.pf = ['Profil', pfHTML]; XV_T.pfbd = ['Rozetler', pfBdHTML]; XV_T.szrw = ['
     if (a === 'pf') { pfOpen(v, false); return true; }
     if (a === 'mypf') { view = 'settings'; renderSheet(); return true; }
     if (a === 'nickedit') { nickEdit = !nickEdit; nickDraft = null; renderSheet(); if (nickEdit) setTimeout(() => { const i = $('nickIn'); if (i) i.focus(); }, 50); return true; }
-    if (a === 'avpick') { const ok = pavOk(); miniWin('Profil resmi seç', goBtn('shop', 'av', '🛍️ Mağazada profil resimleri') + '' + (PAVS.some((x, k) => !x.c && pavCan(PAV_BASE + k)) ? '<div class="pavh pavh0"><b>🐉 Fantastik profil resimleri</b></div>' : '') + '<div class="avgrid pavgrid">' + PAVS.map((x, k) => x.c || !pavCan(PAV_BASE + k) ? '' : '<button type="button" class="avopt pavopt' + (PAV_BASE + k === S.avatar ? ' on' : '') + (pavCan(PAV_BASE + k) ? '' : ' lock') + '" data-a="avpv" data-v="' + (PAV_BASE + k) + '" aria-label="' + x.n + '">' + avatarSvg(PAV_BASE + k, 44) + (pavCan(PAV_BASE + k) ? '' : '<i class="pavlk">🔒</i>') + '</button>').join('') + '</div><div class="pavh"><b>' + (admUse() ? '🎁 Ödül resimleri (tüm havuzlar)' : '🎁 Ödül resimlerim') + '</b><small>' + (admUse() || PAVS.some((x, k) => x.c && pavCan(PAV_BASE + k)) ? 'Görev, yol ve ödüllerden kazanılır' : 'Henüz ödül resmin yok · görev ve ödüllerden kazanılır') + '</small></div><div class="avgrid">' + PAVS.map((x, k) => !x.c || !(admUse() || pavCan(PAV_BASE + k)) ? '' : '<button type="button" class="avopt' + (PAV_BASE + k === S.avatar ? ' on' : '') + (pavCan(PAV_BASE + k) ? '' : ' lock') + '" data-a="avpv" data-v="' + (PAV_BASE + k) + '" aria-label="' + x.n + '">' + avatarSvg(PAV_BASE + k, 44) + (pavCan(PAV_BASE + k) ? '' : '<i class="pavlk">🔒</i>') + '</button>').join('') + '</div><div class="pavh"><b>Standart profil resimleri</b></div><div class="avgrid">' + AVATARS.map((x, i) => '<button type="button" class="avopt' + (i === S.avatar ? ' on' : '') + '" data-a="avpv" data-v="' + i + '" aria-label="Profil resmi ' + (i + 1) + '">' + avatarSvg(i, 44) + '</button>').join('') + '</div>'); return true; }
+    if (a === 'avpick') { const ok = pavOk(); miniWin('Profil resmi seç', goBtn('shop', 'av', '🛍️ Mağazada profil resimleri') + '' + (PAVS.some((x, k) => !x.c && pavCan(PAV_BASE + k)) ? '<div class="pavh pavh0"><b>🐉 Fantastik profil resimleri</b></div>' : '') + '<div class="avgrid pavgrid pvnm">' + PAVS.map((x, k) => x.c || !pavCan(PAV_BASE + k) ? '' : '<button type="button" class="avopt pavopt' + (PAV_BASE + k === S.avatar ? ' on' : '') + (pavCan(PAV_BASE + k) ? '' : ' lock') + '" data-a="avpv" data-v="' + (PAV_BASE + k) + '" aria-label="' + x.n + '">' + avatarSvg(PAV_BASE + k, 64) + (pavCan(PAV_BASE + k) ? '' : '<i class="pavlk">🔒</i>') + '<span class="pvn">' + x.n + '</span></button>').join('') + '</div><div class="pavh"><b>' + (admUse() ? '🎁 Ödül resimleri (tüm havuzlar)' : '🎁 Ödül resimlerim') + '</b><small>' + (admUse() || PAVS.some((x, k) => x.c && pavCan(PAV_BASE + k)) ? 'Görev, yol ve ödüllerden kazanılır' : 'Henüz ödül resmin yok · görev ve ödüllerden kazanılır') + '</small></div><div class="avgrid pvnm">' + PAVS.map((x, k) => !x.c || !(admUse() || pavCan(PAV_BASE + k)) ? '' : '<button type="button" class="avopt' + (PAV_BASE + k === S.avatar ? ' on' : '') + (pavCan(PAV_BASE + k) ? '' : ' lock') + '" data-a="avpv" data-v="' + (PAV_BASE + k) + '" aria-label="' + x.n + '">' + avatarSvg(PAV_BASE + k, 64) + (pavCan(PAV_BASE + k) ? '' : '<i class="pavlk">🔒</i>') + '<span class="pvn">' + x.n + '</span></button>').join('') + '</div><div class="pavh"><b>Standart profil resimleri</b></div><div class="avgrid">' + AVATARS.map((x, i) => '<button type="button" class="avopt' + (i === S.avatar ? ' on' : '') + '" data-a="avpv" data-v="' + i + '" aria-label="Profil resmi ' + (i + 1) + '">' + avatarSvg(i, 44) + '</button>').join('') + '</div>'); return true; }
     if (a === 'qinfo') { miniWin('Kart kaliteleri', Q_INFO()); return true; }
     if (a === 'starinfo') { miniWin('Yıldızlar nasıl verilir?', STAR_INFO); return true; }
     if (a === 'klinfo') { miniWin('Klasik Yol nasıl işler?', '<p class="empty" style="text-align:left;margin:0">' + KL_INFO + '</p>'); return true; }
@@ -13208,7 +13260,8 @@ const WHCV = (() => {
 })();
 // Hareketlerin saatini biz ilerletiriz: ~30 kare. Harf çizerken durmaz; yalnız adımlar parmağa yer bırakacak kadar seyrekleşir.
 {
-  let clock = 0, turn = 0, last = performance.now(), drag = false;
+  let clock = 0, turn = 0, last = performance.now(), drag = false, touched = performance.now();
+  ['pointerdown', 'pointermove', 'pointerup'].forEach(ev => document.addEventListener(ev, () => { touched = performance.now(); }, { capture: true, passive: true }));
   const svgs = () => [].slice.call(document.querySelectorAll('#scene svg, #g2deco svg')).filter(v => !v.ownerSVGElement && v.pauseAnimations && !v.closest('#whfx') && v.querySelector(AN_SEL));
   const idle = () => { const c = document.body.classList; return document.hidden || c.contains('homeon') || c.contains('fxlite') || themeStill() || !sheetEl.hidden || !doneEl.hidden || c.contains('ovopen') || (roomRun && !rmOv().hidden) || (typeof FRONT === 'object' && !FRONT.ok($('scene'))); };
   let syncAt = 0;
@@ -13220,7 +13273,7 @@ const WHCV = (() => {
     if (!window.__HC_SMIL) {
       try { if (now - syncAt > 450) { syncAt = now; CV.sync(svgs()); } CV.frame(clock, drag ? turn : -1); WHCV.frame(clock); } catch (e) { /* sahne yok */ }
     } else svgs().forEach(v => { try { v.pauseAnimations(); v.setCurrentTime(clock); } catch (e) { /* SMIL yok */ } });
-    requestAnimationFrame(() => setTimeout(() => { const cost = Math.max(0, performance.now() - t0 - 8); setTimeout(tick, drag ? Math.max(50, Math.min(160, cost * 4)) : Math.max(30, Math.min(150, cost * 2.5))); }, 0));
+    requestAnimationFrame(() => setTimeout(() => { const cost = Math.max(0, performance.now() - t0 - 8); const gap = performance.now() - touched > 10000 ? 66 : 42; setTimeout(tick, drag ? Math.max(50, Math.min(160, cost * 4)) : Math.max(8, gap - (performance.now() - now), Math.min(150, cost * 2.5))); }, 0));
   };
   setTimeout(tick, 600);
   { const _at = applyTheme; applyTheme = function () { const r = _at.apply(this, arguments); syncAt = 0; return r; }; }
@@ -14769,8 +14822,8 @@ function lgBots(wk, t, g, now) {
   const f = lgProg(wk, now), B = LG_BOT[t], out = [], sd = rmHash(wk * 131 + t * 17 + (g | 0) * 7919, 6151);
   for (let i = 0; i < LG_N; i++) {
     let h = rmHash(sd, i + 1); const r = () => { h = rmHash(h, 77); return h / 4294967296; };
-    const n = rmBotNick(r), av = Math.floor(r() * AVATARS.length), end = B[0] + (B[1] - B[0]) * Math.pow(r(), 2), p = Math.round(end * Math.pow(f, .75 + r() * .7)), pid = 'LGB' + wk + '-' + t + '-' + i;
-    let ns = ''; try { ns = r() < .6 ? rkBotNs(pid) : ''; } catch (e) { /* stil yok */ }
+    const who = rmBotWho(sd % RM_BOT_N + i * 7), n = who.name, av = who.av, end = B[0] + (B[1] - B[0]) * Math.pow(r(), 2), p = Math.round(end * Math.pow(f, .75 + r() * .7)), pid = who.pid;
+    let ns = ''; try { ns = rkBotNs(pid); } catch (e) { /* stil yok */ }
     if (!out.some(x => x.n === n)) out.push({ pid, n, av, p, ns, bot: 1 });
   }
   return out;
@@ -16229,10 +16282,10 @@ function scrBots(key) {
   const days = Math.max(0, (szT() - RK_EPOCH) / 864e5), out = [];
   for (let i = 0; i < 60; i++) {
     let h = rmHash(seed * 613 + i + (t === 'm' ? 91000 : 0), 7373); const r = () => { h = rmHash(h, 77); return h / 4294967296; };
-    const nm = rmBotNick(r), q = Math.pow(r(), 2.2), av = Math.floor(r() * AVATARS.length);
+    const who = rmBotWho(seed * 37 + i * 7), nm = who.name, q = Math.pow(r(), 2.2), av = who.av;
     const full = t === 'w' ? 40 + q * 1100 : t === 'm' ? 120 + q * 4200 : 100 + q * (1800 + days * 60);
     const p = Math.round(full * ramp); if (p < 10) continue;
-    const pid = 'SCB' + i; let ns = '', tt = '', tr = 0, tq = 0; try { ns = rkBotNs(pid + i); const b = pfBot({ pid, n: nm, c: Math.round(full / 30), s: Math.round(full / 10) }); tt = b.tt || ''; tr = b.tr | 0; tq = b.tq | 0; } catch (e) { /* bot süsü */ }
+    const pid = who.pid; let ns = '', tt = '', tr = 0, tq = 0; try { ns = rkBotNs(pid); const b = pfBot({ pid, n: nm, c: Math.round(full / 30), s: Math.round(full / 10) }); tt = b.tt || ''; tr = b.tr | 0; tq = b.tq | 0; } catch (e) { /* bot süsü */ }
     out.push({ pid, n: nm, av, p, bot: 1, ns, tt, tr, tq });
   }
   return out;
@@ -17919,8 +17972,8 @@ function anBots() {
   const wk = anWk(), day = Math.max(0, (Date.now() - RK_EPOCH) / 864e5 - (wk - 1) * 7), ramp = Math.min(1, .3 + .7 * day / 6), out = [];
   for (let i = 0; i < 60; i++) {
     let h = rmHash(wk * 977 + i, 4242); const r = () => { h = rmHash(h, 77); return h / 4294967296; };
-    const nm = rmBotNick(r), sc = 120 + Math.pow(r(), 2.2) * 1100, av = Math.floor(r() * AVATARS.length);
-    const pid = 'ANB' + i; let ns = '', vt = []; try { ns = rkBotNs(pid + i); vt = pfBot({ pid, n: nm, c: Math.round(sc / 24), s: Math.round(sc / 8) }).vt.slice(0, 3); } catch (e) { /* bot süsü */ }
+    const who = rmBotWho(wk * 53 + i * 7), nm = who.name, sc = 120 + Math.pow(r(), 2.2) * 1100, av = who.av;
+    const pid = who.pid; let ns = '', vt = []; try { ns = rkBotNs(pid); vt = pfBot({ pid, n: nm, c: Math.round(sc / 24), s: Math.round(sc / 8) }).vt.slice(0, 3); } catch (e) { /* bot süsü */ }
     out.push({ pid, n: nm, av, b: Math.round(sc * ramp), c: 6 + Math.floor(sc * ramp / 24), bot: 1, ns, vt });
   }
   return out.filter(x => x.b >= 60);
@@ -18048,7 +18101,7 @@ const lkKey = () => myPid() + '_' + (R.g.gid >>> 0).toString(36);
 const lkDone = pid => !!R.g && lkS().k.indexOf(pid + '|' + lkKey()) >= 0;
 // Yerel kayıt + sunucu kuyruğu. bot: yalnız ekranda görünür, sayılmaz
 function lkGive(x, key, rk) {
-  if (x.bot || !/^[A-Z0-9]{6}$/.test(x.pid)) return;
+  if (!/^[A-Z0-9]{6}$/.test(x.pid)) return;
   lkS().q.push({ to: x.pid, k: key, r: rk ? 1 : 0, s: rk && !szPrep() ? szNow() : 0, n: lkNm(x.n), av: Math.max(0, Math.min(999, x.av | 0)), ns: NS_BY[x.ns] ? x.ns : '', at: Date.now() });
   saveState(); lkFlush();
 }
@@ -18097,6 +18150,74 @@ function lkOnMsg(d) {
   if (R.view === 'final') lkPop(d.to);
   if (d.to === R.me) { const z = lkS(), n = (R.recs[d.p] && R.recs[d.p].name) || m.name; z.sn.push(d.k); saveState(); rmNote('<b>' + rmEsc(lkNm(n)) + '</b> seni beğendi', 'like'); try { sfx.ok(); } catch (e) { /* ses yok */ } }
 }
+// ---- Botların beğenileri: oyun sonunda her bot %25 ihtimalle bir başka oyuncuyu beğenir (her telefonda aynı seçim) ----
+const LK_BOT_PCT = 25, LK_BOT_MAX = 2;
+function lkBotPicks(g) {
+  return g.mem.filter(m => m.bot).map(m => {
+    const h = rmHash(g.gid, 7001 + (+String(m.pid).slice(3) || 0)); if (h % 100 >= LK_BOT_PCT) return null;
+    const o = g.mem.filter(x => x.pid !== m.pid); if (!o.length) return null;
+    const r = R.recs[m.pid]; if (r && r.left) return null;
+    return { from: m, to: o[rmHash(h, 3) % o.length] };
+  }).filter(Boolean);
+}
+// bottan bota: alıcı başına günde en çok 2 (iki sabit yuva; dolu yuvayı sunucu reddeder)
+async function lkBotBot(to, pub) {
+  if (!rkOn()) return;
+  const d = lkDay().toString(36), av = Math.max(0, to.av | 0), n = lkNm(to.name), s = pub && !szPrep() ? szNow() : 0;
+  for (let k = 1; k <= LK_BOT_MAX; k++) {
+    const f = 'ZBBOT' + k, key = f + '_b' + d, b = {};
+    b['lkr/' + to.pid + '/' + key] = { f, t: { '.sv': 'timestamp' }, n: 'bot', r: pub ? 1 : 0 };
+    ['a'].concat(pub ? ['g'] : [], s ? [String(s)] : []).forEach(p => { const x = 'lk/' + p + '/' + to.pid + '/'; b[x + 'n'] = n; b[x + 'av'] = av; b[x + 'ns'] = null; b[x + 'k'] = key; b[x + 'p'] = { '.sv': { increment: 1 } }; });
+    try { await rkReq(RK_DB + '/.json', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) }); return; }
+    catch (e) { if (!/^http4/.test(String(e && e.message))) return; }
+  }
+}
+// bottan gerçek oyuncuya: beğeniyi alanın telefonu kaydeder
+async function lkBotMe(from, key, pub) {
+  const z = lkS(), me = myPid(), f = from.pid; if (z.sn.indexOf(key) >= 0) return;
+  z.sn.push(key); saveState(); rmNote('<b>' + rmEsc(lkNm(from.name)) + '</b> seni beğendi', 'like'); try { sfx.ok(); } catch (e) { /* ses yok */ }
+  if (!rkOn()) return;
+  const b = {}, s = pub && !szPrep() ? szNow() : 0;
+  b['lkr/' + me + '/' + key] = { f, t: { '.sv': 'timestamp' }, n: lkNm(from.name), r: pub ? 1 : 0 };
+  ['a'].concat(pub ? ['g'] : [], s ? [String(s)] : []).forEach(p => { const x = 'lk/' + p + '/' + me + '/'; b[x + 'n'] = lkNm(S.nick); b[x + 'av'] = Math.max(0, Math.min(999, S.avatar | 0)); b[x + 'ns'] = nsCur() || null; b[x + 'k'] = key; b[x + 'p'] = { '.sv': { increment: 1 } }; });
+  try { await rkReq(RK_DB + '/.json', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) }); lkSyAt = 0; } catch (e) { /* ağ yok: bu beğeni sayılmaz */ }
+}
+function lkBots() {
+  const g = R.g; if (!g || R.view !== 'final' || R.lkBot === g.gid) return; R.lkBot = g.gid;
+  const pub = rmIsPub(R.code), first = g.mem.find(m => !m.bot && !(R.recs[m.pid] && R.recs[m.pid].left)), mine = first && first.pid === R.me;
+  lkBotPicks(g).forEach((p, i) => setTimeout(() => {
+    try {
+      if (!R.g || R.g.gid !== g.gid) return;
+      if (R.view === 'final') lkPop(p.to.pid);
+      if (p.to.pid === R.me) lkBotMe(p.from, p.from.pid + '_' + (g.gid >>> 0).toString(36), pub);
+      else if (p.to.bot && mine) lkBotBot(p.to, pub);
+    } catch (e) { /* pencere kapandı */ }
+  }, 2500 + i * 1800));
+}
+{ const _rr = rmRender; rmRender = function () { const r = _rr.apply(this, arguments); try { if (R.view === 'final') lkBots(); } catch (e) { /* sonra */ } return r; }; }
+// ---- Bulmaca ekranı köşe düğmeleri: ses (efekt + müzik) ve tema animasyonu ----
+const CRN_I = {
+  s: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L13 19V5L7.5 9.5z" fill="currentColor"/><path d="M16.2 9a4.2 4.2 0 0 1 0 6M18.8 6.4a8 8 0 0 1 0 11.2"/></svg>',
+  a: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 3.5l1.9 5.1 5.1 1.9-5.1 1.9L10 17.5l-1.9-5.1L3 10.5l5.1-1.9z"/><path d="M17.8 13.6l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z"/><path d="M17.6 2.8l.65 1.75 1.75.65-1.75.65-.65 1.75-.65-1.75-1.75-.65 1.75-.65z"/></svg>'
+};
+const crnMuted = () => S.sound === false && S.music === false;
+function crnUpd() {
+  const set = (id, off, on, no) => { const b = $(id); if (!b) return; b.classList.toggle('off', off); b.setAttribute('aria-pressed', off ? 'true' : 'false'); b.setAttribute('aria-label', off ? no : on); };
+  set('crnSnd', crnMuted(), 'Sesi kapat', 'Sesi aç'); set('crnAnim', !!(S.acc && S.acc.ra), 'Tema animasyonlarını kapat', 'Tema animasyonlarını aç');
+}
+function crnSound() {
+  if (crnMuted()) { const p = S.muPrev || {}; S.sound = p.s !== false; S.music = p.m !== false; if (!S.sound && !S.music) { S.sound = true; S.music = true; } }
+  else { S.muPrev = { s: S.sound !== false, m: S.music !== false }; S.sound = false; S.music = false; }
+  saveState(); try { SNDX.sync(); if (S.sound !== false) sfx.ok(); } catch (e) { /* ses yok */ } crnUpd(); toast(crnMuted() ? 'Ses kapalı' : 'Ses açık', 1400);
+}
+function crnAnim() { ensureX(); S.acc.ra = !S.acc.ra; saveState(); applyTheme(); crnUpd(); toast(S.acc.ra ? 'Tema animasyonları kapalı' : 'Tema animasyonları açık', 1600); }
+function crnInit() {
+  const w = document.querySelector('.wheel-wrap'); if (!w || $('crnSnd')) return;
+  [['crnSnd', 'crnL', CRN_I.s, crnSound], ['crnAnim', 'crnR', CRN_I.a, crnAnim]].forEach(x => { const b = document.createElement('button'); b.type = 'button'; b.id = x[0]; b.className = 'crnb ' + x[1]; b.innerHTML = x[2]; b.addEventListener('click', x[3]); w.appendChild(b); });
+  crnUpd();
+}
+setTimeout(crnInit, 0);
+{ const _at = applyTheme; applyTheme = function () { const r = _at.apply(this, arguments); try { crnUpd(); } catch (e) { /* düğme yok */ } return r; }; }
 // ---- Profil kartı ----
 function lkPfH(r, mine) {   // ünvanla aynı satırda durur; yan yana sığsın diye ünvan varken yalnız simge + sayı
   if (!/^[A-Z0-9]{6}$/.test(r.pid || '')) return '';
@@ -18196,7 +18317,7 @@ function lkStand() { const per = lkPer('s'); lkFetch(per); const r = lkRows(per)
   if (a === 'lkrw') { miniWin('Beğeni ve popülerlik', lkInfoH()); return true; }
   if (a === 'pflk') { lkPfLike(v); return true; }
   if (a === 'szgo' && v === 'l') { rkMode = 'k'; lkTab = 's'; view = 'rank'; renderSheet(); const c = sheetEl.querySelector('.card'); if (c) c.scrollTop = 0; return true; }
-  if (a === 'lkpf') { const x = lkRows(lkPer()).L.find(y => y.pid === v); if (!x) return true; pfCtx = x.me ? { pid: myPid(), rec: pfMine(), mine: 1, mini: 1 } : { pid: v, rec: pfClean({ n: x.n, av: x.av, ns: x.ns, fr: 1, ch: 1 }, v), busy: rkOn() ? 1 : 0, mini: 1 }; miniWin('Profil', pfHTML()); if (!x.me && rkOn()) pfLoad(v); return true; }
+  if (a === 'lkpf') { const x = lkRows(lkPer()).L.find(y => y.pid === v); if (!x) return true; const bt = !x.me && /^ZB[123]\d{3}$/.test(v); pfCtx = x.me ? { pid: myPid(), rec: pfMine(), mine: 1, mini: 1 } : bt ? { pid: v, rec: pfBot(rkPopAll().find(y => y.pid === v) || { pid: v, n: x.n, av: x.av, ns: x.ns || '', p: 0, s: 0, c: 0 }), mini: 1 } : { pid: v, rec: pfClean({ n: x.n, av: x.av, ns: x.ns, fr: 1, ch: 1 }, v), busy: rkOn() ? 1 : 0, mini: 1 }; miniWin('Profil', pfHTML()); if (!x.me && !bt && rkOn()) pfLoad(v); return true; }
   if (a === 'rkme' && rkMode === 'k' && !$('rkMeRow')) { toast('İlk beğenini alınca listeye girersin', 2600); return true; }
   return _xl.apply(this, arguments); }; }
 
