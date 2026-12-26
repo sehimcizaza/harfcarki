@@ -1,5 +1,5 @@
 <!doctype html><html lang="tr" data-theme="light"><head>
-<!-- HTML_VERSION = 460 --><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#FBF6F2"><style>*,*::before,*::after{box-sizing:border-box}html,body{margin:0;padding:0}html{-webkit-text-size-adjust:100%}
+<!-- HTML_VERSION = 461 --><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#FBF6F2"><style>*,*::before,*::after{box-sizing:border-box}html,body{margin:0;padding:0}html{-webkit-text-size-adjust:100%}
 /* ===== Parlama sadeleştirme (v407): süs amaçlı sürekli parlama/ışıltı kaldırıldı. Bilerek KALANLAR: ana sayfa Oyna düğmesi ışıltısı (.play::after),
    giriş ödülü hazır halkası (hotPulse), görev ödülü hazır uyarısı (.qready), sezon 1.'si altın parlaması (.ttb.r1). Tema, isim stili, çerçeve, seremoni ve ödül açılış efektlerine dokunulmadı. ===== */
 .badge.t3 .bdisc::after, .tier3:not(.locked) .thprev::after, .tier4:not(.locked) .thprev::after,
@@ -4017,7 +4017,7 @@ const _W = i => { const b = atob(window.HCR['w' + i]), u = new Uint8Array(b.leng
 
 (function () {
   'use strict';
-  const HTML_VERSION = 460;
+  const HTML_VERSION = 461;
 const MEAN = _W(0);
 const EXTRA = _W(1);
 const DICT = _W(2);
@@ -17909,7 +17909,7 @@ const LK_B64 = "~UklGRhYTAABXRUJQVlA4WAoAAAAQAAAAdwAAdwAAQUxQSG8GAAARsAX/nyHJ1v8
 // ===== Beğeni ve popülerlik =====
 // Oyun sonunda her rakibe yarışma başına 1, profil kartından aynı kişiye günde 1 beğeni.
 // Sunucu: /lkr/{alan}/{veren_yarışma} tek tek kayıt · /lk/a toplam (profil) · /lk/g genel · /lk/{sezon} sezon. Sıralamaya rastgele oda ve profil beğenileri girer; arkadaş odası beğenileri yalnız profil toplamında (r: 1 = sıralamaya sayılır).
-const LK_MIN = 10, LK_GAP = 180000;
+const LK_MIN = 10, LK_GAP = 20000;
 const lkSvg = '<svg class="lki" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.8" y="10.2" width="5" height="11" rx="1.7"/><path d="M8.6 11.1c1.9-1.5 3-3.7 3.4-6.500C12.2 3 13.1 2 14.4 2c1.9 0 2.9 1.7 2.6 3.9-.2 1.2-.5 2.2-.9 3.200h3.700c1.7 0 2.8 1.5 2.4 3.100l-1.7 6.700c-.4 1.4-1.5 2.3-2.9 2.300h-5.400c-1.3 0-2.5-.3-3.6-1z"/></svg>';
 const lkPic = c => '<img class="' + (c || 'lkpic') + '" alt="" draggable="false" src="data:image/webp;base64,' + LK_B64 + '">';
 function lkS() { const z = S.lk && typeof S.lk === 'object' ? S.lk : (S.lk = {}); ['k', 'sn', 'q'].forEach(x => { if (!Array.isArray(z[x])) z[x] = []; }); if (!z.pd || typeof z.pd !== 'object') z.pd = {}; return z; }
@@ -17932,10 +17932,18 @@ async function lkFlush() {
       b['lkr/' + x.to + '/' + x.k] = { f: myPid(), t: { '.sv': 'timestamp' }, n: lkNm(S.nick), r: x.r };
       ['a'].concat(x.r ? ['g'] : [], x.s ? [String(x.s)] : []).forEach(p => { const d = 'lk/' + p + '/' + x.to + '/'; b[d + 'n'] = x.n; b[d + 'av'] = x.av; b[d + 'ns'] = x.ns || null; b[d + 'k'] = x.k; b[d + 'p'] = { '.sv': { increment: 1 } }; });
       try { await rkReq(RK_DB + '/.json', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) }); }
-      catch (e) { if (!/^http4/.test(String(e && e.message))) break; }   // ağ yoksa sonra; kural reddettiyse (aynı beğeni) geç
-      q.shift(); saveState();
+      catch (e) {
+        if (!/^http4/.test(String(e && e.message))) break;   // ağ yoksa sonra; kural reddettiyse (aynı beğeni) geç
+        q.shift(); saveState(); if (/_p\w+$/.test(x.k)) { delete lkS().pd[x.to]; if (pfCtx && pfCtx.pid === x.to) { pfCtx.lk = Math.max(0, (pfCtx.lk | 0) - 1); lkPfRe(); } toast('⚠️ Beğeni kaydedilemedi, sonra yeniden dene', 3200); } continue;
+      }
+      q.shift(); saveState(); lkSeen(x);
     }
   } finally { lkFl = 0; }
+}
+// Verdiğin beğeni açık listede beklemeden görünür; liste bir sonraki açılışta sunucudan yenilenir
+function lkSeen(x) {
+  if (x.r) ['g', String(x.s)].forEach(p => { const c = lkNet[p]; if (!c) return; const y = c.list.find(z => z.pid === x.to); if (y) y.p++; else c.list.push({ pid: x.to, n: x.n, av: x.av, ns: x.ns, p: 1 }); c.at = 0; });
+  lkRe();
 }
 // ---- Oyun sonu tuşu ----
 function lkBtnH(p) {
