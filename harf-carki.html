@@ -1,5 +1,5 @@
 <!doctype html><html lang="tr" data-theme="light"><head>
-<!-- HTML_VERSION = 475 --><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#FBF6F2"><style>*,*::before,*::after{box-sizing:border-box}html,body{margin:0;padding:0}html{-webkit-text-size-adjust:100%}
+<!-- HTML_VERSION = 476 --><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#FBF6F2"><style>*,*::before,*::after{box-sizing:border-box}html,body{margin:0;padding:0}html{-webkit-text-size-adjust:100%}
 /* ===== Parlama sadeleştirme (v407): süs amaçlı sürekli parlama/ışıltı kaldırıldı. Bilerek KALANLAR: ana sayfa Oyna düğmesi ışıltısı (.play::after),
    giriş ödülü hazır halkası (hotPulse), görev ödülü hazır uyarısı (.qready), sezon 1.'si altın parlaması (.ttb.r1). Tema, isim stili, çerçeve, seremoni ve ödül açılış efektlerine dokunulmadı. ===== */
 .badge.t3 .bdisc::after, .tier3:not(.locked) .thprev::after, .tier4:not(.locked) .thprev::after,
@@ -4308,7 +4308,7 @@ const _W = i => { const b = atob(window.HCR['w' + i]), u = new Uint8Array(b.leng
 
 (function () {
   'use strict';
-  const HTML_VERSION = 475;
+  const HTML_VERSION = 476;
 const MEAN = _W(0);
 const EXTRA = _W(1);
 const DICT = _W(2);
@@ -15521,11 +15521,12 @@ function shPacksHTML() {
     if (n >= 4) [[12, 30, 0], [80, 22, .5], [20, 70, 1], [85, 60, .3]].slice(0, n - 2).forEach(q => { deco += '<i class="pksp" style="left:' + q[0] + '%;top:' + q[1] + '%;animation-delay:' + q[2] + 's"></i>'; });
     if (n >= 5) deco += '<span class="pkcr">' + (n === 6 ? '👑' : '💎') + '</span>';
     return '<div class="pkc pk' + n + '">' + (p[4] ? '<span class="pkrib">' + p[4] + '</span>' : '') + deco + '<div class="pkart">' + art + '</div><b>' + p[1].toLocaleString('tr-TR') + '</b><small>' + p[3] + '</small><button type="button" class="shbuy" data-a="shpay" data-v="' + p[0] + '">' + p[2] + '</button></div>';
-  }).join('') + '</div><p class="shnote">Ödeme sistemi yakında açılacak. Parşömeni oynayarak da kazanabilirsin: bonus kelimeler, dart tahtası ve giriş ödülleri.</p>';
+  }).join('') + '</div><p class="shnote">' + (hasIap() ? 'Ödemeler Google Play üzerinden alınır.' : 'Ödeme sistemi yakında açılacak.') + ' Parşömeni oynayarak da kazanabilirsin: bonus kelimeler, dart tahtası ve giriş ödülleri.</p>';
 }
 // ===== Premium üyelik + reklam =====
 // Premium: tek seferlik (S.prem) ya da sezonda Altın Parşömen açıksa o sezon boyunca. Premium olmayan: her 3 klasik bulmacadan sonra, oda oyunu ve Anagram bittikten sonra reklam (düğmeye basıp girerken değil: mağaza kuralı).
-const PREM_TL = '₺39,99', AD_SEC = 15, AD_EVERY = 3;
+let PREM_TL = '₺39,99';   // Play açıksa mağaza fiyatı gelir
+const AD_SEC = 15, AD_EVERY = 3;
 const isPrem = () => { if (S.prem) return true; try { seasonSync(); } catch (e) { /* sezon */ } return !!(S.season && S.season.gold); };
 let adBusy = false;
 const AD_SLIDES = [['🎯', 'Örnek reklam', 'Gerçek reklam burada oynayacak'], ['📢', 'Reklam alanı', 'Uygulama yayına girince reklam ağı bağlanır'], ['⭐', 'Reklamsız oyna', 'Premium: tek seferlik ' + PREM_TL]];
@@ -15575,8 +15576,58 @@ function premHTML() {
     '<div class="prp">' + PREM_TL + '</div><button type="button" class="btn" data-a="prbuy">Premium ol</button></div>';
 }
 function premOpen() { miniWin('Premium üyelik', premHTML()); }
-function premGranted() { S.prem = 1; saveState(); if (adEndNow) adEndNow(); try { if (view === 'settings' && !sheetEl.hidden) renderSheet(); } catch (e) { /* ayarlar kapalı */ } try { shRe(); } catch (e) { /* mağaza kapalı */ } if (!$('miniOv').hidden) miniWin('Premium üyelik', premHTML()); toast('Premium aktif ⭐', 3000); }
+function premGranted() { S.prem = 1; saveState(); if (adEndNow) adEndNow(); try { if (view === 'settings' && !sheetEl.hidden) renderSheet(); } catch (e) { /* ayarlar kapalı */ } try { shRe(); } catch (e) { /* mağaza kapalı */ } const mo = $('miniOv'); if (mo && !mo.hidden) miniWin('Premium üyelik', premHTML()); toast('Premium aktif ⭐', 3000); }
 window.hcPremiumResult = ok => { if (ok) premGranted(); else toast('Satın alma tamamlanmadı', 3000); };
+// ===== Google Play ödemeleri (yalnız ödeme köprüsü olan uygulamada) =====
+const IAP_URL = 'https://europe-west1-harfcarki.cloudfunctions.net/verifyPurchase';
+const hasIap = () => { try { return !!(window.AndroidBridge && AndroidBridge.buy && AndroidBridge.finishPurchase); } catch (e) { return false; } };
+const iapBusy = new Set();
+let iapWaitMsg = false;
+const iapKey = t => String(t).slice(-48);
+function iapRefresh() { try { shRe(); } catch (e) { /* mağaza kapalı */ } try { if (view === 'settings' && !sheetEl.hidden) renderSheet(); } catch (e) { /* ayarlar kapalı */ } }
+// Doğrulanan ürünü bir kez verir
+function iapGrant(id, token) {
+  if (id === 'premium') { if (!S.prem) premGranted(); return true; }
+  const p = SH_PK.find(x => x[0] === id); if (!p) return false;
+  const k = iapKey(token), done = Array.isArray(S.iap) ? S.iap : [];
+  if (done.indexOf(k) < 0) {
+    S.bonusPts = (S.bonusPts || 0) + p[1] * SCROLL_PTS; S.iap = done.concat(k).slice(-60); saveNow();
+    toast('📜 ' + p[1].toLocaleString('tr-TR') + ' parşömen eklendi', 4000); try { sfx.ok(); } catch (e) { /* ses yok */ }
+    iapRefresh();
+  }
+  return true;
+}
+window.hcPurchase = async (id, token) => {
+  if (!hasIap() || iapBusy.has(token)) return;
+  iapBusy.add(token);
+  try {
+    const r = await fetch(IAP_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ productId: id, token, pid: myPid() }) });
+    if (!r.ok) throw new Error('sunucu ' + r.status);
+    const j = await r.json();
+    if (j.ok) { if (iapGrant(id, token)) AndroidBridge.finishPurchase(id, token); }
+    else toast('Satın alma doğrulanamadı', 4000);
+    iapWaitMsg = false;
+  } catch (e) {
+    if (!iapWaitMsg) { iapWaitMsg = true; toast('Satın alman alındı; doğrulanınca eklenecek. İnternetini kontrol et.', 5000); }
+    setTimeout(iapStart, 30000);
+  } finally { iapBusy.delete(token); }
+};
+window.hcBuyFail = why => {
+  const m = { bekliyor: 'Ödeme onay bekliyor; onaylanınca eklenecek', sahip: 'Bu ürün zaten sende, geri yükleniyor', yok: 'Ürün mağazada bulunamadı', hata: 'Satın alma tamamlanmadı' }[why];
+  if (m) toast(m, 4000);
+};
+window.hcPrices = m => {
+  if (!m) return;
+  SH_PK.forEach(p => { if (m[p[0]]) p[2] = String(m[p[0]]); });
+  if (m.premium) PREM_TL = String(m.premium);
+  iapRefresh();
+};
+function iapStart() { try { if (hasIap()) AndroidBridge.billingStart(); } catch (e) { /* köprü yok */ } }
+if (hasIap()) {
+  window.HC_BUY = id => AndroidBridge.buy(id);
+  window.addEventListener('online', iapStart);
+  setTimeout(iapStart, 800);   // oyun yüklensin, sonra fiyatlar ve yarım kalan satın almalar
+}
 function premBuy() {
   if (S.prem) return;
   const pay = () => {
