@@ -1,5 +1,5 @@
 <!doctype html><html lang="tr" data-theme="light"><head>
-<!-- HTML_VERSION = 476 --><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#FBF6F2"><style>*,*::before,*::after{box-sizing:border-box}html,body{margin:0;padding:0}html{-webkit-text-size-adjust:100%}
+<!-- HTML_VERSION = 478 --><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#FBF6F2"><style>*,*::before,*::after{box-sizing:border-box}html,body{margin:0;padding:0}html{-webkit-text-size-adjust:100%}
 /* ===== Parlama sadeleştirme (v407): süs amaçlı sürekli parlama/ışıltı kaldırıldı. Bilerek KALANLAR: ana sayfa Oyna düğmesi ışıltısı (.play::after),
    giriş ödülü hazır halkası (hotPulse), görev ödülü hazır uyarısı (.qready), sezon 1.'si altın parlaması (.ttb.r1). Tema, isim stili, çerçeve, seremoni ve ödül açılış efektlerine dokunulmadı. ===== */
 .badge.t3 .bdisc::after, .tier3:not(.locked) .thprev::after, .tier4:not(.locked) .thprev::after,
@@ -3638,6 +3638,8 @@ body.themed #grid[data-cs="cut"] .cell:not(.on):not(.cat):not(.qh):not(.flash) {
 .scov .v-rank .rmhd { position: sticky; top: 0; z-index: 6; }
 .scov .v-rank .anlist.pin { z-index: 5; } .scov .v-rank .anlist.pin .anrow { background: #7a5212; color: #fff; }
 #miniOv { z-index: 130; }
+.hgift { position: absolute; right: max(14px, calc(50% - 165px)); margin-top: 76px; width: 56px; height: 56px; padding: 8px; border: 0; border-radius: 50%; background: var(--surface); box-shadow: 0 6px 16px rgba(60,40,90,.22); z-index: 3; cursor: pointer; animation: hgW 2.4s ease-in-out infinite; } .hgift[hidden] { display: none; } .hgift svg { width: 100%; height: 100%; display: block; } .hgift i { position: absolute; top: -3px; right: -3px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: #e8394a; color: #fff; font: 800 12px/20px var(--f-display); font-style: normal; } @keyframes hgW { 0%, 60%, 100% { transform: rotate(0); } 68% { transform: rotate(-12deg) scale(1.08); } 76% { transform: rotate(10deg) scale(1.08); } 84% { transform: rotate(-6deg); } 92% { transform: rotate(0); } } body:not(.homeon) .hgift, body.fxlite .hgift { animation: none; } @media (prefers-reduced-motion: reduce) { .hgift { animation: none; } }
+.oddsbtn { display: inline-block; white-space: nowrap; padding: 4px 0; } .odds { text-align: left; font-size: 13.5px; line-height: 1.4; } .odds h4 { margin: 14px 0 6px; font-size: 14.5px; } .odds ul { margin: 6px 0 8px; padding-left: 18px; } .odds p { margin: 6px 0; overflow-wrap: anywhere; } .odd { border: 1.5px solid rgba(128,128,160,.35); border-radius: 10px; padding: 0 10px; margin: 0 0 6px; } .odd summary { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 48px; cursor: pointer; list-style: none; padding: 6px 0; } .odd summary::-webkit-details-marker { display: none; } .odd summary span { min-width: 0; } .odd summary b { display: block; } .odd summary b::after { content: ' ▾'; opacity: .6; } .odd[open] summary b::after { content: ' ▴'; } .odd summary small { display: block; opacity: .75; } .odd summary em { flex: none; text-align: right; font-style: normal; font-weight: 700; font-size: 12.5px; }
 #cfmOv { z-index: 136; }
 #loginOv { z-index: 134; }   /* onay ve giriş her zaman ön izlemenin üstünde */
 .scrtabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
@@ -4308,7 +4310,7 @@ const _W = i => { const b = atob(window.HCR['w' + i]), u = new Uint8Array(b.leng
 
 (function () {
   'use strict';
-  const HTML_VERSION = 476;
+  const HTML_VERSION = 478;
 const MEAN = _W(0);
 const EXTRA = _W(1);
 const DICT = _W(2);
@@ -7552,7 +7554,7 @@ function goPage(to, tab, q, item) {
   if (to === 'rank') rkMode = 's';
   sheetEl.hidden = false; renderSheet();
   const c = sheetEl.querySelector('.card'); if (c) c.scrollTop = 0; sheetEl.scrollTop = 0;
-  if (to === 'shop') { const t = sheetEl.querySelector('.chtabs.ch7'); if (t) t.scrollIntoView({ block: 'start' }); }
+  if (to === 'shop') setTimeout(() => { const t = sheetEl.querySelector('.chtabs.ch7'); if (t) t.scrollIntoView({ block: 'start' }); }, 30);
   if (item) shPv(tab + ':' + item);
 }
 function goBack() {
@@ -10071,7 +10073,7 @@ function rmRender0() {
   rmLtSync();
   { const hk = h.replace(/--cdl:\d+ms/g, '').replace('rmq cool', 'rmq').replace(/animation-delay:-?[\d.]+s/g, '').replace(/(id="rm(?:Left|Cd|ReN)">)[^<]*/g, '$1'); if (o._pv === v && o._hk === hk && o.firstChild) return; o._hk = hk; }
   const flipOld = {}, flipV = o._pv === v && !reduceMotion(); if (flipV) o.querySelectorAll('.rmrow[data-pid]').forEach(r => { flipOld[r.dataset.pid] = r.getBoundingClientRect().top; });
-  const keepY = flipV ? o.scrollTop : 0; o.innerHTML = h; o._pv = v; if (v === 'final') { const q = $('rmReN'), I = q && rmReInfo(); if (I && I.start) q.textContent = Math.max(0, Math.ceil((I.start - I.now) / 1000)); } if (flipV) o.scrollTop = keepY;
+  const keepY = flipV ? o.scrollTop : 0, yeni = o._pv !== v; o.innerHTML = h; o._pv = v; if (yeni) o.scrollTop = 0; if (v === 'final') { const q = $('rmReN'), I = q && rmReInfo(); if (I && I.start) q.textContent = Math.max(0, Math.ceil((I.start - I.now) / 1000)); } if (flipV) o.scrollTop = keepY;
   if (flipV) o.querySelectorAll('.rmrow[data-pid]').forEach(r => { const d = flipOld[r.dataset.pid]; if (d == null) return; const dy = d - r.getBoundingClientRect().top; if (Math.abs(dy) < 3) return; r.style.transition = 'none'; r.style.transform = 'translateY(' + dy + 'px)'; if (dy > 0) r.classList.add('rmup'); void r.offsetWidth; r.style.transition = 'transform .5s cubic-bezier(.2,.8,.2,1)'; r.style.transform = ''; setTimeout(() => { r.style.transition = ''; r.classList.remove('rmup'); }, 900); });
   o.querySelectorAll('.rmwi').forEach(w => { const half = w.getBoundingClientRect().width / 2; if (half > 40) { const d = Math.max(2.5, half / 90); w.style.setProperty('--d', d.toFixed(2) + 's'); w.style.animationDelay = '-' + ((Date.now() / 1000) % d).toFixed(2) + 's'; } });
   if (v === 'final' && R.g && R.confDone !== R.g.gid) { const me = R.ps.find(p => p.id === R.me), top = rmSort(R.ps.filter(p => !p.gone || p.id === R.me), true)[0], solo = top && R.ps.filter(p => !p.gone && rmSame(p, top)).length === 1, wf = solo && top.tot > 0 ? wfOf(top.id) : ''; if (wf) { R.confDone = R.g.gid; setTimeout(() => { if (R.view === 'final') wfxPlay(wf, { name: top.name, html: rmNmH(top, rmEsc(top.name)) }); }, 350); } else if (me && top && rmSame(me, top)) { R.confDone = R.g.gid; setTimeout(() => { try { const bx = document.createElement('div'); bx.style.cssText = 'position:fixed;inset:0;z-index:96;pointer-events:none;overflow:hidden'; document.body.appendChild(bx); confetti(bx); setTimeout(() => bx.remove(), 3600); } catch (e) { /* konfeti yok */ } }, 250); } }
@@ -10885,8 +10887,8 @@ async function szClock() {
 setTimeout(szClock, 1500); setInterval(() => { try { szClock(); } catch (e) { /* ağ yok */ } }, 1800000);
 // Sezon takvimi: her sezon 60 gün = 55 gün yarış + 5 gün hazırlık (puan işlemez, sonuçlar açıklanır)
 const SZ_A = Date.UTC(2026, 10, 1), SZ_LEN = 60, SZ_ACT = 55;
-// Deneme sezonu uzatıldı: yarış 1 Şubat 2027 günü sonunda (TR saati) biter, ardından 5 gün hazırlık; sonraki sezonlar 60 günlük
-const SZ_ACT1 = Date.UTC(2027, 1, 1, 20, 59, 59), SZ_END1 = SZ_ACT1 + (SZ_LEN - SZ_ACT) * 864e5;
+// Deneme sezonu uzatıldı: yarış 25 Mart 2027 günü sonunda (TR saati) biter, ardından 5 gün hazırlık; sonraki sezonlar 60 günlük
+const SZ_ACT1 = Date.UTC(2027, 2, 25, 20, 59, 59), SZ_END1 = SZ_ACT1 + (SZ_LEN - SZ_ACT) * 864e5;
 const szStart = id => id <= 1 ? SZ_A : SZ_END1 + (id - 2) * SZ_LEN * 864e5;
 const szEnd = id => szStart(id + 1);
 const szActEnd = id => id <= 1 ? SZ_ACT1 : szStart(id) + SZ_ACT * 864e5;
@@ -13370,7 +13372,7 @@ function rmCerCheck() {
   found.sort((a, b) => b.c.r - a.c.r).forEach(f => cerShow(f.c, f.name, f.av, f.ns));   // en iyi sıra en son (öne çıkar)
 }
 const CER_INFO = '<p class="empty" style="text-align:left;margin:0">Taktığın unvan, bir odaya katıldığında herkese duyurulur ("<b>1. Sezon puan şampiyonu …</b> oyuna katıldı" gibi). Unvan takmazsan duyuru çıkmaz. Sıra yükseldikçe seremoni görkemlenir.</p>';
-const SZ_INFO = () => '<div class="gdl"><p>Her sezon <b>' + SZ_ACT + ' gün</b> sürer, ardından ' + (SZ_LEN - SZ_ACT) + ' gün hazırlık gelir. Yalnız o sezonda oynadığın <b>Çok Oyunculu</b> (rastgele oda) oyunlar sayılır.</p><p><b>Puan, Yıldız ve Ortalama</b> üç ayrı sıralamadır; her birindeki sıran için <b>ayrı paket</b> kazanırsın. Ortalama için sezonda en az ' + RK_MINAVG + ' bulmaca gerekir.</p><p><b>Popülerlik</b> dördüncü sıralamadır: rastgele odalarda ve profilinden aldığın beğenileri sayar, ödülü için en az ' + LK_MIN + ' beğeni gerekir.</p><p>Sonuçlar sezon bittikten 1 gün sonra açıklanır ve ödüller kendiliğinden hesabına eklenir.</p><ul><li><b>İlk 10:</b> madalya, sıra unvanı, renkli oda seremonisi</li><li><b>11–100:</b> "İlk 100" unvanı ve sade duyuru</li></ul></div>';
+const SZ_INFO = () => '<div class="gdl">' + (szNow() === 1 ? '<p><b>Açılış Sezonu 25 Mart 2027</b> günü sona erer.</p>' : '') + '<p>Her sezon <b>' + SZ_ACT + ' gün</b> sürer, ardından ' + (SZ_LEN - SZ_ACT) + ' gün hazırlık gelir. Yalnız o sezonda oynadığın <b>Çok Oyunculu</b> (rastgele oda) oyunlar sayılır.</p><p><b>Puan, Yıldız ve Ortalama</b> üç ayrı sıralamadır; her birindeki sıran için <b>ayrı paket</b> kazanırsın. Ortalama için sezonda en az ' + RK_MINAVG + ' bulmaca gerekir.</p><p><b>Popülerlik</b> dördüncü sıralamadır: rastgele odalarda ve profilinden aldığın beğenileri sayar, ödülü için en az ' + LK_MIN + ' beğeni gerekir.</p><p>Sonuçlar sezon bittikten 1 gün sonra açıklanır ve ödüller kendiliğinden hesabına eklenir.</p><ul><li><b>İlk 10:</b> madalya, sıra unvanı, renkli oda seremonisi</li><li><b>11–100:</b> "İlk 100" unvanı ve sade duyuru</li></ul></div>';
 // Sezondaki güncel sıram (k: p/s/a); ekrandaki sekmeyi değiştirmez
 function szStand(k) { const t = rkTab, m = rkMode; try { rkTab = k; rkMode = 's'; const r = rkRows(); return { i: r.myIdx, me: r.me, L: r.L }; } finally { rkTab = t; rkMode = m; } }
 const cerLabel = r => r > SZ_TOP ? '11–100' : r + '.';
@@ -13422,7 +13424,7 @@ XV_T.pf = ['Profil', pfHTML]; XV_T.pfbd = ['Rozetler', pfBdHTML]; XV_T.szrw = ['
     if (a === 'pftitle') { pfSet().tt = v || ''; pfTtOpen = false; saveState(); try { pfSync(true); } catch (e) { /* profil */ } renderSheet(); return true; }
     if (a === 'pfthtog') { pfThOpen = !pfThOpen; renderSheet(); return true; }
     if (a === 'pfcopy') { try { navigator.clipboard.writeText(v).then(() => toast('ID kopyalandı'), () => toast('ID: ' + v)); } catch (e) { toast('ID: ' + v); } return true; }
-    if (a === 'pfback') { view = pfFrom || 'rank'; renderSheet(); if (pfScr && pfScr.v === view) { const c = sheetEl.querySelector('.card'); if (c) c.scrollTop = pfScr.c; sheetEl.scrollTop = pfScr.s; } return true; }
+    if (a === 'pfback') { view = pfFrom || 'rank'; renderSheet(); return true; }
     if (a === 'pfback2') { view = pfCtx && pfCtx.mine ? 'settings' : 'pf'; renderSheet(); return true; }
     if (a === 'pfbd') { if (view === 'settings') pfCtx = { pid: myPid(), rec: pfMine(), mine: 1 }; view = 'pfbd'; renderSheet(); return true; }
     if (a === 'szrw') { pfFrom = view; view = 'szrw'; renderSheet(); return true; }
@@ -15521,7 +15523,7 @@ function shPacksHTML() {
     if (n >= 4) [[12, 30, 0], [80, 22, .5], [20, 70, 1], [85, 60, .3]].slice(0, n - 2).forEach(q => { deco += '<i class="pksp" style="left:' + q[0] + '%;top:' + q[1] + '%;animation-delay:' + q[2] + 's"></i>'; });
     if (n >= 5) deco += '<span class="pkcr">' + (n === 6 ? '👑' : '💎') + '</span>';
     return '<div class="pkc pk' + n + '">' + (p[4] ? '<span class="pkrib">' + p[4] + '</span>' : '') + deco + '<div class="pkart">' + art + '</div><b>' + p[1].toLocaleString('tr-TR') + '</b><small>' + p[3] + '</small><button type="button" class="shbuy" data-a="shpay" data-v="' + p[0] + '">' + p[2] + '</button></div>';
-  }).join('') + '</div><p class="shnote">' + (hasIap() ? 'Ödemeler Google Play üzerinden alınır.' : 'Ödeme sistemi yakında açılacak.') + ' Parşömeni oynayarak da kazanabilirsin: bonus kelimeler, dart tahtası ve giriş ödülleri.</p>';
+  }).join('') + '</div><p class="shnote">' + (hasIap() ? 'Ödemeler Google Play üzerinden alınır.' : 'Ödeme sistemi yakında açılacak.') + ' Parşömeni oynayarak da kazanabilirsin: bonus kelimeler, dart tahtası ve giriş ödülleri. Parşömenle açılan Altın Parşömen yolundaki kartlar rastgeledir: ' + ODDS_BTN + '</p>';
 }
 // ===== Premium üyelik + reklam =====
 // Premium: tek seferlik (S.prem) ya da sezonda Altın Parşömen açıksa o sezon boyunca. Premium olmayan: her 3 klasik bulmacadan sonra, oda oyunu ve Anagram bittikten sonra reklam (düğmeye basıp girerken değil: mağaza kuralı).
@@ -16392,6 +16394,7 @@ function gpHTML() {
   const sc = scrollsOf(), ok = sc >= GP_SC;
   return '<div class="pcm"><div class="pcmr"><span class="pcmi">' + SCROLL_SVG + '<b>' + sc + '</b></span><i>→</i><span class="pcmi">' + GP_SVG + '<b>' + gpOf() + '</b></span></div>' +
     '<p class="empty" style="text-align:left">' + GP_SC + ' parşömen 1 <b>Altın Parşömen</b> eder. 1 Altın Parşömen, o sezonun Sezon Yolu\'nda <b>Altın Parşömen yolu</b> açar: ekstra kartlar ve her seviyede parşömen. Geçtiğin seviyelerin ödülü hemen verilir.</p>' +
+    '<p class="empty">Altın yoldaki kartlar rastgeledir. ' + ODDS_BTN + '</p>' +
     (ok ? '<button type="button" class="shbuy gold' + (gpArm ? ' arm' : '') + '" data-a="gpgo">' + (gpArm ? 'Onayla · ' : 'Dönüştür · ') + GP_SC + ' 📜 → 1 Altın Parşömen</button>' : '<p class="empty"><b>Dönüştürmek için ' + GP_SC + ' parşömen gerekli · sende ' + sc + '</b></p>') + '</div>';
 }
 const gpOpen = () => miniWin('Altın Parşömen', mxTell('sun', 'Altın yolu birlikte açalım!', 'Her seviyede ek ödül kazanırsın.') + gpHTML());
@@ -16423,7 +16426,30 @@ const sgProg = P => { const l = P.steps | 0; if (l >= STEPS_N) return { pct: 100
 const rwVal = r => (r.sc || 0) + (r.pc || 0) / PC_PER + (r.pkg ? PKG_K[r.pkg[1]].length * Q_PRICE[r.pkg[0]] : 0) + (r.slot ? Q_PRICE[r.slot[0]] : 0);
 const rwCards = r => r.pkg ? PKG_K[r.pkg[1]].length : r.slot ? 1 : 0;
 const sgGoldSum = () => { let v = 0, c = 0, s = 0; for (let L = 1; L <= STEPS_N; L++) { const r = goldRw(L); v += rwVal(r); c += rwCards(r); s += r.sc || 0; } return { v: Math.round(v), c, s }; };
-const SG_INFO = () => '<div class="gdl"><p>Yol puanı yalnız <b>Çok Oyunculu</b> (rastgele oda) oyunlarda kazanılır: <b>her tur +' + SEASON_PTS.level + '</b>, 5 turluk bir oyun +' + SEASON_PTS.level * 5 + '.</p><table><tr><th>Seviye</th><th>Yol puanı</th><th>Oyun</th></tr>' + [10, 25, 50, 75, 100].map(L => '<tr><td>' + L + '</td><td>' + SL_PTS(L).toLocaleString('tr-TR') + '</td><td>≈ ' + Math.ceil(SL_PTS(L) / (SEASON_PTS.level * 5)) + '</td></tr>').join('') + '</table><p>Tek oyunculu bulmacalar ve arkadaş odaları sezonu etkilemez. Sezon ' + SZ_ACT + ' gün, hazırlık ' + (SZ_LEN - SZ_ACT) + ' gün sürer; hazırlıkta yol puanı işlemez.</p><p><b>Paketler:</b> 1 = tema + profil kartı + isim stili + profil resmi + smiley + zafer efekti · 2 = tema + profil kartı + isim stili · 3 = tema + profil kartı.</p></div>';
+// Parayla açılabilen yoldaki rastgele kartların olasılıkları (çekiliş kuralı: poolDraw ile aynı)
+const oddsCand = (q, k) => { const a = poolIdsOf(q, k).filter(([t, id]) => !gPermHas(t, id)), f = a.filter(([t, id]) => !gLeft(t, id)); return f.length ? f : a; };
+const oddsPct = x => '%' + x.toLocaleString('tr-TR', { maximumFractionDigits: x < 1 ? 2 : 1 });
+const oddsNames = c => { const m = {}; c.forEach(([t, id]) => (m[t] = m[t] || []).push(shName(t, id))); return Object.keys(m).map(t => '<p><b>' + POOL_KINDS[t][0] + ':</b> ' + m[t].map(rmEsc).join(', ') + '</p>').join(''); };
+function oddsGoldDraws() {
+  const m = new Map();
+  for (let L = 1; L <= STEPS_N; L++) { const r = goldRw(L), list = r.slot ? [[r.slot[0], r.slot[1]]] : r.pkg ? PKG_K[r.pkg[1]].map(k => [r.pkg[0], k]) : [];
+    list.forEach(([q, k]) => { const key = q + ':' + k, x = m.get(key) || { q, k, lv: [] }; x.lv.push(L); m.set(key, x); }); }
+  const ki = ['th', 'pf', 'ns', 'av', 'em', 'fx'];
+  return [...m.values()].sort((a, b) => Q_ORD.indexOf(b.q) - Q_ORD.indexOf(a.q) || ki.indexOf(a.k) - ki.indexOf(b.k));
+}
+function oddsHTML() {
+  let h = '<div class="odds"><p>Altın Parşömen yolunda kartın <b>türü ve kalitesi bellidir</b>, hangi kartın geleceği <b>rastgeledir</b>. Kart, o kalite ve türde <b>sende kalıcı olmayanlar</b> arasından <b>eşit şansla</b> çekilir (süreli olarak sende olanlar, başka seçenek kalmadıysa çekilir). Yüzdeler şu an sende olanlara göre hesaplanır ve kart kazandıkça değişir.</p><h4>Altın Parşömen yolu</h4>';
+  oddsGoldDraws().forEach(x => { const c = oddsCand(x.q, x.k), n = c.length;
+    h += '<details class="odd q-' + x.q + '"><summary><span><b>' + Q_NAME[x.q] + ' ' + POOL_KINDS[x.k][0] + '</b><small>Seviye ' + x.lv.join(', ') + '</small></span><em>' + (n ? n + ' kart<br>her biri ' + oddsPct(100 / n) : 'hepsi sende<br>+' + qFb(x.q) + ' 📜') + '</em></summary>' + (n ? oddsNames(c) : '<p>Bunun yerine parşömen verilir.</p>') + '</details>'; });
+  const c = oddsCand('gold', 'any'), n = c.length;
+  h += '<h4>Yol açıkken görev ve giriş sandıkları</h4><p>Altın Parşömen yolu açıkken sandıklardaki kart ' + Q_NAME.gold + ' havuzundan çekilir ve <b>süreli</b> olur:</p><ul><li>Günlük görev sandığı: %30 ihtimalle 1 kart, 3 gün</li><li>Haftalık görev ve arkadaş görevi sandıkları: 1 kart, 7 gün</li><li>7. gün giriş sürprizi ve günün bulmacasında 1.lik: 1 kart; %60 3 gün, %30 7 gün, %10 30 gün</li></ul>';
+  if (n) h += '<details class="odd q-gold"><summary><span><b>' + Q_NAME.gold + ' havuzu</b><small>' + ['th', 'pf', 'ns', 'av', 'em', 'fx'].map(t => { const k = c.filter(y => y[0] === t).length; return k ? POOL_KINDS[t][0] + ' ' + oddsPct(100 * k / n) : ''; }).filter(Boolean).join(' · ') + '</small></span><em>' + n + ' kart<br>her biri ' + oddsPct(100 / n) + '</em></summary>' + oddsNames(c) + '</details>';
+  else h += '<p>Bu havuzdaki kartların hepsi sende; yerine parşömen verilir.</p>';
+  return h + '</div>';
+}
+const oddsOpen = () => miniWin('Olasılıklar', oddsHTML());
+const ODDS_BTN = '<button type="button" class="qlink oddsbtn" data-a="odds">🎲 Altın yol olasılıkları</button>';
+const SG_INFO = () => '<div class="gdl"><p>Yol puanı yalnız <b>Çok Oyunculu</b> (rastgele oda) oyunlarda kazanılır: <b>her tur +' + SEASON_PTS.level + '</b>, 5 turluk bir oyun +' + SEASON_PTS.level * 5 + '.</p><table><tr><th>Seviye</th><th>Yol puanı</th><th>Oyun</th></tr>' + [10, 25, 50, 75, 100].map(L => '<tr><td>' + L + '</td><td>' + SL_PTS(L).toLocaleString('tr-TR') + '</td><td>≈ ' + Math.ceil(SL_PTS(L) / (SEASON_PTS.level * 5)) + '</td></tr>').join('') + '</table><p>Tek oyunculu bulmacalar ve arkadaş odaları sezonu etkilemez. ' + (szNow() === 1 ? 'Açılış Sezonu 25 Mart 2027 günü biter; sonraki sezonlar ' : 'Sezon ') + SZ_ACT + ' gün, hazırlık ' + (SZ_LEN - SZ_ACT) + ' gün sürer; hazırlıkta yol puanı işlemez.</p><p><b>Paketler:</b> 1 = tema + profil kartı + isim stili + profil resmi + smiley + zafer efekti · 2 = tema + profil kartı + isim stili · 3 = tema + profil kartı.</p></div>';
 let sgAll = false;
 function sgSumH(P, gold) {
   const t = { sc: 0, pc: 0, h: 0, c: 0 }, left = { sc: 0, pc: 0, h: 0, c: 0 };
@@ -16440,7 +16466,7 @@ function seasonHTML() {
   h += sgSumH(P, gold);
   if (!gold && !prep) {
     const arm = gArm === 'Sgold', has = gpOf() >= 1, low = !has && scrollsOf() < GP_SC;
-    h += '<div class="sgbuy"><div class="sgbt"><b>' + GP_I + ' Altın Parşömen yolu</b><small>Sağ hattın tamamı: <b>' + G.c + ' kart</b> ve <b>' + G.s + ' 📜</b>. Toplam değeri <b>' + G.v.toLocaleString('tr-TR') + ' 📜</b>, fiyatının ' + (G.v / GP_SC).toFixed(1).replace('.', ',') + ' katı. Sezon boyunca reklamsız.' + (P.steps ? ' Geçtiğin ' + P.steps + ' seviyenin ödülü hemen verilir.' : '') + '</small><small class="sggp">Sende ' + gpOf() + ' Altın Parşömen · ' + scrollsOf() + ' 📜 <button type="button" class="qlink" data-a="gpx">Dönüştür</button></small></div>' +
+    h += '<div class="sgbuy"><div class="sgbt"><b>' + GP_I + ' Altın Parşömen yolu</b><small>Sağ hattın tamamı: <b>' + G.c + ' kart</b> ve <b>' + G.s + ' 📜</b>. Toplam değeri <b>' + G.v.toLocaleString('tr-TR') + ' 📜</b>, fiyatının ' + (G.v / GP_SC).toFixed(1).replace('.', ',') + ' katı. Sezon boyunca reklamsız.' + (P.steps ? ' Geçtiğin ' + P.steps + ' seviyenin ödülü hemen verilir.' : '') + '</small><small class="sggp">Sende ' + gpOf() + ' Altın Parşömen · ' + scrollsOf() + ' 📜 <button type="button" class="qlink" data-a="gpx">Dönüştür</button></small><small>Altın yoldaki kartlar rastgeledir. ' + ODDS_BTN + '</small></div>' +
       '<button type="button" class="shbuy' + (arm ? ' arm' : low ? ' low' : '') + '" data-a="sgbuy">' + (arm ? 'Onayla · ' : 'Aç · ') + (has ? '1 ' + GP_I : GP_SC + ' 📜') + '</button></div>';
   } else if (gold) h += '<div class="sgok">' + GP_I + ' Altın Parşömen yolu açık · iki yolun ödülleri de senin</div>';
   const nx = []; for (let L = (P.steps | 0) + 1; L <= STEPS_N && nx.length < 3; L++) { const f = freeRw(L), g = goldRw(L); if (rwCards(f)) nx.push([L, f, 0]); if (rwCards(g) && nx.length < 3) nx.push([L, g, 1]); }
@@ -16456,7 +16482,6 @@ function seasonHTML() {
       '<div class="sgc gd' + (rwCards(rg) ? ' bg' : '') + (gold ? '' : ' lk') + '">' + sgCell(rg) + (!gold ? '<i class="sglk">🔒</i>' : on ? '<i class="sgck">✓</i>' : '') + '</div></div>';
   }
   h += '</div>';
-  if (jump) setTimeout(() => { const r = document.querySelector('#sheetBody .sgr.nx'); if (r && P.steps > 2 && gold) r.scrollIntoView({ block: 'center' }); }, 60);
   return h;
 }
 function klvHTML() {
@@ -16503,6 +16528,7 @@ const rwTxt = r => [r.h ? '+' + r.h + ' 💡' : '', r.pc ? '+' + r.pc + ' 🧩' 
   const _xg = XA;
   XA = function (a, v) {
     if (a === 'sgbuy') { sgBuy(); return true; }
+    if (a === 'odds') { oddsOpen(); return true; }
     if (a === 'gpx') { gpArm = 0; gpOpen(); return true; }
     if (a === 'gpgo') {
       if (!gpArm) { gpArm = 1; gpOpen(); setTimeout(() => { if (gpArm) { gpArm = 0; try { if (!$('miniOv').hidden) gpOpen(); } catch (e) { /* pencere */ } } }, 4000); return true; }
@@ -17042,7 +17068,7 @@ function scBoard(host, cfg) {
   function updOps() {
     const A = B.link && item(B.link.a), D = B.link && item(B.link.b);
     OPS.forEach((b, o) => {
-      const r = A && D && !B.busy && !B.done ? scOp(A.v, o, D.v) : null, sm = b.querySelector('small');
+      const sw = o === 1 && A && D && A.v < D.v, r = A && D && !B.busy && !B.done ? scOp(sw ? D.v : A.v, o, sw ? A.v : D.v) : null, sm = b.querySelector('small');
       b.disabled = r === null; sm.textContent = A && D ? (r === null ? '✕' : '= ' + r) : '';
       if (A && D && r !== null && !b.dataset.on) { b.dataset.on = 1; b.classList.remove('go'); void b.offsetWidth; b.classList.add('go'); }
       if (!A || !D) { delete b.dataset.on; b.classList.remove('go'); }
@@ -17093,7 +17119,8 @@ function scBoard(host, cfg) {
   const floatTxt = (x, y, t) => { const f = document.createElement('div'); f.className = 'scfl'; f.style.left = x + '%'; f.style.top = y + '%'; f.textContent = t; W.appendChild(f); setTimeout(() => f.remove(), 1000); };
   B.apply = o => {
     if (!B.link || B.busy || B.done) return;
-    const A = item(B.link.a), D = item(B.link.b); if (!A || !D) return;
+    let A = item(B.link.a), D = item(B.link.b); if (!A || !D) return;
+    if (o === 1 && A.v < D.v) [A, D] = [D, A];   // ters bağlansa da büyükten küçük çıkar
     const r = scOp(A.v, o, D.v);
     if (r === null) {
       msg(scWhy(A.v, o, D.v), 'bad'); try { sfx.bad(); } catch (e) { /* ses yok */ } buzz([30, 30, 30]);
@@ -17899,6 +17926,44 @@ window.addEventListener('resize', layout);
   }, window.__HC_STUCK ? 300 : 3000);
 }
 
+
+// ===== Sayfalar en üstten açılır; yalnız mağaza kaldığı yerden =====
+{
+  const top = root => { if (!root) return; [root, ...root.querySelectorAll('*')].forEach(e => { if (e.scrollTop) e.scrollTop = 0; }); };
+  const card = () => sheetEl.querySelector('.card');
+  let shPos = null, lastV = null;
+  const shRestore = () => { top(sheetEl); if (!shPos || shPos.k !== shMain) return; const c = card(), b = $('sheetBody'); sheetEl.scrollTop = shPos.s; if (c) c.scrollTop = shPos.c; if (b) b.scrollTop = shPos.b; };
+  sheetEl.addEventListener('scroll', () => { if (view !== 'shop' || sheetEl.hidden) return; const c = card(), b = $('sheetBody'); shPos = { k: shMain, s: sheetEl.scrollTop, c: c ? c.scrollTop : 0, b: b ? b.scrollTop : 0 }; }, { capture: true, passive: true });
+  const enter = () => view === 'shop' ? shRestore() : top(sheetEl);
+  const _rs = renderSheet;
+  renderSheet = function () { const r = _rs.apply(this, arguments); if (view !== lastV) { lastV = view; enter(); } return r; };
+  const _sc = scRender; let scV = null;
+  scRender = function () { const r = _sc.apply(this, arguments); if (SC.v !== scV) { scV = SC.v; top($('scOv')); } return r; };
+  const _an = anRender; let anV = null;
+  anRender = function () { const r = _an.apply(this, arguments); if (AN.view !== anV) { anV = AN.view; top($('anOv')); } return r; };
+
+  // ===== mixo günlük alınmayan ödülleri hatırlatır =====
+  const GIFT = '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="20" width="32" height="21" rx="4" fill="#ff6b81"/><rect x="5" y="13" width="38" height="10" rx="3" fill="#ff8a9b"/><rect x="21" y="13" width="6" height="28" fill="#ffd45e"/><path d="M24 13C19 3 9 6 13 11c2 2 7 2 11 2zm0 0c5-10 15-7 11-2-2 2-7 2-11 2z" fill="#ffd45e" stroke="#c98a00" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+  const gb = document.createElement('button'); gb.type = 'button'; gb.id = 'homeGift'; gb.className = 'hgift'; gb.hidden = true;
+  { const h = $('mxHome'); if (h) h.parentNode.insertBefore(gb, h); }
+  const pend = () => { try { ensureX(); return (S.login && S.login.pend ? 1 : 0) + qReady(); } catch (e) { return 0; } };
+  const giftUpd = () => { const n = pend(); gb.hidden = !n; if (!n) return 0; gb.dataset.h = S.login.pend ? 'login' : 'quest'; gb.setAttribute('aria-label', 'Alınmamış ödül: ' + n); gb.innerHTML = GIFT + '<i>' + n + '</i>'; return n; };
+  let nagAt = 0;
+  const nag = () => { if (homeEl.hidden || !sheetEl.hidden || !giftUpd() || Date.now() - nagAt < 60000) return; nagAt = Date.now(); MXH.say('parti', S.login.pend ? 'Günlük hediyen seni bekliyor!' : 'Alınmamış ödülün var!', 5000); };
+  const _rh = renderHome;
+  renderHome = function () { const r = _rh.apply(this, arguments); try { giftUpd(); } catch (e) { /* hediye */ } return r; };
+  new MutationObserver(list => {
+    for (const m of list) {
+      const t = m.target;
+      if (t === sheetEl) { if (sheetEl.hidden) { lastV = null; if (!homeEl.hidden) { top(homeEl); giftUpd(); setTimeout(nag, 350); } } else enter(); }
+      else if (t === homeEl) { if (!homeEl.hidden) { top(homeEl); setTimeout(nag, 1500); } }
+      else if (!t.hidden && t.matches('#roomOv, #scOv, #anOv, #vsOv, #thModal')) top(t);
+      else if (t.hidden && !homeEl.hidden && t.matches('#roomOv, #scOv, #anOv, #vsOv')) { top(homeEl); setTimeout(nag, 350); }
+    }
+  }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
+  try { giftUpd(); } catch (e) { /* hediye */ }
+  setTimeout(nag, 6000);   // açılış selamından sonra
+}
 if (false) window.__HC = { frRequest: (...a) => frRequest(...a), frPush: () => frPush(), pubList: () => rmPubList(), rmQuick: () => rmQuick(), c4s: () => c4, go: ci => { spinCat = ci; startGate(); }, gen, openMenu, applyTheme: () => applyTheme(), toast: (m, ms) => toast(m, ms), R, rmCreate, rmJoin, rmStart, openRoomMenu, get roomRun() { return roomRun; }, onSolved, makeGreeting, startEvent, loginClaim, seasonAdd, xRecord, activeEvent, hijri, ensureX, get eventRun() { return eventRun; }, get bomb() { return bomb; }, get dart() { return dart; }, get S() { return S; }, get sel() { return sel; }, get letters() { return letters; }, set S(v) { S = v; }, gen, difficulty, diffName, starsFor, THEMES, applyTheme, renderThemes, openThemes, hype, isDone, startLevel, startGate, startDaily, levelPuzzle, gatePuzzle, dailyPuzzle, eventPuzzle, OSM, lvNext, rtRating, rtState, RT, pzLevel, genWant, clampLv, between, tri, setBm(v) { S.bm = v; }, openSpin, handleAction, renderSheet, onTimeUp, doAction,
   setSpin(c) { spinCat = c; spinReady = true; }, get mode() { return mode; }, get words() { return words; }, get bonusAll() { return bonusAll; }, get catSetCur() { return catSetCur; }, setDeadline(t) { deadline = t; }, tickTimer, shareText, BADGES, bookIdx: () => bookIdx };
 if (window.__HC) window.__HC.rmRender = rmRender;
@@ -19160,6 +19225,8 @@ const lkNm = n => String(n || 'Oyuncu').replace(/[<>&"]/g, '').slice(0, 14);
 const lkDay = () => Math.floor((szT() + 3 * 36e5) / 864e5);
 const lkKey = () => myPid() + '_' + (R.g.gid >>> 0).toString(36);
 const lkDone = pid => !!R.g && lkS().k.indexOf(pid + '|' + lkKey()) >= 0;
+// Maç bitmiş ve bütün turlarda oyunda bulunmuş olmalıyım
+const lkFull = () => { const g = R.g; if (!g || R.view !== 'final') return false; const me = rmMyRec(); for (let n = 1; n <= g.rounds; n++) if (!me || !me.r[n]) return false; return true; };
 // Yerel kayıt + sunucu kuyruğu. bot: yalnız ekranda görünür, sayılmaz
 function lkGive(x, key, rk) {
   if (!/^[A-Z0-9]{6}$/.test(x.pid)) return;
@@ -19190,14 +19257,14 @@ function lkSeen(x) {
 }
 // ---- Oyun sonu tuşu ----
 function lkBtnH(p) {
-  if (!R.g || !p || !p.pid || p.id === R.me) return '';
+  if (!R.g || !p || !p.pid || p.id === R.me || !lkFull()) return '';
   const on = lkDone(p.pid);
   return '<button type="button" class="lkb' + (on ? ' on' : '') + '" data-rm="lk" data-v="' + rmEsc(p.pid) + '" aria-pressed="' + on + '" aria-label="' + rmEsc(p.name) + (on ? ' beğenildi' : ' oyuncusunu beğen') + '">' + lkSvg + '</button>';
 }
-const lkCapH = () => { const o = (R.ps || []).filter(p => p.id !== R.me); if (!o.length) return ''; const all = o.every(p => lkDone(p.pid)); return '<p class="lkcap' + (all ? ' ok' : '') + '">' + lkSvg + '<span>' + (all ? 'Hepsini beğendin, teşekkürler!' : 'Oyununu sevdiğin rakibi beğen') + '</span></p>'; };
+const lkCapH = () => { const o = (R.ps || []).filter(p => p.id !== R.me); if (!o.length) return ''; if (!lkFull()) return '<p class="lkcap">' + lkSvg + '<span>Beğenmek için ' + R.g.rounds + ' turun tamamını oynamalısın</span></p>'; const all = o.every(p => lkDone(p.pid)); return '<p class="lkcap' + (all ? ' ok' : '') + '">' + lkSvg + '<span>' + (all ? 'Hepsini beğendin, teşekkürler!' : 'Oyununu sevdiğin rakibi beğen') + '</span></p>'; };
 function lkPop(pid) { rmShowEmo(pid, lkPic('ems em3 lkem'), false); }
 function rmLike(pid) {
-  const p = (R.ps || []).find(x => x.pid === pid); if (!p || !R.g || R.view !== 'final' || pid === R.me || lkDone(pid)) return;
+  const p = (R.ps || []).find(x => x.pid === pid); if (!p || !R.g || !lkFull() || pid === R.me || lkDone(pid)) return;
   const z = lkS(), key = lkKey(); z.k.push(pid + '|' + key); if (z.k.length > 150) z.k.splice(0, z.k.length - 150);
   lkGive({ pid, n: p.name, av: p.av, ns: rmNsOf(p.id), bot: p.bot || rmIsBot(p.id) }, key, rmIsPub(R.code)); saveState();
   try { R.mesh.ids().forEach(id => { try { R.mesh.send(id, { t: 'lk', p: R.me, to: pid, k: key }); } catch (e) { /* bağlantı yok */ } }); } catch (e) { /* oda kapandı */ }
@@ -19284,15 +19351,20 @@ function lkPfH(r, mine) {   // ünvanla aynı satırda durur; yan yana sığsın
   if (!/^[A-Z0-9]{6}$/.test(r.pid || '')) return '';
   const nf = v => (v | 0).toLocaleString('tr-TR');
   if (mine) return '<span class="pflk me" aria-label="' + nf(lkS().tot) + ' beğeni">' + lkSvg + '<b>' + nf(lkS().tot) + '</b><i>beğeni</i></span>';
-  const on = lkS().pd[r.pid] === lkDay(), c = pfCtx && pfCtx.pid === r.pid ? pfCtx.lk : undefined;
+  const on = lkRoom(r.pid) ? lkDone(r.pid) : lkS().pd[r.pid] === lkDay(), c = pfCtx && pfCtx.pid === r.pid ? pfCtx.lk : undefined;
   if (c === undefined && pfCtx && pfCtx.pid === r.pid && !pfCtx.lkq && rkOn()) lkLoad(r.pid);   // botlarda ve hangi listeden açılırsa açılsın sayı sunucudan gelir
   return '<button type="button" class="pflk' + (on ? ' on' : '') + '" data-a="pflk" data-v="' + r.pid + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Beğendin' : 'Beğen') + (c === undefined ? '' : ', ' + nf(c) + ' beğeni') + '">' + lkSvg + '<i>' + (on ? 'Beğendin' : 'Beğen') + '</i>' + (c === undefined ? '' : '<b>' + nf(c) + '</b>') + '</button>';
 }
 const lkPfRe = () => { if (pfCtx && pfCtx.mini) pfRe(); else if (!sheetEl.hidden && (view === 'pf' || view === 'pfbd')) renderKeep(); };
 async function lkLoad(pid) { if (!pfCtx || pfCtx.pid !== pid || pfCtx.lkq) return; pfCtx.lkq = 1; try { const v = await rkReq(RK_DB + '/lk/a/' + pid + '/p.json'); if (pfCtx && pfCtx.pid === pid) { pfCtx.lk = Math.max(+v || 0, pfCtx.lk | 0); lkPfRe(); } } catch (e) { /* ağ yok */ } }
 { const _pl = pfLoad; pfLoad = function (pid) { if (rkOn()) lkLoad(pid); return _pl.apply(this, arguments); }; }
+const lkRoom = pid => lkFull() && !$('roomOv').hidden && (R.ps || []).some(p => p.pid === pid);
 function lkPfLike(pid) {
   const z = lkS(), d = lkDay(), r = pfCtx && pfCtx.pid === pid && pfCtx.rec; if (!r || pid === myPid()) return;
+  if (lkRoom(pid)) {
+    if (lkDone(pid)) { toast('Bu maçta beğendin. Yeni maçta yine beğenebilirsin.', 2600); return; }
+    rmLike(pid); pfCtx.lk = (pfCtx.lk | 0) + 1; lkPfRe(); return;
+  }
   if (z.pd[pid] === d) { toast('Bugün beğendin. Yarın yine beğenebilirsin.', 2400); return; }
   Object.keys(z.pd).forEach(k => { if (z.pd[k] !== d) delete z.pd[k]; }); z.pd[pid] = d;
   lkGive({ pid, n: r.n, av: r.av, ns: r.ns, bot: r.bot }, myPid() + '_p' + d.toString(36), 1); saveState();
