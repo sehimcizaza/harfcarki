@@ -1,5 +1,5 @@
 <!doctype html><html lang="tr" data-theme="light"><head>
-<!-- HTML_VERSION = 474 --><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#FBF6F2"><style>*,*::before,*::after{box-sizing:border-box}html,body{margin:0;padding:0}html{-webkit-text-size-adjust:100%}
+<!-- HTML_VERSION = 475 --><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#FBF6F2"><style>*,*::before,*::after{box-sizing:border-box}html,body{margin:0;padding:0}html{-webkit-text-size-adjust:100%}
 /* ===== Parlama sadeleştirme (v407): süs amaçlı sürekli parlama/ışıltı kaldırıldı. Bilerek KALANLAR: ana sayfa Oyna düğmesi ışıltısı (.play::after),
    giriş ödülü hazır halkası (hotPulse), görev ödülü hazır uyarısı (.qready), sezon 1.'si altın parlaması (.ttb.r1). Tema, isim stili, çerçeve, seremoni ve ödül açılış efektlerine dokunulmadı. ===== */
 .badge.t3 .bdisc::after, .tier3:not(.locked) .thprev::after, .tier4:not(.locked) .thprev::after,
@@ -2781,10 +2781,12 @@ body.fxlite #wheelRing .wd { animation: none; opacity: .75; }
 
 .anbox.v-play > .ancard2, .anbox.v-play > .anact, .anbox.v-play > .ankb, .anbox.v-play > .anrest { animation: anCardIn .45s cubic-bezier(.2, 1.2, .4, 1) both; } .anbox.v-play > .ancard2.anty { animation-delay: .08s; } .anbox.v-play > .anact { animation-delay: .14s; } .anbox.v-play > .ankb { animation-delay: .2s; }
 .anwd { gap: 9px; }
-.ankb { gap: 9px; } .ankr { gap: clamp(4px, 1.35vw, 7px); }
+.ankb { gap: 9px; } .ankr { gap: clamp(3px, 1.05vw, 6px); }
 .ankr button { height: 44px; animation: anKeyIn .4s cubic-bezier(.2, 1.4, .4, 1) both; transition: transform .12s, background .15s; }
 .ankr.r1 button { animation-delay: .1s; } .ankr.r2 button { animation-delay: .2s; }
 .ankr button:active { transform: translateY(2px) scale(.9); box-shadow: 0 0 14px var(--c); }
+/* Türkçe Q dizilişi: Q, W, X yerinde durur ama basılmaz */
+.ankr button.anoff, .ankr button.anoff:active { animation: none; transform: none; opacity: .38; background: transparent; color: var(--rk2, var(--rk)); border-bottom-color: transparent; box-shadow: inset 0 0 0 1px var(--rl); cursor: default; pointer-events: none; }
 .anact { margin: 2px 0; }
 .anstat.ok { animation: anPop .35s both; }
 /* ===== Sayı Çarkı ===== */
@@ -2979,7 +2981,7 @@ body.fxlite #wheelRing .wd { animation: none; opacity: .75; }
 .szrow .szb-tx b { white-space: normal; font-size: 14px; line-height: 1.15; } .szrow .szb-tx small { -webkit-line-clamp: 1; margin-top: 1px; }
 /* Anagram */
 .andemo.v4 { grid-auto-flow: row; } .andemo.v4 p { gap: 4px; } .andemo.v4 p > span.an4l { display: flex; align-items: center; justify-content: center; gap: 9px; font: 900 19px/1 var(--f-display); } .anov .anfl { display: none; }
-.ankr button { height: clamp(46px, 7.2vh, 58px); font-size: 19px; } .ankr.r2 { padding: 0 4%; } .ango { height: 54px; } .ango.rdy { background: linear-gradient(180deg, #3ac47d, #1f9a5b); color: #fff; animation: qRdy4 1.1s ease-in-out infinite; } .ango.no { opacity: .62; } @keyframes qRdy4 { 50% { transform: scale(1.018); } }
+.ankr button { height: clamp(46px, 7.2vh, 58px); font-size: 19px; } .ankr.r1 { padding: 0 1.5%; } .ankr.r2 { padding: 0; } .ango { height: 54px; } .ango.rdy { background: linear-gradient(180deg, #3ac47d, #1f9a5b); color: #fff; animation: qRdy4 1.1s ease-in-out infinite; } .ango.no { opacity: .62; } @keyframes qRdy4 { 50% { transform: scale(1.018); } }
 .anact button { padding: 11px 6px; } .an4w { display: grid; gap: 6px; padding: 12px; border-radius: 18px; background: var(--rs); border: 1.5px solid var(--rl); color: var(--rk); text-align: left; cursor: pointer; } .an4w > b { display: flex; justify-content: space-between; font: 800 14px/1.2 var(--f-display); } .an4w > b small { font: 600 11.5px var(--f-ui); color: var(--rk2); } .an4w div { display: grid; grid-template-columns: 30px 28px minmax(0, 1fr) auto; align-items: center; gap: 8px; font: 700 13.5px/1.2 var(--f-ui); } .an4w div svg { width: 28px; height: 28px; display: block; } .an4w div em { font: 800 14px var(--f-display); font-style: normal; } .an4w div.me { padding: 4px 6px; margin: 0 -6px; border-radius: 10px; background: color-mix(in srgb, #f59e0b 20%, transparent); }
 /* Sayı Çarkı */
 .scpn.lock { opacity: .7; font-size: 15px; } .scpn.lock small { color: #fff; opacity: .8; font-size: 10px; letter-spacing: 0; } .scpn small { font-size: 9.5px; }
@@ -4306,7 +4308,7 @@ const _W = i => { const b = atob(window.HCR['w' + i]), u = new Uint8Array(b.leng
 
 (function () {
   'use strict';
-  const HTML_VERSION = 474;
+  const HTML_VERSION = 475;
 const MEAN = _W(0);
 const EXTRA = _W(1);
 const DICT = _W(2);
@@ -5686,6 +5688,15 @@ const sfx = {
 function buzz(p) { try { if (S.sound !== false && S.vib !== false && navigator.vibrate) navigator.vibrate(p); } catch (e) { /* titreşim yok */ } }
 
 // ---- Uçan harfler: çarktan bulmaca hücresine ----
+// Uçan harf, konacağı karenin dolu hâliyle aynı görünür (tema / yarış rengi): görünmez bir örnek kareden okunur, kelime başına bir kez
+let flySt = null;
+function flyStyle(c) {
+  const p = c.el.cloneNode(false); p.removeAttribute('id'); p.classList.remove('pop'); p.classList.add('on'); p.style.cssText += ';transition:none!important;animation:none!important;visibility:hidden';
+  try { if (roomRun && R.g && R.g.rc) { p.classList.add('tk'); p.style.setProperty('--rc', rmRcCol(R.me)); } } catch (e) { /* oda yok */ }
+  gridEl.appendChild(p); const q = getComputedStyle(p), rad = parseFloat(q.borderTopLeftRadius), w = p.offsetWidth || 1;
+  const o = { backgroundColor: q.backgroundColor, backgroundImage: q.backgroundImage, backgroundSize: q.backgroundSize, backgroundPosition: q.backgroundPosition, backgroundRepeat: q.backgroundRepeat, color: q.color, borderRadius: /%/.test(q.borderTopLeftRadius) ? q.borderTopLeftRadius : Math.min(50, rad / w * 100).toFixed(1) + '%' };
+  p.remove(); return o;
+}
 function flyTo(k, li, n) {
   const c = cellMap.get(k); if (!c) return;
   const src = letters[li] && letters[li].el;
@@ -5694,6 +5705,7 @@ function flyTo(k, li, n) {
   if (!a.width || !b.width) { fillCell(k, n * 70); return; }
   const f = document.createElement('div');
   f.className = 'fly'; f.textContent = c.ch;
+  try { if (!n || !flySt) flySt = flyStyle(c); Object.assign(f.style, flySt); } catch (e) { /* varsayılan renk */ }
   f.style.left = a.left + 'px'; f.style.top = a.top + 'px';
   f.style.width = a.width + 'px'; f.style.height = a.height + 'px';
   f.style.fontSize = (a.width * .62) + 'px';
@@ -18642,7 +18654,7 @@ function anRender() {
       '<div class="ancard2"><div class="anlbl"><span id="anLbl"></span><button type="button" class="anshuf" data-an="shuf" aria-label="Harfleri karıştır">🔀</button></div><div class="anwd" id="anBase"></div><div class="andots" id="anDots"></div></div>' +
       '<div class="ancard2 anty"><div class="anlbl"><span id="anLbl2">Yeni kelime</span></div><div class="anwd" id="anTy"></div><div class="anstat" id="anStat"></div></div>' +
       '<div class="anact"><button type="button" data-an="pass"' + (AR.pl > 0 ? '' : ' disabled') + '>🔄 Kelime değiştir <small>−' + AN_PASS + ' saniye · ' + (AR.pl > 0 ? AR.pl + ' hak kaldı' : 'hakkın bitti') + '</small></button></div>' +
-      '<div class="ankb" id="anKb">' + AN_ROWS.map((r, i) => '<div class="ankr r' + i + '">' + [...r].filter(c => AN_AL.indexOf(c) >= 0).map(c => ('<button type="button" data-an="k" data-v="' + c + '" style="--c:' + anCol(c) + '">' + c + '</button>')).join('') + (i === 2 ? '<button type="button" class="anbk" data-an="bk" aria-label="Sil">⌫</button>' : '') + '</div>').join('') + '<button type="button" class="btn ango" id="anGo" data-an="go">Gönder</button></div>');
+      '<div class="ankb" id="anKb">' + AN_ROWS.map((r, i) => '<div class="ankr r' + i + '">' + [...r].map(c => AN_AL.indexOf(c) < 0 ? '<button type="button" class="anoff" disabled aria-hidden="true" tabindex="-1">' + c + '</button>' : '<button type="button" data-an="k" data-v="' + c + '" style="--c:' + anCol(c) + '">' + c + '</button>').join('') + (i === 2 ? '<button type="button" class="anbk" data-an="bk" aria-label="Sil">⌫</button>' : '') + '</div>').join('') + '<button type="button" class="btn ango" id="anGo" data-an="go">Gönder</button></div>');
   } else if (v === 'over') {
     const r = AN.res;
     h += anHero(anX('close', 'Kapat'), 'SÜRE DOLDU', '', '<div class="anbig">' + r.score + '</div><p class="rmhs">' + (r.rec ? '🎉 <b>Yeni rekor!</b> ' : '') + r.words + ' kelime · hatasız seri 🔥' + r.bs + (r.jumps ? ' · ' + r.jumps + ' 🎲' : '') + '</p>' + (r.rank ? '<p class="rmhs">🏆 Bu hafta <b>#' + r.rank + '</b></p>' : '')) +
