@@ -3873,6 +3873,19 @@ body.gfon #miniOv * { animation-play-state: paused !important; }
 .shpvrm { padding: 3px 12px 3px 5px; } .shpvrm .av { width: 50px; height: 50px; }
 .hn-av { padding: 1px; }
 .rmrow.rm2 .rmseal.in { justify-self: start; justify-items: start; margin: -1px 0 0; } .roomov .rmseal.in .tts { --k: .6 !important; } .roomov .rmseal.in .tts.fw { --k: .54 !important; } .roomov .rmseal.in .ttb { --tts: 10px !important; }
+/* v479: isim, süre/durum, unvan ve rozet alt alta; satır içeriğe göre uzar, hiçbiri üst üste binmez */
+.roomov .rmrow.rm2, .roomov .rmtab.tw .rmrow.rm2, .roomov .rmtab.ti .rmrow.rm2 { height: auto; }
+.roomov .rmrow.rm2 { min-height: 52px; } .roomov .rmtab.tw .rmrow.rm2 { min-height: 64px; } .roomov .rmtab.ti .rmrow.rm2 { min-height: 70px; }
+.roomov .rmrow.rm2 .nm { gap: 3px; padding-block: 3px; }
+.roomov .rmrow.rm2 .nm > .rmnl { height: auto; min-height: 24px; }
+.roomov .rmrow.rm2 .rmnl .nsx { align-self: center; margin-block: 0; }
+.roomov .rmrow.rm2 .nm > .rmnl > * { margin-block: 0; }
+.roomov .rmtab.tw .rmrow.rm2 .nm > .rmseal { display: grid; } .roomov .rmrow.rm2 .nm:has(> .rmseal) { padding-bottom: 7px; }
+.roomov .rmrow.rm2 .rmnl .nsx:not(.f6) { padding-block: .2em; }
+.rmrow.rm2 .rmseal.in { margin-top: 0; }
+.roomov .rmrow.rm2 .nm > .rmbtt, .roomov .rmrow.rm2 .nm > .rmseal { justify-self: start; max-width: 100%; margin: 0; }
+.roomov .rmrow.rm2 .nm > .rmbtt span { white-space: nowrap; }
+.roomov .rmrow.rm2 .nm > .rmst, .roomov .rmrow.rm2 .nm > .rmpg { position: relative; z-index: 1; }
 .roomov .rmtab.tw .rmav, .roomov .rmtab.tw .rmav[data-hp] { width: 58px; height: 58px; } .roomov .rmtab.tw .rmseal .tts { --k: .58; } .roomov .rmtab.tw .rmseal .ttb { --tts: 9.5px !important; }
 @media (max-width: 370px) { .roomov .rmtab.tw .rmseal { display: none; } }
 .shavi { width: 100%; max-width: 84px; height: auto; aspect-ratio: 1; margin: 0 auto; } .shavi svg, .shavi .pav { width: 100%; height: 100%; }
@@ -4310,7 +4323,7 @@ const _W = i => { const b = atob(window.HCR['w' + i]), u = new Uint8Array(b.leng
 
 (function () {
   'use strict';
-  const HTML_VERSION = 478;
+  const HTML_VERSION = 480;
 const MEAN = _W(0);
 const EXTRA = _W(1);
 const DICT = _W(2);
@@ -9908,6 +9921,7 @@ function rmReward() {
   const mx = Math.max(...ps.map(p => p.tot)), me0 = ps.find(p => p.id === R.me), win = !!(me0 && me0.tot === mx);
   S.hints += win ? 2 : 1; if (R.g && R.g.sc && me0) scrAdd(me0.tot / 10); if (!S.rm) S.rm = { p: 0, w: 0 }; S.rm.p++; if (win) { S.rm.w++; S.rm.cs = (S.rm.cs || 0) + 1; S.rm.bs = Math.max(S.rm.bs || 0, S.rm.cs); } else S.rm.cs = 0;
   mhAdd(ps, me0); if (ps.length >= 4) S.rm.f4 = (S.rm.f4 || 0) + 1;
+  botBonWrite(ps);
   const me = ps.find(p => p.id === R.me); try { rmHeatUpdate(ps, me); } catch (x) { /* ısı */ } if (me) { try { rmCredit(ps, me); } catch (x) { rankPts(me.tot); } }
   if (!S.vs || typeof S.vs !== 'object') S.vs = {};
   if (me) ps.forEach(o => { if (o === me || !o.pid || o.gone || o.bot || o.pid === myPid()) return; const v = S.vs[o.pid] || (S.vs[o.pid] = { n: o.name, av: o.av | 0, g: 0, w: 0, l: 0, d: 0, a: 0, b: 0 }); v.n = o.name; v.av = o.av | 0; v.g++; v.a += me.tot; v.b += o.tot; if (me.tot > o.tot) v.w++; else if (me.tot < o.tot) v.l++; else v.d++; });
@@ -9942,6 +9956,15 @@ let rmPubK = 0, rmProbeN = 0;
 function rmTable(ps, round, wait, crown, intro) {
   const so = rmSort(ps, round);
   return '<div class="rmtab' + (wait ? ' tw' : intro ? ' ti' : '') + '">' + so.map((p, i) => rmCardH(p, rmRank[i] || (i + 1) + '.', (wait && !p.fin && !p.gone ? '<b class="rmplay">' + rmNmH(p, rmEsc(p.name)) + '</b>' : rmNmH(p, rmEsc(p.name))) + (p.gone ? ' (ayrıldı)' : '') , wait ? rmStat(p) + rmPgBar(p) : intro ? rmVtH(p.id, 26) : '', (crown ? lkBtnH(p) : '') + '<span class="pt">' + (round ? (R.g && R.g.sc ? '<small>🏅 ' + (p.rw | 0) + ' tur kazandı</small>' : '<small>+' + p.rp + (p.done ? ' · ✓ ' + p.left + 'sn' : ' · ' + p.found + '/' + p.total) + '</small>') : '') + '<b>' + (round ? p.tot : p.tot + p.rp) + '</b></span>', (p.id === R.me ? ' me' : '') + (p.gone ? ' gone' : ''))).join('') + '</div>';
+}
+// Sığmayan stilli isim küçültülür (kesilmez)
+function rmFitNames(root) {
+  if (!root) return;
+  root.querySelectorAll('.rmrow.rm2 .rmnl .nsx, .rmrow.rm2 .rmnl > .rmpn').forEach(e => {
+    e.style.fontSize = '';
+    let f = parseFloat(getComputedStyle(e).fontSize) || 15, n = 0;
+    while (e.scrollWidth > e.clientWidth + 1 && f > 9 && n++ < 12) { f -= .75; e.style.fontSize = f + 'px'; }
+  });
 }
 const rmPgBar = p => p.gone || !(p.total > 0) ? '' : '<i class="rmpg' + (p.done ? ' ok' : p.fin ? ' end' : '') + '"><b style="width:' + Math.round(100 * Math.min(1, p.found / p.total)) + '%"></b></i>';
 const rmStat = p => '<small class="rmid rmst' + (p.fin ? '' : ' live') + '">' + (p.gone ? 'oyundan ayrıldı' : p.off ? 'bağlantı yok…' : (R.g && R.g.rc) ? (p.fin ? 'tur bitti · ' : '● yarışıyor · ') + p.found + ' kelime' : p.fin ? (p.done ? '✓ bitirdi · ' + p.left + ' sn kala' : 'süre doldu · ' + p.found + '/' + p.total) : '● oynuyor · ' + p.found + '/' + p.total) + '</small>';
@@ -9978,7 +10001,7 @@ const rmCardH = (p, rk, nameH, sub, ptH, cls) => {
   const t = rmTtOf(p), bt = t && BT_TX[t.t], own = rmLtOwner() === p.id, sl = rmSlOf(p.id), pre = pavBig(p.av), rkn = /🥇/.test(rk) ? 1 : /🥈/.test(rk) ? 2 : /🥉/.test(rk) ? 3 : 0;
   return '<div class="rmrow rm2' + (rkn ? ' rk' + rkn : '') + (own ? ' lto' : '') + (cls || '') + '" data-pid="' + p.id + '">' + (own ? '<span class="rmltg">👑 SAHNE</span>' : '') + (rk ? '<span class="rk">' + rk + '</span>' : '') +
     '<span class="rmavw"><span class="rmav' + (sl >= 1000 ? ' gd' : '') + '">' + (avHas(p.av) ? avatarSvg(p.av, pre ? 52 : 46) : '') + '</span>' + (l => l ? '<img class="rmlg" src="data:image/webp;base64,' + LG_B64[l - 1] + '" alt="' + LG_T[l - 1][0] + '">' : '')(rmLgOf(p.id)) + '</span>' +
-    '<span class="nm"><span class="rmnl">' + (nameH.charAt(0) === '<' ? nameH : '<span class="rmpn">' + nameH + '</span>') + '</span>' + (sub || '') + (t && !bt && ptH && !sub ? '<span class="rmseal in">' + ttBadge(rmEsc(ttShort(t.t)), t.r, 'sm rm') + '</span>' : '') + '</span>' + (bt ? '<span class="rmbtt"><img src="' + bdgUrl(bt.im) + '" alt=""><span>' + bt.txt + '</span></span>' : '') + (t && !bt && !(ptH && !sub) ? '<span class="rmseal">' + ttBadge(rmEsc(ttShort(t.t)), t.r, 'sm rm') + '</span>' : '') + (ptH || '') + (slDot(sl) ? '<span class="rmlv">' + slDot(sl, 'rml') + '</span>' : '') + rmEmoHTML(p.id) + '</div>';
+    '<span class="nm"><span class="rmnl">' + (nameH.charAt(0) === '<' ? nameH : '<span class="rmpn">' + nameH + '</span>') + '</span>' + (sub || '') + (bt ? '<span class="rmbtt"><img src="' + bdgUrl(bt.im) + '" alt=""><span>' + bt.txt + '</span></span>' : t ? '<span class="rmseal in">' + ttBadge(rmEsc(ttShort(t.t)), t.r, 'sm rm') + '</span>' : '') + '</span>' + (ptH || '') + (slDot(sl) ? '<span class="rmlv">' + slDot(sl, 'rml') + '</span>' : '') + rmEmoHTML(p.id) + '</div>';
 };
 const rmIsFr = pid => !!(S.fr && S.fr[pid]);
 // Oyuncu satırındaki VS ve arkadaş ekleme tuşları
@@ -10073,7 +10096,7 @@ function rmRender0() {
   rmLtSync();
   { const hk = h.replace(/--cdl:\d+ms/g, '').replace('rmq cool', 'rmq').replace(/animation-delay:-?[\d.]+s/g, '').replace(/(id="rm(?:Left|Cd|ReN)">)[^<]*/g, '$1'); if (o._pv === v && o._hk === hk && o.firstChild) return; o._hk = hk; }
   const flipOld = {}, flipV = o._pv === v && !reduceMotion(); if (flipV) o.querySelectorAll('.rmrow[data-pid]').forEach(r => { flipOld[r.dataset.pid] = r.getBoundingClientRect().top; });
-  const keepY = flipV ? o.scrollTop : 0, yeni = o._pv !== v; o.innerHTML = h; o._pv = v; if (yeni) o.scrollTop = 0; if (v === 'final') { const q = $('rmReN'), I = q && rmReInfo(); if (I && I.start) q.textContent = Math.max(0, Math.ceil((I.start - I.now) / 1000)); } if (flipV) o.scrollTop = keepY;
+  const keepY = flipV ? o.scrollTop : 0, yeni = o._pv !== v; o.innerHTML = h; o._pv = v; rmFitNames(o); if (document.fonts) document.fonts.ready.then(() => rmFitNames(o)); if (yeni) o.scrollTop = 0; if (v === 'final') { const q = $('rmReN'), I = q && rmReInfo(); if (I && I.start) q.textContent = Math.max(0, Math.ceil((I.start - I.now) / 1000)); } if (flipV) o.scrollTop = keepY;
   if (flipV) o.querySelectorAll('.rmrow[data-pid]').forEach(r => { const d = flipOld[r.dataset.pid]; if (d == null) return; const dy = d - r.getBoundingClientRect().top; if (Math.abs(dy) < 3) return; r.style.transition = 'none'; r.style.transform = 'translateY(' + dy + 'px)'; if (dy > 0) r.classList.add('rmup'); void r.offsetWidth; r.style.transition = 'transform .5s cubic-bezier(.2,.8,.2,1)'; r.style.transform = ''; setTimeout(() => { r.style.transition = ''; r.classList.remove('rmup'); }, 900); });
   o.querySelectorAll('.rmwi').forEach(w => { const half = w.getBoundingClientRect().width / 2; if (half > 40) { const d = Math.max(2.5, half / 90); w.style.setProperty('--d', d.toFixed(2) + 's'); w.style.animationDelay = '-' + ((Date.now() / 1000) % d).toFixed(2) + 's'; } });
   if (v === 'final' && R.g && R.confDone !== R.g.gid) { const me = R.ps.find(p => p.id === R.me), top = rmSort(R.ps.filter(p => !p.gone || p.id === R.me), true)[0], solo = top && R.ps.filter(p => !p.gone && rmSame(p, top)).length === 1, wf = solo && top.tot > 0 ? wfOf(top.id) : ''; if (wf) { R.confDone = R.g.gid; setTimeout(() => { if (R.view === 'final') wfxPlay(wf, { name: top.name, html: rmNmH(top, rmEsc(top.name)) }); }, 350); } else if (me && top && rmSame(me, top)) { R.confDone = R.g.gid; setTimeout(() => { try { const bx = document.createElement('div'); bx.style.cssText = 'position:fixed;inset:0;z-index:96;pointer-events:none;overflow:hidden'; document.body.appendChild(bx); confetti(bx); setTimeout(() => bx.remove(), 3600); } catch (e) { /* konfeti yok */ } }, 250); } }
@@ -10724,6 +10747,7 @@ async function rkSync(force) {
 // Bir sekmenin ilk 100'ünü ve benden yüksek kaç kişi olduğunu indirir (15 dk önbellek)
 const rkFail = {};
 async function rkFetch(k, force) {
+  botBonLoad(force);
   const md = rkMode, K = rkK(k, md);
   if (!rkOn() || rkBusy[K]) return;
   const c = rkNet[K]; if (c && !force && Date.now() - c.at < RK_GAP) return;
@@ -10742,6 +10766,89 @@ async function rkFetch(k, force) {
 // Bot etkinliği: hafta sonu hızlı, hafta içi yavaş, sezonun son haftası daha hızlı; gece (TR saati) ilerleme yok
 const RK_HW = [1, .5, .2, 0, 0, 0, 0, 0, .3, .7, 1, 1, 1.2, 1, 1, 1, 1, 1.1, 1.3, 1.5, 1.6, 1.5, 1.3, 1.1], RK_HS = RK_HW.reduce((a, b) => a + b, 0);
 const rkHour = () => new Date(szT() + 3 * 36e5).getUTCHours();
+// ===== v480: bot etkinliği. Her bot günde 1-4 bulmaca çözer (tek + çok oyunculu karışık); bütün listeler buradan hesaplanır =====
+const BOT0 = Date.UTC(2026, 11, 27, 21);   // 28 Aralık 2026 00:00 (TR): botlar sıfırdan başladı
+const botMemo = new Map();
+// i. botun d. günde çözdüğü bulmacalar: [çok oyunculu puan, klasik puan, yıldız, rastgele pay]
+function botDay(i, d) {
+  const k = i * 4096 + d; let v = botMemo.get(k); if (v) return v;
+  const habit = rmHash(i + 1, 55501) / 4294967296, sk = rmBotSkill('ZB1' + (100 + i));
+  let h = rmHash(i + 1, 77001 + d * 31); const r = () => { h = rmHash(h, 77); return h / 4294967296; };
+  const n = 1 + Math.min(3, Math.floor((r() * .65 + habit * .35) * 4.4)); v = [];
+  for (let j = 0; j < n; j++) {
+    const multi = r() < .5, pts = multi ? Math.round(45 + sk * 18 + r() * 45) : 0, xp = multi ? pts : Math.round(50 + sk * 18 + r() * 40);
+    v.push([pts, xp, Math.max(1, Math.min(5, Math.round(sk + .6 + r() * 1.8))), r()]);
+  }
+  botMemo.set(k, v); return v;
+}
+const botFrac = t => { const x = (t - BOT0) / 36e5, hr = Math.floor(((x % 24) + 24) % 24); let f = 0; for (let h = 0; h < hr; h++) f += RK_HW[h]; return (f + RK_HW[hr] * (x - Math.floor(x))) / RK_HS; };
+// from–to arasında botun topladığı: p çok oyunculu puan, xp klasik puan, s yıldız, c bulmaca, an anagram, an_c kelime, sc sayı çarkı puanı
+function botStat(i, from, to) {
+  const o = { p: 0, xp: 0, s: 0, c: 0, an: 0, anc: 0, sc: 0 };
+  from = Math.max(from, BOT0); if (!(to > from) || i < 0) return o;
+  const d0 = Math.floor((from - BOT0) / 864e5), d1 = Math.floor((to - BOT0) / 864e5), sk = rmBotSkill('ZB1' + (100 + i));
+  for (let d = d0; d <= d1; d++) {
+    const v = botDay(i, d), ph = (rmHash(i + 1, d + 313) % 1000) / 1001;
+    const at = t => Math.floor((t - BOT0) / 864e5) > d ? v.length : Math.floor(v.length * botFrac(t) + ph);
+    const a = d === d0 ? Math.min(v.length, at(from)) : 0, b = d === d1 ? Math.min(v.length, at(to)) : v.length;
+    for (let j = a; j < b; j++) {
+      const x = v[j]; o.p += x[0]; o.xp += x[1]; o.s += x[2]; o.c++;
+      if (x[3] < .3) { const q = Math.round(30 + sk * 20 + x[3] * 100); o.an += q; o.anc += 2 + Math.floor(q / 18); }
+      else if (x[3] > .7) o.sc += Math.round(12 + sk * 8 + (1 - x[3]) * 60);
+    }
+  }
+  return o;
+}
+// Gerçek oyuncuyla oynanan odalarda botun aldığı ek puan. Sunucuda /sz/{düğüm}/{bot}: 900+sezon, 999 klasik, 500+hafta lig
+const botNodes = () => [900 + szNow(), 999, 500 + (lgWk() % 400)];
+const botBonOf = (node, pid) => { const z = S.botB && S.botB[node]; return (z && z.m && z.m[pid]) || null; };
+const botBonBusy = {};
+let botBonV = 0;
+async function botBonLoad(force) {
+  if (!rkOn()) return;
+  let ch = false;
+  for (const node of botNodes()) {
+    const z = S.botB && S.botB[node]; if (botBonBusy[node] || (!force && z && Date.now() - z.at < RK_GAP)) continue;
+    botBonBusy[node] = 1;
+    try {
+      const v = await rkReq(RK_DB + '/sz/' + node + '.json'), m = {};
+      Object.entries(v || {}).forEach(([pid, x]) => { if (botIx(pid) >= 0 && x && typeof x === 'object') m[pid] = { p: +x.p || 0, s: +x.s || 0, c: +x.c || 0 }; });
+      if (!S.botB || typeof S.botB !== 'object') S.botB = {};
+      if (JSON.stringify((z || {}).m) !== JSON.stringify(m)) ch = true;
+      S.botB[node] = { at: Date.now(), m };
+    } catch (e) { /* ağ yok */ }
+    delete botBonBusy[node];
+  }
+  if (ch) { botBonV++; saveState(); if (!sheetEl.hidden && view === 'rank') renderKeep(); }
+}
+// Oda bitince botların ek puanını odadaki tek bir gerçek oyuncunun cihazı yazar (çift yazılmasın)
+async function botBonWrite(ps) {
+  try {
+    const g = R.g; if (!g || !rkOn() || !rmIsPub(R.code) || szPrep()) return;
+    const real = g.mem.filter(m => !m.bot).map(m => m.pid).filter(id => ps.some(p => p.id === id && !p.gone)).sort();
+    if (real[0] !== R.me) return;
+    for (const p of ps) {
+      const pid = p.pid || p.id; if (botIx(pid) < 0 || p.gone || !(p.tot > 0)) continue;
+      const add = { p: Math.min(2000, Math.round(p.tot)), c: Math.min(10, g.rounds | 0) }; add.s = add.c * Math.min(5, Math.max(2, Math.round(rmBotSkill(pid) + 1.2)));
+      for (const node of botNodes()) {
+        const url = RK_DB + '/sz/' + node + '/' + pid + '.json', o = (await rkReq(url)) || {};
+        const body = { n: String(p.name || 'Oyuncu').slice(0, 10), av: p.av | 0, p: (+o.p || 0) + add.p, s: (+o.s || 0) + add.s, c: (+o.c || 0) + add.c, a: 0 };
+        await rkReq(url, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      }
+    }
+    botBonLoad(true);
+  } catch (e) { /* ağ yok: bu maçın ek puanı yazılmaz */ }
+}
+// Sezon ve klasik toplamları (ek puan dahil)
+function botSeason(i, sid, to) {
+  const pid = 'ZB1' + (100 + i), o = botStat(i, szStart(sid), Math.min(to === undefined ? szT() : to, szActEnd(sid))), b = botBonOf(900 + sid, pid);
+  return b ? { p: o.p + b.p, s: o.s + b.s, c: o.c + b.c } : { p: o.p, s: o.s, c: o.c };
+}
+function botAll(i) {
+  const o = botStat(i, BOT0, szT()), b = botBonOf(999, 'ZB1' + (100 + i));
+  return b ? { xp: o.xp + b.p, s: o.s + b.s, c: o.c + b.c } : { xp: o.xp, s: o.s, c: o.c };
+}
+setTimeout(() => { botBonLoad(); }, 4000);
 function rkEff(t0, day, partial, last) {
   let e = 0; const wd = (d, inv) => { const dw = new Date(t0 + d * 864e5).getUTCDay(); return ((dw === 0 || dw === 6) ? 1.5 : .8) * (last && d >= last ? 1.4 : 1); };
   for (let d = 0; d < Math.floor(day); d++) e += wd(d);
@@ -10751,16 +10858,12 @@ function rkEff(t0, day, partial, last) {
 const rkDay = () => szDay();
 // Botlar: kimlik ve gelişim sezon + kimlikten türer; sezon içinde her gün biraz ilerler (herkeste aynı sonuç)
 function rkPop(sid, day) {
-  sid = sid || szNow(); day = day === undefined ? Math.min(szDay(), SZ_ACT) : Math.min(day, 61);
-  const part = arguments[1] === undefined && sid === szNow(), key = sid + ':' + day + ':' + (part ? rkHour() : 'x'); if (rkCache && rkCache.key === key) return rkCache.list;
-  const eff = rkEff(szStart(sid), day, part, 54);
+  const past = day !== undefined; sid = sid || szNow();
+  const to = past ? szActEnd(sid) : szT(), key = sid + ':' + (past ? 'son' : Math.floor(to / 36e5)) + ':' + botBonV; if (rkCache && rkCache.key === key) return rkCache.list;
   const list = [];
   for (let i = 0; i < RK_BOTS; i++) {
-    const h = rmHash(i + 1, 4242 + sid * 7), rq = j => rmHash(h, j) / 4294967296, id = rmBotWho(i);
-    const a0 = 1 + rq(3) * 1 + rq(4) * .7, c = Math.floor(rq(6) * rq(6) * 12) + Math.floor((.004 + rq(7) * rq(7) * .07) * eff);
-    const a = a0 + (rq(8) - .5) * .04 + Math.sin(Math.floor(day) * .7 + i) * .01, s = Math.round(c * a);
-    const gm = rq(13) < .45 ? 0 : Math.floor(rq(9) * rq(9) * 4) + Math.floor(rq(10) * .012 * eff), p = gm ? Math.round(gm * (80 + rq(11) * 200) + rq(12) * 40) : 0;
-    list.push({ pid: id.pid, bot: 1, n: id.name, av: id.av, p, s, c, a: c ? s / c : 0, ns: rkBotNs(id.pid) });
+    const id = rmBotWho(i), x = botSeason(i, sid, to);
+    list.push({ pid: id.pid, bot: 1, n: id.name, av: id.av, p: x.p, s: x.s, c: x.c, a: x.c ? Math.min(5, x.s / x.c) : 0, ns: rkBotNs(id.pid) });
   }
   rkCache = { key, list }; return list;
 }
@@ -10773,15 +10876,11 @@ function rkMine(md) {
 }
 // Genel sıralama botları (tüm zamanlar): kimlikten türer, her gün biraz ilerler
 function rkPopAll() {
-  const day = Math.max(0, Math.floor((szT() - RK_EPOCH) / 864e5)), key = day + ':' + rkHour(); if (rkCacheG && rkCacheG.key === key) return rkCacheG.list;
-  const eff = rkEff(RK_EPOCH, day, true, 0);
+  const key = Math.floor(szT() / 36e5) + ':' + botBonV; if (rkCacheG && rkCacheG.key === key) return rkCacheG.list;
   const list = [];
   for (let i = 0; i < RK_BOTS; i++) {
-    const h = rmHash(i + 1, 4242), rq = j => rmHash(h, j) / 4294967296, id = rmBotWho(i);
-    const a0 = 1 + rq(3) * 1.2 + rq(4) * .8, c = 2 + Math.floor(rq(6) * rq(6) * 60) + Math.floor((.004 + rq(7) * rq(7) * .08) * eff);
-    const a = a0 + (rq(8) - .5) * .04 + Math.sin(day * .7 + i) * .01, s = Math.round(c * a);
-    const gm = rq(13) < .35 ? 0 : Math.floor(rq(9) * rq(9) * 8) + Math.floor(rq(10) * .02 * eff), p = gm ? Math.round(gm * (80 + rq(11) * 220) + rq(12) * 40) : 0;
-    { const kl = klBotOf(id.name); list.push({ pid: id.pid, bot: 1, n: id.name, av: id.av, p: KL_PTS(kl) + (rmHash(h, 21) % Math.max(1, KL_PTS(kl + 1) - KL_PTS(kl))), s, c, a: c ? s / c : 0, ns: rkBotNs(id.pid) }); }
+    const id = rmBotWho(i), x = botAll(i);
+    list.push({ pid: id.pid, bot: 1, n: id.name, av: id.av, p: x.xp, s: x.s, c: x.c, a: x.c ? Math.min(5, x.s / x.c) : 0, ns: rkBotNs(id.pid) });
   }
   rkCacheG = { key, list }; return list;
 }
@@ -13162,7 +13261,8 @@ function pfBot(x) {
   const all = []; ids.forEach((id, i) => { const b = BADGES.find(q => q.id === id); if (!b) return; const t = rq(20 + i) < .35 + strong * .4 ? 1 + (rq(40 + i) < .3 + strong * .5 ? 1 : 0) + (rq(60 + i) < strong * .3 ? 1 : 0) : 0; if (t) all.push('b|' + id + '|' + Math.min(b.t.length, t)); });
   all.sort((a, b) => rmHash(h, a.length * 7 + a.charCodeAt(2)) - rmHash(h, b.length * 7 + b.charCodeAt(2)));
   const bd = all.slice(0, 2 + Math.floor(strong * 5)), th = rq(5) < .55 ? 'klasik' : ['yildiz', 'arena', 'seri', 'usta'][Math.floor(rq(6) * 4)];
-  return { pid: x.pid, n: x.n, av: x.av, p: x.p * 2 + (h % 90), s: x.s * 3 + (h % 40), c: x.c * 3 + 4, sid: szNow(), sp: x.p, ss: x.s, sc: x.c, bd, vt: bd.slice(0, Math.min(bd.length, 3)), tt: typeof x.tt === 'string' ? x.tt.slice(0, 40) : '', tr: +x.tr || 0, tq: 0, ns: x.ns, th: bi >= 0 ? rmBotItems(bi).pf : th, fr: 0, ch: 0, bot: 1 };
+  const A = bi >= 0 ? botAll(bi) : null, Z = bi >= 0 ? botSeason(bi, szNow()) : null;
+  return { pid: x.pid, n: x.n, av: x.av, p: A ? A.xp : x.p * 2 + (h % 90), s: A ? A.s : x.s * 3 + (h % 40), c: A ? A.c : x.c * 3 + 4, sid: szNow(), sp: Z ? Z.p : x.p, ss: Z ? Z.s : x.s, sc: Z ? Z.c : x.c, bd, vt: bd.slice(0, Math.min(bd.length, 3)), tt: typeof x.tt === 'string' ? x.tt.slice(0, 40) : '', tr: +x.tr || 0, tq: 0, ns: x.ns, th: bi >= 0 ? rmBotItems(bi).pf : th, fr: 0, ch: 0, bot: 1 };
 }
 let pfCtx = null, pfFrom = 'rank';
 // Oda satırına dokununca oyuncunun profili küçük pencerede açılır (arkadaşlık isteği oradan atılır)
@@ -13600,7 +13700,7 @@ let bxFresh = true;   // bulmaca bu oturumda baştan mı başladı (yarım bulma
 { const _sl0 = startLevel; startLevel = function (i, keep) { const had = !!(keep && S.filled && S.filled.length); const r = _sl0.apply(this, arguments); bxFresh = !had; return r; }; }
 function solveLevel() {
   S.done = true;
-  if (mode === 'level' && !isPrem()) S.adc = (S.adc | 0) + 1;   // reklam sayacı: premium olmayana her 3 klasik bulmacada bir reklam
+  if (mode === 'level' && !adOff()) S.adc = (S.adc | 0) + 1;   // reklam sayacı: premium olmayana her 3 klasik bulmacada bir reklam
   const first = !S.doneLv.includes(S.lv);
   const dif = difficulty(words), st = starsFor(hintsUsed, wrongs, words.length, dif, cellMap.size, 1 + (bonusSet ? bonusSet.size : 0)); lastRun = { h: hintsUsed, w: wrongs, d: dif, c: cellMap.size, hr: (L => L >= 4 ? 2 : L >= 2 ? 1 : 0)(Math.round(diffLevel(dif))) };
   if (first) { S.doneLv.push(S.lv); S.hints += lastRun.hr; try { lastRun.pcw = pcLevelReward(st, S.lv); } catch (e) { /* parça */ } }   // ilk tamamlama: zorluk seviyesi (1–5, yuvarlanmış) kadar ipucu
@@ -15135,7 +15235,6 @@ function renderSheet() {
     let appV = ''; try { if (window.AndroidBridge && AndroidBridge.appVersion) appV = ' · uygulama ' + AndroidBridge.appVersion(); } catch (e) { /* köprü yok */ }
     h += '<div class="setsec"><h3>Sürüm</h3><p class="empty" data-a="vertap" style="cursor:pointer">Oyun sürümü: <b>v' + HTML_VERSION + '</b>' + appV + '</p>' + (recOpen && !(typeof isAdmin === 'function' && isAdmin()) ? admRecoverHTML() : '') + '</div>';
     try { if (window.AndroidBridge && AndroidBridge.adPrivacyRequired && AndroidBridge.adPrivacyRequired()) h += '<div class="setsec"><button type="button" class="setrow" data-a="adpriv"><span>Reklam gizlilik ayarları</span><em class="chev">›</em></button></div>'; } catch (e) { /* köprü yok */ }
-    h += '<div class="setsec"><h3>Tehlikeli alan</h3><button type="button" class="btn danger" data-a="reset">İlerlemeyi sıfırla</button></div>';
   } else if (view === 'reset' || view === 'unlock') {
     const rs = view === 'reset';
     $('sheetTitle').textContent = rs ? 'İlerlemeyi sıfırla' : 'Tüm bölümleri aç';
@@ -15566,9 +15665,11 @@ function adShow(done) {
     if (el >= sec) { clearInterval(tk); if (cd) cd.textContent = '✓'; go.disabled = false; try { go.focus({ preventScroll: true }); } catch (e) { /* odak */ } } else if (cd) cd.textContent = left;
   }, 200);
 }
+// Admin test ayarı: 'on' = premium olsa da reklam göster, 'off' = hiç gösterme, boş = normal
+const adOff = () => { if (admUse()) { if (S.admAds === 'off') return true; if (S.admAds === 'on') return false; } return isPrem(); };
 const adGate = fn => fn();   // girişte reklam yok
-const adEnd = fn => { const go = fn || (() => {}); if (isPrem()) go(); else adShow(go); };   // oyun sonu reklamı
-const adDue = () => !isPrem() && (S.adc | 0) >= AD_EVERY;
+const adEnd = fn => { const go = fn || (() => {}); if (adOff()) go(); else adShow(go); };   // oyun sonu reklamı
+const adDue = () => !adOff() && (S.adc | 0) >= AD_EVERY;
 function adThen(fn) { if (!adDue()) { fn(); return; } S.adc = 0; saveState(); adShow(fn); }
 function premHTML() {
   if (S.prem) return '<div class="prw"><div class="prok">⭐ Premium üyesin</div><p>Tek seferlik üyeliğin hesabına yazıldı: klasik bulmacalarda, oda ve Anagram oyunlarında reklam çıkmaz.</p></div>';
@@ -15666,10 +15767,10 @@ function lgProg(wk, now) {
   return s / T;
 }
 function lgBots(wk, t, g, now) {
-  const f = lgProg(wk, now), B = LG_BOT[t], out = [], sd = rmHash(wk * 131 + t * 17 + (g | 0) * 7919, 6151);
+  const out = [], sd = rmHash(wk * 131 + t * 17 + (g | 0) * 7919, 6151);
   for (let i = 0; i < LG_N; i++) {
     let h = rmHash(sd, i + 1); const r = () => { h = rmHash(h, 77); return h / 4294967296; };
-    const who = rmBotWho(sd % RM_BOT_N + i * 7), n = who.name, av = who.av, end = B[0] + (B[1] - B[0]) * Math.pow(r(), 2), p = Math.round(end * Math.pow(f, .75 + r() * .7)), pid = who.pid;
+    const who = rmBotWho(sd % RM_BOT_N + i * 7), n = who.name, av = who.av, pid = who.pid, a0 = RK_EPOCH + (wk - 1) * 7 * 864e5, b = botBonOf(500 + (wk % 400), pid), p = Math.min(LG_CAP, botStat(botIx(pid), a0, Math.min(now, lgEnd(wk))).xp + (b ? b.p : 0));
     let ns = ''; try { ns = rkBotNs(pid); } catch (e) { /* stil yok */ }
     if (!out.some(x => x.n === n)) out.push({ pid, n, av, p, ns, bot: 1 });
   }
@@ -16407,7 +16508,7 @@ const slBot = key => { const h = slHash(key), d = Math.min(1, ((typeof szDay ===
 const slDot = (sl, cls) => { return ''; sl = sl | 0; const g = sl >= 1000, l = sl % 1000; if (!l) return ''; const t = l >= 100 ? 't5' : l >= 75 ? 't4' : l >= 50 ? 't3' : l >= 25 ? 't2' : 't1'; return '<i class="sld ' + (g ? 'g' + (l >= STEPS_N ? ' max' : '') : t) + (cls ? ' ' + cls : '') + '" title="Sezon seviyesi ' + l + (g ? ' · Altın Parşömen yolu' : '') + '"><b>' + l + '</b></i>'; };
 const avW = (inner, sl, cls, ac) => { sl = sl | 0; return '<span class="avw' + (sl >= 1000 ? ' gd' : '') + (cls ? ' ' + cls : '') + '"' + (ac ? ' style="--kf:linear-gradient(135deg,color-mix(in srgb,' + ac + ' 55%,#fff),' + ac + ')"' : '') + '><span class="kfr">' + inner + '</span>' + slDot(sl) + '</span>'; };
 const thAc = x => (x && x.me) ? pfTh(pfSet().th).ac : (x && x.bot) ? (PFT_BY[pfBot(x).th] || PFT[0]).ac : PFT[0].ac;
-const klBotOf = key => { const r = (slHash(String(key) + 'k') % 10000) / 10000; return 2 + Math.floor(r * r * 230); };
+const klBotOf = key => { const i = BOT_ROSTER.indexOf(String(key)); return i < 0 ? 0 : klOf(botAll(i).xp); };
 const slAv = () => { const a = Number.isInteger(S.avatar) && avHas(S.avatar) ? avatarSvg(S.avatar, 52) : '<svg viewBox="0 0 24 24" fill="none" stroke="#7d7b95" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-6.5 8-6.5s7 2 8 6.5"/></svg>'; return avW('<span class="slav">' + a + '</span>', slMine(), 'lg', thAc({ me: 1 })); };
 const slB = (sl, cls) => {
   sl = sl | 0; const g = sl >= 1000, l = sl % 1000; if (!l) return '';
@@ -17211,15 +17312,12 @@ function scrAdd(n) {
   return n;
 }
 function scrBots(key) {
-  const t = key[0], seed = t === 'g' ? 5 : +key.slice(1), end = t === 'g' ? 0 : scrEnd(key), span = t === 'w' ? 7 : 30;
-  const ramp = t === 'g' ? 1 : Math.max(.08, Math.min(1, 1 - (end - szT()) / (span * 864e5)));
-  const days = Math.max(0, (szT() - RK_EPOCH) / 864e5), out = [];
+  const t = key[0], seed = t === 'g' ? 5 : +key.slice(1), end = t === 'g' ? 0 : scrEnd(key), out = [];
+  const from = t === 'g' ? BOT0 : t === 'w' ? end - 7 * 864e5 : Date.UTC(Math.floor(seed / 100), (seed % 100) - 1, 1) - 3 * 36e5, to = t === 'g' ? szT() : Math.min(szT(), end);
   for (let i = 0; i < 60; i++) {
-    let h = rmHash(seed * 613 + i + (t === 'm' ? 91000 : 0), 7373); const r = () => { h = rmHash(h, 77); return h / 4294967296; };
-    const who = rmBotWho(seed * 37 + i * 7), nm = who.name, q = Math.pow(r(), 2.2), av = who.av;
-    const full = t === 'w' ? 40 + q * 1100 : t === 'm' ? 120 + q * 4200 : 100 + q * (1800 + days * 60);
-    const p = Math.round(full * ramp); if (p < 10) continue;
-    const pid = who.pid; let ns = '', tt = '', tr = 0, tq = 0; try { ns = rkBotNs(pid); const b = pfBot({ pid, n: nm, c: Math.round(full / 30), s: Math.round(full / 10) }); tt = b.tt || ''; tr = b.tr | 0; tq = b.tq | 0; } catch (e) { /* bot süsü */ }
+    const who = rmBotWho(seed * 37 + i * 7), nm = who.name, av = who.av, pid = who.pid;
+    const x = botStat(botIx(pid), from, to), p = x.sc; if (!(p > 0)) continue;
+    let ns = '', tt = '', tr = 0, tq = 0; try { ns = rkBotNs(pid); const b = pfBot({ pid, n: nm, c: x.c, s: x.s }); tt = b.tt || ''; tr = b.tr | 0; tq = b.tq | 0; } catch (e) { /* bot süsü */ }
     out.push({ pid, n: nm, av, p, bot: 1, ns, tt, tr, tq });
   }
   return out;
@@ -17366,7 +17464,7 @@ function scDuelTick() {
 }
 function scDuelLost() {
   const s = scSt(), L = SC.lv; SC.B.done = true;
-  if (L === s.lv) { s.lv = L + 1; if (!isPrem()) S.adc = (S.adc | 0) + 1; saveState(); }   // kaybetse de ilerler; ödül yok
+  if (L === s.lv) { s.lv = L + 1; if (!adOff()) S.adc = (S.adc | 0) + 1; saveState(); }   // kaybetse de ilerler; ödül yok
   try { sfx.bad(); } catch (e) { /* ses yok */ }
   scCard('<div class="scmx">' + mixo('parti', 1, '58 70 244 224') + '</div><h2>mixo önce buldu!</h2><p>Seviye ' + (L + 1) + ' yine de açıldı. Papirüs için mixo\'yu geçmelisin.</p><button type="button" class="btn scplay" data-sc="next">Sonraki seviye ▶</button><button type="button" class="btn ghost" data-sc="play" data-v="' + L + '">⟲ Tekrar dene</button>');
 }
@@ -17382,7 +17480,7 @@ function scDone() {
   if (gain) { pc = Math.max(1, Math.round((first ? 1 + st : gain) * mul)); S.pc = (S.pc | 0) + pc; try { xpAdd(xp); } catch (e) { /* klasik puan */ } }
   if (first && L % 10 === 0) { S.hints = (S.hints | 0) + 1; hint = 1; }
   const rp = gain ? scrAdd(scrPts(gain, SC.pz.rating)) : 0;
-  if (L === s.lv) s.lv = L + 1; s.n = (s.n | 0) + 1; if (!isPrem()) S.adc = (S.adc | 0) + 1; saveState();
+  if (L === s.lv) s.lv = L + 1; s.n = (s.n | 0) + 1; if (!adOff()) S.adc = (S.adc | 0) + 1; saveState();
   const o = scOv(), w = document.createElement('div'); w.className = 'scwin';
   w.innerHTML = '<div class="scwc">' + (scIsDuel(L) ? '<div class="scmx">' + mixo('saskin', 1, '58 70 244 224') + '</div><h2>mixo\'yu geçtin! 🎉</h2>' : '<h2>Seviye ' + L + ' tamam! 🎉</h2>') + '<div class="scst">' + [1, 2, 3, 4, 5].map(i => '<i class="' + (i <= st ? 'on' : '') + '">⭐</i>').join('') + '</div><p>' + mv + ' hamle · en kısa yol ' + SC.par + (SC.total > SC.pz.par || SC.hn ? '<br><small>' + SC.total + ' hamle' + (SC.hn ? ' + ' + SC.hn + ' ipucu (+' + 2 * SC.hn + ')' : '') + ' · geri alınanlar da sayılır</small>' : '') + (st < 5 ? '<br>5 yıldız için: ' + SC.par + ' hamle' : '') + '</p>' +
     '<div class="scrw">' + (pc ? '<span>' + pcIco('🧩') + ' +' + pc + '</span>' : '') + (hint ? '<span>💡 +1 ipucu</span>' : '') + (xp ? '<span>⚡ +' + xp + ' puan</span>' : '') + (rp ? '<span>🏆 +' + rp + ' sıralama</span>' : '') + (!first && st > prev ? '<span>Yeni yıldız!</span>' : '') + '</div>' +
@@ -18269,6 +18367,8 @@ function admHTML() {
   // Test araçları: yalnız bu cihazdaki hesaba ekler (sunucuya bir şey yazmaz)
   h += '<div class="setsec"><h3>🧪 Test araçları</h3><p class="empty" style="text-align:left">Sende: ' + scrollsOf() + ' 📜 · ' + (S.pc | 0) + ' 🧩 · ' + (S.ham | 0) + ' 🔨 · ' + S.hints + ' 💡 · klasik ' + klMine() + ' · sezon yolu ' + ((S.season && S.season.steps) | 0) + '</p><div class="admg">' +
     [['sc', '+9999 📜'], ['pc', '+500 🧩'], ['ham', '🔨 20 yap'], ['h', '+50 💡'], ['xp', '+50.000 klasik puan'], ['sy', '+300 yol puanı']].map(x => '<button type="button" class="btn ghost sm" data-a="admgive" data-v="' + x[0] + '">' + x[1] + '</button>').join('') + '</div></div>';
+  h += '<div class="setsec"><h3>📺 Reklamlar (yalnız bu cihaz)</h3><p class="empty" style="text-align:left">Şu an: <b>' + (adOff() ? 'Kapalı' : 'Açık') + '</b></p><div class="admg">' +
+    [['on', 'Aç'], ['off', 'Kapat'], ['try', 'Şimdi bir reklam göster']].map(x => '<button type="button" class="btn sm' + (x[0] !== 'try' && (x[0] === 'off') === adOff() ? '' : ' ghost') + '" data-a="admads" data-v="' + x[0] + '">' + x[1] + '</button>').join('') + '</div></div>';
   if (!s || !s.rt) {
     return h + '<div class="setsec"><h3>Admin girişi</h3><div class="admf"><input id="admEm" type="email" autocomplete="username" placeholder="E-posta" value="' + rmEsc((s && s.em) || '') + '"><input id="admPw" type="password" autocomplete="current-password" placeholder="Şifre">' +
       '<input id="admKey" type="text" autocomplete="off" spellcheck="false" placeholder="Firebase Web API anahtarı" value="' + rmEsc((s && s.k) || '') + '"><button type="button" class="btn" data-a="admlogin">Giriş yap</button></div></div>';
@@ -18344,6 +18444,11 @@ const admBanBtn = r => {
   XA = function (a, v) {
     if (a === 'adm') { if (!isAdmin()) return true; admMsg = ''; view = 'adm'; renderSheet(); const s = admSess(); if (s && s.rt && !admTab) admLoad('rep'); return true; }
     if (a === 'admback') { view = 'settings'; renderSheet(); return true; }
+    if (a === 'admads') {
+      if (!isAdmin()) return true;
+      if (v === 'try') adShow(() => {}); else { S.admAds = v; saveState(); renderSheet(); }
+      return true;
+    }
     if (a === 'admgive') {
       if (!isAdmin()) return true;
       if (v === 'sc') S.bonusPts = (S.bonusPts || 0) + 9999 * SCROLL_PTS;
@@ -18744,7 +18849,7 @@ function anOv() {
   if (!o) { o = document.createElement('div'); o.id = 'anOv'; o.className = 'roomov anov'; o.hidden = true; document.body.appendChild(o); o.addEventListener('click', anClick); }
   return o;
 }
-const AN_ADON = () => !isPrem() && !AN.noad;
+const AN_ADON = () => !adOff() && !AN.noad;
 function anOpen() { try { sfx.ok(); } catch (e) { /* ses yok */ } anInit(); AN.view = 'intro'; anStore(); anRender(); anOv().hidden = false; anFetch(false); }
 function anClose() { clearInterval(AN.tm); AR = null; anOv().hidden = true; try { anHomeUpd(); } catch (e) { /* ana ekran */ } }
 const anX = (act, t) => '<button type="button" class="rmx anx" data-an="' + act + '" aria-label="' + (act === 'close' ? 'Geri' : t) + '" title="' + (act === 'close' ? 'Geri' : t) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (act === 'quit' ? 'M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 16l-4-4 4-4M6 12h10' : 'M15 5l-7 7 7 7') + '" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>' + (act === 'quit' ? 'Kapat' : 'Geri') + '</span></button>';
@@ -18954,14 +19059,14 @@ async function anPf() {
   if (ch && AN.view === 'rank' && AN.tab === 'w' && !anOv().hidden) anRender();
 }
 function anBots() {
-  const wk = anWk(), day = Math.max(0, (Date.now() - RK_EPOCH) / 864e5 - (wk - 1) * 7), ramp = Math.min(1, .3 + .7 * day / 6), out = [];
+  const wk = anWk(), from = RK_EPOCH + (wk - 1) * 7 * 864e5, out = [];
   for (let i = 0; i < 60; i++) {
-    let h = rmHash(wk * 977 + i, 4242); const r = () => { h = rmHash(h, 77); return h / 4294967296; };
-    const who = rmBotWho(wk * 53 + i * 7), nm = who.name, sc = 120 + Math.pow(r(), 2.2) * 1100, av = who.av;
-    const pid = who.pid; let ns = '', vt = []; try { ns = rkBotNs(pid); vt = pfBot({ pid, n: nm, c: Math.round(sc / 24), s: Math.round(sc / 8) }).vt.slice(0, 3); } catch (e) { /* bot süsü */ }
-    out.push({ pid, n: nm, av, b: Math.round(sc * ramp), c: 6 + Math.floor(sc * ramp / 24), bot: 1, ns, vt });
+    const who = rmBotWho(wk * 53 + i * 7), nm = who.name, av = who.av, pid = who.pid;
+    const x = botStat(botIx(pid), from, Math.min(Date.now(), from + 7 * 864e5));
+    let ns = '', vt = []; try { ns = rkBotNs(pid); vt = pfBot({ pid, n: nm, c: x.c, s: x.s }).vt.slice(0, 3); } catch (e) { /* bot süsü */ }
+    out.push({ pid, n: nm, av, b: x.an, c: x.anc, bot: 1, ns, vt });
   }
-  return out.filter(x => x.b >= 60);
+  return out.filter(x => x.b > 0);
 }
 function anRows() {
   const a = anStore(), me = { pid: myPid(), n: (S.nick || 'Sen').replace(/[<>&"]/g, '').slice(0, 10), av: Number.isInteger(S.avatar) ? S.avatar : -1, b: a.wb, c: a.wbw, me: 1 };
