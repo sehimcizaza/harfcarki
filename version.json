@@ -1,7 +1,7 @@
 {
- "htmlVersion": 493,
+ "htmlVersion": 494,
  "htmlUrl": "harf-carki.html",
  "apkVersionCode": 3,
  "apkUrl": "https://github.com/sehimcizaza/harfcarki/releases/latest",
- "notes": "Süreli öğelerin Koleksiyonum’da en üstte, bildir ve engelle, arkadaşını davet et, lobi akışı ve kazanan düzeltmesi"
+ "notes": "Süreli öğeler 2 sütunlu sade listede, Kalıcı yap düğmesi daha sakin"
 }

@@ -3985,21 +3985,20 @@ body.bx.bx.bx.bfr.themed[data-bf="8"] #grid::before { border-radius: 16px; } bod
 .shphui.bxp .shphw { position: absolute; left: 50%; top: 78.1%; margin: -52px 0 0 -52px; }
 .shphui.whp.bxp .shphw { background: none; box-shadow: none; } .shphui.whp.bxp .shphw i { margin: -13px 0 0 -13px; width: 26px; height: 26px; transform: rotate(calc(var(--i) * 60deg)) translateY(-52px) rotate(calc(var(--i) * -60deg)); background: var(--pl, #fff); color: var(--pi, #14202e); box-shadow: inset 0 0 0 1.5px var(--pr, transparent), 0 1px 3px rgba(0,0,0,.3); }
 
-.owkeep, #thKeep, .gkeep, .shbuy.keep { background: linear-gradient(180deg, #fff3b0, #ffc61e 45%, #f59000) !important; color: #351c00 !important; border: 2px solid #fff8d2 !important; border-radius: 12px !important; font-weight: 900 !important; text-shadow: 0 1px 0 rgba(255,255,255,.55); box-shadow: 0 3px 0 #9a5800, 0 0 14px 2px rgba(255,180,0,.8) !important; opacity: 1 !important; }
+.owkeep, #thKeep, .gkeep, .shbuy.keep { background: #ffc94a !important; color: #3d2a00 !important; border: 1px solid #e2a415 !important; border-radius: 12px !important; font-weight: 800 !important; text-shadow: none; box-shadow: 0 2px 0 #c88f0c !important; opacity: 1 !important; }
 .owkeep, #thKeep, .gkeep { min-height: 42px; font-size: 14px !important; margin-bottom: 4px; }
-.owkeep.arm, #thKeep.arm, .gkeep.arm, .shbuy.keep.arm { background: linear-gradient(180deg, #ff6b5c, #d92d20) !important; color: #fff !important; text-shadow: none; box-shadow: 0 3px 0 #8f1a12, 0 0 14px 2px rgba(255,70,50,.75) !important; }
-.owkeep, #thKeep, .gkeep, .shbuy.keep { position: relative; overflow: hidden; animation: keepPulse 1.3s ease-in-out infinite; }
-.owkeep::after, #thKeep::after, .gkeep::after, .shbuy.keep::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 26%; pointer-events: none; background: linear-gradient(100deg, transparent, rgba(255,255,255,.85), transparent); transform: translateX(-130%) skewX(-18deg); animation: keepShine 2.1s linear infinite; }
-@keyframes keepPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.045); } }
-@keyframes keepShine { 0% { transform: translateX(-130%) skewX(-18deg); } 65%, 100% { transform: translateX(520%) skewX(-18deg); } }
-.gkeep.okd, .gkeep.okd::after { animation: none; } .gkeep.okd::after { display: none; }
-@media (prefers-reduced-motion: reduce) { .owkeep, #thKeep, .gkeep, .shbuy.keep, .owkeep::after, #thKeep::after, .gkeep::after, .shbuy.keep::after { animation: none; } }
-.tmpsec { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 0 0 14px; padding: 10px; border-radius: 16px; background: rgba(255, 180, 0, .13); border: 2px solid rgba(245, 144, 0, .55); text-align: left; }
-.tmpsec h3 { margin: 0; font-size: 15px; } .tmprow { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; min-width: 0; }
-.tmpinfo { flex: 1 1 180px; display: flex; align-items: center; gap: 8px; min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; }
-.tmppic { flex: 0 0 40px; height: 40px; display: grid; place-items: center; overflow: hidden; } .tmppic img, .tmppic svg { max-width: 40px; max-height: 40px; } .tmppic i { font-style: normal; font-size: 26px; }
-.tmptx { display: grid; min-width: 0; line-height: 1.25; } .tmptx b { font-size: 13px; overflow-wrap: anywhere; } .tmptx small { font-size: 11px; opacity: .7; } .tmptx em { font-style: normal; font-size: 12px; font-weight: 800; color: #b45309; } .tmprow.urgent .tmptx em { color: #d92d20; }
-.tmprow .owkeep { flex: 1 0 auto; width: auto; margin: 0 4px 3px; padding: 6px 10px; }
+.owkeep.arm, #thKeep.arm, .gkeep.arm, .shbuy.keep.arm { background: #d9443a !important; color: #fff !important; border-color: #b8322a !important; box-shadow: 0 2px 0 #97251e !important; }
+.owkeep, #thKeep, .gkeep, .shbuy.keep { animation: keepPulse 1.8s ease-in-out infinite; }
+@keyframes keepPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+.gkeep.okd { animation: none; }
+@media (prefers-reduced-motion: reduce) { .owkeep, #thKeep, .gkeep, .shbuy.keep { animation: none; } }
+.tmpsec { margin: 0 0 14px; text-align: left; } .tmpsec h3 { margin: 0 0 6px; font-size: 13px; opacity: .75; }
+.tmpgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.tmprow { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 8px; border-radius: 12px; border: 1px solid rgba(128,128,128,.28); }
+.tmpinfo { flex: 1 0 auto; display: flex; align-items: center; gap: 6px; min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; }
+.tmppic { flex: 0 0 32px; min-width: 0; height: 32px; display: grid; place-items: center; overflow: hidden; } .tmppic img, .tmppic svg { max-width: 32px; max-height: 32px; } .tmppic i { font-style: normal; font-size: 22px; }
+.tmptx { display: grid; min-width: 0; line-height: 1.25; } .tmptx b { font-size: 12px; overflow-wrap: anywhere; } .tmptx em { font-style: normal; font-size: 11px; opacity: .75; } .tmprow.urgent .tmptx em { color: #d92d20; opacity: 1; font-weight: 800; }
+.tmprow .owkeep { width: 100%; min-height: 34px; margin: 0 0 2px; padding: 5px 4px; font-size: 12px !important; }
 .gkeep.okd { background: #7d756c !important; color: #fff !important; border-color: transparent !important; box-shadow: none !important; text-shadow: none; }
 
 /* köşe düğmeleri */
@@ -4357,7 +4356,7 @@ const _W = i => { const b = atob(window.HCR['w' + i]), u = new Uint8Array(b.leng
 
 (function () {
   'use strict';
-  const HTML_VERSION = 493;
+  const HTML_VERSION = 494;
 const MEAN = _W(0);
 const EXTRA = _W(1);
 const DICT = _W(2);
@@ -6913,10 +6912,10 @@ function gTempList(only) {
 }
 function owTmpHTML(only) {
   const L = gTempList(only); if (!L.length) return '';
-  return '<div class="tmpsec"><h3>⏳ Süreli öğelerim · ' + L.length + '</h3>' + L.map(x => {
-    let pic = '<i>' + TMP_K[x.k][1] + '</i>'; try { if (x.k === 'av') pic = avatarSvg(x.id, 40); else if (x.k === 'em') pic = em3Img(x.id); } catch (e) { /* simge yeter */ }
-    return '<div class="tmprow' + (x.left < 864e5 ? ' urgent' : '') + '"><button type="button" class="tmpinfo" data-owtmp="' + x.k + ':' + x.id + '"><span class="tmppic">' + pic + '</span><span class="tmptx"><b>' + shName(x.k, x.id) + '</b><small>' + TMP_K[x.k][0] + '</small><em>⏳ ' + gLeftTxt(x.left) + '</em></span></button>' + gBtn(x.k, x.id) + '</div>';
-  }).join('') + '</div>';
+  return '<div class="tmpsec"><h3>⏳ Süreli öğelerim · ' + L.length + '</h3><div class="tmpgrid">' + L.map(x => {
+    let pic = '<i>' + TMP_K[x.k][1] + '</i>'; try { if (x.k === 'av') pic = avatarSvg(x.id, 32); else if (x.k === 'em') pic = em3Img(x.id); } catch (e) { /* simge yeter */ }
+    return '<div class="tmprow' + (x.left < 864e5 ? ' urgent' : '') + '"><button type="button" class="tmpinfo" data-owtmp="' + x.k + ':' + x.id + '"><span class="tmppic">' + pic + '</span><span class="tmptx"><b>' + shName(x.k, x.id) + '</b><em>' + gLeftTxt(x.left) + '</em></span></button>' + gBtn(x.k, x.id) + '</div>';
+  }).join('') + '</div></div>';
 }
 const gBtn = (k, id) => gTemp(k, id) ? '<button type="button" class="btn sm owkeep' + (gArm === k + id ? ' arm' : '') + '" data-owkeep="' + k + ':' + id + '">' + (gArm === k + id ? 'Onayla' : 'Kalıcı yap') + ' · ' + gPrice(k, id) + ' 📜</button>' : '';
 // Hediye açılış ekranlarındaki 'Kalıcı yap' düğmesi: iki dokunuş (Kalıcı yap → Onayla), parşömen yetmezse uyarır
