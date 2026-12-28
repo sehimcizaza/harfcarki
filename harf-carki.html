@@ -2069,7 +2069,7 @@ button.shprem { width: 100%; border: 0; font-family: inherit; cursor: pointer; }
 .pfmod { display: flex; justify-content: center; gap: 22px; margin: 6px 0 2px; } .pfmod button { background: none; border: 0; padding: 6px 4px; font: inherit; font-size: 13px; font-weight: 700; color: var(--muted, #7a6f95); }
 .invbox { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; text-align: center; } .invbox .btn { min-width: 0; max-width: 100%; white-space: normal; } .invbox p { margin: 0; line-height: 1.45; } .invcode { border: 2px dashed #8a63d2; border-radius: 14px; padding: 8px; } .invcode small, .invin small { display: block; font-size: 12px; opacity: .75; } .invcode b { font-size: 28px; letter-spacing: .16em; }
 .invwa { background: #1f9d55 !important; color: #fff !important; } .invin { text-align: left; border-top: 1px solid rgba(128,110,170,.35); padding-top: 10px; } .invin > div { display: flex; gap: 8px; margin-top: 4px; } .invin input { flex: 1; min-width: 0; font: inherit; font-size: 17px; text-transform: uppercase; padding: 8px 10px; border-radius: 10px; border: 1px solid #b9a8dc; }
-.invgift { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 8px; } .invgift > div { border-radius: 12px; padding: 8px 4px; background: rgba(128,110,170,.13); } .invgift .me { background: #ffe7a3; color: #4a3200; } .invgift small { display: block; font-size: 12px; opacity: .8; } .invgift b { font-size: 15px; line-height: 1.35; }
+.invgift { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; } .invgift > div { border-radius: 12px; padding: 8px 4px; background: rgba(128,110,170,.13); } .invgift .me { background: #ffe7a3; color: #4a3200; } .invgift small { display: block; font-size: 12px; opacity: .8; } .invgift b { font-size: 15px; line-height: 1.35; }
 .invopen { width: 100%; margin-bottom: 8px; } .urow { flex-wrap: wrap; } .pfok { font-weight: 800; color: #2b9a56; } .pfoff { font-size: 13px; color: var(--muted); padding: 6px 10px; border-radius: 999px; background: var(--tile); }
 .pfthg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .pfth { display: grid; gap: 4px; padding: 8px; text-align: left; border-radius: 14px; border: 2px solid var(--line); background: var(--tile); color: var(--ink); cursor: pointer; min-width: 0; font-family: inherit; } .pfth.on { border-color: var(--accent); } .pfth.lock { opacity: .75; } .pfsw { display: block; height: 34px; border-radius: 10px; } .pfth b { font-size: 13px; } .pfth small { font-size: 11px; color: var(--muted); overflow-wrap: anywhere; }
 .pftl { display: grid; gap: 6px; } .pftl button, .pftg button { padding: 9px 12px; border-radius: 12px; border: 2px solid var(--line); background: var(--tile); color: var(--ink); font: 700 13.5px var(--f-display); text-align: left; cursor: pointer; overflow-wrap: anywhere; } .pftl button.on, .pftg button.on { border-color: var(--accent); }
@@ -4361,7 +4361,7 @@ const _W = i => { const b = atob(window.HCR['w' + i]), u = new Uint8Array(b.leng
 
 (function () {
   'use strict';
-  const HTML_VERSION = 495;
+  const HTML_VERSION = 496;
 const MEAN = _W(0);
 const EXTRA = _W(1);
 const DICT = _W(2);
@@ -9112,6 +9112,8 @@ function rmEmRecent(i) { if (i >= 100) return; try { const a = JSON.parse(localS
 function rmEmCool() { document.querySelectorAll('.rmq').forEach(q => { q.style.setProperty('--cdl', RM_EM_GAP + 'ms'); q.classList.remove('cool'); void q.offsetWidth; q.classList.add('cool'); }); setTimeout(() => document.querySelectorAll('.rmq').forEach(q => q.classList.remove('cool')), RM_EM_GAP); }
 // ---- Satılık 3B smileyler: ağ numarası 24'ten başlar (sona eklenir). Seçimde sabit resim, gönderilince hareketli. ----
 const EM3 = [['robot', 'Robot Zekâ', 80], ['ninja', 'Harf Ninjası', 80], ['buz', 'Buz Kesti', 80], ['roket', 'Roket', 120], ['sihir', 'Kelime Sihirbazı', 120], ['ufo', 'Harf Kaçıran', 120], ['ejder', 'Ateş Ejderi', 180], ['kupa', 'Altın Kupa', 180]];
+const emP = v => Math.max(1, Math.round(v / 3));   // smiley fiyatı: liste bedelinin üçte biri
+EM3.forEach(x => { x[2] = emP(x[2]); });
 const EM3_BY = Object.fromEntries(EM3.map((x, i) => [x[0], { id: x[0], n: x[1], p: x[2], i: 24 + i }]));
 const em3Img = (id, an) => !EM3_B64[id] ? em4Img(id, an) : '<img class="ems em3" alt="' + EM3_BY[id].n + '" draggable="false" src="data:image/webp;base64,' + EM3_B64[id][an ? 1 : 0] + '">';
 EM3.forEach(x => { RM_EMS.push({ n: x[1], s: em3Img(x[0]), k: x[0] }); RM_EM.push(em3Img(x[0])); });
@@ -9200,7 +9202,7 @@ const EM4 = [['gozkirp', 'Göz Kırpan', 'klasik'], ['dil', 'Dil Çıkaran', 'kl
     ['ejderruh', 'Ejder Ruhu', 'prem'], ['ay', 'Ay Perisi', 'prem'], ['kristalkalp', 'Kristal Kalp', 'prem']);
 })();
 const em4Img = (id, an) => '<svg class="ems em3 em4' + (an ? ' go' : '') + '" viewBox="-4 -7 72 72" role="img" aria-label="' + EM3_BY[id].n + '">' + EM4_SVG[id] + '</svg>';
-EM4.forEach(x => { const i = RM_EMS.length; EM3.push([x[0], x[1], Q_PRICE[x[2]]]); EM3_BY[x[0]] = { id: x[0], n: x[1], p: Q_PRICE[x[2]], i }; const h = em4Img(x[0]); RM_EMS.push({ n: x[1], s: h, k: x[0] }); RM_EM.push(h); poolAdd(x[2], 'em', [x[0]]); });
+EM4.forEach(x => { const i = RM_EMS.length; EM3.push([x[0], x[1], emP(Q_PRICE[x[2]])]); EM3_BY[x[0]] = { id: x[0], n: x[1], p: emP(Q_PRICE[x[2]]), i }; const h = em4Img(x[0]); RM_EMS.push({ n: x[1], s: h, k: x[0] }); RM_EM.push(h); poolAdd(x[2], 'em', [x[0]]); });
 const emOrd = () => RM_EMS.map((x, i) => i).sort((a, b) => (RM_EMS[b].mx ? 1 : 0) - (RM_EMS[a].mx ? 1 : 0) || a - b);   // seçim ekranında mixo önde
 const rmEmSent = i => RM_EMS[i].k ? em3Img(RM_EMS[i].k, 1) : RM_EMS[i].mx ? mixo(RM_EMS[i].mx, 1, '46 56 268 244', 'mxem em3') : RM_EM[i];
 const emHas = i => { const k = RM_EMS[i] && RM_EMS[i].k; return !!RM_EMS[i] && (!k || gPermHas('em', k) || !!window.__HC_EMALL || admUse()); };
@@ -9210,7 +9212,7 @@ const noSell = (k, id) => ['prem', 'event'].indexOf(poolOf(k, k === 'av' ? +id :
 const EM_PK = [['hepsi', 'Büyük Smiley Paketi', EM3.map(x => x[0]).concat(EM4.filter(x => x[2] !== 'prem').map(x => x[0])).filter(id => id !== 'ejder' && id !== 'kupa'), .4],
   ['duygu', 'Duygu Seli', ['kahkaha', 'saskin', 'aglayan', 'ofkeli'], .7], ['rahat', 'Rahat Takım', ['uykulu', 'dusunen', 'havali'], .7], ['eglence', 'Eğlence', ['parti', 'dondurma', 'futbol', 'ressam'], .6], ['doga', 'Sevimli Günler', ['kedi', 'yagmurlu', 'cicek'], .6], ['macera', 'Meraklılar', ['dedektif', 'bilim', 'dalgic', 'rock'], .5], ['efsun', 'Işıltılı Güçler', ['buzkralice', 'altinyuz', 'yildirim', 'tekboynuz'], .5],
   ['neseli', 'Neşeli Yüzler', ['gozkirp', 'dil', 'utangac'], .7], ['keyif', 'Keyif Zamanı', ['kahve', 'muzik', 'kitap'], .6], ['kafadar', 'Kafadarlar', ['robot', 'ninja', 'buz'], .5], ['meslek', 'Uzay, Mutfak, Sahne', ['astro', 'sef', 'dj'], .5], ['uzay', 'Sihir ve Uzay', ['roket', 'sihir', 'ufo'], .5], ['tac', 'Taç ve Kanat', ['kral', 'melek', 'seytan'], .5]];
-const emPkLeft = p => [...new Set(p[2])].filter(id => !gPermHas('em', id)), emPkSum = p => emPkLeft(p).reduce((a, id) => a + EM3_BY[id].p, 0), emPkCost = p => Math.round(emPkSum(p) * p[3] / 5) * 5;
+const emPkLeft = p => [...new Set(p[2])].filter(id => !gPermHas('em', id)), emPkSum = p => emPkLeft(p).reduce((a, id) => a + EM3_BY[id].p, 0), emPkCost = p => Math.max(1, Math.round(emPkSum(p) * p[3]));
 function emPkHTML() {
   const L = EM_PK;
   return '<p class="shh">🎁 Smiley paketleri</p><div class="empks">' + L.map(p => { const n = emPkLeft(p), c = emPkCost(p), arm = gArm === 'Sempk' + p[0], low = scrollsOf() < c; return '<div class="empk' + (p[0] === 'hepsi' ? ' big' : '') + '">' + (n.length ? '<em>%' + Math.round((1 - c / emPkSum(p)) * 100) + ' indirim</em>' : '') + '<b>' + p[1] + '</b><span class="empi">' + (n.length ? n : p[2]).map(id => em3Img(id)).join('') + '</span><small>' + (n.length ? n.length + ' smiley · <s>' + emPkSum(p) + ' 📜</s>' : p[2].length + ' smiley') + '</small>' + (!n.length ? '<button type="button" class="shbuy have" disabled>✓ Sahipsin</button></div>' : '<button type="button" class="shbuy' + (arm ? ' arm' : low ? ' low' : '') + '" data-a="empk" data-v="' + p[0] + '">' + (arm ? 'Onayla · ' : '') + c + ' 📜</button></div>'); }).join('') + '</div>';
@@ -10923,6 +10925,7 @@ function botDay(i, d) {
 }
 const botFrac = t => { const x = (t - BOT0) / 36e5, hr = Math.floor(((x % 24) + 24) % 24); let f = 0; for (let h = 0; h < hr; h++) f += RK_HW[h]; return (f + RK_HW[hr] * (x - Math.floor(x))) / RK_HS; };
 // from–to arasında botun topladığı: p çok oyunculu puan, xp klasik puan, s yıldız, c bulmaca, an anagram, an_c kelime, sc sayı çarkı puanı
+const BOT_PK = .25;   // botların sezon (çok oyunculu) puanı katsayısı; klasik puanı etkilemez
 function botStat(i, from, to) {
   const o = { p: 0, xp: 0, s: 0, c: 0, an: 0, anc: 0, sc: 0 };
   from = Math.max(from, BOT0); if (!(to > from) || i < 0) return o;
@@ -10937,6 +10940,7 @@ function botStat(i, from, to) {
       else if (x[3] > .7) o.sc += Math.round(12 + sk * 8 + (1 - x[3]) * 60);
     }
   }
+  o.p = Math.round(o.p * BOT_PK);
   return o;
 }
 // Gerçek oyuncuyla oynanan odalarda botun aldığı ek puan. Sunucuda /sz/{düğüm}/{bot}: 900+sezon, 999 klasik, 500+hafta lig
@@ -16988,7 +16992,7 @@ function xpAdd(n) {
   if (l1 > l0) {
     const got = [], cards = [];
     rvSet('Klasik Yol · ' + l1 + '. seviye', 'chest');
-    for (let L = l0 + 1; L <= l1; L++) { const r = klRw(L); S.pc = (S.pc | 0) + (r.pc || 0); if (r.sc) S.bonusPts = (S.bonusPts || 0) + r.sc * SCROLL_PTS; if (r.ham) S.ham = Math.min(HAM_MAX, (S.ham | 0) + r.ham); got.push(r); if (r.slot || r.pkg) cards.push(rwCard(r)); }
+    for (let L = l0 + 1; L <= l1; L++) { const r = klRw(L); S.pc = (S.pc | 0) + (r.pc || 0); if (r.sc) S.bonusPts = (S.bonusPts || 0) + r.sc * SCROLL_PTS; if (r.ham) S.ham = Math.max(S.ham | 0, Math.min(HAM_MAX, (S.ham | 0) + r.ham)); got.push(r); if (r.slot || r.pkg) cards.push(rwCard(r)); }
     const sum = got.reduce((a, r) => ({ pc: a.pc + (r.pc || 0), sc: a.sc + (r.sc || 0), ham: a.ham + (r.ham || 0) }), { pc: 0, sc: 0, ham: 0 });
     gainNote('⚜ Klasik seviye ' + l1 + ' · ' + klRwTxt(sum) + (cards.length ? ' · ' + cards.filter(Boolean).join(' · ') : ''), 2600);
     try { checkThemes(); } catch (e) { /* kart */ }
@@ -17070,7 +17074,7 @@ function qEv(ev, n) {
   if (ch) { try { renderHomeQ(); } catch (e) { /* ana sayfa */ } }
 }
 function qWord(w) { qEv('word', 1); if (w.length >= 7) qEv('long', 1); if (/[ĞŞÇ]/.test(w)) qEv('rare', 1); }
-const rwApply = r => { if (r.pc) S.pc = (S.pc | 0) + r.pc; if (r.sc) S.bonusPts = (S.bonusPts || 0) + r.sc * SCROLL_PTS; if (r.ham) S.ham = Math.min(HAM_MAX, (S.ham | 0) + r.ham); if (r.h) S.hints += r.h; };
+const rwApply = r => { if (r.pc) S.pc = (S.pc | 0) + r.pc; if (r.sc) S.bonusPts = (S.bonusPts || 0) + r.sc * SCROLL_PTS; if (r.ham) S.ham = Math.max(S.ham | 0, Math.min(HAM_MAX, (S.ham | 0) + r.ham)); if (r.h) S.hints += r.h; };
 const rwStr = r => [r.pc ? r.pc + ' ' : '', r.sc ? r.sc + ' 📜' : '', r.ham ? r.ham + ' ' : '', r.h ? r.h + ' 💡' : ''].filter(Boolean).join(' + ');
 const qReady = () => { const Q = qState(); return qList().filter(q => (Q.p[q[0]] | 0) >= q[3] && !Q.c[q[0]]).length + (qList().every(q => Q.c[q[0]]) && !Q.box ? 1 : 0) + ((Q.wp | 0) >= Q_WEEK[3] && !Q.wc ? 1 : 0) + ((Q.wp2 | 0) >= Q_WEEK2[3] && !Q.wc2 ? 1 : 0) + Q_WEEKX.filter(x => { const o = Q.we[x[0]]; return o && o.p >= x[3] && !o.c; }).length; };
 const Q_BOX = () => { const Q = qState(); return { sc: 1, pc: 13, ham: (+Q.d % 2) ? 1 : 0 }; };
@@ -18644,14 +18648,16 @@ async function urepSend(pid, r) {
 }
 
 // ---- Arkadaşını davet et ----
-const INV_HOST_H = 10, INV_HOST_P = 100, INV_GIFT = 5, INV_NEED = 5, INV_MAXNEW = 20, INV_MAX = 20;   // davet eden: ipucu + papirüs (100 papirüs = 1 parşömen) · yeni gelen: ipucu · yeni oyuncunun çözeceği bulmaca · kod girebilme sınırı · en çok ödüllü davet
+const INV_SC = 50, INV_H = 20, INV_HAM = 10, INV_NEED = 5, INV_MAXNEW = 20, INV_MAX = 20;   // davet eden ve gelen aynı ödülü alır: parşömen + ipucu + çekiç · yeni oyuncunun çözeceği bulmaca · kod girebilme sınırı · en çok ödüllü davet
+const invGive = n => { S.bonusPts = (S.bonusPts || 0) + n * INV_SC * SCROLL_PTS; S.hints += n * INV_H; S.ham = hamOf() + n * INV_HAM; };   // davet çekici taşıma sınırını aşabilir
+const invTxt = n => n * INV_SC + ' parşömen + ' + n * INV_H + ' ipucu + ' + n * INV_HAM + ' çekiç';
 const INV_URL = () => PLAY_URL || 'https://play.google.com/store/apps/details?id=com.sehimci.mixo';
 const invCode = () => isAdmin() ? '' : myPid();   // admin ID'si davet metnine yazılmaz
 const invText = () => 'mixo · Türkçe kelime bulmaca oyunu. Gel birlikte oynayalım:\n' + INV_URL() + (invCode() ? '\nDavet kodum: ' + invCode() + ' (oyunda: Ayarlar › Arkadaşını davet et)' : '');
 const invCount = () => Object.keys(S.invGot || {}).length;
 function invHTML() {
   const solved = (S.st && S.st.p) | 0, by = S.invBy;
-  let h = '<div class="invbox"><p>Arkadaşın oyunu yükleyip kodunu girer ve ' + INV_NEED + ' bulmaca çözerse ödüller gelir.</p><div class="invgift"><div class="me"><small>Sen</small><b>' + INV_HOST_H + ' ipucu<br>+ ' + INV_HOST_P + ' papirüs</b></div><div><small>Arkadaşın</small><b>' + INV_GIFT + ' ipucu</b></div></div>';
+  let h = '<div class="invbox"><p>Arkadaşın oyunu yükleyip kodunu girer ve ' + INV_NEED + ' bulmaca çözerse ödüller gelir.</p><div class="invgift"><div class="me"><small>Sen de arkadaşın da</small><b>' + INV_SC + ' parşömen<br>' + INV_H + ' ipucu · ' + INV_HAM + ' çekiç</b></div></div>';
   if (invCode()) h += '<div class="invcode"><small>Davet kodun</small><b>' + invCode() + '</b></div>';
   h += '<button type="button" class="btn invwa" data-a="invwa">WhatsApp ile gönder</button><button type="button" class="btn ghost" data-a="invcopy">Davet metnini kopyala</button>';
   if (invCount()) h += '<p class="invn">Davetinle katılan: <b>' + invCount() + '</b></p>';
@@ -18677,13 +18683,13 @@ async function invTick(pull) {
     if (by && !by.done && ((S.st && S.st.p) | 0) - (by.s0 | 0) >= INV_NEED) {
       try {
         await rkReq(RK_DB + '/inv/' + by.p + '/' + myPid() + '.json', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ t: { '.sv': 'timestamp' }, n: String(S.nick || 'Oyuncu').slice(0, 14) }) });
-        S.invBy.done = 1; S.hints += INV_GIFT; saveState(); toast('🎁 Davet ödülü: ' + INV_GIFT + ' ipucu!', 3800); try { renderHome(); } catch (e) { /* ana sayfa */ }
+        S.invBy.done = 1; invGive(1); saveState(); toast('🎁 Davet ödülü: ' + invTxt(1) + '!', 4200); try { renderHome(); } catch (e) { /* ana sayfa */ }
       } catch (e) { /* sonra yeniden denenir */ }
     }
     if (pull) {
       const v = await rkReq(RK_DB + '/inv/' + myPid() + '.json'), got = S.invGot || (S.invGot = {});
       let n = 0; Object.keys(v || {}).forEach(k => { if (!got[k] && Object.keys(got).length < INV_MAX) { got[k] = 1; n++; } });
-      if (n) { S.hints += n * INV_HOST_H; S.pc = (S.pc | 0) + n * INV_HOST_P; saveState(); toast('🎁 Davet ettiğin arkadaş katıldı: ' + n * INV_HOST_H + ' ipucu + ' + n * INV_HOST_P + ' papirüs!', 4200); try { renderHome(); } catch (e) { /* ana sayfa */ } }
+      if (n) { invGive(n); saveState(); toast('🎁 Davet ettiğin arkadaş katıldı: ' + invTxt(n) + '!', 4200); try { renderHome(); } catch (e) { /* ana sayfa */ } }
     }
   } catch (e) { /* ağ yok */ }
   invBusy = false;
@@ -18700,7 +18706,7 @@ function invWa() {
   if (window.AndroidBridge) { location.href = u; return; }   // uygulama dış adresi WhatsApp'ta açar
   window.open(u, '_blank');
 }
-const invBtn = () => '<button type="button" class="btn invopen" data-a="invite">Arkadaşını davet et · ' + INV_HOST_H + ' ipucu kazan</button>';
+const invBtn = () => '<button type="button" class="btn invopen" data-a="invite">Arkadaşını davet et · ' + INV_SC + ' parşömen kazan</button>';
 {
   const _own = pfOwnHTML, _fl = friendsList, _pa = pfActions, _x = XA, _fr = frRecv, _ri = rinvRecv, _ci = chRecvInv;
   pfOwnHTML = function () { return '<div class="setsec">' + invBtn() + '<button type="button" class="btn ghost" data-a="blklist">Engellenen oyuncular (' + Object.keys(S.blk || {}).length + ')</button></div>' + _own(); };
@@ -19092,6 +19098,8 @@ async function gsCheck() {
   const cs = gsSum(cloud.d);
   if (!gsS.pend && cloud.t === gsS.ct) { if (gsDirty) await gsUpload(true); return 'ok'; }
   if (gsSame(cs, me)) { gsStore(Object.assign({}, gsS, { pend: false, ct: cloud.t })); await gsClaim(); return 'same'; }
+  // v496: telefonda hiç ilerleme yoksa (yeni kurulum ya da çıkış sonrası) sormadan hesabın profili gelir
+  if (!me.lv && !me.dn && !me.st && !S.prem) { gsStore(Object.assign({}, gsS, { pend: false, ct: cloud.t })); gsApply(cloud.d, cloud.pid); await gsClaim(); return 'loaded'; }
   gsPend = { cloud, cs, me }; gsStore(Object.assign({}, gsS, { pend: true })); return 'conflict';
 }
 function gsApply(o, pid) {
@@ -19109,11 +19117,11 @@ async function gsFinish(idTok) {
   try {
     const r = await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp?key=' + encodeURIComponent(GS_KEY), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ postBody: 'id_token=' + encodeURIComponent(idTok) + '&providerId=google.com', requestUri: 'http://localhost', returnIdpCredential: true, returnSecureToken: true }) });
     const j = await r.json(); if (!j.idToken) throw new Error('giriş');
-    gsStore({ rt: j.refreshToken, uid: j.localId, em: j.email || '', pend: false }); gsTk = { t: j.idToken, exp: Date.now() + (+j.expiresIn || 3600) * 1000 };
+    gsStore({ rt: j.refreshToken, uid: j.localId, em: j.email || '', pend: false, prev: myPid() }); gsTk = { t: j.idToken, exp: Date.now() + (+j.expiresIn || 3600) * 1000 };
     if (String(j.email || '').toLowerCase() === ADM_GMAIL) { try { localStorage.setItem('hc-pid', ADM_PID); } catch (e) { /* depolama yok */ } S.pid = ADM_PID; }
     const res = await gsCheck();
     gsMsg = res === 'conflict' ? '' : 'Hesap bağlandı, ilerlemen yedekte';
-  } catch (e) { gsStore(null); gsTk = { t: '', exp: 0 }; gsMsg = 'Giriş tamamlanamadı, tekrar dene'; }
+  } catch (e) { const prev = gsS && gsS.prev; gsStore(null); gsTk = { t: '', exp: 0 }; if (prev) gsUnadmin(prev); gsMsg = 'Giriş tamamlanamadı, tekrar dene'; }
   gsBusy = false; gsRefresh();
 }
 window.hcGoogleResult = function (tok, err) {
@@ -19142,6 +19150,38 @@ function gsStart() {
   sc.onerror = () => { gsMsg = 'Google girişi yüklenemedi (bağlantı?)'; gsRefresh(); };
   document.head.appendChild(sc);
 }
+// v496: her Google hesabının kendi profili vardır. Çıkışta önce yedeklenir, sonra telefon misafir profiline döner (yöneticilik de kalkar).
+async function gsSignOut() {
+  gsBusy = true; gsMsg = ''; gsRefresh(); clearTimeout(gsTimer); gsTimer = 0;
+  let ok = false;
+  try {
+    await gsToken();
+    if (await gsCheck() === 'conflict') { gsBusy = false; gsMsg = ''; gsRefresh(); return; }   // seçim kutusu açılır; orada 'Vazgeç, çıkış yap' var
+    ok = await gsUpload(true);
+  } catch (e) {
+    if (e && e.message === 'oturum') {   // oturum geçersiz: yedeklenemez; ilerleme telefonda kalır, yöneticilik kalkar
+      gsCancel(); gsMsg = 'Oturumun süresi dolmuş. İlerlemen telefonda duruyor; tekrar bağlan.'; gsRefresh(); return;
+    }
+  }
+  if (!ok) { gsBusy = false; gsMsg = 'Yedeklenemedi, çıkış yapılmadı. Bağlantını kontrol et.'; gsRefresh(); return; }
+  clearTimeout(svT); svT = 0; clearTimeout(gsTimer); gsTimer = 0; gsDirty = false; gsS = null;
+  saveNow = () => {};   // sayfa yenilenirken eski profil geri yazılmasın
+  try { [KEY, 'harf-carki-v2', 'hc-pid', 'hc-av', 'hc-rmemr', RM_KEY, BST_KEY, ADM_KEY, GS_SK].forEach(k => localStorage.removeItem(k)); } catch (e) { /* depolama yok */ }
+  try { sessionStorage.setItem('hc-out', '1'); } catch (e) { /* bildirim şart değil */ }
+  S = defState(); location.reload();
+}
+setTimeout(() => { try { if (sessionStorage.getItem('hc-out')) { sessionStorage.removeItem('hc-out'); toast('Çıkış yapıldı. Hesabınla girince profilin geri gelir.', 4000); } } catch (e) { /* yok */ } }, 1500);
+// Yedeklemeden bağlantıyı kes: telefondaki ilerleme ve buluttaki yedek değişmez. Yöneticilik varsa kalkar, önceki oyuncu ID'si döner.
+function gsUnadmin(prev) {
+  if (myPid() !== ADM_PID) return;
+  try { localStorage.removeItem('hc-pid'); localStorage.removeItem(ADM_KEY); } catch (e) { /* depolama yok */ }
+  S.pid = /^[A-Z0-9]{6}$/.test(prev || '') && prev !== ADM_PID ? prev : ''; myPid(); saveState();
+}
+function gsCancel() {
+  const prev = gsS && gsS.prev;
+  clearTimeout(gsTimer); gsTimer = 0; gsDirty = false; gsPend = null; gsStore(null); gsTk = { t: '', exp: 0 }; gsBusy = false;
+  gsUnadmin(prev); gsMsg = 'Çıkış yapıldı. Telefondaki ilerleme duruyor.'; gsRefresh();
+}
 async function gsDelete() {
   gsBusy = true; gsMsg = ''; gsRefresh();
   try {
@@ -19165,7 +19205,7 @@ function gsHTML() {
     const c = gsPend.cs, m = gsPend.me, rec = c.dn > m.dn || (c.dn === m.dn && c.st > m.st) ? 'cloud' : 'local';
     const box = (t, s, ts, r) => '<div class="gsbox' + (r ? ' rec' : '') + '"><b>' + t + '</b><span>' + s.dn + ' bulmaca</span><span>' + s.st + ' ★ · ' + (s.lv + 1) + '. bölüm</span><small>' + (ts || '') + (r ? ' · önerilen' : '') + '</small></div>';
     h += '<p class="empty">Hesabında ve bu cihazda farklı ilerleme var. Hangisi kalsın? Seçmediğin taraf üzerine yazılır.</p><div class="gscmp">' + box('Hesap', c, gsDate(gsPend.cloud.t), rec === 'cloud') + box('Bu cihaz', m, 'şu an', rec === 'local') + '</div>' +
-      '<div class="btnrow"><button type="button" class="btn sm" data-a="gsuse" data-v="cloud">Hesaptakini yükle</button><button type="button" class="btn ghost sm" data-a="gsuse" data-v="local">Bu cihazdakini kullan</button></div>';
+      '<div class="btnrow"><button type="button" class="btn sm" data-a="gsuse" data-v="cloud">Hesaptakini yükle</button><button type="button" class="btn ghost sm" data-a="gsuse" data-v="local">Bu cihazdakini kullan</button></div><div class="btnrow"><button type="button" class="btn ghost sm" data-a="gsout"' + dis + '>Vazgeç, çıkış yap</button></div>';
   } else if (gsS) {
     h += '<p class="empty">Bağlı hesap: <b class="gsem">' + rmEsc(gsS.em || 'Google') + '</b><br>Son yedek: ' + (gsS.up ? gsDate(gsS.up) : 'henüz yok') + (gsDirty ? ' · bekleyen değişiklik var' : '') + '</p>' +
       '<div class="btnrow"><button type="button" class="btn ghost sm" data-a="gsup"' + dis + '>Şimdi yedekle</button><button type="button" class="btn ghost sm" data-a="gsdown"' + dis + '>Buluttan yükle</button></div>' +
@@ -19209,11 +19249,11 @@ setTimeout(() => {
       return true;
     }
     if (a === 'gsout') {
-      gsBusy = true; gsRefresh();
-      (gsDirty && !gsS.pend ? gsUpload(true) : Promise.resolve()).then(() => { gsStore(null); gsTk = { t: '', exp: 0 }; gsPend = null; gsDirty = false; gsBusy = false; gsMsg = 'Çıkış yapıldı. Bu cihazdaki ilerleme duruyor.'; gsRefresh(); });
-      return true;
-    }
-    if (a === 'gsdel') {
+    if (gsS.pend) { askConfirm({ title: 'Seçmeden çıkılsın mı?', text: 'Hesap bağlantısı kesilir. Telefondaki ilerleme de hesaptaki yedek de olduğu gibi kalır.', yes: 'Çıkış yap', danger: true }, gsCancel); return true; }
+    askConfirm({ title: 'Çıkış yapılsın mı?', text: 'İlerlemen hesabına yedeklenir ve bu telefon sıfır bir misafir profiline döner. Aynı hesapla girince her şey geri gelir.', yes: 'Çıkış yap', danger: true }, gsSignOut);
+    return true;
+  }
+  if (a === 'gsdel') {
       askConfirm({ title: 'Hesap ve bulut verisi silinsin mi?', text: 'Google bağlantın ve buluttaki yedeğin kalıcı olarak silinir. Bu cihazdaki ilerleme ve sıralamadaki kaydın etkilenmez.', yes: 'Sil', danger: true }, gsDelete);
       return true;
     }
