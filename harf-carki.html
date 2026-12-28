@@ -4172,6 +4172,7 @@ svg.em4 { display: block; overflow: visible; max-width: 100%; max-height: 100%; 
 .thbtn.kol .kolrz.big { --s: 86px; margin: -4px -2px -4px -6px; }
 .pfkol { min-height: 66px; justify-content: space-between !important; padding: 3px 6px 3px 14px !important; text-align: left; } .pfkol small { display: block; font-size: 11px; opacity: .8; margin-top: 3px; }
 body.ovopen #home *, body.ovopen #home *::before, body.ovopen #home *::after { animation-play-state: paused !important; }
+#home.kapali { content-visibility: hidden; }
 </style>
 
 <div id="scene" aria-hidden="true"></div>
@@ -4323,7 +4324,7 @@ const _W = i => { const b = atob(window.HCR['w' + i]), u = new Uint8Array(b.leng
 
 (function () {
   'use strict';
-  const HTML_VERSION = 480;
+  const HTML_VERSION = 481;
 const MEAN = _W(0);
 const EXTRA = _W(1);
 const DICT = _W(2);
@@ -8025,7 +8026,8 @@ function renderEvBanner() {
   if (!ev) { b.hidden = true; return; }
   const th = THEME_BY[ev.id] || THEME_BY.klasik, done = S.ev && S.ev[ev.id] && S.ev[ev.id].yr === evYear();
   b.hidden = false; b.style.setProperty('--ev1', th.c[0]); b.style.setProperty('--ev2', th.c[1]);
-  b.innerHTML = '<span class="evbg">' + sceneHTML(th, false) + '</span><span class="evsh"></span><span class="evmark">' + evMark(ev) + '</span><span class="evtx"><small>ÖZEL GÜN</small><b>' + ev.name + '</b><em>' + (done ? 'Tamamlandı · bir tur daha oyna' : '5 soru · kart kazan') + '</em></span><span class="evgo">' + (done ? '↻' : '▶') + '</span>';
+  b.innerHTML = '<span class="evbg">' + sceneHTML(th, false, false, 0, 1) + '</span><span class="evsh"></span><span class="evmark">' + evMark(ev) + '</span><span class="evtx"><small>ÖZEL GÜN</small><b>' + ev.name + '</b><em>' + (done ? 'Tamamlandı · bir tur daha oyna' : '5 soru · kart kazan') + '</em></span><span class="evgo">' + (done ? '↻' : '▶') + '</span>';
+  b.querySelectorAll('.evbg svg').forEach(v => { try { v.pauseAnimations(); v.setCurrentTime(3.2); } catch (e) { /* eski WebView */ } });
 }
 
 // Tebrik görseli
@@ -14132,7 +14134,11 @@ const WHCV = (() => {
   let syncAt = 0;
   const tick = () => {
     const now = performance.now(), dt = Math.min(.25, (now - last) / 1000); last = now;
-    if (idle()) { setTimeout(tick, 400); return; }
+    if (idle()) {
+      // Düşük güç / hareket azaltma: sonradan kurulan süs katmanları da durdurulur
+      if (themeStill()) svgs().forEach(v => { try { if (!v.animationsPaused()) v.pauseAnimations(); } catch (e) { /* SMIL yok */ } });
+      setTimeout(tick, 400); return;
+    }
     if (window.__HC_T !== undefined) clock = window.__HC_T; else clock += dt;
     const t0 = performance.now(); turn++;
     if (!window.__HC_SMIL) {
@@ -17970,7 +17976,7 @@ const NSQ = (() => {
   const may = a => { const t = a.effect.target; if (!t.isConnected || !FRONT.ok(t)) return false; const r = t.getBoundingClientRect(); if (r.bottom < -40 || r.top > innerHeight + 40 || r.right < -40 || r.left > innerWidth + 40) return false; return getComputedStyle(t, a.effect.pseudoElement || null).animationPlayState.indexOf('running') >= 0; };
   function collect() {
     soon = 0; const now = performance.now();
-    document.getAnimations().forEach(a => { const f = a.effect, t = f && f.target; if (!a.animationName || !t || live.has(a) || a.playState !== 'running' || !t.closest('.nsx') || f.getTiming().iterations !== Infinity || !heavy(a)) return; const c = a.currentTime; if (c == null) return; const g = f.getTiming(); a.pause(); live.set(a, { t: +c, go: may(a), dl: g.delay, du: g.duration, dr: g.direction, sg: segOf(a), h: '' }); });
+    document.getAnimations().forEach(a => { const f = a.effect, t = f && f.target; if (!a.animationName || !t || live.has(a) || a.playState !== 'running' || f.getTiming().iterations !== Infinity) return; const c = a.currentTime; if (c == null) return; const g = f.getTiming(); a.pause(); live.set(a, { t: +c, go: may(a), dl: g.delay, du: g.duration, dr: g.direction, sg: segOf(a), h: '' }); });
     if (live.size && !on) { on = true; last = now; setTimeout(tick, 16); }
   }
   let chk = 0, odd = false;
@@ -17988,8 +17994,31 @@ const NSQ = (() => {
     if (!live.size) { on = false; return; }
     setTimeout(tick, go ? Math.max(8, 33.3 - (performance.now() - now)) : 200);
   }
-  if (document.getAnimations && window.CSSAnimation) document.addEventListener('animationstart', e => { if (!soon && e.target.closest && e.target.closest('.nsx')) soon = setTimeout(collect, 0); }, true);
+  if (document.getAnimations && window.CSSAnimation) document.addEventListener('animationstart', () => { if (!soon) soon = setTimeout(collect, 60); }, true);
   return { live, collect, join, go: () => { let n = 0; live.forEach(v => { if (v.go) n++; }); return n; } };
+})();
+
+// SVG içi (SMIL) hareketler de 30 kare/sn: tarayıcı saati durdurulur, zaman elle ilerletilir
+const SMQ = (() => {
+  const live = new Map(); let scanAt = 0, last = performance.now();
+  const ours = s => !s.ownerSVGElement && s.pauseAnimations && s.querySelector('animate,animateTransform,animateMotion,set') && !s.closest('.nsstill, .bulk, .avgrid, .scrolls, .evbg, #scene, #g2deco, #miniOv');
+  const seen = s => { const r = s.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth && FRONT.ok(s); };
+  function tick() {
+    const now = performance.now(), d = Math.min(200, now - last) / 1000; last = now; let go = 0;
+    try {
+      if (!document.hidden) {
+        if (now - scanAt > 500) {
+          scanAt = now;
+          document.querySelectorAll('svg').forEach(s => { if (live.has(s) || !ours(s) || s.animationsPaused() || !seen(s)) return; s.pauseAnimations(); live.set(s, { t: s.getCurrentTime(), go: true }); });
+          live.forEach((v, s) => { if (!s.isConnected) live.delete(s); else v.go = !s.closest('.nsstill') && seen(s); });
+        }
+        live.forEach((v, s) => { if (!v.go) return; go++; if (!s.animationsPaused()) s.pauseAnimations(); v.t += d; s.setCurrentTime(v.t); });
+      }
+    } catch (e) { /* eski WebView: hareket kendi hâline kalır */ }
+    const w = go ? Math.max(8, 33.3 - (performance.now() - now)) : 500; if (!(go && NSQ.join(tick, w))) setTimeout(tick, w);
+  }
+  setTimeout(tick, 1200);
+  return { live };
 })();
 
 try { rmResume(); } catch (e) { /* oda yok */ }
@@ -18283,6 +18312,12 @@ var FRONT = (() => {
   const mo = new MutationObserver(sync);
   document.querySelectorAll('.overlay, .thmodal').forEach(el => mo.observe(el, { attributes: true, attributeFilter: ['hidden'] }));
   sync();
+  // Yalnız ekranı tamamen kaplayanlar (yarı saydam küçük pencerelerin arkasında ana sayfa görünmeye devam eder)
+  const kapat = () => homeEl.classList.toggle('kapali', !!document.querySelector('#sheet:not([hidden]), #done:not([hidden]), body > .roomov:not([hidden])'));
+  const km = new MutationObserver(kapat), gor = new Set();
+  const bak = () => document.querySelectorAll('#sheet, #done, body > .roomov').forEach(el => { if (!gor.has(el)) { gor.add(el); km.observe(el, { attributes: true, attributeFilter: ['hidden'] }); } });
+  new MutationObserver(() => { bak(); kapat(); }).observe(document.body, { childList: true });
+  bak(); kapat();
 }
 
 // ---- Kelime bildirimi (herkes, otomatik) · Admin işlemleri · Yasaklar ----
