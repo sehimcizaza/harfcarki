@@ -4361,7 +4361,7 @@ const _W = i => { const b = atob(window.HCR['w' + i]), u = new Uint8Array(b.leng
 
 (function () {
   'use strict';
-  const HTML_VERSION = 496;
+  const HTML_VERSION = 497;
 const MEAN = _W(0);
 const EXTRA = _W(1);
 const DICT = _W(2);
@@ -10853,7 +10853,61 @@ const RK_DB = 'https://harfcarki-default-rtdb.europe-west1.firebasedatabase.app'
 let rkTab = 'p', rkMode = 's', rkCache = null, rkCacheG = null;
 const rkK = (k, md) => ((md || rkMode) === 'g' ? 'g' : szNow()) + k, rkNet = {}, rkBusy = {};   // rkNet[rkK(k)] = { at, list, above } son indirilen çevrimiçi liste
 const rkOn = () => !window.__HC_NONET && !window.__HC_NETTEST && typeof fetch === 'function';
+// v497: her oyuncunun görünmeyen bir kimliği vardır (Google bağlıysa o, değilse anonim). Yazmalar bu kimlikle yapılır ve oyuncu ID'si
+// /pid/{id} = kimlik diye sahiplenilir; sunucu kuralı herkesin yalnız kendi kaydına yazmasına izin verir. Kimlik alınamazsa eski yol (kimliksiz) denenir.
+const IDN_SK = 'hc-an', RK_ADM_UID = 'A887CiYn9uMqUjl0h6jrhVmjz182';
+let idnTk = { t: '', exp: 0 }, idnP = null, idnFail = 0, clmP = null; const clmOk = new Set(), clmNo = {};
+const idnLoad = () => { try { return JSON.parse(localStorage.getItem(IDN_SK) || 'null'); } catch (e) { return null; } };
+const idnStore = o => { try { if (o) localStorage.setItem(IDN_SK, JSON.stringify(o)); else localStorage.removeItem(IDN_SK); } catch (e) { /* depolama yok */ } };
+async function idnGet() {
+  const s0 = idnLoad();
+  if (s0 && idnTk.t && idnTk.exp > Date.now() + 60000) return { t: idnTk.t, uid: s0.uid };
+  if (Date.now() < idnFail) return null;
+  if (!idnP) idnP = (async () => {
+    try {
+      if (s0 && s0.rt) {
+        const r = await fetch('https://securetoken.googleapis.com/v1/token?key=' + encodeURIComponent(GS_KEY), { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(s0.rt) });
+        const j = await r.json();
+        if (j.id_token) { idnTk = { t: j.id_token, exp: Date.now() + (+j.expires_in || 3600) * 1000 }; idnStore({ uid: s0.uid, rt: j.refresh_token || s0.rt }); return { t: idnTk.t, uid: s0.uid }; }
+        if (!/USER_NOT_FOUND|INVALID_REFRESH_TOKEN|USER_DISABLED|TOKEN_EXPIRED/.test(String(j.error && j.error.message))) throw new Error('kimlik');
+        idnStore(null);
+      }
+      const r = await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=' + encodeURIComponent(GS_KEY), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"returnSecureToken":true}' });
+      const j = await r.json(); if (!j.idToken) throw new Error('kimlik');
+      idnTk = { t: j.idToken, exp: Date.now() + (+j.expiresIn || 3600) * 1000 }; idnStore({ uid: j.localId, rt: j.refreshToken }); return { t: idnTk.t, uid: j.localId };
+    } catch (e) { idnFail = Date.now() + 5 * 60000; return null; } finally { idnP = null; }
+  })();
+  return idnP;
+}
+async function rkWho() {
+  try {
+    if (myPid() === ADM_PID) {
+      if (gsS && gsS.uid === RK_ADM_UID) return { t: await gsToken(), uid: RK_ADM_UID };
+      return admSess() ? { t: await admToken(), uid: RK_ADM_UID } : null;
+    }
+    if (gsS && gsS.rt) return { t: await gsToken(), uid: gsS.uid };
+    return await idnGet();
+  } catch (e) { return null; }
+}
+const pidUrl = (pid, t) => RK_DB + '/pid/' + pid + '.json?auth=' + encodeURIComponent(t);
+async function rkClaim(w) {
+  const pid = myPid(), k = pid + '|' + w.uid;
+  if (w.uid === RK_ADM_UID || clmOk.has(k) || Date.now() < (clmNo[k] || 0)) return;
+  if (!clmP) clmP = (async () => {
+    try { const r = await fetch(pidUrl(pid, w.t), { method: 'PUT', body: JSON.stringify(w.uid) }); if (r.ok) clmOk.add(k); else clmNo[k] = Date.now() + 10 * 60000; }
+    catch (e) { /* ağ yok: sonra denenir */ } finally { clmP = null; }
+  })();
+  await clmP;
+}
+// sahipliği bırak (kimlik değişmeden önce, eski kimliğin anahtarıyla)
+async function rkRelease(pid, t, uid) { clmOk.delete(pid + '|' + uid); try { await fetch(pidUrl(pid, t), { method: 'DELETE' }); } catch (e) { /* ağ yok */ } Object.keys(clmNo).forEach(k => { if (k.indexOf(pid + '|') === 0) delete clmNo[k]; }); }
+async function rkUrl(url) {
+  const w = await rkWho(); if (!w) return url;
+  await rkClaim(w);
+  return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'auth=' + encodeURIComponent(w.t);
+}
 async function rkReq(url, opt) {
+  if (opt && opt.method && opt.method !== 'GET' && url.indexOf(RK_DB) === 0 && url.indexOf('auth=') < 0 && url.indexOf('/now/') < 0) url = await rkUrl(url);
   const ac = typeof AbortController === 'function' ? new AbortController() : null, t = ac && setTimeout(() => ac.abort(), 9000);
   try { const r = await fetch(url, Object.assign({ signal: ac && ac.signal }, opt || {})); if (!r.ok) throw new Error('http' + r.status); return await r.json(); } finally { t && clearTimeout(t); }
 }
@@ -18759,7 +18813,7 @@ async function wrFlush() {
   try {
     while (S.wq.length) {
       const it = S.wq[0];
-      const r = await fetch(RK_DB + '/rep/' + encodeURIComponent(it.w) + '/' + myPid() + '.json', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ m: it.m, k: it.k, v: HTML_VERSION, t: { '.sv': 'timestamp' } }) });
+      const r = await fetch(await rkUrl(RK_DB + '/rep/' + encodeURIComponent(it.w) + '/' + myPid() + '.json'), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ m: it.m, k: it.k, v: HTML_VERSION, t: { '.sv': 'timestamp' } }) });
       if (r.ok || r.status === 401 || r.status === 403) { S.wq.shift(); saveState(); } else break;   // 401/403: zaten bildirilmiş ya da yasaklı → sıradan düş
     }
   } catch (e) { /* ağ yok: sonra denenir */ }
@@ -19029,8 +19083,8 @@ async function gfClaim() {
       if (!Array.isArray(S.gfd)) S.gfd = [];
       for (const k of Object.keys(o).slice(0, 20)) {
         const it = o[k], n = it && +it.n, gk = it && gfKnown(it); if (!gk && (!n || n < 1 || n > 5000)) continue;
-        if (S.gfd.indexOf(k) >= 0) { fetch(RK_DB + '/gift/' + pid + '/' + k + '.json', { method: 'DELETE' }).catch(() => { }); continue; }
-        const d = await fetch(RK_DB + '/gift/' + pid + '/' + k + '.json', { method: 'DELETE' });
+        if (S.gfd.indexOf(k) >= 0) { rkUrl(RK_DB + '/gift/' + pid + '/' + k + '.json').then(u => fetch(u, { method: 'DELETE' })).catch(() => { }); continue; }
+        const d = await fetch(await rkUrl(RK_DB + '/gift/' + pid + '/' + k + '.json'), { method: 'DELETE' });
         if (!d.ok) continue;
         S.gfd.push(k); if (S.gfd.length > 60) S.gfd.shift(); const msg = String(it.m || '').slice(0, 80);
         if (gk) { gfTake(gk, msg); got++; } else { S.bonusPts = (S.bonusPts || 0) + n * SCROLL_PTS; add += n; if (msg) add_msg = msg; }
@@ -19117,7 +19171,9 @@ async function gsFinish(idTok) {
   try {
     const r = await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp?key=' + encodeURIComponent(GS_KEY), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ postBody: 'id_token=' + encodeURIComponent(idTok) + '&providerId=google.com', requestUri: 'http://localhost', returnIdpCredential: true, returnSecureToken: true }) });
     const j = await r.json(); if (!j.idToken) throw new Error('giriş');
-    gsStore({ rt: j.refreshToken, uid: j.localId, em: j.email || '', pend: false, prev: myPid() }); gsTk = { t: j.idToken, exp: Date.now() + (+j.expiresIn || 3600) * 1000 };
+    const prevPid = myPid();
+    gsStore({ rt: j.refreshToken, uid: j.localId, em: j.email || '', pend: false, prev: prevPid }); gsTk = { t: j.idToken, exp: Date.now() + (+j.expiresIn || 3600) * 1000 };
+    if (prevPid !== ADM_PID) { const a = await idnGet(); if (a) await rkRelease(prevPid, a.t, a.uid); }
     if (String(j.email || '').toLowerCase() === ADM_GMAIL) { try { localStorage.setItem('hc-pid', ADM_PID); } catch (e) { /* depolama yok */ } S.pid = ADM_PID; }
     const res = await gsCheck();
     gsMsg = res === 'conflict' ? '' : 'Hesap bağlandı, ilerlemen yedekte';
@@ -19179,6 +19235,7 @@ function gsUnadmin(prev) {
 }
 function gsCancel() {
   const prev = gsS && gsS.prev;
+  if (gsS && gsS.rt && myPid() !== ADM_PID) { const pid = myPid(), uid = gsS.uid; gsToken().then(t => rkRelease(pid, t, uid)).catch(() => { }); }   // telefondaki ID anonim kimliğe geri döner
   clearTimeout(gsTimer); gsTimer = 0; gsDirty = false; gsPend = null; gsStore(null); gsTk = { t: '', exp: 0 }; gsBusy = false;
   gsUnadmin(prev); gsMsg = 'Çıkış yapıldı. Telefondaki ilerleme duruyor.'; gsRefresh();
 }
@@ -19186,7 +19243,7 @@ async function gsDelete() {
   gsBusy = true; gsMsg = ''; gsRefresh();
   try {
     await gsReq('/save/' + gsS.uid, 'DELETE', undefined, true);
-    try { await gsReq('/pid/' + myPid(), 'DELETE', undefined, true); } catch (e) { /* kayıt yoksa/başkasınınsa geç */ }
+    try { await gsReq('/pid/' + myPid(), 'DELETE', undefined, true); clmOk.clear(); } catch (e) { /* kayıt yoksa/başkasınınsa geç */ }
     const r = await fetch('https://identitytoolkit.googleapis.com/v1/accounts:delete?key=' + encodeURIComponent(GS_KEY), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ idToken: await gsToken() }) });
     if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error((j.error && j.error.message) || 'sil'); }
     gsStore(null); gsTk = { t: '', exp: 0 }; gsPend = null; gsDirty = false; gsMsg = 'Hesabın ve bulut verilerin silindi. Bu cihazdaki ilerleme duruyor.';

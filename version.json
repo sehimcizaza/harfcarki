@@ -1,7 +1,7 @@
 {
- "htmlVersion": 496,
+ "htmlVersion": 497,
  "htmlUrl": "harf-carki.html",
  "apkVersionCode": 3,
  "apkUrl": "https://github.com/sehimcizaza/harfcarki/releases/latest",
- "notes": "Smiley fiyatları üçte bire indi, davet ödülü büyüdü, Google çıkış ve hesap değiştirme düzeltildi"
+ "notes": "Hile koruması: herkes yalnız kendi puanını yazabilir"
 }
