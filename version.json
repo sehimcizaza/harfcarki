@@ -1,7 +1,7 @@
 {
- "htmlVersion": 494,
+ "htmlVersion": 495,
  "htmlUrl": "harf-carki.html",
  "apkVersionCode": 3,
  "apkUrl": "https://github.com/sehimcizaza/harfcarki/releases/latest",
- "notes": "Süreli öğeler 2 sütunlu sade listede, Kalıcı yap düğmesi daha sakin"
+ "notes": "Kategori çarkı baştan yenilendi: yeni ikonlar ve altın çark"
 }
