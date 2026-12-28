@@ -4318,13 +4318,14 @@ body.ovopen #home *, body.ovopen #home *::before, body.ovopen #home *::after { a
 <script src="resim-7.js"></script>
 <script src="resim-8.js"></script>
 <script src="resim-9.js"></script>
+<script src="resim-11.js"></script>
 <script>
 const _B = h => window.HCR[h];
 const _W = i => { const b = atob(window.HCR['w' + i]), u = new Uint8Array(b.length); let x = (Math.imul(23063, 65537) ^ 2654435769 ^ Math.imul(i + 1, 739982445)) >>> 0; for (let k = 0; k < u.length; k++) { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; u[k] = b.charCodeAt(k) ^ (x & 255); } return (0, eval)('(' + new TextDecoder().decode(u) + ')'); };
 
 (function () {
   'use strict';
-  const HTML_VERSION = 483;
+  const HTML_VERSION = 485;
 const MEAN = _W(0);
 const EXTRA = _W(1);
 const DICT = _W(2);
@@ -5921,7 +5922,7 @@ const BADGE_HARD = [
   ['kolek', 'Koleksiyoncu', '75 kalıcı kart topla', 75, () => ['th', 'pf', 'ns', 'av'].reduce((a, k) => a + gPerm(k).length, 0)],
   ['nisan', 'Keskin Nişancı', '100 dart hedefini tam isabetle vur', 100, () => bxS().da],
   ['ligefs', 'Lig Efsanesi', 'Haftalık Lig\'de Efsane kademesine yüksel', 1, () => Math.max(S.lg && S.lg.t | 0, S.lg && S.lg.best | 0) >= 4 ? 1 : 0],
-  ['ligbir', 'Grup Birincisi', 'Haftalık Lig grubunu birinci bitir', 1, () => bxS().lg1 | (S.lg && (S.lg.h || []).some(x => x.r === 1) ? 1 : 0)],
+  ['ligbir', 'Efsane Lig Birincisi', 'Efsane Lig grubunu birinci bitir; sonraki hafta boyunca senindir', 1, () => lgChamp() ? 1 : 0],
   ['gosteri', 'Gösteri Ustası', '6 farklı zafer efekti topla', 6, () => gPerm('fx').length],
   ['stil', 'Stil İkonu', '30 kalıcı isim stili topla', 30, () => gPerm('ns').length],
   ['maraton', 'Maraton', '1000 klasik bulmaca tamamla', 1000, () => S.doneLv.length],
@@ -5933,16 +5934,19 @@ const BADGE_HARD = [
   ['comert', 'Cömert Kalp', 'Diğer oyunculara 100 beğeni ver', 100, () => S.lk && S.lk.gv],
   ['portre', 'Portre Koleksiyonu', '40 kalıcı profil resmi topla', 40, () => gPerm('av').length],
   ['gulen', 'Gülen Yüzler', '3B smileylerin hepsini topla', 8, () => gPerm('em').length]
-].map(x => ({ id: x[0], name: x[1], desc: x[2].replace('10a', "10'a").replace('Çarkında', "Çarkı'nda").replace('Yolunda', "Yolu'nda").replace('Anagramda', "Anagram'da"), t: [x[3]], hd: 1, v: bxTry(x[4]) }));
+].map(x => ({ id: x[0], name: x[1], desc: x[2].replace('10a', "10'a").replace('Çarkında', "Çarkı'nda").replace('Yolunda', "Yolu'nda").replace('Anagramda', "Anagram'da"), t: [x[3]], hd: 1, tmp: x[0] === 'ligbir', v: bxTry(x[4]) }));   // tmp: süresi dolunca gider
 const BADGES = BADGE_FAM.concat(BADGE_HARD);
 const BD_RW = (b, i) => b.hd ? 50 : [10, 25, 75][i] | 0;   // zor rozetlerin parşömen ödülü (i: kademe sırası, 0'dan)
 const BD_TOT = BADGES.reduce((a, b) => a + b.t.length, 0);
-const tierOf = b => { const v = b.v(); const live = (b.inv ? b.t.filter(x => v <= x) : b.t.filter(x => v >= x)).length; return Math.max(live, (S.bt && S.bt[b.id]) | 0); };   // kazanılan rozet eşikler zorlaşsa da kaybolmaz
+const tierOf = b => { const v = b.v(); const live = (b.inv ? b.t.filter(x => v <= x) : b.t.filter(x => v >= x)).length; return b.tmp ? live : Math.max(live, (S.bt && S.bt[b.id]) | 0); };   // kazanılan rozet eşikler zorlaşsa da kaybolmaz
 const tierName2 = (b, t) => !t ? 'Kilitli' : b.t.length === 1 ? 'Kazanıldı' : TIER4[t - 1];
 function checkBadges() {
   let rvOne = 0;   // aynı anda kazanılan rozetler tek sandıkta açılır
   for (const b of BADGES) {
     const t = tierOf(b);
+    if (b.tmp && !t && S.bt[b.id]) {   // süreli unvan bitti: tak/vitrin boşalır, yeniden kazanılınca yine sorulur
+      delete S.bt[b.id]; const P = pfSet(); if (P.tt === 'B' + b.id) P.tt = ''; if (Array.isArray(P.seen)) P.seen = P.seen.filter(k => k !== 'B' + b.id);
+    }
     const t0 = S.bt[b.id] | 0;
     if (t > t0) {
       S.bt[b.id] = t; if (!rvOne) { rvOne = 1; try { rvSet('Yeni rozet', 'chest'); } catch (e) { /* açılış */ } } let sc = 0; for (let i = t0; i < t; i++) sc += BD_RW(b, i);
@@ -10795,7 +10799,7 @@ async function rkFetch(k, force) {
 // Bot etkinliği: hafta sonu hızlı, hafta içi yavaş, sezonun son haftası daha hızlı; gece (TR saati) ilerleme yok
 const RK_HW = [1, .5, .2, 0, 0, 0, 0, 0, .3, .7, 1, 1, 1.2, 1, 1, 1, 1, 1.1, 1.3, 1.5, 1.6, 1.5, 1.3, 1.1], RK_HS = RK_HW.reduce((a, b) => a + b, 0);
 const rkHour = () => new Date(szT() + 3 * 36e5).getUTCHours();
-// ===== v480: bot etkinliği. Her bot günde 1-4 bulmaca çözer (tek + çok oyunculu karışık); bütün listeler buradan hesaplanır =====
+// ===== v480: bot etkinliği. Her bot günde 1-6 bulmaca çözer (tek + çok oyunculu karışık); bütün listeler buradan hesaplanır =====
 const BOT0 = Date.UTC(2026, 11, 27, 21);   // 28 Aralık 2026 00:00 (TR): botlar sıfırdan başladı
 const botMemo = new Map();
 // i. botun d. günde çözdüğü bulmacalar: [çok oyunculu puan, klasik puan, yıldız, rastgele pay]
@@ -10803,7 +10807,7 @@ function botDay(i, d) {
   const k = i * 4096 + d; let v = botMemo.get(k); if (v) return v;
   const habit = rmHash(i + 1, 55501) / 4294967296, sk = rmBotSkill('ZB1' + (100 + i));
   let h = rmHash(i + 1, 77001 + d * 31); const r = () => { h = rmHash(h, 77); return h / 4294967296; };
-  const n = 1 + Math.min(3, Math.floor((r() * .65 + habit * .35) * 4.4)); v = [];
+  const n = 1 + Math.min(5, Math.floor((r() * .65 + habit * .35) * 6)); v = [];
   for (let j = 0; j < n; j++) {
     const multi = r() < .5, pts = multi ? Math.round(45 + sk * 18 + r() * 45) : 0, xp = multi ? pts : Math.round(50 + sk * 18 + r() * 40);
     v.push([pts, xp, Math.max(1, Math.min(5, Math.round(sk + .6 + r() * 1.8))), r()]);
@@ -15774,13 +15778,16 @@ function premBuy() {
   if (gsOn() && !(gsS && gsS.em)) askConfirm({ title: 'Önce hesabını bağla', text: 'Lütfen hesabınızı Google ile bağlayın. Premium üyeliğin hesabına yazılır; bağlamazsan telefon değiştirdiğinde ya da oyunu sildiğinde üyeliğin kaybolabilir.', yes: 'Bağlamadan devam et', no: 'Vazgeç', alt: ['Google ile bağla', () => { miniClose(); view = 'settings'; renderSheet(); sheetEl.hidden = false; }] }, pay);
   else pay();
 }
-const LG_B64 = [_B('b50e7d70f6eb'), _B('6b89033d43dc'), _B('208e74d37038'), _B('93328a61642c'), _B('961c61a43330')], WFX_B64 = {"tac": _B('52bdf9cb449e'), "coin": _B('634693501662')};
+const LG_B64 = [_B('d17a134f2652'),_B('8c4e3c41ec73'),_B('b2ae54e5f94c'),_B('094a750ae712'),_B('1ea49fd8928d')], WFX_B64 = {"tac": _B('52bdf9cb449e'), "coin": _B('634693501662')};
 // ===== Haftalık Lig: 30 kişilik gruplar, 5 kademe. Puan yalnız Klasik bulmacalardan ve rastgele odalardan gelir. İlk 5 yükselir, son 5 düşer. =====
 // Sunucu: lg/<hafta>/<kademe>-<grup>/<oyuncu> = {n, av, p, ns}. Grup dolana kadar boş yerleri botlar tutar; kural yayınlanmadıysa lig telefonda botlarla sürer.
 const LG_T = [['Bronz Lig', '#a85c28', '#5e2e10'], ['Gümüş Lig', '#5b7fb0', '#243c66'], ['Altın Lig', '#d98a12', '#8a3d08'], ['Elmas Lig', '#1f9fd6', '#0a3f73'], ['Efsane Lig', '#9a3fe0', '#3d0b78']];
 const LG_N = 30, LG_MV = 5, LG_CAP = 60000, LG_RW = [30, 20, 14, 10, 10, 4, 4, 4, 4, 4], LG_MUL = [1, 1.3, 1.7, 2.2, 3], LG_BOT = [[60, 2600], [250, 4200], [600, 7000], [1300, 11000], [2600, 17000]];
 const lgWk = () => Math.floor((szT() - RK_EPOCH) / (7 * 864e5)) + 1, lgEnd = w => RK_EPOCH + w * 7 * 864e5;
-const lgImg = (t, s) => '<img class="lgim" src="data:image/webp;base64,' + LG_B64[t] + '" alt="' + LG_T[t][0] + '"' + (s ? ' style="width:' + s + 'px;height:' + s + 'px"' : '') + '>';
+// büyük (kayıpsız) rozetler bir kez çözülür; her çizimde megabaytlık metin yeniden işlenmesin
+const lgUrls = [], lgSrc = t => { if (!lgUrls[t]) { try { const bin = atob(LG_B64[t]), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); lgUrls[t] = URL.createObjectURL(new Blob([u], { type: 'image/webp' })); } catch (e) { return 'data:image/webp;base64,' + LG_B64[t]; } } return lgUrls[t]; };
+const lgImg = (t, s) => '<img class="lgim" src="' + lgSrc(t) + '" alt="' + LG_T[t][0] + '"' + (s ? ' style="width:' + s + 'px;height:' + s + 'px"' : '') + '>';
+const lgChamp = () => !!(S.lg && szT() < (+S.lg.champ || 0));
 const lgRw = (r, t) => LG_RW[r - 1] ? Math.round(LG_RW[r - 1] * LG_MUL[t]) : 0;
 let lgNet = null, lgBusy = 0, lgErr = '', lgAt = 0, lgJt = 0;
 function lgS() {
@@ -15820,9 +15827,9 @@ const lgList = d => Object.entries(d || {}).filter(([pid, v]) => pid !== myPid()
 function lgFin(o, net) {
   const z = S.lg, L = lgTable({ wk: o.wk, t: o.t, g: o.g, net }, lgEnd(o.wk), o.p), r = L.findIndex(x => x.me) + 1; z.old = null; if (r < 1) return;
   const t2 = r <= LG_MV ? Math.min(4, o.t + 1) : r > LG_N - LG_MV && L.length >= LG_N ? Math.max(0, o.t - 1) : o.t, sc = lgRw(r, o.t);
-  z.t = t2; z.h = [{ wk: o.wk, t: o.t, r, p: o.p, sc }].concat(Array.isArray(z.h) ? z.h : []).slice(0, 12); z.best = Math.max(z.best | 0, t2); if (r === 1) bxS().lg1 = 1; if (sc) S.bonusPts = (S.bonusPts || 0) + sc * SCROLL_PTS; saveState();
+  z.t = t2; z.h = [{ wk: o.wk, t: o.t, r, p: o.p, sc }].concat(Array.isArray(z.h) ? z.h : []).slice(0, 12); z.best = Math.max(z.best | 0, t2); if (r === 1 && o.t === 4 && szT() < lgEnd(o.wk + 1)) z.champ = lgEnd(o.wk + 1); if (sc) S.bonusPts = (S.bonusPts || 0) + sc * SCROLL_PTS; saveState();
   const up = t2 > o.t, dn = t2 < o.t, tx = up ? LG_T[t2][0] + "'e yükseldin!" : dn ? LG_T[t2][0] + "'e düştün" : LG_T[t2][0] + "'de kaldın";
-  try { rvSet('Haftalık Lig sonucu', 'chest'); rvPush({ res: '<img class="rvbd" src="data:image/webp;base64,' + LG_B64[t2] + '" alt="">', bq: t2 >= 4 ? 'prem' : up ? 'gold' : 'silver', qt: LG_T[o.t][0] + ' · ' + r + '. sıra', nm: tx, note: (sc ? '+' + sc + ' parşömen · ' : '') + fmtN(o.p) + ' lig puanı' }); } catch (e) { toast('🛡️ ' + tx, 3500); }
+  try { rvSet('Haftalık Lig sonucu', 'chest'); rvPush({ res: '<img class="rvbd" src="' + lgSrc(t2) + '" alt="">', bq: t2 >= 4 ? 'prem' : up ? 'gold' : 'silver', qt: LG_T[o.t][0] + ' · ' + r + '. sıra', nm: tx, note: (sc ? '+' + sc + ' parşömen · ' : '') + fmtN(o.p) + ' lig puanı' }); } catch (e) { toast('🛡️ ' + tx, 3500); }
 }
 async function lgPutAt(wk, t, g, p) { const o = { n: (S.nick || 'Oyuncu').replace(/[<>&"]/g, '').slice(0, 10), av: Number.isInteger(S.avatar) ? S.avatar : 0, p }; if (nsCur()) o.ns = nsCur(); const sg = JSON.stringify(o) + wk; const z = S.lg; if (z.sig === sg) return; await rkWrite(RK_DB + '/lg/' + wk + '/' + t + '-' + g + '/' + myPid() + '.json', JSON.stringify(o)); z.sig = sg; }
 async function lgSync(force) {
@@ -15866,7 +15873,7 @@ function lgHTML() {
 }
 function lgInfoH() {
   const z = lgS();
-  return '<div class="lgi"><p><b>Puan nereden gelir?</b> Klasik (tek oyunculu) bulmacalardan ve rastgele çok oyunculu odalardan. Kazandığın puanın aynısı lige yazılır. Arkadaş odası, günlük bulmaca, çark, Anagram ve Sayı Çarkı seviyeleri lige sayılmaz.</p><p><b>Nasıl ilerler?</b> 30 kişilik grupta pazartesiden pazartesiye yarışırsın. İlk 5 bir üst lige çıkar, son 5 bir alt lige düşer. Hiç oynamadığın hafta ligin değişmez.</p><p><b>' + LG_T[z.t][0] + ' ödülleri</b></p><div class="lgrw">' + [['1.', 1], ['2.', 2], ['3.', 3], ['4–5.', 4], ['6–10.', 6]].map(x => '<span><small>' + x[0] + '</small><b>' + lgRw(x[1], z.t) + ' 📜</b></span>').join('') + '</div><p>Üst liglerde ödüller 3 katına kadar çıkar.</p>' +
+  return '<div class="lgi"><p><b>Puan nereden gelir?</b> Klasik (tek oyunculu) bulmacalardan ve rastgele çok oyunculu odalardan. Kazandığın puanın aynısı lige yazılır. Arkadaş odası, günlük bulmaca, çark, Anagram ve Sayı Çarkı seviyeleri lige sayılmaz.</p><p><b>Nasıl ilerler?</b> 30 kişilik grupta pazartesiden pazartesiye yarışırsın. İlk 5 bir üst lige çıkar, son 5 bir alt lige düşer. Hiç oynamadığın hafta ligin değişmez.</p><p><b>👑 Efsane Lig Birincisi</b> Yalnız Efsane Lig grubunu birinci bitiren alır; unvanı ve rozeti sonraki hafta boyunca sergilenir.</p><p><b>' + LG_T[z.t][0] + ' ödülleri</b></p><div class="lgrw">' + [['1.', 1], ['2.', 2], ['3.', 3], ['4–5.', 4], ['6–10.', 6]].map(x => '<span><small>' + x[0] + '</small><b>' + lgRw(x[1], z.t) + ' 📜</b></span>').join('') + '</div><p>Üst liglerde ödüller 3 katına kadar çıkar.</p>' +
     (z.h && z.h.length ? '<p><b>Geçmiş haftalar</b></p><div class="lghs">' + z.h.slice(0, 6).map(x => '<span>' + lgImg(x.t, 30) + '<b>' + x.r + '. sıra</b><small>' + fmtN(x.p) + ' puan' + (x.sc ? ' · +' + x.sc + ' 📜' : '') + '</small></span>').join('') + '</div>' : '') + '</div>';
 }
 function renderHomeLg() {

@@ -1,7 +1,7 @@
 {
-  "htmlVersion": 483,
+  "htmlVersion": 485,
   "htmlUrl": "harf-carki.html",
   "apkVersionCode": 3,
   "apkUrl": "https://github.com/sehimcizaza/harfcarki/releases/latest",
-  "notes": "Sayı Çarkı ve Görevler açılma hatası giderildi"
+  "notes": "Yeni lig rozetleri"
 }
