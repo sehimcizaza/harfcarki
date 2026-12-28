@@ -1131,8 +1131,8 @@ body:is(#_x, [data-hr])[data-hr] .miniov { z-index: 130; } .minibd .pfbdbtn, .mi
 /* Oda: bulmaca kelimeleri (tek satır akan şerit, oyun sonunda dokunulur liste + anlam balonu) */
 .rmwcap { margin: 8px 0 4px; font-size: 12px; opacity: .75; text-align: center; }
 .rmwords { overflow: hidden; margin: 0 0 10px; padding: 7px 0; border-radius: 12px; background: rgba(255, 255, 255, .1); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-.rmwi { max-width: none !important; display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; padding-left: 10px; width: max-content; animation: rmmq var(--d, 20s) linear infinite; }
-.rmwi .rmw { display: inline-block; flex: none; width: auto; height: auto; font-weight: 800; letter-spacing: .5px; padding: 3px 11px; border-radius: 999px; background: rgba(255, 255, 255, .16); font-size: 14px; line-height: 1.3; }
+.rmwi { max-width: none !important; display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; padding-left: 10px; width: max-content; animation: rmmq var(--d, 20s) linear infinite; will-change: transform; backface-visibility: hidden; }
+.rmwi .rmw { display: inline-block; flex: none; width: auto; height: auto; font-weight: 800; letter-spacing: .5px; padding: 3px 11px; border-radius: 999px; background: rgba(255, 255, 255, .16); font-size: 16px; line-height: 1.3; }
 .rmwi .rmw.f, .rmwl .rmw.f { background: rgba(120, 220, 140, .32); }
 .rmwi .rms { flex: none; font-size: 12px; opacity: .7; }
 @keyframes rmmq { to { transform: translateX(-50%); } }
@@ -3968,6 +3968,9 @@ body.bx.bx.bx.bx-pixel.themed #grid::before { background: conic-gradient(rgba(90
 body.bxf.bxf.bx.bx.themed #grid .cell.on:not(.tk) { background: linear-gradient(180deg, rgba(255,255,255,.38), transparent 52%), var(--bxf) !important; color: var(--bxi) !important; text-shadow: none; box-shadow: 0 0 0 1px rgba(0,0,0,.2), 0 2px 3px rgba(0,0,0,.26) !important; outline-color: color-mix(in srgb, var(--bxi) 45%, transparent) !important; }
 /* eski düzen temaların çarkı: açık yüz, tema renginde orta tuş */
 body.bxw.bxw.themed .wheel { background: radial-gradient(circle at 40% 30%, color-mix(in srgb, #fff 80%, transparent), color-mix(in srgb, var(--bxw) 84%, transparent) 70%); box-shadow: 0 14px 40px rgba(0,0,0,.3), inset 0 0 0 3px var(--bxe), inset 0 0 26px color-mix(in srgb, var(--bxh) 24%, transparent); }
+/* açık yüzlü çarkta karanlık görünümde de harfler koyu kalır */
+body.bxw .wheel { --ink: #13233D; }
+body.themed .l.sel { text-shadow: 0 1px 2px rgba(0,0,0,.45), 0 0 6px rgba(0,0,0,.25); }
 body.bxw.bxw.themed .shuf { background: radial-gradient(circle at 36% 30%, color-mix(in srgb, var(--bxh) 60%, #fff), var(--bxh) 64%); color: #fff; } body.bxw.bxw.themed .shuf-n { background: var(--bxe); color: #14202e; }
 /* temasız (Klasik) görünüm */
 body:not(.themed) #grid .cell:not(.on):not(.cat):not(.qh):not(.flash) { background: linear-gradient(180deg, #ffffff, #e3ebf6); box-shadow: inset 0 0 0 2px #9db1cf; }
@@ -4361,7 +4364,7 @@ const _W = i => { const b = atob(window.HCR['w' + i]), u = new Uint8Array(b.leng
 
 (function () {
   'use strict';
-  const HTML_VERSION = 497;
+  const HTML_VERSION = 498;
 const MEAN = _W(0);
 const EXTRA = _W(1);
 const DICT = _W(2);
@@ -9742,7 +9745,7 @@ function rmRenderSoft() { clearTimeout(rmSoftT); rmSoftT = setTimeout(() => { if
 // kelime = değer × (1 + K × s); s = hız payı: turun ilk %PLAT'ında 1, sonra doğrusal 0'a iner (kalan süre oranı f = x.wt[kelime]).
 // bitirme payı = C0 × tüm kelime değerleri; bitirene × (1 + K × s_son), bitirmeyene (bulunan değer oranı)^CEXP.
 // hata: kelime sayısının yarısı bedava, fazlası −%PEN (en çok −%30). bonus kelime: harf−2 (en çok 6), turda taban toplamının en çok %BCAP'ı.
-const RS = { K: .6, KF: 2, PLAT: .2, C0: .12, CEXP: 1.5, PEN: .03, FLOOR: .7, BCAP: .15, BMAX: 6 };
+const RS = { K: .6, KF: 3, PLAT: .2, C0: .12, CEXP: 1.5, PEN: .03, FLOOR: .7, BCAP: .15, BMAX: 6 };
 const rmSp = f => Math.max(0, Math.min(1, (+f || 0) / (1 - RS.PLAT)));
 const rmBonV = t => Math.max(1, Math.min(RS.BMAX, String(t).length - 2));
 function rmScore(pzw, x) {
@@ -10091,7 +10094,11 @@ function rmFitNames(root) {
   root.querySelectorAll('.rmrow.rm2 .rmnl .nsx, .rmrow.rm2 .rmnl > .rmpn').forEach(e => {
     e.style.fontSize = '';
     let f = parseFloat(getComputedStyle(e).fontSize) || 15, n = 0;
-    while (e.scrollWidth > e.clientWidth + 1 && f > 9 && n++ < 12) { f -= .75; e.style.fontSize = f + 'px'; }
+    // stilli isimlerde süsler de taşma sayılır: yalnız isim satırı gerçekten doldurduysa küçült
+    // sıkışmış mı: serbest bırakılsa daha geniş olacaksa
+    const dogal = () => { const c = e.style.cssText; e.style.width = 'max-content'; e.style.maxWidth = 'none'; e.style.flex = 'none'; const w = e.offsetWidth; e.style.cssText = c; return w; };
+    const dar = () => e.scrollWidth > e.clientWidth + 1 && (e.classList.contains('rmpn') || dogal() > e.offsetWidth);
+    while (dar() && f > 9 && n++ < 12) { f -= .75; e.style.fontSize = f + 'px'; }
   });
 }
 const rmPgBar = p => p.gone || !(p.total > 0) ? '' : '<i class="rmpg' + (p.done ? ' ok' : p.fin ? ' end' : '') + '"><b style="width:' + Math.round(100 * Math.min(1, p.found / p.total)) + '%"></b></i>';
@@ -10240,7 +10247,7 @@ function rmRender0() {
   const flipOld = {}, flipV = o._pv === v && !reduceMotion(); if (flipV) o.querySelectorAll('.rmrow[data-pid]').forEach(r => { flipOld[r.dataset.pid] = r.getBoundingClientRect().top; });
   const keepY = flipV ? o.scrollTop : 0, yeni = o._pv !== v; if (yeni || !rmKeepWords(o, h)) o.innerHTML = h; o._pv = v; rmFitNames(o); if (document.fonts) document.fonts.ready.then(() => rmFitNames(o)); if (yeni) o.scrollTop = 0; if (v === 'final') { const q = $('rmReN'), I = q && rmReInfo(); if (I && I.start) q.textContent = Math.max(0, Math.ceil((I.start - I.now) / 1000)); } if (flipV) o.scrollTop = keepY;
   if (flipV) o.querySelectorAll('.rmrow[data-pid]').forEach(r => { const d = flipOld[r.dataset.pid]; if (d == null) return; const dy = d - r.getBoundingClientRect().top; if (Math.abs(dy) < 3) return; r.style.transition = 'none'; r.style.transform = 'translateY(' + dy + 'px)'; if (dy > 0) r.classList.add('rmup'); void r.offsetWidth; r.style.transition = 'transform .5s cubic-bezier(.2,.8,.2,1)'; r.style.transform = ''; setTimeout(() => { r.style.transition = ''; r.classList.remove('rmup'); }, 900); });
-  o.querySelectorAll('.rmwi').forEach(w => { if (w._set) return; const half = w.getBoundingClientRect().width / 2; if (half > 40) { const d = Math.max(2.5, half / 90); w.style.setProperty('--d', d.toFixed(2) + 's'); w.style.animationDelay = '-' + ((Date.now() / 1000) % d).toFixed(2) + 's'; w._set = 1; } });
+  o.querySelectorAll('.rmwi').forEach(w => { if (w._set) return; const half = w.getBoundingClientRect().width / 2; if (half > 40) { const d = Math.max(4, half / 55); w.style.setProperty('--d', d.toFixed(2) + 's'); w.style.animationDelay = '-' + ((Date.now() / 1000) % d).toFixed(2) + 's'; w._set = 1; } });
   if (v === 'final' && R.g && R.confDone !== R.g.gid) { const me = R.ps.find(p => p.id === R.me), top = rmSort(R.ps.filter(p => !rmQuit(p) || p.id === R.me), true)[0], solo = top && R.ps.filter(p => !rmQuit(p) && rmSame(p, top)).length === 1, wf = solo && top.tot > 0 ? wfOf(top.id) : ''; if (wf) { R.confDone = R.g.gid; setTimeout(() => { if (R.view === 'final') wfxPlay(wf, { name: top.name, html: rmNmH(top, rmEsc(top.name)) }); }, 350); } else if (me && top && rmSame(me, top)) { R.confDone = R.g.gid; setTimeout(() => { try { const bx = document.createElement('div'); bx.style.cssText = 'position:fixed;inset:0;z-index:96;pointer-events:none;overflow:hidden'; document.body.appendChild(bx); confetti(bx); setTimeout(() => bx.remove(), 3600); } catch (e) { /* konfeti yok */ } }, 250); } }
 }
 function rmLeaveText() {
@@ -10272,7 +10279,7 @@ function rmHelpHTML() {
     ttl = (pub ? 'Rastgele oda' : 'Arkadaş odası') + ' · puan';
     ls = li('🔤', '<b>Kelime:</b> harf sayısı × 2 (zor kelime daha çok).') +
       li('⚡', '<b>Hız:</b> erken bulursan <b>en çok +%60</b>; turun ilk %20\'sinde tam, sonra azalır. Geç bulsan da kelimenin tam puanı sende kalır.') +
-      li('🏁', '<b>Bitirme payı:</b> bulmacayı tamamlarsan eklenir (erken bitirmek <b>üç katına</b> kadar çıkarır). Tamamlayamazsan bulduğun oranın bir kısmını alırsın; son kelimede takılmak seni cezalandırmaz.') +
+      li('🏁', '<b>Bitirme payı:</b> bulmacayı tamamlarsan eklenir (erken bitirmek <b>dört katına</b> kadar çıkarır). Tamamlayamazsan bulduğun oranın bir kısmını alırsın; son kelimede takılmak seni cezalandırmaz.') +
       li('❌', '<b>Hata:</b> kelime sayısının yarısı bedava, fazlası her biri −%3 (en çok −%30).') +
       li('⭐', '<b>Bonus kelime:</b> harf sayısı − 2 puan (en çok 6); turda taban puanın %15\'ini geçemez.') +
       li('✖️', 'Tur puanı bulmaca zorluğuyla çarpılır (0,7 – 1,46).') +
@@ -18259,7 +18266,7 @@ const NSQ = (() => {
   const may = a => { const t = a.effect.target; if (!t.isConnected || !FRONT.ok(t)) return false; const r = t.getBoundingClientRect(); if (r.bottom < -40 || r.top > innerHeight + 40 || r.right < -40 || r.left > innerWidth + 40) return false; return getComputedStyle(t, a.effect.pseudoElement || null).animationPlayState.indexOf('running') >= 0; };
   function collect() {
     soon = 0; const now = performance.now();
-    document.getAnimations().forEach(a => { const f = a.effect, t = f && f.target; if (!a.animationName || !t || live.has(a) || a.playState !== 'running' || f.getTiming().iterations !== Infinity) return; const c = a.currentTime; if (c == null) return; const g = f.getTiming(); a.pause(); live.set(a, { t: +c, go: may(a), dl: g.delay, du: g.duration, dr: g.direction, sg: segOf(a), h: '' }); });
+    document.getAnimations().forEach(a => { const f = a.effect, t = f && f.target; if (!a.animationName || a.animationName === 'rmmq' || !t || live.has(a) || a.playState !== 'running' || f.getTiming().iterations !== Infinity) return; const c = a.currentTime; if (c == null) return; const g = f.getTiming(); a.pause(); live.set(a, { t: +c, go: may(a), dl: g.delay, du: g.duration, dr: g.direction, sg: segOf(a), h: '' }); });
     if (live.size && !on) { on = true; last = now; setTimeout(tick, 16); }
   }
   let chk = 0, odd = false;
@@ -18845,6 +18852,37 @@ async function admReq(path, method, body) {
 }
 const admErr = e => /http/.test(String(e && e.message)) ? 'İşlem reddedildi. Rules\'taki UID doğru mu, rules yayınlandı mı?' : /oturum|giriş yok/.test(String(e && e.message)) ? 'Oturum geçersiz, yeniden giriş yap.' : 'İşlem başarısız (ağ?)';
 const admDate = t => t ? new Date(t).toLocaleString('tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+// Oyuncuyu sunucudan tamamen siler (kopya / hatalı hesap): profil, sıralamalar, lig, beğeni, ad kaydı, ID sahipliği
+async function admPlayerPaths(pid) {
+  const P = {}, add = x => { P[x + '/' + pid] = null; }, keys = async x => Object.keys((await rkReq(RK_DB + x + '.json?shallow=true')) || {});
+  const pf = await rkReq(RK_DB + '/pf/' + pid + '.json'), lb = await rkReq(RK_DB + '/lb/' + pid + '.json');
+  ['pf', 'lb', 'pid', 'urep', 'lk/g', 'sc/g'].forEach(add);
+  for (let i = 1; i <= szNow(); i++) { add('sz/' + i); add('lk/' + i); }
+  for (let w = 1; w <= anWk(); w++) add('an/' + w);
+  SCR_TABS.forEach(([t]) => { const k = scrKey(t); if (k[0] === 'w') for (let w = 1; w <= +k.slice(1); w++) add('sc/w' + w); else if (k[0] === 'm') for (let y = 2026; y * 100 + 1 <= +k.slice(1); y++) for (let m = 1; m <= 12 && y * 100 + m <= +k.slice(1); m++) add('sc/m' + (y * 100 + m)); });
+  for (let t = 0; t < 5; t++) for (let g = 0; g < 60; g++) { const x = '/lg/' + lgWk() + '/' + t + '-' + g, k = await keys(x); if (!k.length) break; if (k.indexOf(pid) >= 0) add(x.slice(1)); }
+  (await keys('/lkr/' + pid)).forEach(k => { P['lkr/' + pid + '/' + k] = null; });
+  const n = (pf && pf.n) || (lb && lb.n) || '';
+  if (nmKey(n)) { const c = await rkReq(RK_DB + '/nm/' + encodeURIComponent(nmKey(n)) + '.json'); if (c && c.p === pid) P['nm/' + nmKey(n)] = null; }
+  return { P, n, found: !!(pf || lb) };
+}
+// Silme kayıtları yalnız bu (yönetici) telefonda tutulur
+const ADM_DELK = 'hc-dellog';
+const admDelLog = () => { try { const a = JSON.parse(localStorage.getItem(ADM_DELK) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
+async function admPlayerDel(pid, why) {
+  if (!isAdmin()) return;
+  why = String(why || '').trim().slice(0, 120);
+  if (why.length < 3) { toast('Önce silme gerekçesini yaz', 3000); return; }
+  if (!/^[A-Z0-9]{6}$/.test(pid) || pid === ADM_PID || pid === myPid() || pid.indexOf('ZB') === 0) { toast('Bu ID silinemez'); return; }
+  let x; try { await admToken(); x = await admPlayerPaths(pid); } catch (e) { toast(admErr(e), 4000); return; }
+  if (!x.found) { toast('Bu ID ile oyuncu bulunamadı', 3000); return; }
+  askConfirm({ title: 'Oyuncu silinsin mi?', text: (x.n || 'Oyuncu') + ' (ID ' + pid + ') sıralamalardan ve sunucudan kalıcı olarak silinir. Geri alınamaz. Gerekçe: ' + rmEsc(why), yes: 'Sil', danger: true }, () => {
+    admReq('/', 'PATCH', x.P).then(() => {
+      try { localStorage.setItem(ADM_DELK, JSON.stringify([{ t: Date.now(), id: pid, n: x.n || 'Oyuncu', why }].concat(admDelLog()).slice(0, 500))); } catch (e) { toast('Silindi ama kayıt yazılamadı', 4000); renderSheet(); return; }
+      toast('✓ Oyuncu silindi, kayıt tutuldu', 3000); renderSheet();
+    }, e => { toast(admErr(e), 4000); });
+  });
+}
 function admRepRows() {
   return Object.keys(admRep || {}).map(w => { const o = admRep[w] && typeof admRep[w] === 'object' ? admRep[w] : {}, ids = Object.keys(o); let t = 0, m = '', k = 'err'; ids.forEach(i => { t = Math.max(t, +o[i].t || 0); if (!m && o[i].m) m = o[i].m; if (o[i].k === 'miss') k = 'miss'; }); return { w, n: ids.length, m, k, t }; }).sort((a, b) => b.n - a.n || b.t - a.t);
 }
@@ -18861,6 +18899,8 @@ function admHTML() {
       '<input id="admKey" type="text" autocomplete="off" spellcheck="false" placeholder="Firebase Web API anahtarı" value="' + rmEsc((s && s.k) || '') + '"><button type="button" class="btn" data-a="admlogin">Giriş yap</button></div></div>';
   }
   const nr = admRep ? Object.keys(admRep).length : null, nb = admBans ? Object.keys(admBans).filter(p => admBans[p] && (admBans[p].u === 0 || admBans[p].u > szT())).length : null;
+  h += '<div class="setsec"><h3>🗑 Oyuncuyu sil</h3><div class="admf"><input id="admDid" type="text" maxlength="6" autocomplete="off" spellcheck="false" placeholder="Oyuncu ID" style="text-transform:uppercase"><input id="admDwhy" type="text" maxlength="120" autocomplete="off" placeholder="Silme gerekçesi (zorunlu)"><button type="button" class="btn danger" data-a="admpdel">Oyuncuyu sil</button></div>' +
+    (admDelLog().length ? '<p class="empty" style="text-align:left">Silme kayıtları (bu telefonda): <b>' + admDelLog().length + '</b></p><div class="owl">' + admDelLog().map(r => '<div class="owr"><span class="owt"><b>' + rmEsc(r.n) + ' · ID ' + rmEsc(r.id) + '</b><small style="white-space:normal">' + rmEsc(r.why) + ' · ' + admDate(r.t) + '</small></span></div>').join('') + '</div>' : '') + '</div>';
   h += '<div class="setsec"><h3>🎁 Hediye (en çok 5000 📜)</h3><div class="admf"><input id="admGid" type="text" maxlength="6" autocomplete="off" spellcheck="false" placeholder="Oyuncu ID" style="text-transform:uppercase"><input id="admGam" type="number" inputmode="numeric" min="1" max="5000" value="100" placeholder="Miktar"><input id="admGm" type="text" maxlength="80" autocomplete="off" placeholder="Açıklama (isteğe bağlı)"><button type="button" class="btn" data-a="admgiftid">Gönder</button></div><p class="empty">Aynı oyuncuya günde en fazla ' + GIFT_MAX + ' kez.</p></div><p class="empty">Giriş: <b>' + rmEsc(s.em || '') + '</b><br><small>UID: ' + rmEsc(s.uid || '') + '</small></p><div class="admt"><button type="button" class="' + (admTab === 'urep' ? 'on' : '') + '" data-a="admtab" data-v="urep">Oyuncular' + (admUrep ? ' (' + Object.keys(admUrep).length + ')' : '') + '</button><button type="button" class="' + (admTab === 'rep' ? 'on' : '') + '" data-a="admtab" data-v="rep">Bildirilen kelimeler' + (nr !== null ? ' (' + nr + ')' : '') + '</button><button type="button" class="' + (admTab === 'ban' ? 'on' : '') + '" data-a="admtab" data-v="ban">Yasaklılar' + (nb !== null ? ' (' + nb + ')' : '') + '</button></div>';
   if (admBusy) h += '<p class="empty">Yükleniyor…</p>';
   else if (admTab === 'rep' && admRep) {
@@ -18961,6 +19001,7 @@ const admBanBtn = r => {
     if (a === 'admtab') { admLoad(v === 'ban' || v === 'urep' ? v : 'rep'); return true; }
     if (a === 'admurdel') { if (isAdmin()) admReq('/urep/' + encodeURIComponent(v), 'DELETE').then(() => { if (admUrep) delete admUrep[v]; renderSheet(); }, e => { admMsg = admErr(e); renderSheet(); }); return true; }
     if (a === 'admdel') { admReq('/rep/' + encodeURIComponent(v), 'DELETE').then(() => { if (admRep) delete admRep[v]; admMsg = ''; renderSheet(); }, e => { admMsg = admErr(e); renderSheet(); }); return true; }
+    if (a === 'admpdel') { admPlayerDel((($('admDid') || {}).value || '').trim().toUpperCase(), ($('admDwhy') || {}).value); return true; }
     if (a === 'admdelall') {
       askConfirm({ title: 'Tüm liste silinsin mi?', text: (admRep ? Object.keys(admRep).length : 0) + ' kelimenin bildirimleri kalıcı olarak silinir. Önce listeyi indirmeni öneririm.', yes: 'Tümünü sil', danger: true }, () => {
         admReq('/rep', 'DELETE').then(() => { admRep = {}; admMsg = 'Liste silindi'; renderSheet(); }, e => { admMsg = admErr(e); renderSheet(); });
@@ -19171,6 +19212,7 @@ async function gsFinish(idTok) {
   try {
     const r = await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp?key=' + encodeURIComponent(GS_KEY), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ postBody: 'id_token=' + encodeURIComponent(idTok) + '&providerId=google.com', requestUri: 'http://localhost', returnIdpCredential: true, returnSecureToken: true }) });
     const j = await r.json(); if (!j.idToken) throw new Error('giriş');
+    gsDropAdmin(j.email);   // yönetici hesabı değilse bu telefonda yöneticilik kalmaz
     const prevPid = myPid();
     gsStore({ rt: j.refreshToken, uid: j.localId, em: j.email || '', pend: false, prev: prevPid }); gsTk = { t: j.idToken, exp: Date.now() + (+j.expiresIn || 3600) * 1000 };
     if (prevPid !== ADM_PID) { const a = await idnGet(); if (a) await rkRelease(prevPid, a.t, a.uid); }
@@ -19233,6 +19275,8 @@ function gsUnadmin(prev) {
   try { localStorage.removeItem('hc-pid'); localStorage.removeItem(ADM_KEY); } catch (e) { /* depolama yok */ }
   S.pid = /^[A-Z0-9]{6}$/.test(prev || '') && prev !== ADM_PID ? prev : ''; myPid(); saveState();
 }
+// Google hesabı yönetici hesabı değilse telefondaki yönetici ID'si silinir (yeni oyuncu ID'si üretilir)
+function gsDropAdmin(em) { if (em && String(em).toLowerCase() !== ADM_GMAIL) gsUnadmin(''); }
 function gsCancel() {
   const prev = gsS && gsS.prev;
   if (gsS && gsS.rt && myPid() !== ADM_PID) { const pid = myPid(), uid = gsS.uid; gsToken().then(t => rkRelease(pid, t, uid)).catch(() => { }); }   // telefondaki ID anonim kimliğe geri döner
@@ -19281,6 +19325,7 @@ saveState = (_ss => function () {
 document.addEventListener('visibilitychange', () => { if (document.hidden && gsS && gsDirty && !gsS.pend && gsOn()) gsUpload(true); });
 setTimeout(() => {
   if (!gsS || !gsOn()) return;
+  gsDropAdmin(gsS.em);
   gsCheck().then(r => { if (r === 'conflict') { toast('Hesabında farklı bir ilerleme var: Ayarlar → Google hesabı', 5000); } gsRefresh(); }, () => { /* ağ yok: sonra */ });
 }, 4000);
 {

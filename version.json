@@ -1,7 +1,7 @@
 {
- "htmlVersion": 497,
+ "htmlVersion": 498,
  "htmlUrl": "harf-carki.html",
  "apkVersionCode": 3,
  "apkUrl": "https://github.com/sehimcizaza/harfcarki/releases/latest",
- "notes": "Hile koruması: herkes yalnız kendi puanını yazabilir"
+ "notes": "Karanlık görünümde okunmayan harfler düzeltildi, lobi akıcı, erken bitirme daha kazançlı"
 }
