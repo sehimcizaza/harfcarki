@@ -43,8 +43,8 @@
   --warm: #D9462E;
   --on-warm: #FFFFFF;
   --shadow: 0 8px 28px rgba(19, 35, 61, .13);
-  --f-display: 'HC Outfit', system-ui, 'Segoe UI', sans-serif;
-  --f-ui: 'HC Outfit', system-ui, 'Segoe UI', sans-serif;
+  --f-display: 'HCE', 'HC Outfit', system-ui, 'Segoe UI', sans-serif;
+  --f-ui: 'HCE', 'HC Outfit', system-ui, 'Segoe UI', sans-serif;
 }
 :root[data-theme="light"] { color-scheme: light; }
 @media (prefers-color-scheme: dark) {
@@ -1675,7 +1675,7 @@ body.hamon #grid > * { cursor: crosshair; }
 body.hamon #grid > :not(.on) { transform: scale(1.1); box-shadow: 0 0 0 2.5px #e09a00, 0 0 12px rgba(224,154,0,.6); z-index: 2; position: relative; }
 @keyframes hamGlow { 50% { box-shadow: 0 0 0 2px #e09a00, 0 0 10px rgba(224,154,0,.6); } }
 .hamfx { position: fixed; z-index: 70; width: var(--z); height: var(--z); margin: calc(var(--z) * -.36) 0 0 calc(var(--z) * -.3); pointer-events: none; transform-origin: 85% 85%; animation: hamSwing .55s ease-in both; filter: drop-shadow(0 3px 4px rgba(0,0,0,.35)); }
-.hamfx svg { width: 100%; height: 100%; display: block; }
+.hamfx svg { width: 100%; height: 100%; display: block; transform: scaleX(-1); }
 @keyframes hamSwing { 0% { transform: rotate(-60deg) scale(.8); opacity: 0; } 25% { opacity: 1; } 55% { transform: rotate(20deg) scale(1); } 70% { transform: rotate(8deg) scale(1); opacity: 1; } 100% { transform: rotate(14deg) scale(1); opacity: 0; } }
 #grid > .hamhit { animation: hamHit .42s ease-out; }
 @keyframes hamHit { 0% { transform: scale(1); } 30% { transform: scale(.82); filter: brightness(1.4); } 100% { transform: scale(1); } }
@@ -1873,6 +1873,8 @@ span.pflp { cursor: default; }
 .rvres .rvgp { display: inline-flex; align-items: center; gap: 6px; } .rvres .rvgp svg { width: 72px; height: 72px; filter: drop-shadow(0 0 10px rgba(255,210,60,.9)); }
 .hsg .hsgp .gpi { width: 24px; height: 24px; }
 .sgi.sl.pk { position: relative; overflow: visible; }
+.trim { width: 1.7em; height: 1.7em; object-fit: contain; vertical-align: -.5em; }
+.sgi.sl .trim { width: 100%; height: 100%; vertical-align: 0; } .shq button i .trim { width: 40px; height: 40px; vertical-align: 0; }
 .sgpn { position: absolute; right: -5px; bottom: -4px; min-width: 15px; height: 15px; padding: 0 3px; box-sizing: border-box; display: grid; place-items: center; border-radius: 8px; background: #2a2440; color: #fff; font: 900 10px/1 var(--f-display); font-style: normal; box-shadow: 0 0 0 1.5px #fff; }
 .sgc small.sgw { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.2; } .sgc small.sgw b { font-weight: 900; }
 .sgc small.sgpk { font-size: 11px; letter-spacing: 1px; opacity: .85; }
@@ -2293,7 +2295,10 @@ body.reduce-motion.th2a #grid .cell.on::after, body.acc-lp.th2a #grid .cell.on::
 .rvsvg { display: block; width: 100%; overflow: visible; }
 .rv.go .rvbox { animation: rvShake .95s ease-in-out both, rvBoxOut .5s 1.55s ease-in both; }
 .rvlid { transform-box: fill-box; transform-origin: 0% 100%; }
-.rv.go .rvlid { animation: rvLid .6s 1s cubic-bezier(.2,1.5,.4,1) both; }
+.rvsvg .rvo { opacity: 0; } .rv.go .rvo { animation: rvOn .12s .82s both; } .rv.go .rvc { animation: rvOff .12s .9s both; }
+.rv.skip .rvpop .rvo { opacity: 1; animation: none; } .rv.skip .rvpop .rvc { opacity: 0; animation: none; }
+@keyframes rvOn { from { opacity: 0; } to { opacity: 1; } } @keyframes rvOff { from { opacity: 1; } to { opacity: 0; } }
+.qbi .qbim { display: block; width: 40px; height: 34px; object-fit: contain; } .shmain .shpk-ic { width: 22px; height: 22px; object-fit: contain; vertical-align: -5px; }
 .rv.next .rvbox, .rv.skip .rvbox { display: none; }
 .rvflash { position: absolute; left: 50%; bottom: 26%; width: 44px; height: 44px; margin-left: -22px; border-radius: 50%; background: radial-gradient(circle, #fff 0, var(--qc) 38%, transparent 70%); opacity: 0; pointer-events: none; }
 .rv.go .rvflash { animation: rvFlash .9s 1.05s ease-out both; }
@@ -2976,6 +2981,7 @@ body.fxlite #wheelRing .wd { animation: none; opacity: .75; }
 .shpk .shi { grid-template-columns: 40px minmax(0, 1fr) auto; } .shpk .shi > i.shic { width: 34px; height: 34px; display: grid; place-items: center; } .shpk .shi > i.shic svg { width: 34px; height: 34px; } .shpk .shi > b { text-align: left; font: 800 15px/1.2 var(--f-display); } .shpk .shi > b small { display: block; font: 600 11.5px/1.25 var(--f-ui); color: var(--muted); } .shpk .shbuy { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 82px; font-size: 14px; padding: 10px 12px; } .shpk .shbuy .pci { width: auto; font-size: 14px; } .shpk .shbuy .pci svg { width: 18px; height: 18px; display: block; }
 /* menü */
 .tiles.v4 { gap: 9px; } .tiles.v4 .tile { position: relative; flex-direction: row; align-items: center; gap: 10px; padding: 11px 10px; min-width: 0; min-height: 62px; box-sizing: border-box; } .tiles.v4 .tile > i { flex: none; width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font-style: normal; font-size: 19px; background: var(--tc); } .tiles.v4 .tile > u { flex: 1; min-width: 0; text-decoration: none; display: grid; gap: 3px; } .tiles.v4 .tile b { font-size: 14px; line-height: 1.15; } .tiles.v4 .tile span { font-size: 11.5px; } .tiles.v4 .tile .dt { position: absolute; top: 7px; right: 8px; min-width: 9px; height: 9px; border-radius: 5px; background: #e5484d; } .tiles.v4 .tile.wide4 { grid-column: 1 / -1; }
+.tiles.v4 .tile > i.art { background: none; } .tiles.v4 .tile > i .mnim { width: 122%; height: 122%; object-fit: contain; display: block; } .pfli .mnim, .pfli .stim { width: 100%; height: 100%; object-fit: contain; vertical-align: 0; display: block; } .qic.art { background: none; box-shadow: none; } .qic.art img { width: 116%; height: 116%; object-fit: contain; display: block; } .rm4c .rmim { width: 34px; height: 34px; object-fit: contain; display: block; } .rk3r.top .rk3k { font-size: 27px; line-height: 1; } .rkic.art { width: 21px; height: 21px; font-style: normal; font-size: 16px; line-height: 21px; justify-content: center; } .rkic.art img { width: 100%; height: 100%; object-fit: contain; } .emart { display: block; width: auto; height: auto; max-width: min(180px, 62%); max-height: 150px; margin: 8px auto 2px; } .stim { width: 1.4em; height: 1.4em; object-fit: contain; vertical-align: -.35em; } .xh i .stim { display: block; width: 40px; height: 40px; margin: 0 auto; } .mn4s b .stim { width: 26px; height: 26px; vertical-align: -6px; } .dsmg .stim { width: 40px; height: 40px; margin: 0 auto; vertical-align: 0; }
 .mn4s { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; } .mn4s div { padding: 9px 4px; border-radius: 14px; background: var(--tile); text-align: center; } .mn4s b { display: block; font: 900 18px/1.1 var(--f-display); } .mn4s small { font-size: 11px; color: var(--muted); }
 /* ana sayfa */
 .szrow .szb-tx b { white-space: normal; font-size: 14px; line-height: 1.15; } .szrow .szb-tx small { -webkit-line-clamp: 1; margin-top: 1px; }
@@ -3638,7 +3644,8 @@ body.themed #grid[data-cs="cut"] .cell:not(.on):not(.cat):not(.qh):not(.flash) {
 .scov .v-rank .rmhd { position: sticky; top: 0; z-index: 6; }
 .scov .v-rank .anlist.pin { z-index: 5; } .scov .v-rank .anlist.pin .anrow { background: #7a5212; color: #fff; }
 #miniOv { z-index: 130; }
-.hgift { position: absolute; right: max(14px, calc(50% - 165px)); margin-top: 76px; width: 56px; height: 56px; padding: 8px; border: 0; border-radius: 50%; background: var(--surface); box-shadow: 0 6px 16px rgba(60,40,90,.22); z-index: 3; cursor: pointer; animation: hgW 2.4s ease-in-out infinite; } .hgift[hidden] { display: none; } .hgift svg { width: 100%; height: 100%; display: block; } .hgift i { position: absolute; top: -3px; right: -3px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: #e8394a; color: #fff; font: 800 12px/20px var(--f-display); font-style: normal; } @keyframes hgW { 0%, 60%, 100% { transform: rotate(0); } 68% { transform: rotate(-12deg) scale(1.08); } 76% { transform: rotate(10deg) scale(1.08); } 84% { transform: rotate(-6deg); } 92% { transform: rotate(0); } } body:not(.homeon) .hgift, body.fxlite .hgift { animation: none; } @media (prefers-reduced-motion: reduce) { .hgift { animation: none; } }
+.hgift { position: absolute; right: max(14px, calc(50% - 165px)); margin-top: 76px; width: 56px; height: 56px; padding: 8px; border: 0; border-radius: 50%; background: var(--surface); box-shadow: 0 6px 16px rgba(60,40,90,.22); z-index: 3; cursor: pointer; animation: hgW 2.4s ease-in-out infinite; } .hgift[hidden] { display: none; } .hgift svg { width: 100%; height: 100%; display: block; }
+#hintBtn.chip svg { width: 21px; height: 21px; } .hgift i { position: absolute; top: -3px; right: -3px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: #e8394a; color: #fff; font: 800 12px/20px var(--f-display); font-style: normal; } @keyframes hgW { 0%, 60%, 100% { transform: rotate(0); } 68% { transform: rotate(-12deg) scale(1.08); } 76% { transform: rotate(10deg) scale(1.08); } 84% { transform: rotate(-6deg); } 92% { transform: rotate(0); } } body:not(.homeon) .hgift, body.fxlite .hgift { animation: none; } @media (prefers-reduced-motion: reduce) { .hgift { animation: none; } }
 .oddsbtn { display: inline-block; white-space: nowrap; padding: 4px 0; } .odds { text-align: left; font-size: 13.5px; line-height: 1.4; } .odds h4 { margin: 14px 0 6px; font-size: 14.5px; } .odds ul { margin: 6px 0 8px; padding-left: 18px; } .odds p { margin: 6px 0; overflow-wrap: anywhere; } .odd { border: 1.5px solid rgba(128,128,160,.35); border-radius: 10px; padding: 0 10px; margin: 0 0 6px; } .odd summary { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 48px; cursor: pointer; list-style: none; padding: 6px 0; } .odd summary::-webkit-details-marker { display: none; } .odd summary span { min-width: 0; } .odd summary b { display: block; } .odd summary b::after { content: ' ▾'; opacity: .6; } .odd[open] summary b::after { content: ' ▴'; } .odd summary small { display: block; opacity: .75; } .odd summary em { flex: none; text-align: right; font-style: normal; font-weight: 700; font-size: 12.5px; }
 #cfmOv { z-index: 136; }
 #loginOv { z-index: 134; }   /* onay ve giriş her zaman ön izlemenin üstünde */
@@ -3734,6 +3741,7 @@ body.themed #grid[data-cs="cut"] .cell:not(.on):not(.cat):not(.qh):not(.flash) {
 @media (max-width: 350px) { .rmhd.w2 .rmhl h2 { font-size: 14.5px; } .rmhd.w2 .rmht .rmx span { display: none; } .rmhd.w2 .rmht .rmx { padding: 0 9px; } .rmhd.w2 .rmrd { gap: 2px; } }
 
 .evban { min-height: 54px; border-radius: 15px; } .evban .evtx { padding: 7px 98px 7px 14px; gap: 1px; } .evban small { font-size: 8.5px; } .evban b { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .evban em { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .evban .evmark { width: 34px; right: 52px; } .evban .evgo { width: 30px; height: 30px; right: 11px; font-size: 13px; }
+.evban.pic { min-height: 80px; background: #1d2440; } .evban.pic .evpic { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; } .evban.pic .evsh { background: linear-gradient(90deg, rgba(10,14,34,.72) 0%, rgba(10,14,34,.45) 34%, rgba(10,14,34,0) 55%); } .evban.pic .evtx { padding: 14px 46px 14px 14px; gap: 3px; text-shadow: 0 1px 3px rgba(0,0,0,.6); justify-items: start; }
 .board.q1 { flex-direction: column; gap: 14px; }
 .board.q1 .qbox.one { margin: 0; flex: none; width: calc(100% - 8px); justify-content: center; font-size: 19px; line-height: 1.25; padding: 14px 16px; box-shadow: 0 4px 14px rgba(0,0,0,.22); position: relative; z-index: 2; }
 @media (max-height: 640px) { .board.q1 { gap: 8px; } .board.q1 .qbox.one { font-size: 16px; padding: 8px 12px; } }
@@ -4082,7 +4090,7 @@ html.arka *, html.arka *::before, html.arka *::after { animation-play-state: pau
 .kolht { display: grid; gap: 5px; flex: 1; min-width: 0; } .kolht > b { font: 700 17px/1.2 var(--f-display); } .kolht small { opacity: .9; font-size: 12px; }
 .kolcats { display: grid; gap: 7px; margin-top: 10px; }
 .kolcat { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 12px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); text-align: left; cursor: pointer; font: inherit; }
-.kolcat > i { font-style: normal; font-size: 22px; } .kolcat > span { flex: 1; display: grid; gap: 3px; min-width: 0; } .kolcat b { font-size: 13.5px; } .kolcat small { font-size: 11.5px; opacity: .7; } .kolcat > em { font: 800 13px/1 var(--f-display); font-style: normal; color: #c76a10; }
+.kolcat > i { font-style: normal; font-size: 32px; line-height: 1; } .kolcat > span { flex: 1; display: grid; gap: 3px; min-width: 0; } .kolcat b { font-size: 13.5px; } .kolcat small { font-size: 11.5px; opacity: .7; } .kolcat > em { font: 800 13px/1 var(--f-display); font-style: normal; color: #c76a10; }
 .kolpuan { font-size: 12px; line-height: 1.5; opacity: .8; }
 .kolgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .kolgrid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .kolit { display: grid; justify-items: center; gap: 5px; padding: 8px 4px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); cursor: pointer; min-width: 0; font: inherit; } .kolit.on { border-color: #e0901c; box-shadow: 0 0 0 1.5px #e0901c; } .kolit small { font-size: 11px; } .kolit img, .kolit svg, .kolit canvas { max-width: 100%; } .kolit img { height: 64px; object-fit: contain; } .kolit canvas { height: auto; border-radius: 10px; }
@@ -4320,13 +4328,17 @@ body.ovopen #home *, body.ovopen #home *::before, body.ovopen #home *::after { a
 <script src="resim-8.js"></script>
 <script src="resim-9.js"></script>
 <script src="resim-11.js"></script>
+<script src="resim-12.js"></script>
+<script src="resim-13.js"></script>
+<script src="resim-14.js"></script>
+<script src="resim-15.js"></script>
 <script>
 const _B = h => window.HCR[h];
 const _W = i => { const b = atob(window.HCR['w' + i]), u = new Uint8Array(b.length); let x = (Math.imul(23063, 65537) ^ 2654435769 ^ Math.imul(i + 1, 739982445)) >>> 0; for (let k = 0; k < u.length; k++) { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; u[k] = b.charCodeAt(k) ^ (x & 255); } return (0, eval)('(' + new TextDecoder().decode(u) + ')'); };
 
 (function () {
   'use strict';
-  const HTML_VERSION = 487;
+  const HTML_VERSION = 491;
 const MEAN = _W(0);
 const EXTRA = _W(1);
 const DICT = _W(2);
@@ -4933,7 +4945,13 @@ function loadPuzzle(level, m, keep) {
 }
 
 // ---- Bomba: rastgele bir kutuda; o kutuya harf yazılırsa patlar. Yazılmamış 2 kelime kalınca etkisizleşir ----
-const BOMB_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="14" r="8" fill="#2b3447" stroke="#ffd27a" stroke-width="1.4"/><path d="M15.5 8.5l2.2-3" stroke="#a9843f" stroke-width="2" stroke-linecap="round" fill="none"/><circle class="spark" cx="18.6" cy="4.2" r="2.8" fill="#ff9d00" stroke="#fff3b0" stroke-width=".8"/><circle cx="8.3" cy="11.5" r="2" fill="#fff" opacity=".6"/></svg>';
+// ---- Mağaza türü ve araç simgeleri (yazı tipi), bomba ve çekiç resimleri ----
+const HCE_B64 = _B('f1f0d61ecc18');
+{ const st = document.createElement('style'); st.textContent = "@font-face{font-family:'HCE';font-display:block;unicode-range:U+1F4DC,U+1F4A1,U+1F381,U+E001,U+E011-E018,U+1F947-1F949,U+1F3C6;src:url(data:font/ttf;base64," + HCE_B64 + ") format('truetype')}"; document.head.appendChild(st); }
+const TOOL_B64 = {bomba: _B('cd48269fef54'), cekic: _B('5bcd214078a9')};
+const toolUrls = {};
+function toolUrl(k) { if (!toolUrls[k]) { try { const bin = atob(TOOL_B64[k]), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); toolUrls[k] = URL.createObjectURL(new Blob([u], { type: 'image/webp' })); } catch (e) { toolUrls[k] = 'data:image/webp;base64,' + TOOL_B64[k]; } } return toolUrls[k]; }
+const BOMB_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><image href="' + toolUrl('bomba') + '" width="24" height="24"/></svg>';
 function setupBomb(keep) {
   if (mode !== 'level' || (S.lv + 1) % 10 !== 0) return;
   const cntB = new Map(); words.forEach(wd => wd.cells.forEach(c => cntB.set(c, (cntB.get(c) || 0) + 1)));
@@ -5012,7 +5030,7 @@ function dartTick(foundWd) {
     clearDart(); dartFx(c); bxS().da = (bxS().da | 0) + 1;
     const np = 8 + Math.floor(Math.random() * 14), nh = (S.dartH = ((S.dartH | 0) + 1) % 2);
     S.pc = (S.pc | 0) + np; S.hints += nh;
-    const m = document.querySelector('.dartfx .df-msg span'); if (m) m.innerHTML = pcTxt('🧩 +' + np + ' papirüs' + (nh ? ' · 💡 +' + nh + ' ipucu' : '') + ' kazandın');
+    const m = document.querySelector('.dartfx .df-msg span'); if (m) m.innerHTML = pcTxt(' +' + np + ' papirüs' + (nh ? ' · 💡 +' + nh + ' ipucu' : '') + ' kazandın');
     updateHeader(); if (typeof owScrollUpd === 'function') owScrollUpd(); saveState();
     return;
   }
@@ -5330,7 +5348,13 @@ function hidePill() { pillEl.className = 'pill'; }
 // Bonus kelime puanı: harf sayısı ve kelime zorluğuna göre 3–10 (eskiden sabit 3)
 // Parşömen: bulunan bonus kelimelerin puanları (bonusVal) birikir; her SCROLL_PTS puan 1 parşömen eder.
 const SCROLL_PTS = 50, scrollsOf = () => Math.floor((S.bonusPts || 0) / SCROLL_PTS);
-const SCROLL_SVG = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 6h15a3 3 0 0 1 3 3v14a3 3 0 0 0 3 3H11a3 3 0 0 1-3-3V9a3 3 0 0 0-3-3z" fill="#f6e3b4" stroke="#8a5a1c" stroke-width="1.6" stroke-linejoin="round"/><path d="M5 6a3 3 0 0 1 3 3v1" fill="none" stroke="#8a5a1c" stroke-width="1.6" stroke-linecap="round"/><path d="M30 26a3 3 0 0 1-3-3v-1" fill="none" stroke="#8a5a1c" stroke-width="1.6" stroke-linecap="round"/><path d="M12 12h11M12 16h11M12 20h7" stroke="#b07a2a" stroke-width="1.6" stroke-linecap="round"/><rect x="3" y="4.500" width="5" height="3.500" rx="1.700" fill="#c8893a" stroke="#8a5a1c" stroke-width="1.200"/><rect x="24" y="24" width="5.500" height="3.500" rx="1.700" fill="#c8893a" stroke="#8a5a1c" stroke-width="1.200"/></svg>';
+// ---- İpucu, papirüs, parşömen, altın parşömen, hediye resimleri ----
+const CUR_B64 = {ipucu: _B('02c7067913c1'),papirus: _B('3680eec368ac'),parsomen: _B('562bea1e7716'),altin: _B('5f43ef1098fe'),hediye: _B('67d09be3a0e5')};
+const curUrls = {};
+function curUrl(k) { if (!curUrls[k]) { try { const bin = atob(CUR_B64[k]), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); curUrls[k] = URL.createObjectURL(new Blob([u], { type: 'image/webp' })); } catch (e) { curUrls[k] = 'data:image/webp;base64,' + CUR_B64[k]; } } return curUrls[k]; }
+const curSvg = k => '<svg viewBox="0 0 32 32" aria-hidden="true"><image href="' + curUrl(k) + '" width="32" height="32"/></svg>';
+const SCROLL_SVG = curSvg('parsomen');
+{ const h = $('hintBtn'), v = h && h.querySelector('svg'); if (v) v.outerHTML = curSvg('ipucu'); }
 const bonusVal = w => { const s = WSC[w] === undefined ? 3 : WSC[w], f = (typeof OSM !== 'undefined' && OSM.has(w)) ? 1 : s === 0 ? 0 : famOf(w); return Math.max(3, Math.min(10, Math.round(2 + w.length * .5 + f * 3))); };
 function bonusPulse(hint) { const b = bonusN && bonusN.parentElement; if (!b) return; b.classList.remove('bpulse', 'bhint'); void b.offsetWidth; b.classList.add('bpulse'); if (hint) b.classList.add('bhint'); setTimeout(() => b.classList.remove('bpulse', 'bhint'), 900); }
 function say(msg, ms, word) {
@@ -5338,7 +5362,7 @@ function say(msg, ms, word) {
   if (msg) {
     const sp = document.createElement('span');
     if (word) { const b = document.createElement('b'); b.textContent = word; sp.appendChild(b); }
-    if (String(msg).indexOf('🧩') >= 0) sp.insertAdjacentHTML('beforeend', pcTxt(msg)); else sp.appendChild(document.createTextNode(msg)); capEl.appendChild(sp);
+    if (String(msg).indexOf('') >= 0) sp.insertAdjacentHTML('beforeend', pcTxt(msg)); else sp.appendChild(document.createTextNode(msg)); capEl.appendChild(sp);
   }
   clearTimeout(capTimer);
   if (msg) capTimer = setTimeout(() => { capEl.textContent = ''; capEl.classList.remove('mean'); }, ms || 2400);
@@ -5481,7 +5505,7 @@ function evaluate(word, order) {
     bonusSet.add(word);
     try { qEv('bonus', 1); } catch (e) { /* görev */ }
     const bv = bonusVal(word); let msg = 'Bonus · +' + bv + ' puan', gotHint = false;
-    { const n = pcBonus(bv); msg = 'Bonus kelime · 🧩 ' + (n > 0 ? '+' + n + ' papirüs' : (S.pcr | 0) + '/' + PC_BP); if (n > 0) gotHint = true; }
+    { const n = pcBonus(bv); msg = 'Bonus kelime ·  ' + (n > 0 ? '+' + n + ' papirüs' : (S.pcr | 0) + '/' + PC_BP); if (n > 0) gotHint = true; }
     if (catSetCur && catSetCur.has(word)) msg = 'Kategori kelimesi · +10 sn';
     showPill(word, 'bonus soft'); clearTimeout(pillTimer); pillTimer = setTimeout(hidePill, 700);
     say(msg, 1300); capEl.classList.add('soft');
@@ -5751,16 +5775,16 @@ function confetti(host) {
   }
 }
 let toastTimer = 0;
-// 🧩 metinlerde parça yer tutucusudur; ekrana yazılırken yırtık parşömen ikonuna çevrilir
+//  metinlerde parça yer tutucusudur; ekrana yazılırken yırtık parşömen ikonuna çevrilir
 var PC_ICO_HTML = '';
-function pcIco(html) { html = String(html); if (html.indexOf('🧩') < 0) return html; if (!PC_ICO_HTML) { try { PC_ICO_HTML = '<i class="pci" aria-label="papirüs">' + PIECE_SVG + '</i>'; } catch (e) { return html; } } return html.replace(/🧩/g, PC_ICO_HTML); }
+function pcIco(html) { html = String(html); if (html.indexOf('') < 0) return html; if (!PC_ICO_HTML) { try { PC_ICO_HTML = '<i class="pci" aria-label="papirüs">' + PIECE_SVG + '</i>'; } catch (e) { return html; } } return html.replace(//g, PC_ICO_HTML); }
 function pcTxt(t) { return pcIco(String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])); }
 // ---- Bildirim kartı: ikon + başlık + alt satır. Kazanım bildirimleri sıraya girer (üst üste binip kaybolmaz); oyuncunun kendi işlemine ait uyarı araya hemen girer ----
 const tstQ = []; let tstCur = null, tstPic = {};
-const TST_GAIN = /^(📋|🗓️?|🗺️?|⚜️?|🖼️?|🏅|🎖️?|Rozet)/u;
+const TST_GAIN = /^(📋|🗓️?|🗺️?|⚜️?|🖼️?||||🏅|🎖️?|Rozet)/u;
 function tstParse(m) {
   let ic = '', t = String(m).trim(); const e = t.match(/^((?:\p{Extended_Pictographic}|⚔|★|✓|✨)️?)\s*/u); if (e) { ic = e[1]; t = t.slice(e[0].length); }
-  let k = TST_GAIN.test(m) || /^(🎁|💡|🔨|✨|⭐|👑|🏆)/u.test(m) ? 'gain' : /yetersiz|yanlış|kapat|bağlantı|alınamadı|olmadı|hazırlanamadı|kalmadı|gerekli|kilit|en fazla|bulunamadı|yok$/i.test(m) || ic === '🔒' || ic === '⚠️' ? 'warn' : /kopyaland|kaydedil|gönderildi|yüklendi|seçildi|ulaştı|kalıcı|senin|açıldı|eklendi|aktif|bildirildi/i.test(m) ? 'ok' : 'info';
+  let k = TST_GAIN.test(m) || /^(🎁|💡||✨|⭐|👑|🏆)/u.test(m) ? 'gain' : /yetersiz|yanlış|kapat|bağlantı|alınamadı|olmadı|hazırlanamadı|kalmadı|gerekli|kilit|en fazla|bulunamadı|yok$/i.test(m) || ic === '🔒' || ic === '⚠️' ? 'warn' : /kopyaland|kaydedil|gönderildi|yüklendi|seçildi|ulaştı|kalıcı|senin|açıldı|eklendi|aktif|bildirildi/i.test(m) ? 'ok' : 'info';
   if (!ic) ic = k === 'ok' ? '✓' : k === 'warn' ? '!' : k === 'gain' ? '★' : 'i';
   let a = t, b = ''; if (t.length > 20) { const x = /^(.{4,34}?)(?:: | · )(.+)$/s.exec(t); if (x) { a = x[1]; b = x[2]; } }
   return { ic, a: a.charAt(0).toLocaleUpperCase('tr-TR') + a.slice(1), b, k };
@@ -6415,7 +6439,7 @@ function checkThemes() {
   if (!fresh.length) return;
   S.thSeen = S.thSeen.concat(fresh);
   const t = THEME_BY[fresh[fresh.length - 1]];
-  gainNote('🖼️ Yeni kart açıldı: ' + t.name, 2600);
+  gainNote(' Yeni kart açıldı: ' + t.name, 2600);
 }
 
 // ---- Temaya uygun kutlamalar: kombo, ipucu, uzun kelime, kategori ----
@@ -6695,8 +6719,13 @@ function seasonSync() {
 // ===== Ödül havuzları =====
 // 6 havuz × 4 tür. Havuzlar şimdilik BOŞ: içerik eklemek için  poolAdd('klasik', 'th', 'kartkimligi')  satırı yeterli.
 // Havuz boşsa (ya da hepsi alınmışsa) slotun yedek ödülü verilir: parşömen.
+// ---- Ödül seviyesi amblemleri (HTML içinde resim; düz yazıda emoji kalır) ----
+const TR_B64 = {klasik: _B('10216abfae37'),bronze: _B('f99442a2f341'),silver: _B('32c25a353a5a'),gold: _B('043d4a84774d'),prem: _B('a9432d3bc8a0')};
+const trUrls = {};
+const trUrl = q => { if (!trUrls[q]) { try { const bin = atob(TR_B64[q]), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); trUrls[q] = URL.createObjectURL(new Blob([u], { type: 'image/webp' })); } catch (e) { trUrls[q] = 'data:image/webp;base64,' + TR_B64[q]; } } return trUrls[q]; };
+const trIc = q => TR_B64[q] ? '<img class="trim" alt="" draggable="false" src="' + trUrl(q) + '">' : POOL_NAMES[q] ? POOL_NAMES[q][1] : '';
 const POOL_NAMES = { prem: ['Fantastik Ödül Havuzu', '🐉'], gold: ['Premium Ödül Havuzu', '👑'], silver: ['Elite Ödül Havuzu', '💎'], bronze: ['Gold Ödül Havuzu', '🥇'], klasik: ['Klasik Ödül Havuzu', '⚜️'], event: ['Etkinlik Havuzu', '🎉'], yedek: ['Yedek Havuzu', '📦'] };
-const POOL_KINDS = { th: ['Tema Kartı', '🖼️'], pf: ['Profil Kartı', '🪪'], av: ['Profil Resmi', '🧑‍🎨'], ns: ['İsim Stili', '🌈'], any: ['Sürpriz Kart', '🎁'], em: ['Smiley', '😄'], fx: ['Zafer Efekti', '🎆'] };
+const POOL_KINDS = { th: ['Tema Kartı', ''], pf: ['Profil Kartı', ''], av: ['Profil Resmi', ''], ns: ['İsim Stili', ''], any: ['Sürpriz Kart', '🎁'], em: ['Smiley', ''], fx: ['Zafer Efekti', ''] };
 const POOLS = {}; Object.keys(POOL_NAMES).forEach(k => { POOLS[k] = { th: [], pf: [], av: [], ns: [], em: [], fx: [] }; });
 const KOL_PER = 20;   // her 20 puan 1 seviye
 const KOL_KADEME = [[10, 'Çaylak'], [50, 'Toplayıcı'], [100, 'Koleksiyoncu'], [200, 'Usta'], [499, 'Üstat'], [Infinity, 'Efsane']];
@@ -6710,7 +6739,7 @@ const Q_LET = { klasik: 'D', bronze: 'C', silver: 'B', gold: 'A', prem: 'A+', ev
 const Q_PRICE = { klasik: 30, bronze: 60, silver: 90, gold: 145, prem: 250, event: 100, yedek: 60 };   // mağaza fiyatı ve "kalıcı yap" bedeli (📜)
 const ADM_ONLY = { th: { p2_ritim: 1, p2_idol: 1, s4_diva: 1 }, pf: { c4_ritim: 1, c4_diva: 1, c4_idol: 1 }, av: { 616: 1, 617: 1, 619: 1, 620: 1 } };   // yalnız admin hediyesi: havuza, çekilişe, mağazaya girmez
 const poolOf = (k, id) => { if (ADM_ONLY[k] && ADM_ONLY[k][id]) return 'prem'; for (const q of Object.keys(POOLS)) if (POOLS[q][k] && POOLS[q][k].indexOf(id) >= 0) return q; return ''; };
-const qTag = q => (POOL_NAMES[q] ? POOL_NAMES[q][1] + ' ' : '') + (Q_NAME[q] || '');
+const qTag = q => (POOL_NAMES[q] ? trIc(q) + ' ' : '') + (Q_NAME[q] || '');
 const poolAdd = (pool, kind, ids) => { [].concat(ids).forEach(id => { if (!(ADM_ONLY[kind] && ADM_ONLY[kind][id]) && POOLS[pool] && POOLS[pool][kind] && !POOLS[pool][kind].includes(id)) POOLS[pool][kind].push(id); }); };
 // Ödül noktaları (slotlar): [havuz, tür, seçenekler]  · tür: th/pf/av/ns ya da any (havuzdaki herhangi bir tür)
 // seçenekler: days = süreli kart (gün; 'r' = 3/7/30 rastgele), prem = Altın Parşömen hattı sahibi bu havuzdan çeker, chance = verilme olasılığı, fb = havuz boşsa parşömen
@@ -6737,7 +6766,7 @@ const KL_ARA = { klasik: [3, 8], bronze: [25, 35, 45, 65, 85, 130, 190, 280], si
 { const K = ['em', 'av', 'fx', 'ns'], all = []; Object.keys(KL_ARA).forEach(q => KL_ARA[q].forEach(L => all.push([L, q]))); all.sort((a, b) => a[0] - b[0]).forEach(([L, q], i) => { if (!KL_SLOT_AT[L]) { KL_SLOT_AT[L] = K1(q, K[i % 4]); KL_SLOT_LV.push(L); } }); KL_SLOT_LV.sort((a, b) => a - b); }
 const klQ = L => { const r = KL_SLOT_AT[L]; return r ? (r.pkg || r.slot)[0] : 'klasik'; };
 const SC_SLOT_FB = 5;
-const slotTxt = sl => qTag(sl[0]) + ' ' + (sl[1] !== 'any' || admUse() ? POOL_KINDS[sl[1]][0] : 'kart');
+const slotTxt = sl => (POOL_NAMES[sl[0]] ? POOL_NAMES[sl[0]][1] + ' ' : '') + (Q_NAME[sl[0]] || '') + ' ' + (sl[1] !== 'any' || admUse() ? POOL_KINDS[sl[1]][0] : 'kart');
 const poolIdsOf = (pool, kind) => (kind === 'any' ? ['th', 'pf', 'av', 'ns', 'em', 'fx'] : [kind]).flatMap(k => (POOLS[pool][k] || []).map(id => [k, id]));
 function poolDraw(pool, kind) {
   const a = poolIdsOf(pool, kind).filter(([k, id]) => !gPermHas(k, id));
@@ -6763,20 +6792,21 @@ const slotGiveR = (sl, o) => poolGive(sl[0], sl[1], Object.assign({}, sl[2] || {
 const slotGive = (sl, o) => { const r = slotGiveR(sl, o); return r ? r.txt : ''; };
 // Paket verir: her kart kendi açılış kartıyla, paket adıyla tek kutuda açılır
 function pkgGive(q, n, box) {
-  let c0 = null; try { c0 = rvCtx; rvSet(pkgNm(q, n), box || 'gift'); } catch (e) { /* açılış */ }
+  let c0 = null; try { c0 = rvCtx; rvSet(pkgNm(q, n), box || 'pack'); } catch (e) { /* açılış */ }
   const out = (PKG_K[n] || PKG_K[3]).map(k => slotGive([q, k], { fb: qFb(q) })).filter(Boolean);
   try { rvCtx = c0; } catch (e) { /* açılış */ }
   return '🎁 ' + pkgNm(q, n) + (out.length ? ' (' + out.length + ' kart)' : '');
 }
 const rwCard = r => r.pkg ? pkgGive(r.pkg[0], r.pkg[1]) : r.slot ? slotGive(r.slot) : '';
 const rwCardTxt = r => r.pkg ? POOL_NAMES[r.pkg[0]][1] + ' ' + pkgNm(r.pkg[0], r.pkg[1]) : r.slot ? slotTxt(r.slot) : '';
+const rwCardH = r => { const q = r.pkg ? r.pkg[0] : r.slot ? r.slot[0] : '', t = rwCardTxt(r); return q && POOL_NAMES[q] && t.indexOf(POOL_NAMES[q][1]) === 0 ? trIc(q) + t.slice(POOL_NAMES[q][1].length) : t; };
 // Sezon Yolu (harfcarki.xlsx): sol hat ücretsiz, sağ hat Altın Parşömen ile açılır. Varsayılan: ücretsiz 5 papirüs, Altın Parşömen yolu 1 parşömen
 const SG_FREE = { 1: PK('klasik', 3), 5: { sc: 2 }, 10: K1('klasik', 'em'), 20: K1('klasik', 'av'), 40: K1('klasik', 'fx'), 60: K1('bronze', 'em'), 80: K1('bronze', 'av'), 15: { sc: 2 }, 25: { sc: 2 }, 30: K1('klasik', 'th'), 35: { sc: 2 }, 45: { sc: 2 }, 50: K1('klasik', 'pf'), 55: { sc: 2 }, 65: { sc: 2 }, 70: K1('klasik', 'ns'), 75: { sc: 2 }, 84: { sc: 2 }, 90: K1('bronze', 'th'), 95: { sc: 3 }, 99: { sc: 8 }, 100: PK('bronze', 2) };
 // Kural: yolun toplam değeri Altın Parşömen fiyatının en az 2 katı (kartlar mağaza fiyatıyla + parşömen); geri dönen parşömen fiyatın %15'ini geçmez
 const SG_GOLD = { 1: PK('gold', 3), 5: K1('silver', 'em'), 15: K1('gold', 'em'), 35: K1('silver', 'fx'), 45: K1('bronze', 'em'), 55: K1('gold', 'fx'), 65: K1('silver', 'em'), 85: K1('gold', 'fx'), 10: K1('gold', 'pf'), 20: K1('silver', 'ns'), 25: K1('gold', 'av'), 30: K1('gold', 'av'), 40: PK('gold', 2), 50: K1('gold', 'av'), 60: K1('gold', 'th'), 70: K1('gold', 'ns'), 75: K1('silver', 'av'), 80: PK('gold', 3), 90: K1('gold', 'pf'), 95: { sc: 10 }, 99: { sc: 30 }, 100: PK('gold', 1) };
 const SG_GOLD_PKN = Object.values(SG_GOLD).filter(r => r.pkg).length, SG_GOLD_SLN = Object.values(SG_GOLD).filter(r => r.slot).length;
 const freeRw = L => SG_FREE[L] || { pc: 5 };
-const rwGive = r => { if (r.h) S.hints += r.h; if (r.pc) S.pc = (S.pc | 0) + r.pc; if (r.sc) S.bonusPts = (S.bonusPts || 0) + r.sc * SCROLL_PTS; return [r.h ? '+' + r.h + ' 💡' : '', r.pc ? '+' + r.pc + ' 🧩' : '', r.sc ? '+' + r.sc + ' 📜' : ''].filter(Boolean).join(' '); };
+const rwGive = r => { if (r.h) S.hints += r.h; if (r.pc) S.pc = (S.pc | 0) + r.pc; if (r.sc) S.bonusPts = (S.bonusPts || 0) + r.sc * SCROLL_PTS; return [r.h ? '+' + r.h + ' 💡' : '', r.pc ? '+' + r.pc + ' ' : '', r.sc ? '+' + r.sc + ' 📜' : ''].filter(Boolean).join(' '); };
 function freeGive(L) {
   const r = freeRw(L);
   if (r.slot || r.pkg) return rwCard(r);
@@ -6905,6 +6935,21 @@ const loginPending = () => ensureX() && S.login.pend;
 // ---- Görünümler ----
 const heatCls = n => n >= 10 ? 4 : n >= 6 ? 3 : n >= 3 ? 2 : n >= 1 ? 1 : 0;
 const bar = (label, v, max, c) => '<div class="xbar"><span>' + label + '</span><i><u style="width:' + (max ? Math.round(v / max * 100) : 0) + '%;background:' + c + '"></u></i><b>' + v + '</b></div>';
+// ---- İstatistik simgeleri ----
+const ST_B64 = {bulmaca: _B('c6875ad2e490'), yildiz: _B('b682761538e4'), ortalama: _B('addda1038d15'), kelime: _B('889172052213'), seri: _B('f6d0f87e7191'), klasik: _B('368c90390904')};
+const stUrls = {};
+function stUrl(k) { if (!stUrls[k]) { try { const bin = atob(ST_B64[k]), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); stUrls[k] = URL.createObjectURL(new Blob([u], { type: 'image/webp' })); } catch (e) { stUrls[k] = 'data:image/webp;base64,' + ST_B64[k]; } } return stUrls[k]; }
+const stIc = k => '<img class="stim" alt="" src="' + stUrl(k) + '">';
+// ---- Boş ekran çizimleri ----
+const EM_B64 = {defter: _B('dc51563af698'), arkadas: _B('821c72d6e08b'), davet: _B('d54389cfcb7a'), duyuru: _B('428152655f4a'), rozet: _B('e1d360236a68'), unvan: _B('464c8a7a9d7e')};
+const emUrls = {};
+function emUrl(k) { if (!emUrls[k]) { try { const bin = atob(EM_B64[k]), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); emUrls[k] = URL.createObjectURL(new Blob([u], { type: 'image/webp' })); } catch (e) { emUrls[k] = 'data:image/webp;base64,' + EM_B64[k]; } } return emUrls[k]; }
+const emArt = k => '<img class="emart" alt="" src="' + emUrl(k) + '">';
+// ---- Menü simgeleri ----
+const MN_B64 = {bayrak: _B('969d5abd7c24'), ev: _B('ddc09717d3da'), takvim: _B('a5f128a7bdb3'), gorev: _B('6c9e9f4cc1b1'), canta: _B('fb689496f94c'), arkadas: _B('248acca82cfa'), meydan: _B('491435fe7bc2'), madalya: _B('159883e6f58e'), istatistik: _B('29feb1e13055'), rehber: _B('406ea30c922e'), ayar: _B('b638db124e57'), harita: _B('2a262f76ac40')};
+const mnUrls = {};
+function mnUrl(k) { if (!mnUrls[k]) { try { const bin = atob(MN_B64[k]), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); mnUrls[k] = URL.createObjectURL(new Blob([u], { type: 'image/webp' })); } catch (e) { mnUrls[k] = 'data:image/webp;base64,' + MN_B64[k]; } } return mnUrls[k]; }
+const mnIc = k => '<img class="mnim" alt="" src="' + mnUrl(k) + '">';
 function statsHTML() {
   const rc = ensureX(), st = S.st, today = new Date(), nf = n => (n | 0).toLocaleString('tr-TR');
   // Son 7 gün (her gün çözülen bulmaca) ve önceki 7 gün
@@ -6917,8 +6962,8 @@ function statsHTML() {
   const cc = thCatCounts(), nS = Object.keys(S.stars).length, stars = thStars(), soloAg = soloStarAgg(), avg = soloAg.n ? soloAg.s / soloAg.n : 0;
   const seen = Object.keys(S.wm || {}).filter(w => gen.isGrid(w)).length, gsz = gen.gridSize(), pc = Math.min(100, seen / gsz * 100);
   const tile = (ic, v, l) => '<div class="xh"><i>' + ic + '</i><b>' + v + '</b><span>' + l + '</span></div>';
-  let h = '<div class="xhero">' + tile('📝', nf(st.p), 'Çözülen bulmaca') + tile('⭐', nf(stars), 'Toplam yıldız') + tile('🎯', soloAg.n ? avg.toFixed(2).replace('.', ',') : '–', 'Ortalama yıldız') +
-    tile('🔤', nf(st.w), 'Bulunan kelime') + tile('🔥', curStreak(), 'Günlük seri') + tile('🏅', S.bestStreak || 0, 'En iyi seri') + '</div>';
+  let h = '<div class="xhero">' + tile(stIc('bulmaca'), nf(st.p), 'Çözülen bulmaca') + tile(stIc('yildiz'), nf(stars), 'Toplam yıldız') + tile(stIc('ortalama'), soloAg.n ? avg.toFixed(2).replace('.', ',') : '–', 'Ortalama yıldız') +
+    tile(stIc('kelime'), nf(st.w), 'Bulunan kelime') + tile(stIc('seri'), curStreak(), 'Günlük seri') + tile(stIc('seri'), S.bestStreak || 0, 'En iyi seri') + '</div>';
   h += '<div class="xsec"><h3>Son 7 gün</h3><div class="xdays">' + days.map(d => '<div class="xd' + (d.now ? ' now' : '') + '"><b>' + d.n + '</b><i><u style="height:' + Math.round(d.n / dmx * 100) + '%"></u></i><span>' + d.l + '</span></div>').join('') + '</div>' +
     '<p class="empty">Bu hafta <b>' + w1 + '</b> bulmaca' + (diff ? ' · geçen haftaya göre <b class="' + (diff > 0 ? 'up' : 'dn') + '">' + (diff > 0 ? '+' : '') + diff + '</b>' : '') + '</p></div>';
   h += '<div class="xsec"><h3>Rekorların</h3><div class="xrec">' +
@@ -6931,7 +6976,7 @@ function statsHTML() {
   return h;
 }
 // İlk hafta: 7 giriş günü (art arda olması gerekmez); 7. günde kalıcı tema
-const W7 = [['h', 5, '💡', '5 ipucu'], ['p', 50, '🧩', '50 papirüs'], ['c', 'klasik', '🧑‍🎨', 'Profil resmi', 'av'], ['h', 8, '💡', '8 ipucu'], ['c', 'klasik', '🌈', 'İsim stili', 'ns'], ['s', 1, '📜', '1 parşömen'], ['c', 'silver', '🖼️', 'Özel tema', 'th']];
+const W7 = [['h', 5, '💡', '5 ipucu'], ['p', 50, '', '50 papirüs'], ['c', 'klasik', '', 'Profil resmi', 'av'], ['h', 8, '💡', '8 ipucu'], ['c', 'klasik', '', 'İsim stili', 'ns'], ['s', 1, '📜', '1 parşömen'], ['c', 'silver', '', 'Özel tema', 'th']];
 const w7On = L => L && L.w7 != null && L.w7 < 7;
 function lgGridHTML(L) {
   let g = '';
@@ -7665,7 +7710,7 @@ let nsPick = '';
 function owNsHTML() {
   const s = nsSet(), cur = nsCur(), pk = nsPick && nsOwn(nsPick) ? nsPick : cur, nm = rmEsc(S.nick || 'Harf Ustası'), own = NS.filter(x => nsOwn(x[0]));
   let h = '<div class="nsbar"><small>Önizleme</small><div class="nspv">' + nsHTML(nm, pk) + '</div><button type="button" class="btn" data-owns-apply="1"' + (pk === cur ? ' disabled' : '') + '>' + (pk === cur ? (pk ? 'Kullanılıyor' : 'Stil yok') : 'Uygula') + '</button>' + (gTemp('ns', pk) ? '<div class="nsk"><span>⏳ ' + gLeftTxt(gLeft('ns', pk)) + '</span>' + gBtn('ns', pk) + '</div>' : '') + '</div>';
-  h += '<p class="owh">' + own.length + '/' + NS.length + ' stil sende · 🐉 Fantastikler sezon sıralaması ve Klasik Yol\'dan kazanılır</p><div class="nsgrid">';
+  h += '<p class="owh">' + own.length + '/' + NS.length + ' stil sende · ' + trIc('prem') + ' Fantastikler sezon sıralaması ve Klasik Yol\'dan kazanılır</p><div class="nsgrid">';
   h += '<button type="button" class="nsc' + (!pk ? ' pick' : '') + (!cur ? ' on' : '') + '" data-owns=""><span class="nsprev">' + nm + '</span><small>Stil yok</small></button>';
   const cell = x => '<button type="button" class="nsc' + (x[0] === pk ? ' pick' : '') + (x[0] === cur ? ' on' : '') + (nsOwn(x[0]) ? '' : ' nsgl') + '" data-owns="' + x[0] + '">' + (nsOwn(x[0]) ? '' : '<i class="nslk">🔒</i>') + (gTemp('ns', x[0]) ? '<i class="nsdur">' + gShort(gLeft('ns', x[0])) + '</i>' : '') + '<span class="nsprev">' + nsHTML(nm, x[0]) + '</span><small>' + x[1] + (x[0] === cur ? ' · kullanılıyor' : '') + '</small></button>';
   ['prem', 'event', 'gold', 'silver', 'bronze', 'klasik'].forEach(q => { const a = own.filter(x => x[5] === q), n = a.filter(x => nsOwn(x[0])).length; if (!a.length) return; if (q === 'prem') a.sort((x, y) => (nsOwn(y[0]) ? 2 : 0) + (/^f6/.test(y[0]) ? 1 : 0) - (nsOwn(x[0]) ? 2 : 0) - (/^f6/.test(x[0]) ? 1 : 0)); h += '<div class="nsgh q-' + q + '"><b>' + qTag(q) + '</b><em>' + n + '/' + NS.filter(x => x[5] === q).length + '</em></div>' + a.map(cell).join(''); });
@@ -7673,7 +7718,7 @@ function owNsHTML() {
 }
 function owCerHTML() {
   const cb = cerBest(); let h = '';
-  if (!cb) return cerListHTML() + '<p class="empty" style="text-align:left">Henüz duyurun yok. Duyuru, taktığın unvanla çıkar: sezon sıralamasında ilk 100\'e gir ya da zor bir başarımı tamamla, sonra unvanı tak.</p>';
+  if (!cb) return cerListHTML() + emArt('duyuru') + '<p class="empty" style="text-align:left">Henüz duyurun yok. Duyuru, taktığın unvanla çıkar: sezon sıralamasında ilk 100\'e gir ya da zor bir başarımı tamamla, sonra unvanı tak.</p>';
   if (cb.k === 'b') return cerListHTML() + '<p class="owh">Duyurulan unvan: ' + cerTitle(cb) + '. Başka bir unvan takarsan duyuru da değişir.</p>';
   const sel = cb.st || cb.r, sx = ttIdx(sel), opts = [];
   if (cb.r <= SZ_TOP) for (let r = cb.r; r <= SZ_TOP; r++) opts.push(r);
@@ -8036,11 +8081,11 @@ function evFinish(found, n, rows) {
 function evGive(id) {
   const out = [];
   rvSet('Özel gün hediyesi', 'gift');
-  if (THEME_BY[id] && !gPermHas('th', id)) { gPerm('th').push(id); delete gExpM('th')[id]; out.push(['Etkinlik teması', '🖼️ ' + THEME_BY[id].name, 'gain']); rvPush({ k: 'th', id, q: 'event' }); }
+  if (THEME_BY[id] && !gPermHas('th', id)) { gPerm('th').push(id); delete gExpM('th')[id]; out.push(['Etkinlik teması', ' ' + THEME_BY[id].name, 'gain']); rvPush({ k: 'th', id, q: 'event' }); }
   const nid = 'ev-' + id;
-  if (NS_BY[nid] && !gPermHas('ns', nid)) { gPerm('ns').push(nid); delete gExpM('ns')[nid]; out.push(['İsim stili', '🌈 ' + NS_BY[nid][1], 'gain']); rvPush({ k: 'ns', id: nid, q: 'event' }); }
-  if (PFT_BY[nid] && !gPermHas('pf', nid)) { gPerm('pf').push(nid); delete gExpM('pf')[nid]; out.push(['Profil kartı', '🪪 ' + PFT_BY[nid].name, 'gain']); rvPush({ k: 'pf', id: nid, q: 'event' }); }
-  if (EV_AV[id] !== undefined && !gPermHas('av', EV_AV[id])) { gPerm('av').push(EV_AV[id]); delete gExpM('av')[EV_AV[id]]; out.push(['Profil resmi', '🧑‍🎨 ' + PAVS[EV_AV[id] - PAV_BASE].n, 'gain']); rvPush({ k: 'av', id: EV_AV[id], q: 'event' }); }
+  if (NS_BY[nid] && !gPermHas('ns', nid)) { gPerm('ns').push(nid); delete gExpM('ns')[nid]; out.push(['İsim stili', ' ' + NS_BY[nid][1], 'gain']); rvPush({ k: 'ns', id: nid, q: 'event' }); }
+  if (PFT_BY[nid] && !gPermHas('pf', nid)) { gPerm('pf').push(nid); delete gExpM('pf')[nid]; out.push(['Profil kartı', ' ' + PFT_BY[nid].name, 'gain']); rvPush({ k: 'pf', id: nid, q: 'event' }); }
+  if (EV_AV[id] !== undefined && !gPermHas('av', EV_AV[id])) { gPerm('av').push(EV_AV[id]); delete gExpM('av')[EV_AV[id]]; out.push(['Profil resmi', ' ' + PAVS[EV_AV[id] - PAV_BASE].n, 'gain']); rvPush({ k: 'av', id: EV_AV[id], q: 'event' }); }
   if (!out.length) { { const fe = qFb('event'); S.bonusPts = (S.bonusPts || 0) + fe * SCROLL_PTS; out.push(['Kazanç', '+' + fe + ' 📜', 'gain']); rvPush({ res: rvRes({ sc: fe }), qt: 'Bu günün kartları zaten sende', nm: 'Yerine parşömen' }); } }
   saveState(); try { pfSync(true); } catch (e) { /* profil */ }
   return out;
@@ -8051,6 +8096,10 @@ function evMark(ev) {
   if (ev.k === 'dini') return '<svg viewBox="0 0 100 100" class="evhilal" aria-label="Hilal"><mask id="hm"><rect width="100" height="100" fill="#fff"/><circle cx="58" cy="46" r="25" fill="#000"/></mask><circle cx="46" cy="50" r="30" fill="#ffe08a" mask="url(#hm)"/><g fill="#ffe08a">' + STAR5(70, 52, 10) + '</g></svg>';
   return '';
 }
+// ---- Özel gün afişleri ----
+const EVB_B64 = {yilbasi: _B('f05e082ff4af'),nisan23: _B('26873620ea50'),mayis19: _B('b3033f2d53fa'),zafer30: _B('2edae0a67768'),cumhuriyet: _B('8914b3cf5a19'),anma10: _B('db70a637c036'),ogretmen24: _B('619b0c4760a9'),ramazan: _B('5e7cdf5b756e'),ramazanb: _B('0c92eb0030f3'),kurban: _B('3e2342b663f6')};
+const evbUrls = {};
+const evbUrl = k => { if (!evbUrls[k]) { try { const bin = atob(EVB_B64[k]), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); evbUrls[k] = URL.createObjectURL(new Blob([u], { type: 'image/webp' })); } catch (e) { evbUrls[k] = 'data:image/webp;base64,' + EVB_B64[k]; } } return evbUrls[k]; };
 function renderEvBanner() {
   let b = $('evBanner');
   const ev = activeEvent();
@@ -8058,7 +8107,9 @@ function renderEvBanner() {
   if (!ev) { b.hidden = true; return; }
   const th = THEME_BY[ev.id] || THEME_BY.klasik, done = S.ev && S.ev[ev.id] && S.ev[ev.id].yr === evYear();
   b.hidden = false; b.style.setProperty('--ev1', th.c[0]); b.style.setProperty('--ev2', th.c[1]);
-  b.innerHTML = '<span class="evbg">' + sceneHTML(th, false, false, 0, 1) + '</span><span class="evsh"></span><span class="evmark">' + evMark(ev) + '</span><span class="evtx"><small>ÖZEL GÜN</small><b>' + ev.name + '</b><em>' + (done ? 'Tamamlandı · bir tur daha oyna' : '5 soru · kart kazan') + '</em></span><span class="evgo">' + (done ? '↻' : '▶') + '</span>';
+  const pic = EVB_B64[ev.id];
+  b.classList.toggle('pic', !!pic);
+  b.innerHTML = (pic ? '<img class="evpic" alt="" draggable="false" src="' + evbUrl(ev.id) + '">' : '<span class="evbg">' + sceneHTML(th, false, false, 0, 1) + '</span>') + '<span class="evsh"></span>' + (pic ? '' : '<span class="evmark">' + evMark(ev) + '</span>') + '<span class="evtx"><small>ÖZEL GÜN</small><b>' + ev.name + '</b><em>' + (done ? 'Tamamlandı · bir tur daha oyna' : '5 soru · kart kazan') + '</em></span><span class="evgo">' + (done ? '↻' : '▶') + '</span>';
   b.querySelectorAll('.evbg svg').forEach(v => { try { v.pauseAnimations(); v.setCurrentTime(3.2); } catch (e) { /* eski WebView */ } });
 }
 
@@ -9156,7 +9207,7 @@ function qeSet(i) {
 const RINV_MS = 10 * 60000; let rinvSent = {};
 function rinvWin() {
   const L = Object.entries(S.fr || {});
-  miniWin('Arkadaşını davet et', L.length ? '<p class="shnote">Davet, arkadaşının oyunu açıksa hemen görünür (10 dakika geçerli).</p><div class="frlist">' + L.map(([pid, f]) => { const sent = rinvSent[pid + R.code]; return '<div class="frrow"><span class="frav">' + avatarSvg(f.av | 0, 40) + '</span><span class="frnm"><b>' + rmEsc(f.n || 'Oyuncu') + '</b><small>ID ' + pid + '</small></span><button type="button" class="btn sm rinvb" data-a="rinvgo" data-v="' + pid + '"' + (sent ? ' disabled' : '') + '>' + (sent ? '✓ Gönderildi' : 'Davet et') + '</button></div>'; }).join('') + '</div>' : '<p class="empty">Henüz arkadaşın yok. Arkadaşlar ekranından ID ile ekleyebilir ya da aşağıdaki “Kodu paylaş” tuşunu kullanabilirsin.</p>');
+  miniWin('Arkadaşını davet et', L.length ? '<p class="shnote">Davet, arkadaşının oyunu açıksa hemen görünür (10 dakika geçerli).</p><div class="frlist">' + L.map(([pid, f]) => { const sent = rinvSent[pid + R.code]; return '<div class="frrow"><span class="frav">' + avatarSvg(f.av | 0, 40) + '</span><span class="frnm"><b>' + rmEsc(f.n || 'Oyuncu') + '</b><small>ID ' + pid + '</small></span><button type="button" class="btn sm rinvb" data-a="rinvgo" data-v="' + pid + '"' + (sent ? ' disabled' : '') + '>' + (sent ? '✓ Gönderildi' : 'Davet et') + '</button></div>'; }).join('') + '</div>' : emArt('arkadas') + '<p class="empty">Henüz arkadaşın yok. Arkadaşlar ekranından ID ile ekleyebilir ya da aşağıdaki “Kodu paylaş” tuşunu kullanabilirsin.</p>');
 }
 function rinvSend(pid) {
   if (!S.fr || !S.fr[pid] || !R.code) return;
@@ -9363,7 +9414,7 @@ const rmLtH = big => {
   const me = lt.pid === R.me, rc = R.recs[lt.pid] || {}, m = (R.g || R).mem.find(x => x.pid === lt.pid) || {}, av = me ? rmAv() : (rc.av != null ? rc.av : m.av), nm = nsHTML(rmEsc(me ? rmNick() : lt.n), rmNsOf(lt.pid)), tt = rmTtOf({ id: lt.pid }), sp = lt.sp | 0;
   if (!big) return '<div class="rmsp sm" data-pid="' + lt.pid + '">' + rmBanH(th) + '<span class="rmspa">' + (avHas(av) ? avatarSvg(av, 34) : '') + '</span><span class="rmspt"><b class="rmspn">' + nm + '</b><small>👑 Sahnenin sahibi · ' + th.name + '</small></span></div>';
   let foot = me ? 'Herkes senin temanda oynuyor!' : ''; if (!me && sp) { try { const z = szS(), d = sp - (z.id === szNow() ? z.p | 0 : 0) + 1; if (d > 0) foot = 'Sahneyi almak için <b>' + fmtN(d) + '</b> sezon puanı daha topla'; } catch (e) { /* sezon yok */ } }
-  return '<div class="rmsp" data-pid="' + lt.pid + '">' + rmBanH(th) + '<div class="rmspk">👑 SAHNENİN SAHİBİ</div><div class="rmspm"><span class="rmspa">' + (avHas(av) ? avatarSvg(av, 62) : '') + '</span><span class="rmspt"><b class="rmspn">' + nm + '</b>' + (tt ? '<span class="rmsptt">' + ttBadge(rmEsc(ttShort(tt.t)), tt.r, 'sm rm') + '</span>' : '') + '<small>🎨 ' + th.name + (sp ? ' · ' + fmtN(sp) + ' sezon puanı' : '') + '</small></span>' + rmVtH(lt.pid, 34) + '</div>' + (foot ? '<p>' + foot + '</p>' : '') + '</div>';
+  return '<div class="rmsp" data-pid="' + lt.pid + '">' + rmBanH(th) + '<div class="rmspk">👑 SAHNENİN SAHİBİ</div><div class="rmspm"><span class="rmspa">' + (avHas(av) ? avatarSvg(av, 62) : '') + '</span><span class="rmspt"><b class="rmspn">' + nm + '</b>' + (tt ? '<span class="rmsptt">' + ttBadge(rmEsc(ttShort(tt.t)), tt.r, 'sm rm') + '</span>' : '') + '<small> ' + th.name + (sp ? ' · ' + fmtN(sp) + ' sezon puanı' : '') + '</small></span>' + rmVtH(lt.pid, 34) + '</div>' + (foot ? '<p>' + foot + '</p>' : '') + '</div>';
 };
 function rmLtSync() {
   const g = R.g, lt = g && g.lt, v = R.view;
@@ -9914,7 +9965,7 @@ function rmRewardHTML(win) {
     h += '<div class="rwbox rwp">' + bolt + '<b>+' + n(tot) + '</b><span>' + (rw.pub ? 'Sıralama puanı' : 'Klasik puan') + '</span></div>' +
       '<div class="rwbox rws">' + star + '<b>' + rw.stars + '</b><span>Yıldız · ' + rw.n + ' tur</span><small>ort. ★ ' + avg + '</small></div></div>';
     const chip = (t, v) => '<span>' + t + ' <b>+' + n(v) + '</b></span>';
-    h += '<div class="rwchips">' + chip('Bulmaca', rw.base) + (rw.cls ? chip('Hız', rw.tb) + (rw.bw ? chip('Bonus kelime', rw.bw) : '') + (rw.pn ? '<span>Hata <b>' + n(rw.pn) + '</b></span>' : '') : (rw.pub ? chip('Süre', rw.tb) + chip('Sıra', rw.rb) + (rw.bw ? chip('Bonus kelime', rw.bw) : '') : '')) + (rw.pub ? '' : '<span>Arkadaş odası · ' + pcIco('🧩') + ' <b>+' + (rw.pcw | 0) + ' papirüs</b> · sezonu etkilemez</span>') + '</div>';
+    h += '<div class="rwchips">' + chip('Bulmaca', rw.base) + (rw.cls ? chip('Hız', rw.tb) + (rw.bw ? chip('Bonus kelime', rw.bw) : '') + (rw.pn ? '<span>Hata <b>' + n(rw.pn) + '</b></span>' : '') : (rw.pub ? chip('Süre', rw.tb) + chip('Sıra', rw.rb) + (rw.bw ? chip('Bonus kelime', rw.bw) : '') : '')) + (rw.pub ? '' : '<span>Arkadaş odası · ' + pcIco('') + ' <b>+' + (rw.pcw | 0) + ' papirüs</b> · sezonu etkilemez</span>') + '</div>';
   } else h += '</div>';
   return h;
 }
@@ -10089,8 +10140,8 @@ function rmRender0() {
   let h = '<div class="rmbox v-' + v + (v === 'lobby' ? ' lob' : '') + '">';
   if (v === 'menu') {
     h += '<h2>Arkadaşlarınla Oyna</h2><p class="rmsub rmone">' + RM_PRIV + ' kişiye kadar · ' + rmCfg().rounds + ' bulmaca · ' + (window.__HC_RM && window.__HC_RM.play ? rmCfg().play + ' sn' : RM_PLAYS[0] + '–' + RM_PLAYS[RM_PLAYS.length - 1] + ' sn') + '</p>' + (R.err ? '<div class="rmerr">' + R.err + '</div>' : '') +
-      '<div class="rm4">' + [['#3949c9', '#7a4be0', '🧩', 'Klasik oda', '5 ortak bulmaca · en çok puanı topla', [['create', 'Oda kur']]], ['#c2410c', '#f08a24', '🏁', 'Kelime Yarışı', 'Ortak tahta · kelimeyi ilk bulan puanı alır', [['rcquick', 'Rastgele yarış'], ['rccreate', 'Oda kur', 1]]], ['#0e7c74', '#2aa7c8', '🎯', 'Sayı Çarkı', '5 tur · hedefe yaklaştıkça puan', [['scquick', 'Rastgele yarış'], ['sccreate', 'Oda kur', 1]]]].map(c => '<div class="rm4c" style="--a:' + c[0] + ';--b:' + c[1] + '"><div><i>' + c[2] + '</i><span><b>' + c[3] + '</b><small>' + c[4] + '</small></span></div><div class="rm4b">' + c[5].map(b => '<button type="button" class="btn' + (b[2] ? ' g' : '') + '" data-rm="' + b[0] + '">' + b[1] + '</button>').join('') + '</div></div>').join('') + '<div class="rm4j"><b>🔑 Oda kodun mu var?</b><div class="rmjoin"><input id="rmCode" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="off"><button type="button" class="btn" data-rm="join">Katıl</button></div></div></div>' +
-      '<p class="rmsub rmfr">Arkadaş oyunları sezon sıralamasını etkilemez; klasik puan, ' + pcIco('🧩') + ' ödülü ve görev ilerlemesi kazandırır.</p><details class="rmhow"><summary>Nasıl işler?</summary><p>Her kelime harf sayısı × 2 puan (zor kelime daha çok). Kelimeyi <b>erken bulursan en çok %60 ek puan</b> alırsın; geç bulsan da kelimenin tam puanı sende kalır. Bulmacayı tamamlarsan <b>bitirme payı</b> eklenir (erken bitirmek daha çok); tamamlayamazsan bulduğun kelimelerin oranına göre bir kısmını alırsın, yani son kelimede takılmak seni cezalandırmaz. Hatalı kelimelerde kelime sayısının yarısı kadarı bedava, fazlası puanı azıcık düşürür. Bonus kelime harf sayısına göre küçük bir ek puandır. <b>Rastgele ve arkadaş odasında puan hesabı aynı</b>; fark ödülde: rastgele oda sezon puanı, arkadaş odası klasik puan ve papirüs kazandırır. Puan eşitse önce az hata yapan, sonra daha çok süre kalan öne geçer. Bulmaca süreleri giderek uzar (' + RM_PLAYS.join(', ') + ' sn); <b>herkes bitirirse beklemeden</b> sonraki bulmacaya geçilir. Bağlantın koparsa oyun seni beklemez ama yerin korunur, geri döndüğünde kaldığın turdan devam edersin. Odayı kuranın telefonu kapansa da oyun sürer.</p><p><b>🏁 Kelime Yarışı:</b> herkes <b>aynı tahtaya</b> bakar; bir kelimeyi <b>ilk bulan</b> o kelimenin puanını alır, kelime onun renginde dolar. Başkasının harfleriyle tamamen dolan kelime, onu tamamlayanın olur. Tüm kelimeler alınınca tur biter (' + RM_RC_ROUNDS + ' tur, ' + RM_PLAYS_RC.join(', ') + ' sn). Bonus kelimeler herkese ayrı sayılır. <b>Rastgele yarış</b> sezon puanı ve sıralama kazandırır; <b>yarış odası</b> (kodlu) arkadaş odası gibi sezonu etkilemez.</p></details>' +
+      '<div class="rm4">' + [['#3949c9', '#7a4be0', '<img class="rmim" alt="" src="' + stUrl('bulmaca') + '">', 'Klasik oda', '5 ortak bulmaca · en çok puanı topla', [['create', 'Oda kur']]], ['#c2410c', '#f08a24', '<img class="rmim" alt="" src="' + mnUrl('bayrak') + '">', 'Kelime Yarışı', 'Ortak tahta · kelimeyi ilk bulan puanı alır', [['rcquick', 'Rastgele yarış'], ['rccreate', 'Oda kur', 1]]], ['#0e7c74', '#2aa7c8', '<img class="rmim" alt="" src="' + qaUrl('cark') + '">', 'Sayı Çarkı', '5 tur · hedefe yaklaştıkça puan', [['scquick', 'Rastgele yarış'], ['sccreate', 'Oda kur', 1]]]].map(c => '<div class="rm4c" style="--a:' + c[0] + ';--b:' + c[1] + '"><div><i>' + c[2] + '</i><span><b>' + c[3] + '</b><small>' + c[4] + '</small></span></div><div class="rm4b">' + c[5].map(b => '<button type="button" class="btn' + (b[2] ? ' g' : '') + '" data-rm="' + b[0] + '">' + b[1] + '</button>').join('') + '</div></div>').join('') + '<div class="rm4j"><b>🔑 Oda kodun mu var?</b><div class="rmjoin"><input id="rmCode" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="off"><button type="button" class="btn" data-rm="join">Katıl</button></div></div></div>' +
+      '<p class="rmsub rmfr">Arkadaş oyunları sezon sıralamasını etkilemez; klasik puan, ' + pcIco('') + ' ödülü ve görev ilerlemesi kazandırır.</p><details class="rmhow"><summary>Nasıl işler?</summary><p>Her kelime harf sayısı × 2 puan (zor kelime daha çok). Kelimeyi <b>erken bulursan en çok %60 ek puan</b> alırsın; geç bulsan da kelimenin tam puanı sende kalır. Bulmacayı tamamlarsan <b>bitirme payı</b> eklenir (erken bitirmek daha çok); tamamlayamazsan bulduğun kelimelerin oranına göre bir kısmını alırsın, yani son kelimede takılmak seni cezalandırmaz. Hatalı kelimelerde kelime sayısının yarısı kadarı bedava, fazlası puanı azıcık düşürür. Bonus kelime harf sayısına göre küçük bir ek puandır. <b>Rastgele ve arkadaş odasında puan hesabı aynı</b>; fark ödülde: rastgele oda sezon puanı, arkadaş odası klasik puan ve papirüs kazandırır. Puan eşitse önce az hata yapan, sonra daha çok süre kalan öne geçer. Bulmaca süreleri giderek uzar (' + RM_PLAYS.join(', ') + ' sn); <b>herkes bitirirse beklemeden</b> sonraki bulmacaya geçilir. Bağlantın koparsa oyun seni beklemez ama yerin korunur, geri döndüğünde kaldığın turdan devam edersin. Odayı kuranın telefonu kapansa da oyun sürer.</p><p><b>🏁 Kelime Yarışı:</b> herkes <b>aynı tahtaya</b> bakar; bir kelimeyi <b>ilk bulan</b> o kelimenin puanını alır, kelime onun renginde dolar. Başkasının harfleriyle tamamen dolan kelime, onu tamamlayanın olur. Tüm kelimeler alınınca tur biter (' + RM_RC_ROUNDS + ' tur, ' + RM_PLAYS_RC.join(', ') + ' sn). Bonus kelimeler herkese ayrı sayılır. <b>Rastgele yarış</b> sezon puanı ve sıralama kazandırır; <b>yarış odası</b> (kodlu) arkadaş odası gibi sezonu etkilemez.</p></details>' +
       '';
     h = navB('data-rm="close"') + h;
   } else if (v === 'wait') h += navB('data-rm="cancel"').replace('navrow', 'navrow fix') + '<h2>Bağlanılıyor…</h2><p class="rmsub">' + (R.scan ? 'Açık odalar aranıyor…' : R.code && !R.door ? 'Oda ' + R.code + ' aranıyor.' : rmIsPub(R.code) ? 'Açık oda hazırlanıyor.' : 'Oda hazırlanıyor.') + '</p><div class="rmspin"></div>';
@@ -10247,7 +10298,7 @@ function rmVs(pid) {
 let frDelArm = '';
 function friendsList() {
   const L = Object.entries(S.fr || {}).sort((a, b) => (b[1].seen || 0) - (a[1].seen || 0));
-  if (!L.length) return '<p class="empty">Henüz arkadaşın yok. Aşağıdan ID ile ekle ya da odada oyuncunun yanındaki <b>+</b> tuşunu kullan.</p>';
+  if (!L.length) return emArt('arkadas') + '<p class="empty">Henüz arkadaşın yok. Aşağıdan ID ile ekle ya da odada oyuncunun yanındaki <b>+</b> tuşunu kullan.</p>';
   return '<button type="button" class="btn chbig" data-a="chal">⚔ Meydan okumalar' + (chBadge() ? ' <i class="chnew">' + chBadge() + '</i>' : '') + '</button><div class="frlist">' + L.map(([pid, f]) => { const v = (S.vs && S.vs[pid]) || {}; const g = v.g || 0;
     return '<div class="frrow"><span class="frav" data-a="pf" data-v="' + pid + '">' + avatarSvg(f.av | 0, 40) + '</span><span class="frnm" data-a="pf" data-v="' + pid + '"><b>' + frName(pid, f) + '</b><small>ID ' + pid + ' · ' + g + ' oyun' + (g ? ' · ' + (v.w || 0) + ' galibiyet' : '') + '</small></span>' +
       '<button type="button" class="rmvsb frch" data-a="frch" data-v="' + pid + '" aria-label="Meydan oku">⚔</button><button type="button" class="rmvsb" data-a="frvs" data-v="' + pid + '">VS</button><button type="button" class="frdel' + (frDelArm === pid ? ' arm' : '') + '" data-a="frdel" data-v="' + pid + '" aria-label="Arkadaşı sil">' + (frDelArm === pid ? 'Sil?' : '✕') + '</button></div>'; }).join('') + '</div>';
@@ -10562,7 +10613,7 @@ function chalHTML() {
     h += L.inn.length ? '<div class="chlist">' + L.inn.map(([s, r]) => {
       const k = (r.op || []).find(x => x.p === r.fp);
       return '<div class="chinv' + (r.nw ? ' nw' : '') + '">' + chAv40(r.fav, r.fn) + '<div class="chit"><b>' + chEsc(r.fn) + '</b><small>sana meydan okudu · ' + chDays(r) + ' gün kaldı' + (k ? ' · hedef ' + k.sc + ' puan' : '') + '</small></div><div class="chacts">' + act('chplay', s, 'Oyna') + '<button type="button" class="chsh" data-a="chdel" data-v="' + s + '" aria-label="Daveti sil">✕</button></div></div>';
-    }).join('') + '</div>' : '<p class="empty">Bekleyen davet yok. Arkadaşın sana meydan okuyunca burada görünür.</p>';
+    }).join('') + '</div>' : emArt('davet') + '<p class="empty">Bekleyen davet yok. Arkadaşın sana meydan okuyunca burada görünür.</p>';
   } else if (tab === 'out') {
     h += L.out.length ? '<div class="chlist">' + L.out.map(([s, r]) => {
       const ops = r.op || [], st = r.inv && r.inv.ok ? '✓ ulaştı' : 'gönderiliyor…';
@@ -10584,7 +10635,7 @@ function chalHTML() {
 XV_T.chal = ['Meydan okumalar', chalHTML];
 XV_T.chpick = ['Kime meydan okuyorsun?', () => {
   const L = Object.entries(S.fr || {}).sort((a, b) => (b[1].seen || 0) - (a[1].seen || 0));
-  if (!L.length) return '<p class="empty">Henüz arkadaşın yok. Arkadaşlarınla Oyna odasında oyuncunun yanındaki <b>+</b> tuşuyla ekleyebilirsin. Sonra buradan davet gönderirsin.</p>';
+  if (!L.length) return emArt('arkadas') + '<p class="empty">Henüz arkadaşın yok. Arkadaşlarınla Oyna odasında oyuncunun yanındaki <b>+</b> tuşuyla ekleyebilirsin. Sonra buradan davet gönderirsin.</p>';
   const wait = {}; Object.values(chStore()).forEach(r => { if (r.dir === 'out' && !r.dec && !(r.op || []).length) wait[r.to] = 1; });
   return '<p class="empty">Bir arkadaşını seç: davet ona gider, bulmaca hemen başlar.</p><div class="chlist">' + L.map(([pid, f]) => '<button type="button" class="chpk" data-a="frch" data-v="' + pid + '">' + chAv40(f.av, f.n) + '<span class="chit"><b>' + frName(pid, f) + '</b><small>' + (wait[pid] ? 'cevap bekleyen davet var' : 'ID ' + pid) + '</small></span><span class="chgo" aria-hidden="true">›</span></button>').join('') + '</div>';
 }];
@@ -10939,10 +10990,10 @@ function rkRows() {
   return { L, me, myIdx, net };
 }
 // Sıralama sekme ikonları: puan = kupa, yıldız = yıldız kümesi (toplam), ortalama = ibreli yıldız (kalite ölçütü)
-const RK_TROPHY = '<i class="rkic rkic-p"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 3h10v4a5 5 0 0 1-10 0zM5 4H3.5A2.5 2.5 0 0 0 6 8.3M19 4h1.5A2.5 2.5 0 0 1 18 8.3M10.5 15.5h3M12 12v3.5M8.5 20h7"/></svg></i>';
-const RK_STARS = '<i class="rkic rkic-s"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" opacity=".55" d="M7 2l1.3 2.9L11 5.4 8.7 7.6l.6 3.1L7 9.3 4.7 10.7l.6-3.1L3 5.4l2.7-.5z"/><path fill="currentColor" d="M15.5 5.5l1.8 3.8 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6z"/></svg></i>';
-const RK_GAUGE = '<i class="rkic rkic-a"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="38 18" stroke-linecap="round"/><path fill="currentColor" d="M12 7.4l1.3 2.6 2.9.4-2.1 2 .5 2.9-2.6-1.4-2.6 1.4.5-2.9-2.1-2 2.9-.4z"/></svg></i>';
-const rkFmt = (x) => rkTab === 'p' ? (rkMode === 'g' ? 'Sv ' + klOf(x.p) : x.p.toLocaleString('tr-TR')) : rkTab === 's' ? '★ ' + x.s.toLocaleString('tr-TR') : x.a.toFixed(3).replace('.', ',');
+const RK_TROPHY = '<i class="rkic art">🏆</i>';
+const RK_STARS = '<i class="rkic art"><img alt="" src="' + stUrl('yildiz') + '"></i>';
+const RK_GAUGE = '<i class="rkic art"><img alt="" src="' + stUrl('ortalama') + '"></i>';
+const rkFmt = (x) => rkTab === 'p' ? (rkMode === 'g' ? 'Sv ' + klOf(x.p) : x.p.toLocaleString('tr-TR')) : rkTab === 's' ? stIc('yildiz') + ' ' + x.s.toLocaleString('tr-TR') : x.a.toFixed(3).replace('.', ',');
 // Açık renkli isim stilleri açık zeminde okunmuyordu: sıralamada arkalarına koyu etiket konur
 const NS_PALE = new Set('sv-buz bz-yosun bz-pirinc roy ice sv-ay mir sv-kar sv-aurora kc-altin kc-fistik bz-bal bz-kursun bz-kehribar sv-platin sv-kristal sv-civa bz-kil kc-nane kc-gumus bz-gunbati bz-patina bz-kalay sig ev-ramazanb'.split(' '));
 const rkTopH = meTxt => {
@@ -10972,7 +11023,7 @@ function rankHTML() {
   h += '<div class="rk3m" role="tablist">' + T.map(t => '<button type="button" role="tab" aria-selected="' + (rkTab === t[0]) + '" class="' + (rkTab === t[0] ? 'on' : '') + '" data-a="rktab" data-v="' + t[0] + '">' + t[1] + '</button>').join('') + '</div></div>';
   if (!L.length) h += '<div class="rk3empty">Henüz sıralamada kimse yok.</div>';
   const div = (a, k) => '<div class="rk4dv"><b>' + a + '</b><span>' + SZ_PACKS[k].i + ' ' + SZ_PACKS[k].n.replace(/^.*· /, '') + '</span></div>';
-  const row = (x, i) => (sz && i === 0 ? '<div class="rk4dv"><b>1–3. sıra</b><span>🐉 Fantastik paketleri</span></div>' : sz && i === 3 ? div('4–10. sıra', 't') : sz && i === 10 ? div('11–100. sıra', 'c') : '') + '<div class="rk3r e5' + (x.me ? ' me' : '') + (i < 10 ? ' t10' : '') + (i < 3 ? ' top top' + (i + 1) : '') + '" ' + act(x) + (x.me ? ' id="rkMeRow"' : '') + '><span class="rk3k">' + (i < 3 ? '<span role="img" aria-label="' + (i + 1) + '. sıra">' + ['🥇', '🥈', '🥉'][i] + '</span>' : i + 1) + '</span><span class="rk3a' + (slX(x) >= 1000 ? ' gd' : '') + '">' + rkAv(x) + '</span><span class="rk5c"><span class="rk3nm">' + nm(x, 1) + '</span>' + ttX(x) + '</span><span class="rk3v">' + rkFmt(x) + '</span></div>';
+  const row = (x, i) => (sz && i === 0 ? '<div class="rk4dv"><b>1–3. sıra</b><span>' + trIc('prem') + ' Fantastik paketleri</span></div>' : sz && i === 3 ? div('4–10. sıra', 't') : sz && i === 10 ? div('11–100. sıra', 'c') : '') + '<div class="rk3r e5' + (x.me ? ' me' : '') + (i < 10 ? ' t10' : '') + (i < 3 ? ' top top' + (i + 1) : '') + '" ' + act(x) + (x.me ? ' id="rkMeRow"' : '') + '><span class="rk3k">' + (i < 3 ? '<span role="img" aria-label="' + (i + 1) + '. sıra">' + ['🥇', '🥈', '🥉'][i] + '</span>' : i + 1) + '</span><span class="rk3a' + (slX(x) >= 1000 ? ' gd' : '') + '">' + rkAv(x) + '</span><span class="rk5c"><span class="rk3nm">' + nm(x, 1) + '</span>' + ttX(x) + '</span><span class="rk3v">' + rkFmt(x) + '</span></div>';
   h += '<div class="rk3l">' + L.slice(0, RK_TOP).map((x, i) => row(x, i)).join('') + '</div>';
   return h + rkMeBar(L, me, myIdx, rkAv);
 }
@@ -11002,6 +11053,7 @@ setInterval(() => { try { if (document.visibilityState === 'visible' && !playing
 // ===== Sıralama sezonları (2 ay, UTC takvimi), ödüller, profil kartı ve profil temaları =====
 const SZ_MON = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
 const SZ_GRACE = 864e5, SZ_TOP = 10;
+const SZ_IC = k => k === 'p' ? '🏆' : k === 's' ? stIc('yildiz') : k === 'a' ? stIc('ortalama') : '👍';
 const SZ_K = { p: ['Puan', '💎'], s: ['Yıldız', '⭐'], a: ['Ortalama', '🎯'], l: ['Popülerlik', '👍'] };
 // Deneme sezonu: oyun yayınlanıp yeterli oyuncu birikene kadar ilk sezon 'Açılış Sezonu' adıyla görünür.
 // İlk resmi sezon ilan edilince SZ_TRIAL = (deneme olan son sezonun numarası) yapılır; sonraki sezon '1. Sezon' olur.
@@ -11202,15 +11254,15 @@ const SZ_PACKS = {
   l5: { n: 'İlk 100 · Gold 3 Paketi', i: '🎖️', top: 100, pool: 'bronze', pk: 3, rw: { sc: 15, h: 5, ham: 1, pc: 150 } }
 };
 const szPackOf = (r, k) => k === 'l' ? (r <= 3 ? 'l' + r : r <= SZ_TOP ? 'l4' : 'l5') : r === 1 ? 'g' : r === 2 ? 's' : r === 3 ? 'b' : r <= SZ_TOP ? 't' : 'c';
-const pkCards = p => p.pk ? PKG_K[p.pk].map(k => KN_S[k]).join(' + ') + ' · ' + POOL_NAMES[p.pool][1] + ' ' + Q_NAME[p.pool] : p.one ? '1 ' + POOL_NAMES[p.pool][1] + ' ' + Q_NAME[p.pool] + ' ' + KN_S[p.one] : '';
-const pkTxt = p => [p.rw.sc + ' 📜', p.rw.h + ' 💡', p.rw.ham + ' 🔨', p.rw.pc + ' 🧩', p.tk ? '✨ sonraki sezon Altın Parşömen yolu' : ''].filter(Boolean).join(' · ') + (p.pk || p.one ? '<br>' + pkCards(p) : '');
+const pkCards = p => p.pk ? PKG_K[p.pk].map(k => KN_S[k]).join(' + ') + ' · ' + trIc(p.pool) + ' ' + Q_NAME[p.pool] : p.one ? '1 ' + trIc(p.pool) + ' ' + Q_NAME[p.pool] + ' ' + KN_S[p.one] : '';
+const pkTxt = p => [p.rw.sc + ' 📜', p.rw.h + ' 💡', p.rw.ham + ' ', p.rw.pc + ' ', p.tk ? '✨ sonraki sezon Altın Parşömen yolu' : ''].filter(Boolean).join(' · ') + (p.pk || p.one ? '<br>' + pkCards(p) : '');
 const pkTxtP = pkTxt;
 function pkInfoHTML(kd) {
   const rk = { g: ['1', 'sıra', 'r1'], s: ['2', 'sıra', 'r2'], b: ['3', 'sıra', 'r3'], t: ['4–10', 'sıra', 'r4'], c: ['11–100', 'sıra', 'r5'] }; ['g', 's', 'b', 't', 'c'].forEach((k, i) => { rk['l' + (i + 1)] = rk[k]; });
   return '<div class="pkinfo"><b>' + (kd ? '👍 Popülerlik paketleri' : '🎁 Sezon sonu paketleri') + '</b><small>' + (kd ? 'Bu sezon en çok beğenilen 100 oyuncuya · en az ' + LK_MIN + ' beğeni' : 'Paketteki kartlar kalıcıdır.') + '</small>' + (kd ? ['l1', 'l2', 'l3', 'l4', 'l5'] : ['g', 's', 'b', 't', 'c']).map(k => {
     const p = SZ_PACKS[k], r = rk[k], q = p.pool, ks = p.pk ? PKG_K[p.pk] : [];
-    const res = [['<i class="pkri">' + SCROLL_SVG + '</i>', p.rw.sc], ['💡', p.rw.h], ['🔨', p.rw.ham], ['<i class="pkri">' + PIECE_SVG + '</i>', p.rw.pc]].map(x => '<span class="pkrs">' + x[0] + '<b>' + x[1] + '</b></span>').join('');
-    return '<div class="pkx ' + r[2] + '"><div class="pkxh"><span class="pkxr"><b>' + r[0] + '.</b><small>' + r[1] + '</small></span><span class="pkxt"><b>' + p.n + '</b><small>' + POOL_NAMES[q][1] + ' ' + Q_NAME[q] + ' · ' + Q_LET[q] + '</small></span></div>' +
+    const res = [['<i class="pkri">' + SCROLL_SVG + '</i>', p.rw.sc], ['💡', p.rw.h], ['', p.rw.ham], ['<i class="pkri">' + PIECE_SVG + '</i>', p.rw.pc]].map(x => '<span class="pkrs">' + x[0] + '<b>' + x[1] + '</b></span>').join('');
+    return '<div class="pkx ' + r[2] + '"><div class="pkxh"><span class="pkxr"><b>' + r[0] + '.</b><small>' + r[1] + '</small></span><span class="pkxt"><b>' + p.n + '</b><small>' + trIc(q) + ' ' + Q_NAME[q] + ' · ' + Q_LET[q] + '</small></span></div>' +
       '<div class="pkxs">' + res + '</div>' +
       '<div class="pkxk">' + ks.map(x => '<span class="pkxc"><i>' + POOL_KINDS[x][1] + '</i>' + POOL_KINDS[x][0] + '</span>').join('') + '</div>' +
       (p.tk ? '<div class="pkxb">' + GP_I + ' Sonraki sezon Altın Parşömen yolu bedava</div>' : '') + '</div>';
@@ -11219,7 +11271,7 @@ function pkInfoHTML(kd) {
 function pkGive(key) {
   try { rvSet((SZ_PACKS[key] || {}).n || 'Sezon paketi', 'chest'); } catch (e) { /* açılış */ }
   const p = SZ_PACKS[key], out = [];
-  rwApply(p.rw); out.push(p.rw.sc + ' 📜', p.rw.h + ' 💡', p.rw.ham + ' 🔨', p.rw.pc + ' 🧩');
+  rwApply(p.rw); out.push(p.rw.sc + ' 📜', p.rw.h + ' 💡', p.rw.ham + ' ', p.rw.pc + ' ');
   try { rvPush({ res: rvRes(p.rw), qt: p.n, nm: 'Sezon sonu ödülü' }); } catch (e) { /* açılış */ }
   if (p.pk) PKG_K[p.pk].forEach(k => out.push(slotGive([p.pool, k], { fb: qFb(p.pool) })));
   else if (p.one) out.push(slotGive([p.pool, p.one], { fb: qFb(p.pool) }));
@@ -11248,7 +11300,7 @@ const szAnyRank = (id, mx) => Object.values((S.sz && S.sz.aw && S.sz.aw[id]) || 
 // ---- Madalya ve rozet görünümü ----
 const szMedal = (id, k, r, sm) => bdSVG('S|' + id + '|' + k + '|' + r, null, sm ? 30 : 46);
 const BD_ICO = {
-  nbeg: '👍', duello: '🤺', halk: '👍', comert: '💝', portre: '🖼️', gulen: '😄', bomb: '💣', ham: '🔨', hint: '💡', word: '🔤', evt: '🎉', game: '🤝', frnd: '💛', nbomb: '💣', nham: '🔨', nhint: '💡', nword: '🔤', nevt: '🎉', ngame: '🏆', ngday: '🔥', ndwrd: '📖', nlvl: '🧭', nszn: '👑', kusur: '💎', saf: '🦉', simsek: '⚡', zirve: '🏔️', anefs: '🔀', scdahi: '🔢', odakral: '👑', yenilmez: '⚔️', yolf: '🗺️', uctac: '👑', gorevu: '📋', kolek: '🃏', nisan: '🎯', gday: '🔥', dwrd: '📖', slv: '🧭', szn: '🏆',
+  nbeg: '👍', duello: '🤺', halk: '👍', comert: '💝', portre: '🖼️', gulen: '😄', bomb: '', ham: '', hint: '💡', word: '🔤', evt: '🎉', game: '🤝', frnd: '💛', nbomb: '', nham: '', nhint: '💡', nword: '🔤', nevt: '🎉', ngame: '🏆', ngday: '🔥', ndwrd: '📖', nlvl: '🧭', nszn: '👑', kusur: '💎', saf: '🦉', simsek: '⚡', zirve: '🏔️', anefs: '🔀', scdahi: '🔢', odakral: '👑', yenilmez: '⚔️', yolf: '🗺️', uctac: '👑', gorevu: '📋', kolek: '🃏', nisan: '🎯', gday: '🔥', dwrd: '📖', slv: '🧭', szn: '🏆',
   harf: '🔎', khaz: '📚', cark: '🎡', gezgin: '🧳', gsamp: '☀️', gyildiz: '⭐', gseri: '🔥', fatih: '👑', sporcu: '🏅', kultur: '🏛️',
   gbirinci: '🥇', bonus: '✨', bilim: '🔬', turizm: '🧳', sadik: '💛', izci: '🌿', edeb: '✍️', seriust: '🔥', mutfak: '🍳', sanat: '🎨'
 };
@@ -13346,8 +13398,8 @@ function pfLvHTML(r, mine) {
     if (mine) { const xp = S.xp || 0, a = KL_PTS(kl), b = KL_PTS(Math.min(KL_MAX, kl + 1)); kp = '<span class="pflb"><i style="width:' + (kl >= KL_MAX ? 100 : Math.round((xp - a) / Math.max(1, b - a) * 100)) + '%"></i></span>'; sp = '<span class="pflb"><i style="width:' + sgProg(S.season || { pts: 0, steps: 0 }).pct + '%"></i></span>'; }
     const kt = KR_TIERS[krBand(kl)], kan = '';
     const sg = sl >= 300 ? 3 : sl >= 90 ? 2 : sl >= 20 ? 1 : 0, san = '';
-    return '<div class="pflv"><' + tag + ' class="pflp kl ' + kan + '" style="background:linear-gradient(135deg,color-mix(in srgb,' + kt.g + ' 28%,#241a3d),color-mix(in srgb,' + kt.g + ' 75%,#6a4fd1));--krg:' + kt.g + '"' + (mine ? ' data-a="klv"' : '') + '><span class="pfli">⚜</span><span class="pflt"><small>Klasik</small><b>' + kl + '</b><em>' + klName(kl) + '</em>' + kp + '</span></' + end + '>' +
-      '<' + tag + ' class="pflp sz' + (g ? ' g' : '') + ' ' + san + '"' + (mine ? ' data-a="season"' : '') + '><span class="pfli">' + (g ? GP_I : '🗺️') + '</span><span class="pflt"><small>Sezon</small><b>' + sv + '</b><em>' + (g ? 'Altın Parşömen' : szNm(szNow())) + '</em>' + sp + '</span></' + end + '>' +
+    return '<div class="pflv"><' + tag + ' class="pflp kl ' + kan + '" style="background:linear-gradient(135deg,color-mix(in srgb,' + kt.g + ' 28%,#241a3d),color-mix(in srgb,' + kt.g + ' 75%,#6a4fd1));--krg:' + kt.g + '"' + (mine ? ' data-a="klv"' : '') + '><span class="pfli">' + stIc('klasik') + '</span><span class="pflt"><small>Klasik</small><b>' + kl + '</b><em>' + klName(kl) + '</em>' + kp + '</span></' + end + '>' +
+      '<' + tag + ' class="pflp sz' + (g ? ' g' : '') + ' ' + san + '"' + (mine ? ' data-a="season"' : '') + '><span class="pfli">' + (g ? GP_I : mnIc('harita')) + '</span><span class="pflt"><small>Sezon</small><b>' + sv + '</b><em>' + (g ? 'Altın Parşömen' : szNm(szNow())) + '</em>' + sp + '</span></' + end + '>' +
       '<button type="button" class="pflp kolp" data-a="kolsv" data-v="' + (mine ? kolLv() : (r.kol | 0)) + '" aria-label="Koleksiyon seviyesi">' + kolRz(mine ? kolLv() : (r.kol | 0)) + '<small>Koleksiyon<br>Seviyesi</small></button></div>';
   } catch (e) { return ''; }
 }
@@ -13365,7 +13417,7 @@ function pfCardHTML(r, mine) {
   { const lk = lkPfH(r, mine); if (r.tt || lk) h += '<div class="pfttw' + (r.tt && lk ? ' two' : '') + '">' + (r.tt ? '<span class="pftx">' + ttBadge(rmEsc(r.tt), ttRankOf(r.tr, r.tq)) + '</span>' : '') + lk + '</div>'; }
   h += pfLvHTML(r, mine);
   if (medals.length) h += '<div class="pfmed">' + medals.slice(0, 6).map(e => { const q = e.split('|'); return szMedal(+q[1], q[2], +q[3], 1); }).join('') + (medals.length > 6 ? '<small>+' + (medals.length - 6) + '</small>' : '') + '</div>';
-  h += '<div class="pfgrid">' + pfStat('Oda puanı', fmtN(r.p || r.sp)) + pfStat('Toplam yıldız', '★ ' + fmtN(r.s)) + pfStat('Ortalama', (r.ac || r.c) ? fmtA(a) : '–', (r.ac || r.c) + ' bulmaca') + pfStat('Bu sezon', fmtN(r.sp | 0) + ' puan', '★ ' + fmtN(r.ss | 0)) + '</div>';
+  h += '<div class="pfgrid">' + pfStat('Oda puanı', fmtN(r.p || r.sp)) + pfStat('Toplam yıldız', stIc('yildiz') + ' ' + fmtN(r.s)) + pfStat('Ortalama', (r.ac || r.c) ? fmtA(a) : '–', (r.ac || r.c) + ' bulmaca') + pfStat('Bu sezon', fmtN(r.sp | 0) + ' puan', stIc('yildiz') + ' ' + fmtN(r.ss | 0)) + '</div>';
   h += '<div class="pfmo"><div class="pfmc"><small>Anagram</small><b>' + ((r.an | 0) > 0 ? fmtN(r.an) + ' puan' : '–') + '</b><em>' + ((r.anw | 0) > 0 ? 'en çok ' + r.anw + ' kelime' : 'rekor') + '</em></div><div class="pfmc"><small>Sayı Çarkı</small><b>' + ((r.sy | 0) > 1 || (r.sys | 0) > 0 ? 'Seviye ' + ((r.sy | 0) || 1) : '–') + '</b><em>' + ((r.sys | 0) > 0 ? '★ ' + fmtN(r.sys) + ' yıldız' : 'seviye') + '</em></div></div>';
   h += '<button type="button" class="pfbdbtn" data-a="pfbd"><span>🏅 <b>' + r.bd.length + '</b> rozet</span><i>›</i></button>';
   h += '<div class="pfvit">' + [0, 1, 2, 3].map(i => { const e = (r.vt || [])[i]; return e ? '<button type="button" class="pfvb" data-a="pfbn" data-v="' + rmEsc(e) + '" aria-label="' + rmEsc(bdInfo(e).name) + '">' + bdSVG(e, t, 0) + '</button>' : '<span class="pfvb">' + bdSVG('', t, 0) + '</span>'; }).join('') + '</div>';
@@ -13423,7 +13475,7 @@ function pfBdHTML() {
   if (!pfCtx) return '';
   const rr = pfCtx.mine ? pfMine() : pfCtx.rec, mine = !!pfCtx.mine, P = pfSet();
   let h = '<p class="rksub">' + rmEsc(rr.n) + ' · ' + rr.bd.length + ' rozet' + (mine ? ' · yıldızla vitrine en fazla 4 rozet seç' : '') + '</p>';
-  if (!rr.bd.length) return h + '<p class="empty">Henüz rozet yok.</p>';
+  if (!rr.bd.length) return h + emArt('rozet') + '<p class="empty">Henüz rozet yok.</p>';
   h += '<div class="pfbl">' + rr.bd.map(e => { const f = bdInfo(e); if (!f) return ''; const on = P.vt.indexOf(bdBase(e)) >= 0;
     return '<div class="pfbr">' + f.chip + '<span class="pfbt"><b>' + f.name + '</b><small>' + f.desc + '</small></span>' + (mine ? '<button type="button" class="pfstar' + (on ? ' on' : '') + '" data-a="pfvit" data-v="' + bdBase(e) + '" aria-label="Vitrine ekle">' + (on ? '★' : '☆') + '</button>' : ((rr.vt || []).indexOf(e) >= 0 ? '<i class="pfvt">Vitrinde</i>' : '')) + '</div>'; }).join('') + '</div>';
   return h;
@@ -13519,12 +13571,12 @@ function szrwHTML() {
   const now = szNow(), z = szS(); setTimeout(szSettle, 50);
   let h = '<div class="szst"><div class="szsth"><b>' + szNm(now) + '</b><small>' + szRange(now) + ' · ' + (szPrep() ? 'bitti' : szLeft() > 1 ? szLeft() + ' gün kaldı' : 'son gün') + '</small></div><p>' + (szPrep() ? 'Sonuçlar açıklanıyor' : 'Sezon şimdi bitse kazanacakların') + '</p><div class="szst3 x4">' + ['p', 's', 'a', 'l'].map(k => {
     const s = k === 'l' ? lkStand() : szStand(k), r = s.i + 1, pk = r >= 1 && r <= 100 ? SZ_PACKS[szPackOf(r, k)] : null;
-    return '<button type="button" data-a="szgo" data-v="' + k + '"><small>' + SZ_K[k][1] + ' ' + SZ_K[k][0] + '</small><b>' + (r >= 1 ? '#' + r : '–') + '</b><span class="' + (pk ? 'ok' : '') + '">' + (pk ? pk.i + ' ' + pk.n.replace(/^.*· /, '').replace(' Paketi', '') : r > 100 ? 'İlk 100\'e gir' : k === 'a' ? (s.me.c | 0) + '/' + RK_MINAVG + ' bulmaca' : k === 'l' && s.me.p < LK_MIN ? (s.me.p | 0) + '/' + LK_MIN + ' beğeni' : 'Henüz yok') + '</span></button>'; }).join('') + '</div></div>';
+    return '<button type="button" data-a="szgo" data-v="' + k + '"><small>' + SZ_IC(k) + ' ' + SZ_K[k][0] + '</small><b>' + (r >= 1 ? '#' + r : '–') + '</b><span class="' + (pk ? 'ok' : '') + '">' + (pk ? pk.i + ' ' + pk.n.replace(/^.*· /, '').replace(' Paketi', '') : r > 100 ? 'İlk 100\'e gir' : k === 'a' ? (s.me.c | 0) + '/' + RK_MINAVG + ' bulmaca' : k === 'l' && s.me.p < LK_MIN ? (s.me.p | 0) + '/' + LK_MIN + ' beğeni' : 'Henüz yok') + '</span></button>'; }).join('') + '</div></div>';
   h += '<div class="szintro" style="margin-top:10px"><small>Dört sıralamanın her biri ayrı paket verir.</small><button type="button" class="qlink" data-a="szinfo">❓ Nasıl işler?</button></div>';
   h += pkInfoHTML() + pkInfoHTML('l') + cerListHTML();
   let past = '';
   for (let id = now - 1; id >= 1; id--) { const aw = z.aw[id] || {}, h0 = z.h[id];
-    past += '<div class="szsec"><div class="szh"><b>' + szNm(id) + '</b><small>' + szRange(id) + '</small></div><p class="szres">' + (Object.keys(aw).length ? Object.keys(aw).map(k => SZ_K[k][1] + ' ' + SZ_K[k][0] + ' <b>#' + aw[k] + '</b>').join(' · ') : (h0 && h0.fin ? 'Sıralamaya girilemedi' : h0 ? 'Sonuçlar hesaplanıyor…' : 'Bu sezon oynanmadı')) + '</p></div>'; }
+    past += '<div class="szsec"><div class="szh"><b>' + szNm(id) + '</b><small>' + szRange(id) + '</small></div><p class="szres">' + (Object.keys(aw).length ? Object.keys(aw).map(k => SZ_IC(k) + ' ' + SZ_K[k][0] + ' <b>#' + aw[k] + '</b>').join(' · ') : (h0 && h0.fin ? 'Sıralamaya girilemedi' : h0 ? 'Sonuçlar hesaplanıyor…' : 'Bu sezon oynanmadı')) + '</p></div>'; }
   return h + (past ? '<p class="shh">Geçmiş sezonların</p>' + past : '');
 }
 // Sezon sonucu penceresi: sıraların ve kazandığın paketler (kısa bildirim yerine kapatana kadar ekranda kalır)
@@ -13547,7 +13599,7 @@ XV_T.pf = ['Profil', pfHTML]; XV_T.pfbd = ['Rozetler', pfBdHTML]; XV_T.szrw = ['
     if (a === 'pf') { pfOpen(v, false); return true; }
     if (a === 'mypf') { view = 'settings'; renderSheet(); return true; }
     if (a === 'nickedit') { nickEdit = !nickEdit; nickDraft = null; renderSheet(); if (nickEdit) setTimeout(() => { const i = $('nickIn'); if (i) i.focus(); }, 50); return true; }
-    if (a === 'avpick') { const ok = pavOk(); miniWin('Profil resmi seç', goBtn('shop', 'av', '🛍️ Mağazada profil resimleri') + '' + (PAVS.some((x, k) => !x.c && pavCan(PAV_BASE + k)) ? '<div class="pavh pavh0"><b>🐉 Fantastik profil resimleri</b></div>' : '') + '<div class="avgrid pavgrid pvnm">' + PAVS.map((x, k) => x.c || !pavCan(PAV_BASE + k) ? '' : '<button type="button" class="avopt pavopt' + (PAV_BASE + k === S.avatar ? ' on' : '') + (pavCan(PAV_BASE + k) ? '' : ' lock') + '" data-a="avpv" data-v="' + (PAV_BASE + k) + '" aria-label="' + x.n + '">' + avatarSvg(PAV_BASE + k, 64) + (pavCan(PAV_BASE + k) ? '' : '<i class="pavlk">🔒</i>') + '<span class="pvn">' + x.n + '</span></button>').join('') + '</div><div class="pavh"><b>' + (admUse() ? '🎁 Ödül resimleri (tüm havuzlar)' : '🎁 Ödül resimlerim') + '</b><small>' + (admUse() || PAVS.some((x, k) => x.c && pavCan(PAV_BASE + k)) ? 'Görev, yol ve ödüllerden kazanılır' : 'Henüz ödül resmin yok · görev ve ödüllerden kazanılır') + '</small></div><div class="avgrid pvnm">' + PAVS.map((x, k) => !x.c || !(admUse() || pavCan(PAV_BASE + k)) ? '' : '<button type="button" class="avopt' + (PAV_BASE + k === S.avatar ? ' on' : '') + (pavCan(PAV_BASE + k) ? '' : ' lock') + '" data-a="avpv" data-v="' + (PAV_BASE + k) + '" aria-label="' + x.n + '">' + avatarSvg(PAV_BASE + k, 64) + (pavCan(PAV_BASE + k) ? '' : '<i class="pavlk">🔒</i>') + '<span class="pvn">' + x.n + '</span></button>').join('') + '</div><div class="pavh"><b>Standart profil resimleri</b></div><div class="avgrid">' + AVATARS.map((x, i) => '<button type="button" class="avopt' + (i === S.avatar ? ' on' : '') + '" data-a="avpv" data-v="' + i + '" aria-label="Profil resmi ' + (i + 1) + '">' + avatarSvg(i, 44) + '</button>').join('') + '</div>'); return true; }
+    if (a === 'avpick') { const ok = pavOk(); miniWin('Profil resmi seç', goBtn('shop', 'av', '🛍️ Mağazada profil resimleri') + '' + (PAVS.some((x, k) => !x.c && pavCan(PAV_BASE + k)) ? '<div class="pavh pavh0"><b>' + trIc('prem') + ' Fantastik profil resimleri</b></div>' : '') + '<div class="avgrid pavgrid pvnm">' + PAVS.map((x, k) => x.c || !pavCan(PAV_BASE + k) ? '' : '<button type="button" class="avopt pavopt' + (PAV_BASE + k === S.avatar ? ' on' : '') + (pavCan(PAV_BASE + k) ? '' : ' lock') + '" data-a="avpv" data-v="' + (PAV_BASE + k) + '" aria-label="' + x.n + '">' + avatarSvg(PAV_BASE + k, 64) + (pavCan(PAV_BASE + k) ? '' : '<i class="pavlk">🔒</i>') + '<span class="pvn">' + x.n + '</span></button>').join('') + '</div><div class="pavh"><b>' + (admUse() ? '🎁 Ödül resimleri (tüm havuzlar)' : '🎁 Ödül resimlerim') + '</b><small>' + (admUse() || PAVS.some((x, k) => x.c && pavCan(PAV_BASE + k)) ? 'Görev, yol ve ödüllerden kazanılır' : 'Henüz ödül resmin yok · görev ve ödüllerden kazanılır') + '</small></div><div class="avgrid pvnm">' + PAVS.map((x, k) => !x.c || !(admUse() || pavCan(PAV_BASE + k)) ? '' : '<button type="button" class="avopt' + (PAV_BASE + k === S.avatar ? ' on' : '') + (pavCan(PAV_BASE + k) ? '' : ' lock') + '" data-a="avpv" data-v="' + (PAV_BASE + k) + '" aria-label="' + x.n + '">' + avatarSvg(PAV_BASE + k, 64) + (pavCan(PAV_BASE + k) ? '' : '<i class="pavlk">🔒</i>') + '<span class="pvn">' + x.n + '</span></button>').join('') + '</div><div class="pavh"><b>Standart profil resimleri</b></div><div class="avgrid">' + AVATARS.map((x, i) => '<button type="button" class="avopt' + (i === S.avatar ? ' on' : '') + '" data-a="avpv" data-v="' + i + '" aria-label="Profil resmi ' + (i + 1) + '">' + avatarSvg(i, 44) + '</button>').join('') + '</div>'); return true; }
     if (a === 'qinfo') { miniWin('Kart kaliteleri', Q_INFO()); return true; }
     if (a === 'starinfo') { miniWin('Yıldızlar nasıl verilir?', STAR_INFO); return true; }
     if (a === 'klinfo') { miniWin('Klasik Yol nasıl işler?', '<p class="empty" style="text-align:left;margin:0">' + KL_INFO + '</p>'); return true; }
@@ -13670,7 +13722,7 @@ function dsumTry(n) {
     S.dsumSeen = P.k; saveState();
     const y = +P.k.slice(0, 4), m = +P.k.slice(4, 6), dd = +P.k.slice(6), dt = new Date(y, m - 1, dd), pz = (S.st.d && S.st.d[P.k]) | 0;
     const mn = P.long && MEAN[P.long] ? MEAN[P.long].split(String.fromCharCode(10))[0] : '';
-    miniWin('Dünün özeti', '<div class="dsm"><div class="dsmh">' + dt.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' }) + '</div><div class="dsmg"><div><b>' + P.w + '</b><small>kelime</small></div><div><b>' + pz + '</b><small>bulmaca</small></div><div><b>' + curStreak() + '</b><small>gün seri</small></div></div>' +
+    miniWin('Dünün özeti', '<div class="dsm"><div class="dsmh">' + dt.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' }) + '</div><div class="dsmg"><div>' + stIc('kelime') + '<b>' + P.w + '</b><small>kelime</small></div><div>' + stIc('bulmaca') + '<b>' + pz + '</b><small>bulmaca</small></div><div>' + stIc('seri') + '<b>' + curStreak() + '</b><small>gün seri</small></div></div>' +
       (P.long ? '<div class="dsml"><small>En uzun kelimen</small><b>' + P.long + '</b>' + (mn ? '<span>' + mn.slice(0, 90) + '</span>' : '') + '</div>' : '') + '<button type="button" class="btn dsmb" data-mini="1">Bugün de devam!</button></div>');
   } catch (e) { /* özet */ }
 }
@@ -13768,7 +13820,7 @@ function showLevelDone(first, st) {
   const last = S.lv >= N - 1;
   const parts = [], stats = [];
   if (lastRun) { stats.push(['Zorluk', diffName(lastRun.d) + '/5']); stats.push(['İpucu', String(lastRun.h)]); stats.push(['Hatalı', String(lastRun.w)]); }
-  if (first) { const pw = lastRun && lastRun.pcw; const gl = [lastRun && lastRun.hr ? '+' + lastRun.hr + ' ipucu' : '', pw ? '+' + pw.p + ' 🧩' : '', pw && pw.sc ? '+' + pw.sc + ' 📜' : ''].filter(Boolean).join('\n'); if (gl) stats.push(['Kazanç', gl, 'gain']);  }
+  if (first) { const pw = lastRun && lastRun.pcw; const gl = [lastRun && lastRun.hr ? '+' + lastRun.hr + ' ipucu' : '', pw ? '+' + pw.p + ' ' : '', pw && pw.sc ? '+' + pw.sc + ' 📜' : ''].filter(Boolean).join('\n'); if (gl) stats.push(['Kazanç', gl, 'gain']);  }
   if (lastRun && lastRun.xp) stats.push(['Klasik', '+' + lastRun.xp + ' puan', 'gain']);
   if (bonusSet.size) stats.push(['Bonus', bonusSet.size + ' kelime']);
   if (first && lastRun) { const pb = S.bestDiff || 0; if (lastRun.d > pb + 0.05) { S.bestDiff = lastRun.d; saveState(); if (pb > 0) stats.push(['Rekor', 'Yeni zorluk!', 'gain']); } }
@@ -13814,7 +13866,7 @@ function showResult(o) {
     const nt = $('doneNote'); nt.hidden = !o.note; nt.textContent = o.note || '';
     $('doneHero').hidden = !o.say && o.stars === undefined;
     const ds = $('doneStats'); ds.textContent = ''; ds.hidden = !(o.stats && o.stats.length);
-    if (o.stats) o.stats.forEach(s => { const d = document.createElement('div'); if (s[2]) d.className = s[2]; const a = document.createElement('small'), b = document.createElement('b'); a.textContent = s[0]; if (String(s[1]).indexOf('🧩') >= 0) b.innerHTML = pcTxt(s[1]); else b.textContent = s[1]; d.appendChild(a); d.appendChild(b); ds.appendChild(d); }); }
+    if (o.stats) o.stats.forEach(s => { const d = document.createElement('div'); if (s[2]) d.className = s[2]; const a = document.createElement('small'), b = document.createElement('b'); a.textContent = s[0]; if (String(s[1]).indexOf('') >= 0) b.innerHTML = pcTxt(s[1]); else b.textContent = s[1]; d.appendChild(a); d.appendChild(b); ds.appendChild(d); }); }
   { const gs = gainTake(); let gb = $('doneGain'); if (!gb) { gb = document.createElement('div'); gb.id = 'doneGain'; gb.className = 'dgain'; $('doneStats').after(gb); } gb.hidden = !gs.length; gb.innerHTML = gs.length ? '<small>Kazanımlar</small>' + gs.map(m => '<span>' + pcTxt(m) + '</span>').join('') : ''; }
   { let q = $('donePts'); if (!q) { q = document.createElement('p'); q.id = 'donePts'; q.className = 'dn4'; $('doneStats').after(q); } q.hidden = !o.pts; q.textContent = o.pts || ''; }
   $('doneStars').textContent = o.stars === undefined ? '' : starText(o.stars);
@@ -14354,7 +14406,7 @@ function solveDaily() {
   const st = starsFor(0, wrongs, words.length, dif, cellMap.size);   // klasikle aynı kural: hız değil, ipucu/hata sayar
   const day = todayKey(), pcw = st >= 5 ? DL_PC5 : DL_PC;
   S.pc = (S.pc | 0) + pcw;
-  let rw = '+' + pcw + ' 🧩';
+  let rw = '+' + pcw + ' ';
   S.dailyWins++;
   if (st >= 5) { S.daily5 = (S.daily5 | 0) + 1; try { qEv('star5', 1); } catch (e) { /* görev */ } }
   S.stars['d' + day] = st;   // klasik ve çarkla aynı: toplam yıldıza ve ortalamaya girer
@@ -15093,7 +15145,7 @@ const RV_Q = {
   gold: ['#8a3ad8', '#f2c02a', '#ffe9ff', '#d48aff'], prem: ['#e0308a', '#30d0e0', '#fff0fa', '#ff7ad0'], event: ['#e8405a', '#ffd43b', '#ffffff', '#ff8aa8'], yedek: ['#8a9aaa', '#4a5a6a', '#fff', '#c8d4e0'], res: ['#3a9ae8', '#1a5a9a', '#ffe08a', '#8ad0ff']
 };
 const RV_KN = { fx: 'Zafer efekti', em: 'Hareketli smiley', th: 'Tema kartı', pf: 'Profil kartı', av: 'Profil resmi', ns: 'İsim stili' };
-const rvRes = (r) => [r.h ? '<span>💡<b>+' + r.h + '</b></span>' : '', r.pc ? '<span><i class="rvic">' + PIECE_SVG + '</i><b>+' + r.pc + '</b></span>' : '', r.sc ? '<span><i class="rvic">' + SCROLL_SVG + '</i><b>+' + r.sc + '</b></span>' : '', r.ham ? '<span>🔨<b>+' + r.ham + '</b></span>' : ''].filter(Boolean).join('');
+const rvRes = (r) => [r.h ? '<span>💡<b>+' + r.h + '</b></span>' : '', r.pc ? '<span><i class="rvic">' + PIECE_SVG + '</i><b>+' + r.pc + '</b></span>' : '', r.sc ? '<span><i class="rvic">' + SCROLL_SVG + '</i><b>+' + r.sc + '</b></span>' : '', r.ham ? '<span><b>+' + r.ham + '</b></span>' : ''].filter(Boolean).join('');
 let rvCtx = null, rvQ = [], rvT = 0, rvCur = null;
 function rvSet(t, box) { rvCtx = { t: t || 'Yeni ödül', box: box || 'chest' }; const c = rvCtx; setTimeout(() => { if (rvCtx === c) rvCtx = null; }, 0); }
 function rvPush(it) {
@@ -15110,11 +15162,14 @@ function rvRun() {
 }
 const rvQOf = it => it.k === 'fx' || it.k === 'em' ? (poolOf(it.k, it.id) || 'klasik') : it.res ? (it.bq || 'res') : (it.q || poolOf(it.k, it.id) || 'klasik');
 const rvRank = q => ({ res: 0, yedek: 0, klasik: 1, bronze: 2, event: 3, silver: 3, gold: 4, prem: 5 })[q] | 0;
-const rvBoxSVG = (box, m) => box === 'gift'
-  ? '<svg class="rvsvg" viewBox="0 0 120 110"><ellipse cx="60" cy="104" rx="46" ry="5" fill="#000" opacity=".25"/><g class="rvbody"><rect x="16" y="50" width="88" height="52" rx="6" fill="' + m[0] + '"/><rect x="16" y="50" width="88" height="10" fill="#000" opacity=".12"/><rect x="53" y="50" width="14" height="52" fill="' + m[1] + '"/><rect x="58" y="50" width="4" height="52" fill="#fff" opacity=".35"/></g>' +
-    '<g class="rvlid"><rect x="10" y="36" width="100" height="18" rx="5" fill="' + m[0] + '"/><rect x="10" y="36" width="100" height="5" rx="3" fill="#fff" opacity=".3"/><rect x="53" y="36" width="14" height="18" fill="' + m[1] + '"/><path d="M60 36C46 18 30 22 38 32C42 37 52 37 60 36zM60 36C74 18 90 22 82 32C78 37 68 37 60 36z" fill="' + m[1] + '"/><circle cx="60" cy="35" r="5" fill="' + m[1] + '"/><circle cx="58" cy="33" r="1.6" fill="#fff" opacity=".6"/></g></svg>'
-  : '<svg class="rvsvg" viewBox="0 0 120 110"><ellipse cx="60" cy="104" rx="50" ry="5" fill="#000" opacity=".25"/><g class="rvbody"><rect x="10" y="52" width="100" height="48" rx="6" fill="' + m[0] + '"/><rect x="10" y="52" width="100" height="48" rx="6" fill="url(#rvsh)"/><rect x="10" y="64" width="100" height="6" fill="' + m[1] + '"/><rect x="24" y="52" width="9" height="48" fill="' + m[1] + '"/><rect x="87" y="52" width="9" height="48" fill="' + m[1] + '"/><rect x="51" y="56" width="18" height="18" rx="3" fill="' + m[2] + '" stroke="' + m[1] + '" stroke-width="1.5"/><path d="M60 61a3 3 0 0 1 1.4 5.6L62.4 71H57.6L58.6 66.6A3 3 0 0 1 60 61z" fill="' + m[1] + '"/></g>' +
-    '<defs><linearGradient id="rvsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient></defs><g class="rvlid"><path d="M10 54V38Q10 18 60 18Q110 18 110 38V54z" fill="' + m[0] + '"/><path d="M10 54V38Q10 18 60 18Q110 18 110 38V54z" fill="url(#rvsh)"/><path d="M24 54V24M33 54V21M87 54V21M96 54V24" stroke="' + m[1] + '" stroke-width="9"/><path d="M10 48H110" stroke="' + m[1] + '" stroke-width="6"/><path d="M18 30Q60 14 102 30" stroke="#fff" stroke-width="2" fill="none" opacity=".4"/></g></svg>';
+// ---- Sandık, hediye ve paket resimleri ----
+const BOX_B64 = {kapali: _B('d41b32f47f78'),acik: _B('3960f75ebbad'),hediyeacik: _B('37209ca37b39'),paket: _B('142f63894376')};
+const BOX_AT = {kapali: [4.0, 10.2, 112.0, 95.8], acik: [-2.4, -13.4, 116.4, 119.4], hediyeacik: [2.8, -24.9, 107.7, 130.9], paket: [4.0, -11.6, 112.0, 117.6], hediye: [10.2, 7.3, 99.6, 99.6]};
+const boxUrls = {};
+function boxUrl(k) { if (!boxUrls[k]) { try { const bin = atob(BOX_B64[k]), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); boxUrls[k] = URL.createObjectURL(new Blob([u], { type: 'image/webp' })); } catch (e) { boxUrls[k] = 'data:image/webp;base64,' + BOX_B64[k]; } } return boxUrls[k]; }
+const boxIm = (k, c) => { const a = BOX_AT[k]; return '<image class="' + c + '" href="' + (k === 'hediye' ? curUrl(k) : boxUrl(k)) + '" x="' + a[0] + '" y="' + a[1] + '" width="' + a[2] + '" height="' + a[3] + '"/>'; };
+const rvBoxSVG = box => '<svg class="rvsvg" viewBox="0 0 120 110"><ellipse cx="60" cy="104" rx="48" ry="5" fill="#000" opacity=".25"/><g class="rvbody">' +
+  (box === 'pack' ? boxIm('paket', 'rvp') : boxIm(box === 'gift' ? 'hediye' : 'kapali', 'rvc') + boxIm(box === 'gift' ? 'hediyeacik' : 'acik', 'rvo')) + '</g></svg>';
 function rvCardHTML(it) {
   if (it.res) return '<div class="rvres">' + it.res + '</div>';
   const k = it.k, id = it.id;
@@ -15229,15 +15284,15 @@ function renderSheet() {
     const dsub = !d ? durTxt(DAILY_SECS) + ' · ipucu yok' : d.status === 'done' ? starText(d.stars) + ' · ' + fmtTime(d.secs * 1000) : 'Süre doldu';
     let earned = 0; for (const b of BADGES) earned += tierOf(b);
     const bdgTotal = BD_TOT;
-    const tile = (a, t, s, ic, c, dot, wd) => '<button type="button" class="tile' + (wd ? ' wide4' : '') + '" data-a="' + a + '"><i style="--tc:' + c + '">' + ic + '</i><u><b>' + t + '</b><span>' + s + '</span></u>' + (dot ? '<em class="dt"></em>' : '') + '</button>';
+    const tile = (a, t, s, ic, c, dot, wd) => '<button type="button" class="tile' + (wd ? ' wide4' : '') + '" data-a="' + a + '"><i' + (ic[0] === '<' ? ' class="art"' : '') + ' style="--tc:' + c + '">' + ic + '</i><u><b>' + t + '</b><span>' + s + '</span></u>' + (dot ? '<em class="dt"></em>' : '') + '</button>';
     const qr = qReady(), cb = chBadge(), fi = frInCount(), nSt = Object.keys(S.stars || {}).length;
-    h += '<div class="mn4s"><div><b>🔥 ' + curStreak() + '</b><small>gün seri</small></div><div><b>⚜ ' + klMine() + '</b><small>klasik seviye</small></div><div><b>📜 ' + scrollsOf().toLocaleString('tr-TR') + '</b><small>parşömen</small></div></div><div class="tiles v4">';
-    if (mode === 'level' && !S.done && !fromHome) h += tile('giveup', 'Bulmacayı bitir', 'Takıldıysan geç · 0 yıldız', '🏳️', '#ffd9d2', 0, 1);
-    h += tile('home', 'Ana sayfa', 'Karşılama ekranı', '🏠', '#dfe6ff') + tile('daily', 'Günün bulmacası', dsub, '📅', '#ffe0d2', !d);
-    h += tile('quest', 'Görevler', qr ? qr + ' ödül hazır' : S.login.pend ? 'Giriş ödülün hazır' : 'Günlük ve haftalık', '📋', '#ffeec2', qr || S.login.pend) + tile('shopgo', 'Mağaza', 'Tema, isim, araçlar', '🛍️', '#e6dcff');
-    h += tile('friends', 'Arkadaşlar', fi ? fi + ' yeni istek' : Object.keys(S.fr || {}).length + ' kişi', '👥', '#d8f3e6', fi) + tile('chal', 'Meydan okumalar', cb ? cb + ' yeni' : 'Skor yarıştır', '⚔️', '#ffdce6', cb);
-    h += tile('badges', 'Rozetler', earned + '/' + bdgTotal + ' rozet', '🏅', '#ffe9b8') + tile('stats', 'İstatistikler', S.st.p.toLocaleString('tr-TR') + ' bulmaca', '📊', '#d6ecff');
-    h += tile('guide', 'Puan rehberi', 'Nasıl kazanılır?', '❓', '#e4e8f4') + tile('settings', 'Ayarlar', 'Ses, profil, yedek', '⚙️', '#e4e8f4');
+    h += '<div class="mn4s"><div><b>' + stIc('seri') + ' ' + curStreak() + '</b><small>gün seri</small></div><div><b>' + stIc('klasik') + ' ' + klMine() + '</b><small>klasik seviye</small></div><div><b>📜 ' + scrollsOf().toLocaleString('tr-TR') + '</b><small>parşömen</small></div></div><div class="tiles v4">';
+    if (mode === 'level' && !S.done && !fromHome) h += tile('giveup', 'Bulmacayı bitir', 'Takıldıysan geç · 0 yıldız', mnIc('bayrak'), '#ffd9d2', 0, 1);
+    h += tile('home', 'Ana sayfa', 'Karşılama ekranı', mnIc('ev'), '#dfe6ff') + tile('daily', 'Günün bulmacası', dsub, mnIc('takvim'), '#ffe0d2', !d);
+    h += tile('quest', 'Görevler', qr ? qr + ' ödül hazır' : S.login.pend ? 'Giriş ödülün hazır' : 'Günlük ve haftalık', mnIc('gorev'), '#ffeec2', qr || S.login.pend) + tile('shopgo', 'Mağaza', 'Tema, isim, araçlar', mnIc('canta'), '#e6dcff');
+    h += tile('friends', 'Arkadaşlar', fi ? fi + ' yeni istek' : Object.keys(S.fr || {}).length + ' kişi', mnIc('arkadas'), '#d8f3e6', fi) + tile('chal', 'Meydan okumalar', cb ? cb + ' yeni' : 'Skor yarıştır', mnIc('meydan'), '#ffdce6', cb);
+    h += tile('badges', 'Rozetler', earned + '/' + bdgTotal + ' rozet', mnIc('madalya'), '#ffe9b8') + tile('stats', 'İstatistikler', S.st.p.toLocaleString('tr-TR') + ' bulmaca', mnIc('istatistik'), '#d6ecff');
+    h += tile('guide', 'Puan rehberi', 'Nasıl kazanılır?', mnIc('rehber'), '#e4e8f4') + tile('settings', 'Ayarlar', 'Ses, profil, yedek', mnIc('ayar'), '#e4e8f4');
     h += '</div>';
   } else if (view === 'giveup') {
     $('sheetTitle').textContent = 'Bulmacayı bitir';
@@ -15291,7 +15346,7 @@ function renderSheet() {
     const list = bookTab === 'hard' ? all.filter(hard) : bookTab === 'today' ? all.filter(isToday) : all;
     h += '<div class="tabs"><button type="button" class="' + (bookTab === 'all' ? 'on' : '') + '" data-a="tab" data-v="all">Tümü ' + all.length + '</button><button type="button" class="' + (bookTab === 'hard' ? 'on' : '') + '" data-a="tab" data-v="hard">Zor harfli ' + all.filter(hard).length + '</button><button type="button" class="' + (bookTab === 'today' ? 'on' : '') + '" data-a="tab" data-v="today">Bugün ' + all.filter(isToday).length + '</button></div>';
     h += '<div class="bookmean">' + (bookSel && MEAN[bookSel] ? '<b>' + bookSel + '</b>' + MEAN[bookSel].split(String.fromCharCode(10)).join(' ') + wdRepH(bookSel) : (list.length ? 'Anlamı görmek için kelimeye dokun' : '')) + '</div>';
-    h += list.length ? '<div class="words">' + list.map(w => '<span data-a="mean" data-v="' + w + '" class="' + (hard(w) ? 'h' : '') + (w === bookSel ? ' sel' : '') + '">' + w + '</span>').join('') + '</div>' : '<p class="empty">Bulduğun kelimeler burada birikir.</p>';
+    h += list.length ? '<div class="words">' + list.map(w => '<span data-a="mean" data-v="' + w + '" class="' + (hard(w) ? 'h' : '') + (w === bookSel ? ' sel' : '') + '">' + w + '</span>').join('') + '</div>' : emArt('defter') + '<p class="empty">Bulduğun kelimeler burada birikir.</p>';
   }
   body.innerHTML = pcIco(h);
 }
@@ -15614,7 +15669,7 @@ const shTiles = (t, w) => t && t.sk ? skMini(t, w) : '<span class="shtl" style="
 const shPfMini = (id, cls) => { const t = PFT_BY[id]; if (!t) return ''; return '<div class="' + cls + '" style="background:' + t.bg + ';color:' + t.ink + ';--pfac:' + t.ac + '">' + (t.sc ? pfgScene(t) : '') + '<b>' + t.name + '</b></div>'; };
 // Kampanyadaki profil kartı: gerçek kart oranında küçük kart; içinde kendi resmin ve kampanyanın isim stiliyle adın
 const CAMP_KL = { th: 'Tema', pf: 'Profil kartı', ns: 'İsim stili', av: 'Profil resmi', em: 'Smiley', fx: 'Zafer efekti' };
-const CAMP_IC = { th: '🖼️', pf: '🪪', ns: '🌈', av: '👤', em: '😄', fx: '🎆' };
+const CAMP_IC = { th: '', pf: '', ns: '', av: '', em: '', fx: '' };
 let shCampAt = 0;
 function campArt(k, id, an) {
   const nm = rmEsc(S.nick || 'Harf Ustası');
@@ -15634,7 +15689,7 @@ function campMini(k, id) {
 function shCampCard(c) {
   const items = shCampItems(c), full = shCampFull(c);
   return '<div class="shcamp cq-' + c.q + '" data-a="shpv" data-v="b:' + c.ix + '">' +
-    '<h3>' + POOL_NAMES[c.q][1] + ' ' + Q_NAME[c.q] + ' Paketi <span class="chp">%50</span></h3>' +
+    '<h3>' + trIc(c.q) + ' ' + Q_NAME[c.q] + ' Paketi <span class="chp">%50</span></h3>' +
     '<div class="chm">' + items.map(([k, id]) => '<div class="chmi">' + campMini(k, id) + '<span><small>' + CAMP_KL[k] + (gPermHas(k, id) ? ' ✓' : '') + '</small><b>' + rmEsc(shName(k, id) || '') + '</b></span></div>').join('') + '</div>' +
     '<div class="chb"><s>' + full + ' 📜</s>' + shCampBtn(c) + '</div></div>';
 }
@@ -16375,19 +16430,19 @@ function shopHTML() {
   const n = scrollsOf(), tx = n > 99999 ? '99999+' : String(n);
   const pm = S.prem ? ['Aktif', 'Reklamsız oyun · tek seferlik üyelik'] : isPrem() ? ['Bu sezon', 'Altın Parşömen ile sezon boyunca reklamsız'] : [PREM_TL, 'Reklamsız oyun · tek seferlik'];
   let h = '<button type="button" class="shprem" data-a="premium"><i class="prmx">' + mixo('havali', 0, '80 108 224 178') + '</i><b>Premium üyelik</b><em>' + pm[0] + '</em><small>' + pm[1] + '</small></button>';
-  h += '<div class="shmain">' + [['pk', '📦 Paketler'], ['mg', '🛍️ Mağaza']].map(t => '<button type="button" class="' + (shMain === t[0] ? 'on' : '') + '" data-a="shmain" data-v="' + t[0] + '">' + t[1] + '</button>').join('') + '</div>';
+  h += '<div class="shmain">' + [['pk', '<img class="shpk-ic" alt="" src="' + boxUrl('paket') + '"> Paketler'], ['mg', '<img class="shpk-ic" alt="" src="' + mnUrl('canta') + '"> Mağaza']].map(t => '<button type="button" class="' + (shMain === t[0] ? 'on' : '') + '" data-a="shmain" data-v="' + t[0] + '">' + t[1] + '</button>').join('') + '</div>';
   h += '<div class="shbal"><span class="sbp">' + SCROLL_SVG + '<span>' + tx + '</span></span><span class="sbp">' + PIECE_SVG + '<span>' + pcOf() + '</span></span><button type="button" class="sbp gpb" data-a="gpx" aria-label="Altın Parşömen">' + GP_SVG + '<span>' + gpOf() + '</span></button><button type="button" class="pcmb" data-a="pcmerge"' + (pcOf() >= PC_PER ? '' : ' disabled') + '>Birleştir</button></div>';
   if (shMain === 'pk') { h += shPacksHTML(); setTimeout(shObs, 0); return h; }
   h += mxTell('sunk', 'Bu haftanın paketlerini ben seçtim!', 'Üçü de yarı fiyatına. Kaydırıp bak.') + shCampHTML();
   { seasonSync(); h += '<button type="button" class="shsg" data-a="season"><i>' + GP_I + '</i><span><b>Altın Parşömen · Sezon Yolu</b><small>' + (S.season.gold ? 'Altın Parşömen açık · seviye ' + S.season.steps + '/' + STEPS_N : '' + sgGoldSum().c + ' kart · toplam ' + sgGoldSum().v.toLocaleString('tr-TR') + ' 📜 değerinde') + '</small></span><em>›</em></button>'; }
   h += '<div class="chtabs ch5 ch7">' + SH_TABS.map(t => '<button type="button" class="' + (shTab === t[0] ? 'on' : '') + '" data-a="shtab" data-v="' + t[0] + '">' + t[1] + '</button>').join('') + '</div>';
   if (shTab === 'fx') {
-    h += '<p class="shh">🎆 Zafer efektleri · ' + WFX.filter(x => gPermHas('fx', x[0]) && !noSell('fx', x[0])).length + '/' + WFX.filter(x => !noSell('fx', x[0])).length + '</p><p class="shnote">Çok oyunculu odada birinci olunca efektin <b>odadaki herkesin ekranında</b> isminle birlikte oynar. İzlemek için karta dokun.</p><div class="shg">' + WFX.slice(10).reverse().concat(WFX.slice(0, 10).reverse()).filter(x => !noSell('fx', x[0])).map(x => '<div class="shi fxs" data-a="shpv" data-v="fx:' + x[0] + '">' + wfxCv(x[0]) + '<small>' + x[1] + '<i class="kolq">' + qTag(poolOf('fx', x[0])) + '</i></small>' + wfxBtn(x[0]) + '</div>').join('') + '</div>'; setTimeout(wfxThumbs, 0);
+    h += '<p class="shh"> Zafer efektleri · ' + WFX.filter(x => gPermHas('fx', x[0]) && !noSell('fx', x[0])).length + '/' + WFX.filter(x => !noSell('fx', x[0])).length + '</p><p class="shnote">Çok oyunculu odada birinci olunca efektin <b>odadaki herkesin ekranında</b> isminle birlikte oynar. İzlemek için karta dokun.</p><div class="shg">' + WFX.slice(10).reverse().concat(WFX.slice(0, 10).reverse()).filter(x => !noSell('fx', x[0])).map(x => '<div class="shi fxs" data-a="shpv" data-v="fx:' + x[0] + '">' + wfxCv(x[0]) + '<small>' + x[1] + '<i class="kolq">' + qTag(poolOf('fx', x[0])) + '</i></small>' + wfxBtn(x[0]) + '</div>').join('') + '</div>'; setTimeout(wfxThumbs, 0);
   } else if (shTab === 'em') {
     h += emPkHTML() + '<p class="shh">✨ Tek tek 3B smileyler · ' + EM3.filter(x => gPermHas('em', x[0]) && !noSell('em', x[0])).length + '/' + EM3.filter(x => !noSell('em', x[0])).length + '</p>' +
       '<div class="shg">' + EM3.filter(x => !noSell('em', x[0])).sort((a, b) => a[2] - b[2]).map(x => '<div class="shi em3s" data-a="shpv" data-v="em:' + x[0] + '">' + em3Img(x[0]) + '<small>' + x[1] + '<i class="kolq">' + qTag(poolOf('em', x[0])) + '</i></small>' + shBtn('em', x[0]) + '</div>').join('') + '</div><p class="shnote">Dokununca hareketli önizlemesi açılır. Çok oyunculu odalarda, smiley çubuğunun “Hepsi › 3B” bölümünden gönderirsin; aldığın kalıcıdır.</p>';
   } else if (shTab !== 'hn') {
-    h += '<div class="shq">' + SH_Q.map(q => '<button type="button" class="' + (shQ === q ? 'on' : '') + '" data-a="shq" data-v="' + q + '"><span><i>' + POOL_NAMES[q][1] + '</i>' + Q_NAME[q] + '</span><small>' + Q_PRICE[q] + ' 📜</small></button>').join('') + '</div><button type="button" class="qlink" data-a="qinfo">ⓘ Kaliteler nereden kazanılır?</button>';
+    h += '<div class="shq">' + SH_Q.map(q => '<button type="button" class="' + (shQ === q ? 'on' : '') + '" data-a="shq" data-v="' + q + '"><span><i>' + trIc(q) + '</i>' + Q_NAME[q] + '</span><small>' + Q_PRICE[q] + ' 📜</small></button>').join('') + '</div><button type="button" class="qlink" data-a="qinfo">ⓘ Kaliteler nereden kazanılır?</button>';
     const ids = (POOLS[shQ] && POOLS[shQ][shTab]) || [];
     if (shTab === 'th') {
       h += '<div class="shg">' + ids.map(id => THEME_BY[id]).filter(Boolean).map(t => '<div class="shi" data-a="shpv" data-v="th:' + t.id + '"><span class="thprev"><i class="thlz" data-shth="' + t.id + '" style="background:linear-gradient(160deg,' + t.c[1] + ',' + t.c[0] + ')"></i></span><b>' + t.name + '</b>' + shBtn('th', t.id) + '</div>').join('') + '</div>';
@@ -16401,12 +16456,12 @@ function shopHTML() {
     }
   } else {
     const tl = (ico, nm, btn) => '<div class="shi"><i class="shic">' + ico + '</i><b>' + nm + '</b>' + btn + '</div>';
-    const tk = (n, sub) => n + '<small>' + sub + '</small>', bp = (c, act, v) => '<button type="button" class="shbuy' + (pcOf() >= c ? '' : ' low') + '" data-a="' + act + '" data-v="' + v + '">' + c + ' 🧩</button>', bs = (c, act, v) => '<button type="button" class="shbuy' + (scrollsOf() >= c ? '' : ' low') + '" data-a="' + act + '" data-v="' + v + '">' + c + ' 📜</button>';
-    h += '<p class="shh">🔨 Çekiç · sende ' + hamOf() + '/' + HAM_MAX + '</p><div class="shpk">' + tl(HAM_SVG, tk('1 çekiç', 'İstediğin kutuyu açar'), bp(HAM_PC, 'hampk', '1:' + HAM_PC)) + tl(HAM_SVG, tk('5 çekiç', 'Tanesi 52 papirüs'), bp(260, 'hampk', '5:260')) + tl(HAM_SVG, tk('10 çekiç', 'Tanesi 50 papirüs'), bs(5, 'hamsc', '10:5')) + '</div>';
+    const tk = (n, sub) => n + '<small>' + sub + '</small>', bp = (c, act, v) => '<button type="button" class="shbuy' + (pcOf() >= c ? '' : ' low') + '" data-a="' + act + '" data-v="' + v + '">' + c + ' </button>', bs = (c, act, v) => '<button type="button" class="shbuy' + (scrollsOf() >= c ? '' : ' low') + '" data-a="' + act + '" data-v="' + v + '">' + c + ' 📜</button>';
+    h += '<p class="shh"> Çekiç · sende ' + hamOf() + '/' + HAM_MAX + '</p><div class="shpk">' + tl(HAM_SVG, tk('1 çekiç', 'İstediğin kutuyu açar'), bp(HAM_PC, 'hampk', '1:' + HAM_PC)) + tl(HAM_SVG, tk('5 çekiç', 'Tanesi 52 papirüs'), bp(260, 'hampk', '5:260')) + tl(HAM_SVG, tk('10 çekiç', 'Tanesi 50 papirüs'), bs(5, 'hamsc', '10:5')) + '</div>';
     h += '<p class="shh">💡 İpucu · sende ' + S.hints + '</p><div class="shpk">' + tl('💡', tk('1 ipucu', 'Bir harf açar'), bp(30, 'hintpc', '1:30')) + tl('💡', tk('3 ipucu', 'Tanesi 27 papirüs'), bp(80, 'hintpc', '3:80')) + tl('💡', tk('4 ipucu', 'Tanesi 25 papirüs'), bs(1, 'hintsc', '4:1')) + tl('💡', tk('13 ipucu', 'Tanesi 23 papirüs'), bs(3, 'hintsc', '13:3')) + '</div>';
   }
-  if (shTab !== 'hn' && shTab !== 'em' && shTab !== 'fx') h += '<p class="shnote">🐉 Fantastik ürünler satılmaz, kazanılır:</p><div class="goline">' + goBtn('rank', '', '🏆 Sıralama') + goBtn('klv', '', '⚜ Klasik Yol') + '</div>';
-  if (shTab !== 'em' && shTab !== 'fx') h += '<p class="shnote">Ürüne dokununca önizleme açılır. Satın alınanlar kalıcıdır; süreli hediyeni de buradan kalıcı yapabilirsin. Fiyat kaliteye göredir. 🐉 Fantastik kartlar sezon sıralaması ve Klasik Yol ile; 🎉 Etkinlik kartları yalnız özel gün bulmacalarıyla kazanılır.</p>';
+  if (shTab !== 'hn' && shTab !== 'em' && shTab !== 'fx') h += '<p class="shnote">' + trIc('prem') + ' Fantastik ürünler satılmaz, kazanılır:</p><div class="goline">' + goBtn('rank', '', '🏆 Sıralama') + goBtn('klv', '', '⚜ Klasik Yol') + '</div>';
+  if (shTab !== 'em' && shTab !== 'fx') h += '<p class="shnote">Ürüne dokununca önizleme açılır. Satın alınanlar kalıcıdır; süreli hediyeni de buradan kalıcı yapabilirsin. Fiyat kaliteye göredir. ' + trIc('prem') + ' Fantastik kartlar sezon sıralaması ve Klasik Yol ile; 🎉 Etkinlik kartları yalnız özel gün bulmacalarıyla kazanılır.</p>';
   setTimeout(shObs, 0);
   return h;
 }
@@ -16522,7 +16577,7 @@ XV_T.shop = ['Mağaza', shopHTML];
 // Para birimleri: 100 papirüs = 1 parşömen · 1500 parşömen = 1 Altın Parşömen (≈ ₺249). 1 Altın Parşömen o sezonun altın hattını açar
 const GP_SC = 1500;
 const gpOf = () => S.gp | 0;
-const GP_SVG = SCROLL_SVG.replace(/#f6e3b4/g, '#ffe58a').replace(/#8a5a1c/g, '#8a5a00').replace(/#b07a2a/g, '#c88a10').replace(/#c8893a/g, '#f2b01e').replace('</svg>', '<path d="M27 3.2l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" fill="#fff6c0" stroke="#c88a10" stroke-width=".6"/><path d="M4.5 15l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z" fill="#fff6c0"/></svg>');
+const GP_SVG = curSvg('altin');
 const GP_I = '<i class="gpi">' + GP_SVG + '</i>';
 let sgT = 0;
 const goldRw = L => SG_GOLD[L] || { sc: 2 };
@@ -16560,7 +16615,7 @@ const slB = (sl, cls) => {
 const sgDaysTxt = () => slPrep() ? 'Hazırlık · ' + szPrepLeft() + ' gün' : szLeft() + ' gün';
 const KN_S = { th: 'tema kartı', pf: 'profil kartı', ns: 'isim stili', av: 'profil resmi', em: 'smiley', fx: 'zafer efekti', any: 'kart' };
 function sgCell(r) {
-  if (r.pkg) { const q = r.pkg[0], n = r.pkg[1]; return '<span class="sgi sl pk q-' + q + '">' + POOL_NAMES[q][1] + '<i class="sgpn">' + n + '</i></span><small class="sgw"><b>' + Q_NAME[q] + ' ' + n + '</b> paketi</small><small class="sgpk">' + PKG_K[n].map(k => POOL_KINDS[k][1]).join('') + '</small>'; }
+  if (r.pkg) { const q = r.pkg[0], n = r.pkg[1]; return '<span class="sgi sl pk q-' + q + '">' + trIc(q) + '<i class="sgpn">' + n + '</i></span><small class="sgw"><b>' + Q_NAME[q] + ' ' + n + '</b> paketi</small><small class="sgpk">' + PKG_K[n].map(k => POOL_KINDS[k][1]).join('') + '</small>'; }
   if (r.slot) return '<span class="sgi sl q-' + r.slot[0] + '">' + POOL_KINDS[r.slot[1]][1] + '</span><small class="sgw"><b>' + Q_NAME[r.slot[0]] + '</b> ' + KN_S[r.slot[1]] + '</small>';
   return '<span class="sgv">' + [r.h ? '💡' + r.h : '', r.pc ? '<i class="sgic">' + PIECE_SVG + '</i>' + r.pc : '', r.sc ? '<i class="sgic">' + SCROLL_SVG + '</i>' + r.sc : ''].filter(Boolean).join(' ') + '</span>';
 }
@@ -16597,7 +16652,7 @@ let sgAll = false;
 function sgSumH(P, gold) {
   const t = { sc: 0, pc: 0, h: 0, c: 0 }, left = { sc: 0, pc: 0, h: 0, c: 0 };
   for (let L = 1; L <= STEPS_N; L++) { const rs = [freeRw(L)]; if (gold) rs.push(goldRw(L)); const to = L <= (P.steps | 0) ? t : left; rs.forEach(r => { to.sc += r.sc || 0; to.pc += r.pc || 0; to.h += r.h || 0; to.c += rwCards(r); }); }
-  const line = x => [x.c ? '<u>🎁 ' + x.c + ' kart</u>' : '', x.sc ? '<u>📜 ' + x.sc + '</u>' : '', x.pc ? '<u>🧩 ' + x.pc + '</u>' : '', x.h ? '<u>💡 ' + x.h + '</u>' : ''].join('') || '<u>henüz yok</u>';
+  const line = x => [x.c ? '<u>🎁 ' + x.c + ' kart</u>' : '', x.sc ? '<u>📜 ' + x.sc + '</u>' : '', x.pc ? '<u> ' + x.pc + '</u>' : '', x.h ? '<u>💡 ' + x.h + '</u>' : ''].join('') || '<u>henüz yok</u>';
   return '<div class="sgsum"><div><b>Bu sezon aldıkların</b><span>' + line(t) + '</span></div><div><b>Yolda bekleyenler</b><span>' + line(left) + '</span></div></div>';
 }
 function seasonHTML() {
@@ -16635,13 +16690,13 @@ function klvHTML() {
     h += '<div class="klst"><div><b>' + n.toLocaleString('tr-TR') + '</b><small>bulmaca</small></div><div><b>' + xp.toLocaleString('tr-TR') + '</b><small>klasik puan</small></div><div><b>★ ' + avg + '</b><small>yıldız ort.</small></div></div>'; }
   const nl = KL_SLOT_LV.find(L => L > l);
   if (nl) { const r = KL_SLOT_AT[nl], q = klQ(nl), lo = KL_SLOT_LV.filter(L => L <= l).pop() || 0, need = KL_PTS(nl) - xp;
-    h += '<div class="kl4x q-' + q + '"><span class="sgi sl q-' + q + '">' + (r.pkg ? POOL_NAMES[q][1] + '<i class="sgpn">' + r.pkg[1] + '</i>' : POOL_KINDS[r.slot[1]][1]) + '</span><span class="qt"><small>Sıradaki büyük ödül · Seviye ' + nl + '</small><b>' + (r.pkg ? pkgNm(q, r.pkg[1]) : Q_NAME[q] + ' ' + POOL_KINDS[r.slot[1]][0]) + '</b><span class="qbar"><i style="width:' + Math.round((l - lo) / (nl - lo) * 100) + '%"></i></span><small>' + (r.pkg ? PKG_K[r.pkg[1]].map(k => KN_S[k]).join(' + ') + ' · ' : '') + (nl - l) + ' seviye, ≈ ' + np(need) + ' bulmaca</small></span></div>'; }
+    h += '<div class="kl4x q-' + q + '"><span class="sgi sl q-' + q + '">' + (r.pkg ? trIc(q) + '<i class="sgpn">' + r.pkg[1] + '</i>' : POOL_KINDS[r.slot[1]][1]) + '</span><span class="qt"><small>Sıradaki büyük ödül · Seviye ' + nl + '</small><b>' + (r.pkg ? pkgNm(q, r.pkg[1]) : Q_NAME[q] + ' ' + POOL_KINDS[r.slot[1]][0]) + '</b><span class="qbar"><i style="width:' + Math.round((l - lo) / (nl - lo) * 100) + '%"></i></span><small>' + (r.pkg ? PKG_K[r.pkg[1]].map(k => KN_S[k]).join(' + ') + ' · ' : '') + (nl - l) + ' seviye, ≈ ' + np(need) + ' bulmaca</small></span></div>'; }
   h += '<div class="kl4b"><button type="button" class="btn ghost sm" data-a="stats">📊 İstatistikler</button><button type="button" class="btn ghost sm" data-a="klinfo">❓ Nasıl işler?</button></div>';
   h += '<p class="shh">Sıradaki seviyeler</p><div class="klp">';
-  for (let L = l + 1; L <= Math.min(KL_MAX, l + 10); L++) { const r = klRw(L), bg = r.slot || r.pkg; h += '<div class="klpr' + (L === l + 1 ? ' nx' : '') + (bg ? ' big' : L % 5 === 0 ? ' mid' : '') + '"><div class="sgn"><b>' + L + '</b></div><div class="sgc' + (bg ? ' gd' : '') + '"><span class="rwch">' + rwChips({ pc: r.pc, sc: r.sc, ham: r.ham }) + (bg ? '<u class="pk">' + rwCardTxt(r) + '</u>' : '') + '</span></div></div>'; }
+  for (let L = l + 1; L <= Math.min(KL_MAX, l + 10); L++) { const r = klRw(L), bg = r.slot || r.pkg; h += '<div class="klpr' + (L === l + 1 ? ' nx' : '') + (bg ? ' big' : L % 5 === 0 ? ' mid' : '') + '"><div class="sgn"><b>' + L + '</b></div><div class="sgc' + (bg ? ' gd' : '') + '"><span class="rwch">' + rwChips({ pc: r.pc, sc: r.sc, ham: r.ham }) + (bg ? '<u class="pk">' + rwCardH(r) + '</u>' : '') + '</span></div></div>'; }
   h += '</div><p class="shh">Paket ve kart ödülleri <button type="button" class="qlink" data-a="qinfo">ⓘ Kaliteler</button></p><div class="klc">';
   KL_SLOT_LV.forEach(L => { const r = KL_SLOT_AT[L], on = l >= L, q = (r.pkg || r.slot)[0];
-    h += '<div class="klci q-' + q + (on ? ' on' : L === nl ? ' nx' : '') + '"><span class="klct sgi sl">' + (r.pkg ? POOL_NAMES[q][1] + '<i class="sgpn">' + r.pkg[1] + '</i>' : POOL_KINDS[r.slot[1]][1]) + '<i class="kl4k">' + (on ? '✓' : '🔒') + '</i></span><b>' + Q_NAME[q] + (r.pkg ? ' ' + r.pkg[1] : '') + '</b><small>' + (r.pkg ? PKG_K[r.pkg[1]].map(k => POOL_KINDS[k][1]).join('') : POOL_KINDS[r.slot[1]][0]) + '<br>Sv ' + L + '</small></div>'; });
+    h += '<div class="klci q-' + q + (on ? ' on' : L === nl ? ' nx' : '') + '"><span class="klct sgi sl">' + (r.pkg ? trIc(q) + '<i class="sgpn">' + r.pkg[1] + '</i>' : POOL_KINDS[r.slot[1]][1]) + '<i class="kl4k">' + (on ? '✓' : '🔒') + '</i></span><b>' + Q_NAME[q] + (r.pkg ? ' ' + r.pkg[1] : '') + '</b><small>' + (r.pkg ? PKG_K[r.pkg[1]].map(k => POOL_KINDS[k][1]).join('') : POOL_KINDS[r.slot[1]][0]) + '<br>Sv ' + L + '</small></div>'; });
   h += '</div>';
   return h;
 }
@@ -16661,12 +16716,12 @@ function renderHomeSg() {
   const el = $('homeSg'); if (!el) return;
   seasonSync(); const P = S.season; if (!P) return;
   const pg = sgProg(P), prep = slPrep(), gold = !!P.gold, nx = Math.min(STEPS_N, (P.steps | 0) + 1), rf = freeRw(nx);
-  const nxt = P.steps >= STEPS_N ? 'Yol tamam!' : 'Sıradaki: ' + (rf.pkg || rf.slot ? rwCardTxt(rf) : rwTxt(rf)) + (gold ? ' + ✨' : '');
+  const nxt = P.steps >= STEPS_N ? 'Yol tamam!' : 'Sıradaki: ' + (rf.pkg || rf.slot ? rwCardH(rf) : rwTxt(rf)) + (gold ? ' + ✨' : '');
   el.classList.toggle('gold', gold);
   el.innerHTML = pcIco('<span class="hsgb">' + slAv() + '</span><span class="hsgt"><small>🗺️ Sezon Yolu · ' + sgDaysTxt() + '</small><b>Seviye ' + (P.steps | 0) + '<em>/' + STEPS_N + '</em></b><span class="hsgbar"><i style="width:' + pg.pct + '%"></i></span><small>' + (prep ? 'Yeni sezon ' + szPrepLeft() + ' gün sonra' : nxt) + '</small></span>' +
     (gold ? '<span class="hsgp on">' + GP_I + '</span>' : prep ? '' : '<span class="hsgp">' + GP_I + '<small>Altın<br>Parşömen</small></span>'));
 }
-const rwTxt = r => [r.h ? '+' + r.h + ' 💡' : '', r.pc ? '+' + r.pc + ' 🧩' : '', r.sc ? '+' + r.sc + ' 📜' : ''].filter(Boolean).join(' ');
+const rwTxt = r => [r.h ? '+' + r.h + ' 💡' : '', r.pc ? '+' + r.pc + ' ' : '', r.sc ? '+' + r.sc + ' 📜' : ''].filter(Boolean).join(' ');
 {
   const _xg = XA;
   XA = function (a, v) {
@@ -16686,11 +16741,11 @@ const rwTxt = r => [r.h ? '+' + r.h + ' 💡' : '', r.pc ? '+' + r.pc + ' 🧩' 
   renderHome = function () { const r = _rh.apply(this, arguments); try { renderHomeSg(); } catch (e) { /* sezon yolu */ } return r; };
 }
 
-// ===== Parşömen Parçası 🧩 ve Çekiç 🔨 =====
+// ===== Parşömen Parçası  ve Çekiç  =====
 // 100 papirüs = 1 parşömen (oyuncu isterse birleştirir). Bonus kelime puanının her 15'i 1 papirüs eder.
 const PC_PER = 100, PC_BP = 15, HAM_PC = 60, HAM_MAX = 20;
-const PIECE_SVG = '<svg viewBox="0 0 32 32" aria-hidden="true"><g transform="translate(3.5 0)"><path d="M9 6h10.2l-1.9 2.9 2.6 2.4-2.3 2.9 2.9 2.6-2.5 3.1 2.1 3.2-1.4 3H11a3 3 0 0 1-3-3V9a3 3 0 0 0-3-3z" fill="#f6e3b4" stroke="#8a5a1c" stroke-width="1.6" stroke-linejoin="round"/><path d="M17.4 9.6l1.6 1.6-1.4 2 1.8 1.8-1.6 2.2 1.4 2.2-1 2.2" fill="none" stroke="#e2c27e" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 6a3 3 0 0 1 3 3v1" fill="none" stroke="#8a5a1c" stroke-width="1.6" stroke-linecap="round"/><path d="M11.5 12h4.5M11.5 16h5M11.5 20h3.5" stroke="#b07a2a" stroke-width="1.6" stroke-linecap="round"/><rect x="3" y="4.5" width="5" height="3.5" rx="1.7" fill="#c8893a" stroke="#8a5a1c" stroke-width="1.2"/><path d="M22.8 12.4l3 .4-.6 2.2 1.2 1.6-2.6.9-1.2-2.4z" fill="#f6e3b4" stroke="#8a5a1c" stroke-width="1.1" stroke-linejoin="round"/></g></svg>';
-const HAM_SVG = '<svg viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(32 32) rotate(-40) scale(.84) translate(-32 -35)"><rect x="28.5" y="30" width="7" height="31" rx="2.5" fill="#4a2f1b" stroke="#24150a" stroke-width="1.4"/><path d="M28.6 43.5l6.8-2.4M28.6 47.5l6.8-2.4M28.6 51.5l6.8-2.4" stroke="#9a6a35" stroke-width="1.8"/><rect x="27.4" y="37" width="9.2" height="2.8" rx="1" fill="#e6a817" stroke="#5a3d00" stroke-width=".9"/><rect x="27.4" y="53.5" width="9.2" height="2.8" rx="1" fill="#e6a817" stroke="#5a3d00" stroke-width=".9"/><rect x="26.6" y="58.3" width="10.8" height="5" rx="2.2" fill="#e6a817" stroke="#5a3d00" stroke-width="1"/><circle cx="32" cy="60.8" r="1.7" fill="#ff8a00" stroke="#7a3d00" stroke-width=".6"/><path d="M25.5 28.5h13l-2.2 4.8h-8.6z" fill="#c9971d" stroke="#5a3d00" stroke-width="1"/><rect x="5" y="11.5" width="5" height="16.5" rx="1.6" fill="#6e7684" stroke="#262a31" stroke-width="1.3"/><rect x="54" y="11.5" width="5" height="16.5" rx="1.6" fill="#6e7684" stroke="#262a31" stroke-width="1.3"/><rect x="9" y="9" width="46" height="21" rx="2.6" fill="#8d96a6" stroke="#262a31" stroke-width="1.6"/><rect x="11" y="10.6" width="42" height="5" rx="1.6" fill="#e3e8ef" opacity=".85"/><rect x="11" y="24" width="42" height="4.4" rx="1.6" fill="#5b6270"/><rect x="15" y="9" width="4.2" height="21" fill="#e6a817" stroke="#5a3d00" stroke-width=".9"/><rect x="44.8" y="9" width="4.2" height="21" fill="#e6a817" stroke="#5a3d00" stroke-width=".9"/><path d="M22 14.5l2.5 5-2.5 5M41.5 14.5l-2.5 5 2.5 5" stroke="#ffb02e" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".9"/><path d="M32 12.2l7.3 7.3-7.3 7.3-7.3-7.3z" fill="#2e2210" stroke="#e6a817" stroke-width="1.3"/><path d="M32 15.6v7.8M29.3 18.2l2.7 2.5 2.7-2.5" stroke="#ffb02e" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg>';
+const PIECE_SVG = curSvg('papirus');
+const HAM_SVG = '<svg viewBox="0 0 64 64" aria-hidden="true"><image href="' + toolUrl('cekic') + '" width="64" height="64"/></svg>';
 const pcOf = () => S.pc | 0;
 const hamOf = () => S.ham | 0;
 function pcInit() {
@@ -16712,7 +16767,7 @@ function pcMergeHTML() {
   const max = Math.floor(pcOf() / PC_PER); pcPick = Math.max(max ? 1 : 0, Math.min(pcPick, max));
   return '<div class="pcm"><div class="pcmr">' + '<span class="pcmi">' + PIECE_SVG + '<b>' + pcOf() + '</b></span><i>→</i><span class="pcmi">' + SCROLL_SVG + '<b>' + scrollsOf() + '</b></span></div>' +
     '<p class="empty" style="text-align:left">' + PC_PER + ' papirüs birleşince 1 parşömen olur. Papirüsler çekiç ve ipucu gibi küçük alışverişlerde de kullanılır; istediğin kadarını birleştir.</p>' +
-    (max ? '<div class="pcmc"><button type="button" class="btn ghost" data-a="pcm-" ' + (pcPick <= 1 ? 'disabled' : '') + '>−</button><b>' + pcPick + ' 📜 <small>(' + pcPick * PC_PER + ' 🧩)</small></b><button type="button" class="btn ghost" data-a="pcm+" ' + (pcPick >= max ? 'disabled' : '') + '>+</button><button type="button" class="btn ghost sm" data-a="pcmmax">Tümü</button></div>' +
+    (max ? '<div class="pcmc"><button type="button" class="btn ghost" data-a="pcm-" ' + (pcPick <= 1 ? 'disabled' : '') + '>−</button><b>' + pcPick + ' 📜 <small>(' + pcPick * PC_PER + ' )</small></b><button type="button" class="btn ghost" data-a="pcm+" ' + (pcPick >= max ? 'disabled' : '') + '>+</button><button type="button" class="btn ghost sm" data-a="pcmmax">Tümü</button></div>' +
       '<button type="button" class="shbuy gold" data-a="pcmgo">Birleştir · ' + pcPick + ' parşömen</button>' : '<p class="empty"><b>Birleştirmek için en az ' + PC_PER + ' papirüs gerekli.</b></p>') + '</div>';
 }
 const pcMergeOpen = () => miniWin('Papirüsleri birleştir', pcMergeHTML());
@@ -16735,18 +16790,18 @@ function hamToggle() {
   if (!hamOk() || locked || finished) return;
   if (hamArm) { hamArm = false; hamUpd(); say(''); return; }
   if (hamOf() <= 0) { hamBuyAsk(); return; }
-  hamArm = true; hamUpd(); say('🔨 Bir kareye vur', 2200); try { sfx.dup(); } catch (e) { /* ses yok */ }
+  hamArm = true; hamUpd(); say(' Bir kareye vur', 2200); try { sfx.dup(); } catch (e) { /* ses yok */ }
 }
 function hamBuyAsk() {
   const ok = pcOf() >= HAM_PC;
   miniWin('Çekiç', '<div class="hamask"><span class="hami">' + HAM_SVG + '</span><p>Çekiç seçtiğin kareyi açar, bombaya vurursan bombayı etkisiz bırakır. <b>Yıldızını ve puanını düşürmez.</b> Yalnız klasik bulmacalarda kullanılır.</p><p class="empty">Sende ' + pcOf() + ' papirüs var.</p>' +
-    '<button type="button" class="shbuy' + (ok ? ' gold' : ' low') + '" data-a="hambuy">' + HAM_PC + ' 🧩 ile 1 çekiç al</button><button type="button" class="btn ghost sm" data-a="hamshop" style="margin-top:8px">Mağazaya git</button></div>');
+    '<button type="button" class="shbuy' + (ok ? ' gold' : ' low') + '" data-a="hambuy">' + HAM_PC + '  ile 1 çekiç al</button><button type="button" class="btn ghost sm" data-a="hamshop" style="margin-top:8px">Mağazaya git</button></div>');
 }
 function hamBuy(n, cost) {
   n = n || 1; cost = cost || HAM_PC * n;
   if (hamOf() + n > HAM_MAX) { toast('En fazla ' + HAM_MAX + ' çekiç taşıyabilirsin', 2600); return false; }
   if (pcOf() < cost) { toast('Yetersiz papirüs: ' + cost + ' gerekli, sende ' + pcOf(), 3000); try { sfx.bad && sfx.bad(); } catch (e) { /* ses yok */ } return false; }
-  S.pc = pcOf() - cost; S.ham = hamOf() + n; saveState(); try { sfx.bonus(); } catch (e) { /* ses yok */ } toast('🔨 +' + n + ' çekiç · −' + cost + ' papirüs', 2600); hamUpd(); try { renderHome(); } catch (e) { /* ana sayfa */ } return true;
+  S.pc = pcOf() - cost; S.ham = hamOf() + n; saveState(); try { sfx.bonus(); } catch (e) { /* ses yok */ } toast(' +' + n + ' çekiç · −' + cost + ' papirüs', 2600); hamUpd(); try { renderHome(); } catch (e) { /* ana sayfa */ } return true;
 }
 function hamStrike(k) {
   const c = cellMap.get(k); if (!c) return;
@@ -16760,7 +16815,7 @@ function hamStrike(k) {
   setTimeout(() => {
     c.el.classList.add('hamhit'); setTimeout(() => c.el.classList.remove('hamhit'), 420);
     try { buzz && buzz(30); } catch (e) { /* titreşim yok */ } try { sfx.dup(); } catch (e) { /* ses yok */ }
-    if (isBomb) { const e = c.el.querySelector('.bomb'); if (e) e.remove(); bomb = null; S.bomb = ''; say('🔨 Bomba etkisiz!'); S.bombN = (S.bombN | 0) + 1; }
+    if (isBomb) { const e = c.el.querySelector('.bomb'); if (e) e.remove(); bomb = null; S.bomb = ''; say(' Bomba etkisiz!'); S.bombN = (S.bombN | 0) + 1; }
     else { filled.add(k); fillCell(k, 0); }
     locked = false; persist(); checkBadges(); afterFill();
   }, 330);
@@ -16782,7 +16837,7 @@ function hamStrike(k) {
     if (a === 'pcm+') { pcPick++; pcMergeOpen(); return true; }
     if (a === 'pcmmax') { pcPick = Math.floor(pcOf() / PC_PER); pcMergeOpen(); return true; }
     if (a === 'pcmgo') { const n = pcMerge(pcPick); if (n) { try { sfx.bonus(); } catch (e) { /* ses yok */ } toast('📜 +' + n + ' parşömen · −' + n * PC_PER + ' papirüs', 2800); } miniClose(); try { renderHome(); } catch (e) { /* ana sayfa */ } try { shRe(); } catch (e) { /* mağaza */ } return true; }
-    if (a === 'hambuy') { if (hamBuy(1)) { miniClose(); if (hamOk() && !finished) { hamArm = true; hamUpd(); say('🔨 Bir kareye vur', 2200); } } return true; }
+    if (a === 'hambuy') { if (hamBuy(1)) { miniClose(); if (hamOk() && !finished) { hamArm = true; hamUpd(); say(' Bir kareye vur', 2200); } } return true; }
     if (a === 'hampk') { const q = String(v).split(':'); if (hamBuy(+q[0], +q[1])) try { shRe(); } catch (e) { /* mağaza */ } return true; }
     if (a === 'hintpc') { const q = String(v || '1:30').split(':'), n = +q[0] || 1, c = +q[1] || 30; if (pcOf() < c) { toast('Yetersiz papirüs: ' + c + ' gerekli, sende ' + pcOf(), 2800); return true; } S.pc = pcOf() - c; S.hints += n; saveState(); try { sfx.bonus(); } catch (e) { /* ses yok */ } toast('💡 +' + n + ' ipucu · −' + c + ' papirüs', 2400); try { renderHome(); } catch (e) { /* ana sayfa */ } try { shRe(); } catch (e) { /* mağaza */ } return true; }
     if (a === 'hintsc') { const q = String(v || '1:1').split(':'), n = +q[0] || 1, c = +q[1] || 1; if (!shPay(c)) return true; S.hints += n; saveState(); try { sfx.bonus(); } catch (e) { /* ses yok */ } toast('💡 +' + n + ' ipucu · −' + c + ' parşömen', 2400); try { renderHome(); } catch (e) { /* ana sayfa */ } try { shRe(); } catch (e) { /* mağaza */ } return true; }
@@ -16808,7 +16863,7 @@ const klBand = l => { let b = 0; for (let i = 1; i < KL_BT.length; i++) if ((l |
 const klStars = l => { if (l >= KL_MAX) return 5; const b = klBand(l), lo = KL_BT[b], hi = KL_BT[b + 1]; return Math.min(4, Math.floor(((l | 0) - lo) / (hi - lo) * 5)); };
 const klName = l => KL_MAT[klBand(l)] + (l >= KL_MAX ? '' : ' ' + '★'.repeat(klStars(l)));
 const klRw = L => { const r = { pc: 5 }; if (L % 5 === 0) r.sc = 1; if (L % 10 === 0) r.ham = 1; if (KL_SLOT_AT[L]) Object.assign(r, KL_SLOT_AT[L]); if (L % 100 === 0 || L === KL_MAX) r.sc = (r.sc || 0) + 4; return r; };
-const klRwTxt = r => [r.pc ? '+' + r.pc + ' 🧩' : '', r.sc ? '+' + r.sc + ' 📜' : '', r.ham ? '+' + r.ham + ' 🔨' : '', rwCardTxt(r)].filter(Boolean).join(' ');
+const klRwTxt = r => [r.pc ? '+' + r.pc + ' ' : '', r.sc ? '+' + r.sc + ' 📜' : '', r.ham ? '+' + r.ham + ' ' : '', rwCardTxt(r)].filter(Boolean).join(' ');
 function xpAdd(n) {
   n = Math.round(n || 0); if (!(n > 0)) return 0;
   const l0 = klMine(); S.xp = (S.xp || 0) + n; const l1 = klMine();
@@ -16898,22 +16953,28 @@ function qEv(ev, n) {
 }
 function qWord(w) { qEv('word', 1); if (w.length >= 7) qEv('long', 1); if (/[ĞŞÇ]/.test(w)) qEv('rare', 1); }
 const rwApply = r => { if (r.pc) S.pc = (S.pc | 0) + r.pc; if (r.sc) S.bonusPts = (S.bonusPts || 0) + r.sc * SCROLL_PTS; if (r.ham) S.ham = Math.min(HAM_MAX, (S.ham | 0) + r.ham); if (r.h) S.hints += r.h; };
-const rwStr = r => [r.pc ? r.pc + ' 🧩' : '', r.sc ? r.sc + ' 📜' : '', r.ham ? r.ham + ' 🔨' : '', r.h ? r.h + ' 💡' : ''].filter(Boolean).join(' + ');
+const rwStr = r => [r.pc ? r.pc + ' ' : '', r.sc ? r.sc + ' 📜' : '', r.ham ? r.ham + ' ' : '', r.h ? r.h + ' 💡' : ''].filter(Boolean).join(' + ');
 const qReady = () => { const Q = qState(); return qList().filter(q => (Q.p[q[0]] | 0) >= q[3] && !Q.c[q[0]]).length + (qList().every(q => Q.c[q[0]]) && !Q.box ? 1 : 0) + ((Q.wp | 0) >= Q_WEEK[3] && !Q.wc ? 1 : 0) + ((Q.wp2 | 0) >= Q_WEEK2[3] && !Q.wc2 ? 1 : 0) + Q_WEEKX.filter(x => { const o = Q.we[x[0]]; return o && o.p >= x[3] && !o.c; }).length; };
 const Q_BOX = () => { const Q = qState(); return { sc: 1, pc: 13, ham: (+Q.d % 2) ? 1 : 0 }; };
 // Görev/ödül kimliğine göre ikon + renk (görsel çeşitlilik için)
+// ---- Görev simgeleri ----
+const QA_B64 = {simsek: _B('c8e7aef69680'), kure: _B('3af9db3c51eb'), cark: _B('669781469716'), el: _B('42977e588149'), tas: _B('2d77ea6c475e'), mercek: _B('75809b19bdf5'), yigin: _B('d3488896821e'), oklar: _B('20b03e583ce4')};
+const qaUrls = {};
+function qaUrl(k) { if (!qaUrls[k]) { try { const bin = atob(QA_B64[k]), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); qaUrls[k] = URL.createObjectURL(new Blob([u], { type: 'image/webp' })); } catch (e) { qaUrls[k] = 'data:image/webp;base64,' + QA_B64[k]; } } return qaUrls[k]; }
+// görev türü → resim
+const QART = { fast: () => qaUrl('simsek'), lv3: () => stUrl('bulmaca'), lv5: () => stUrl('bulmaca'), st5: () => stUrl('yildiz'), bn5: () => qaUrl('kure'), bn10: () => qaUrl('kure'), day: () => mnUrl('takvim'), gate: () => qaUrl('cark'), room: () => mnUrl('arkadas'), fr: () => qaUrl('el'), wk2: () => qaUrl('el'), ham: () => toolUrl('cekic'), long: () => qaUrl('tas'), rare: () => qaUrl('mercek'), w20: () => qaUrl('yigin'), wk: () => stUrl('bulmaca'), an8: () => qaUrl('oklar'), wan: () => qaUrl('oklar'), rcq: () => mnUrl('bayrak'), wrc: () => mnUrl('bayrak') };
 const QICO = {
   fast: ['⚡', '#f2994a'], lv3: ['🧩', '#5b5bd6'], lv5: ['🧩', '#5b5bd6'], st5: ['⭐', '#f0b429'],
   bn5: ['✨', '#9c6ade'], bn10: ['✨', '#9c6ade'], day: ['📅', '#3b82c4'],
   gate: ['🎡', '#f2994a'], room: ['👥', '#e0556b'], fr: ['🤝', '#eb5a7a'],
-  ham: ['🔨', '#e05656'], long: ['🔤', '#2f9e74'], rare: ['🔎', '#1f8a6f'], w20: ['🔡', '#58b368'],
+  ham: ['', '#e05656'], long: ['🔤', '#2f9e74'], rare: ['🔎', '#1f8a6f'], w20: ['🔡', '#58b368'],
   wk: ['🗓️', '#5b5bd6'], wk2: ['🤝', '#eb5a7a'], an8: ['🔀', '#3b82f6'], wan: ['🔀', '#3b82f6'], rcq: ['🏁', '#e0556b'], wrc: ['🏁', '#e0556b']
 };
-const qIcoHTML = id => { const q = QICO[id] || ['📋', '#5b5bd6']; return '<span class="qic" style="background:' + q[1] + '">' + q[0] + '</span>'; };
+const qIcoHTML = id => { if (QART[id]) return '<span class="qic art"><img alt="" src="' + QART[id]() + '"></span>'; const q = QICO[id] || ['📋', '#5b5bd6']; return '<span class="qic" style="background:' + q[1] + '">' + q[0] + '</span>'; };
 // Hazır olanlar üstte, devam edenler ortada, alınmışlar en altta
 const qRank = (q, Q) => Q.c[q[0]] ? 2 : ((Q.p[q[0]] | 0) >= q[3] ? 0 : 1);
 // Görev satırı: ödül çipleri + ilerleme; hazır değilse düğme yerine sayaç görünür
-const rwChips = r => [r.pc ? r.pc + ' 🧩' : '', r.sc ? r.sc + ' 📜' : '', r.ham ? r.ham + ' 🔨' : '', r.h ? r.h + ' 💡' : '', r.card ? '🎁 ' + r.card : ''].filter(Boolean).map(x => '<u>' + x + '</u>').join('');
+const rwChips = r => [r.pc ? r.pc + ' ' : '', r.sc ? r.sc + ' 📜' : '', r.ham ? r.ham + ' ' : '', r.h ? r.h + ' 💡' : '', r.card ? '🎁 ' + r.card : ''].filter(Boolean).map(x => '<u>' + x + '</u>').join('');
 const qRow = (id, txt, p, mx, rw, cl, act, wk) => { const ok = p >= mx; return '<div class="qr v4' + (wk ? ' wk' : '') + (cl ? ' cl' : ok ? ' ok' : '') + '">' + qIcoHTML(id) + '<span class="qt"><b>' + txt + '</b><span class="qbar"><i style="width:' + Math.round(Math.min(1, p / mx) * 100) + '%"></i></span><span class="rwch">' + rwChips(rw) + '</span></span>' + (cl ? '<span class="qck">✓</span>' : ok ? '<button type="button" class="shbuy gold" ' + act + '>Al</button>' : '<span class="qn4"><b>' + p + '</b>/' + mx + '</span>') + '</div>'; };
 function questHTML() {
   ensureX(); const LG = S.login, Q = qState(), L0 = qList(), done = L0.filter(q => Q.c[q[0]]).length, bx = Q_BOX(), bok = done === L0.length;
@@ -16922,7 +16983,7 @@ function questHTML() {
   const wk = [[Q.wc, Q.wp | 0, Q_WEEK[3], qRow('wk', Q_WEEK[1], Q.wp | 0, Q_WEEK[3], Object.assign({ card: 'kart' }, Q_WEEK[4]), !!Q.wc, 'data-a="qweek"', 1)], [Q.wc2, Q.wp2 | 0, Q_WEEK2[3], qRow('wk2', Q_WEEK2[1], Q.wp2 | 0, Q_WEEK2[3], Object.assign({ card: 'kart' }, Q_WEEK2[4]), !!Q.wc2, 'data-a="qweek2"', 1)]]
     .concat(Q_WEEKX.map(x => { const o = Q.we[x[0]] || { p: 0, c: 0 }; return [o.c, o.p, x[3], qRow(x[0], x[1], o.p, x[3], x[4], !!o.c, 'data-a="qweekx" data-v="' + x[0] + '"', 1)]; }))
     .map(w => ({ st: w[0] ? 2 : w[1] >= w[2] ? 0 : 1, h: w[3] }));
-  const box = '<div class="qbox' + (Q.box ? ' cl' : bok ? ' ok' : '') + '"><span class="qbi">🎁</span><span class="qt"><b>Günlük sandık</b>' + (Q.box ? '<small>Açıldı · yarın yenisi</small>' : '<small>' + (bok ? 'Sandık hazır' : '3 görevin ödülünü al, sandık açılsın') + '</small><span class="rwch">' + rwChips(Object.assign({ card: 'şans kartı' }, bx)) + '</span>') + '</span>' + (Q.box ? '<span class="qck">✓</span>' : bok ? '<button type="button" class="shbuy gold" data-a="qbox">Aç</button>' : '<span class="qn4"><b>' + done + '</b>/' + L0.length + '</span>') + '</div>';
+  const box = '<div class="qbox' + (Q.box ? ' cl' : bok ? ' ok' : '') + '"><span class="qbi"><img class="qbim" alt="" src="' + boxUrl('kapali') + '"></span><span class="qt"><b>Günlük sandık</b>' + (Q.box ? '<small>Açıldı · yarın yenisi</small>' : '<small>' + (bok ? 'Sandık hazır' : '3 görevin ödülünü al, sandık açılsın') + '</small><span class="rwch">' + rwChips(Object.assign({ card: 'şans kartı' }, bx)) + '</span>') + '</span>' + (Q.box ? '<span class="qck">✓</span>' : bok ? '<button type="button" class="shbuy gold" data-a="qbox">Aç</button>' : '<span class="qn4"><b>' + done + '</b>/' + L0.length + '</span>') + '</div>';
   const ready = day.concat(wk).filter(x => x.st === 0), boxUp = bok && !Q.box;
   const rest = a => a.filter(x => x.st !== 0).sort((x, y) => x.st - y.st).map(x => x.h).join('');
   let h = '';
@@ -16955,7 +17016,7 @@ function qBoxOpen() { const Q = qState(); if (Q.box || !qList().every(q => Q.c[q
 function qWeekClaim() { const Q = qState(); if (Q.wc || (Q.wp | 0) < Q_WEEK[3]) return; Q.wc = 1; rwApply(Q_WEEK[4]); rvSet('Haftalık görev sandığı', 'chest'); rvPush({ res: rvRes(Q_WEEK[4]), qt: 'Sandıktan çıkanlar', nm: 'Haftalık görev tamam!' }); slotGive(SLOTS.haftalik); saveState(); qRe(); }
 function qRe() { try { renderHome(); } catch (e) { /* ana sayfa */ } if (!sheetEl.hidden && view === 'quest') { const c = sheetEl.querySelector('.card'), y = c ? c.scrollTop : 0; renderSheet(); if (c) c.scrollTop = y; } }
 // ===== Klasik Yol ekranı =====
-const KL_INFO = 'Klasik puan; klasik bulmaca, çark ve günlük bulmacada kazandığın kelime puanları ile <b>oda puanlarından</b> oluşur. Her seviye 5 🧩, her 5 seviye 📜, her 10 seviye 🔨 verir.<br><br><b>Seviye ilerledikçe ödül paketlerinin kalitesi artar</b>: 5–20 Klasik, 30–50 Gold, 60–90 Elite, 100–460 Premium paketleri; 500, 775 ve 1000\'de Fantastik paketi, arada tek Fantastik kartlar. Paketlerin arasında ayrıca <b>tek kartlık ara ödüller</b> var (smiley, profil resmi, zafer efekti, isim stili).';
+const KL_INFO = 'Klasik puan; klasik bulmaca, çark ve günlük bulmacada kazandığın kelime puanları ile <b>oda puanlarından</b> oluşur. Her seviye 5 , her 5 seviye 📜, her 10 seviye  verir.<br><br><b>Seviye ilerledikçe ödül paketlerinin kalitesi artar</b>: 5–20 Klasik, 30–50 Gold, 60–90 Elite, 100–460 Premium paketleri; 500, 775 ve 1000\'de Fantastik paketi, arada tek Fantastik kartlar. Paketlerin arasında ayrıca <b>tek kartlık ara ödüller</b> var (smiley, profil resmi, zafer efekti, isim stili).';
 
 // ===== Ana sayfa: Klasik ve Görevler kutuları =====
 function renderHomeQ() {
@@ -17452,7 +17513,7 @@ function scrLeft(t) { const ms = Math.max(0, scrEnd(scrKey(t)) - szT()), d = Mat
 function scrHTML() {
   const t = SCR.tab, R2 = scrRows(t), key = scrKey(t);
   const rwT = t === 'g' ? '<p>Genel sıralama sıfırlanmaz. En az ' + SCR_MIN.g + ' puanla, her dereceye <b>ilk kez</b> girdiğinde bir kez ödül:</p><div class="scrrw">' + SCR_GMS.map(([top, n]) => '<span' + (scrSt().ms.indexOf(top) >= 0 ? ' class="got"' : '') + '><b>' + (top === 1 ? '1.' : 'İlk ' + top) + '</b><em>' + n + ' 📜</em></span>').join('') + '</div>'
-    : '<p>' + (t === 'w' ? 'Hafta' : 'Ay') + ' bitince sırana göre verilir (en az ' + SCR_MIN[t] + ' puan):</p><div class="scrrw">' + SCR_RW[t].map(([top, sc, pc], i) => '<span><b>' + (top <= 3 ? top + '.' : (SCR_RW[t][i - 1][0] + 1) + '–' + top) + '</b><em>' + sc + ' 📜</em><em>' + pc + ' 🧩</em></span>').join('') + '</div>';
+    : '<p>' + (t === 'w' ? 'Hafta' : 'Ay') + ' bitince sırana göre verilir (en az ' + SCR_MIN[t] + ' puan):</p><div class="scrrw">' + SCR_RW[t].map(([top, sc, pc], i) => '<span><b>' + (top <= 3 ? top + '.' : (SCR_RW[t][i - 1][0] + 1) + '–' + top) + '</b><em>' + sc + ' 📜</em><em>' + pc + ' </em></span>').join('') + '</div>';
   let h = '<div class="anbox scbox v-rank">' + scHero(scX('back', 'Geri'), 'SAYI ÇARKI SIRALAMASI', '', '<div class="scrtabs">' + SCR_TABS.map(([k, n]) => '<button type="button" data-sc="tab" data-v="' + k + '"' + (k === t ? ' class="on" aria-selected="true"' : '') + '>' + n + '</button>').join('') + '</div>');
   h += '<p class="rmsub">' + (t === 'g' ? 'Tüm zamanlar' : (t === 'w' ? 'Her pazartesi sıfırlanır · ' : 'Her ayın 1\'inde sıfırlanır · ') + scrLeft(t)) + (SCR.busy[key] ? ' · yükleniyor…' : '') + '</p>';
   if (SCR.err && rkOn()) h += '<div class="anhint warn">⚠️ Sıralama sunucusuna ulaşılamadı. Puanın telefonda duruyor, sonra yeniden gönderilecek.</div>';
@@ -17535,7 +17596,7 @@ function scDone() {
   if (L === s.lv) s.lv = L + 1; s.n = (s.n | 0) + 1; if (!adOff()) S.adc = (S.adc | 0) + 1; saveState();
   const o = scOv(), w = document.createElement('div'); w.className = 'scwin';
   w.innerHTML = '<div class="scwc">' + (scIsDuel(L) ? '<div class="scmx">' + mixo('saskin', 1, '58 70 244 224') + '</div><h2>mixo\'yu geçtin! 🎉</h2>' : '<h2>Seviye ' + L + ' tamam! 🎉</h2>') + '<div class="scst">' + [1, 2, 3, 4, 5].map(i => '<i class="' + (i <= st ? 'on' : '') + '">⭐</i>').join('') + '</div><p>' + mv + ' hamle · en kısa yol ' + SC.par + (SC.total > SC.pz.par || SC.hn ? '<br><small>' + SC.total + ' hamle' + (SC.hn ? ' + ' + SC.hn + ' ipucu (+' + 2 * SC.hn + ')' : '') + ' · geri alınanlar da sayılır</small>' : '') + (st < 5 ? '<br>5 yıldız için: ' + SC.par + ' hamle' : '') + '</p>' +
-    '<div class="scrw">' + (pc ? '<span>' + pcIco('🧩') + ' +' + pc + '</span>' : '') + (hint ? '<span>💡 +1 ipucu</span>' : '') + (xp ? '<span>⚡ +' + xp + ' puan</span>' : '') + (rp ? '<span>🏆 +' + rp + ' sıralama</span>' : '') + (!first && st > prev ? '<span>Yeni yıldız!</span>' : '') + '</div>' +
+    '<div class="scrw">' + (pc ? '<span>' + pcIco('') + ' +' + pc + '</span>' : '') + (hint ? '<span>💡 +1 ipucu</span>' : '') + (xp ? '<span>⚡ +' + xp + ' puan</span>' : '') + (rp ? '<span>🏆 +' + rp + ' sıralama</span>' : '') + (!first && st > prev ? '<span>Yeni yıldız!</span>' : '') + '</div>' +
     '<p>Sıradaki zorluk: ' + scDiffH(scTargetRating(L + 1)) + '</p><button type="button" class="btn scplay" data-sc="next">Sonraki seviye ▶</button><button type="button" class="btn ghost" data-sc="menu">Seviyeler</button></div>';
   o.querySelector('.scbox').appendChild(w); o.querySelector('.scbox').style.position = 'relative';
   try { const bx = document.createElement('div'); bx.style.cssText = 'position:fixed;inset:0;z-index:97;pointer-events:none;overflow:hidden'; document.body.appendChild(bx); confetti(bx); setTimeout(() => bx.remove(), 3600); } catch (e) { /* konfeti yok */ }
@@ -17860,7 +17921,7 @@ const GD = (() => {
   }
   const say = (t, c) => { const m = q('.gdmsg'); m.className = 'gdmsg ' + (c || ''); m.textContent = t; };
   function draw() {
-    const m = cells(); q('.gdboard').innerHTML = Object.keys(m).map(k => { const [r, c] = k.split(','); return '<i data-k="' + k + '" class="' + (on.has(k) ? 'on' : '') + '" style="grid-area:' + (+r + 1) + '/' + (+c + 1) + '">' + (on.has(k) ? m[k] : '') + (st === 3 && k === '2,0' && !on.has(k) ? '<span class="gdbomb">💣</span>' : '') + '</i>'; }).join('');
+    const m = cells(); q('.gdboard').innerHTML = Object.keys(m).map(k => { const [r, c] = k.split(','); return '<i data-k="' + k + '" class="' + (on.has(k) ? 'on' : '') + '" style="grid-area:' + (+r + 1) + '/' + (+c + 1) + '">' + (on.has(k) ? m[k] : '') + (st === 3 && k === '2,0' && !on.has(k) ? '<span class="gdbomb"></span>' : '') + '</i>'; }).join('');
     q('.gdl').innerHTML = LT.map((l, i) => { const p = xy(i); return '<b style="left:' + p[0] / 2 + '%;top:' + p[1] / 2 + '%">' + l + '</b>'; }).join('');
     q('.gddots').innerHTML = [0, 1, 2, 3].map(i => '<i class="' + (i < st ? 'ok' : i === st ? 'now' : '') + '"></i>').join('');
     q('h2').innerHTML = T[st][0]; q('p').innerHTML = T[st][1]; o.dataset.st = st; q('.gdhint').classList.toggle('pulse', st === 2 && !on.has('1,2')); q('.gdgo').hidden = st < 4; q('.gdgo').textContent = first ? 'Oyuna başla' : 'Tamam'; q('.gdskip').hidden = st > 3 || !first;
@@ -18120,7 +18181,7 @@ window.addEventListener('resize', layout);
   const gb = document.createElement('button'); gb.type = 'button'; gb.id = 'homeGift'; gb.className = 'hgift'; gb.hidden = true;
   { const h = $('mxHome'); if (h) h.parentNode.insertBefore(gb, h); }
   const pend = () => { try { ensureX(); return (S.login && S.login.pend ? 1 : 0) + qReady(); } catch (e) { return 0; } };
-  const giftUpd = () => { const n = pend(); gb.hidden = !n; if (!n) return 0; gb.dataset.h = S.login.pend ? 'login' : 'quest'; gb.setAttribute('aria-label', 'Alınmamış ödül: ' + n); gb.innerHTML = GIFT + '<i>' + n + '</i>'; return n; };
+  const giftUpd = () => { const n = pend(); gb.hidden = !n; if (!n) return 0; gb.dataset.h = S.login.pend ? 'login' : 'quest'; gb.setAttribute('aria-label', 'Alınmamış ödül: ' + n); gb.innerHTML = curSvg('hediye') + '<i>' + n + '</i>'; return n; };
   let nagAt = 0;
   const nag = () => { if (homeEl.hidden || !sheetEl.hidden || !giftUpd() || Date.now() - nagAt < 60000) return; nagAt = Date.now(); MXH.say('parti', S.login.pend ? 'Günlük hediyen seni bekliyor!' : 'Alınmamış ödülün var!', 5000); };
   const _rh = renderHome;
@@ -18255,7 +18316,7 @@ const OW_TABS = [['oz', 'Özet'], ['cards', 'Temalar'], ['pf', 'Profil'], ['ns',
 function owScrollUpd() {
   const e = $('owScroll'); if (!e) return;
   const pts = S.bonusPts || 0, r = pts % SCROLL_PTS;
-  e.innerHTML = SCROLL_SVG + '<b>' + Math.floor(pts / SCROLL_PTS) + '</b><small>' + pcIco('🧩') + ' ' + pcOf() + '</small>';
+  e.innerHTML = SCROLL_SVG + '<b>' + Math.floor(pts / SCROLL_PTS) + '</b><small>' + pcIco('') + ' ' + pcOf() + '</small>';
 }
 function owRender() {
   owScrollUpd();
@@ -18299,7 +18360,7 @@ function owTtHTML() {
     const one = x => row(x.key, ttBadge(x.txt, x.r), cur === x.key), sz = tt.filter(x => !x.bt).sort((a, b) => b.id - a.id || a.r - b.r), bt = tt.filter(x => x.bt);
     h += '</div>' + (sz.length ? '<p class="shh">🏆 Sezon unvanları</p><div class="owtl">' + sz.map(one).join('') + '</div>' : '') + (bt.length ? '<p class="shh">🏅 Rozet unvanları</p><div class="owtl">' + bt.map(one).join('') + '</div>' : '');
   }
-  if (owMine || !admUse()) return h + (tt.length ? '' : '<p class="empty" style="text-align:left">Henüz unvanın yok. Sezon sıralamasında ilk 100\'e girerek ya da Ölümsüz rozet ve efsane başarımlarla unvan kazanırsın.</p>');
+  if (owMine || !admUse()) return h + (tt.length ? '' : emArt('unvan') + '<p class="empty" style="text-align:left">Henüz unvanın yok. Sezon sıralamasında ilk 100\'e girerek ya da Ölümsüz rozet ve efsane başarımlarla unvan kazanırsın.</p>');
   { const lock = inner => '<div class="ttrow lock"><span class="ttrb">' + inner + '</span><span class="ttck">🔒</span></div>';
     const lsz = [1, 2, 3, 4, 7, 50].filter(rk => !tt.some(x => !x.bt && x.id === sid && x.r === rk)), lk = BTL.filter(x => tierOf(x.b) < x.b.t.length);
     if (lsz.length) h += '<p class="owh">Kazanılabilecek sezon unvanları · ' + szNm(sid) + ' sonunda</p><div class="owtl">' + lsz.map(rk => lock(ttBadge(szTitle(sid, 's', rk), rk))).join('') + '</div>';
@@ -18446,8 +18507,8 @@ function admHTML() {
   const s = admSess(), back = '';
   let h = back + (admMsg ? '<p class="rksub">' + rmEsc(admMsg) + '</p>' : '');
   // Test araçları: yalnız bu cihazdaki hesaba ekler (sunucuya bir şey yazmaz)
-  h += '<div class="setsec"><h3>🧪 Test araçları</h3><p class="empty" style="text-align:left">Sende: ' + scrollsOf() + ' 📜 · ' + (S.pc | 0) + ' 🧩 · ' + (S.ham | 0) + ' 🔨 · ' + S.hints + ' 💡 · klasik ' + klMine() + ' · sezon yolu ' + ((S.season && S.season.steps) | 0) + '</p><div class="admg">' +
-    [['sc', '+9999 📜'], ['pc', '+500 🧩'], ['ham', '🔨 20 yap'], ['h', '+50 💡'], ['xp', '+50.000 klasik puan'], ['sy', '+300 yol puanı']].map(x => '<button type="button" class="btn ghost sm" data-a="admgive" data-v="' + x[0] + '">' + x[1] + '</button>').join('') + '</div></div>';
+  h += '<div class="setsec"><h3>🧪 Test araçları</h3><p class="empty" style="text-align:left">Sende: ' + scrollsOf() + ' 📜 · ' + (S.pc | 0) + '  · ' + (S.ham | 0) + '  · ' + S.hints + ' 💡 · klasik ' + klMine() + ' · sezon yolu ' + ((S.season && S.season.steps) | 0) + '</p><div class="admg">' +
+    [['sc', '+9999 📜'], ['pc', '+500 '], ['ham', ' 20 yap'], ['h', '+50 💡'], ['xp', '+50.000 klasik puan'], ['sy', '+300 yol puanı']].map(x => '<button type="button" class="btn ghost sm" data-a="admgive" data-v="' + x[0] + '">' + x[1] + '</button>').join('') + '</div></div>';
   h += '<div class="setsec"><h3>📺 Reklamlar (yalnız bu cihaz)</h3><p class="empty" style="text-align:left">Şu an: <b>' + (adOff() ? 'Kapalı' : 'Açık') + '</b></p><div class="admg">' +
     [['on', 'Aç'], ['off', 'Kapat'], ['try', 'Şimdi bir reklam göster']].map(x => '<button type="button" class="btn sm' + (x[0] !== 'try' && (x[0] === 'off') === adOff() ? '' : ' ghost') + '" data-a="admads" data-v="' + x[0] + '">' + x[1] + '</button>').join('') + '</div></div>';
   if (!s || !s.rt) {
@@ -19189,7 +19250,7 @@ function anRecH() {
   const a = anStore(), k = (v, l, ic) => '<div class="ank"><i>' + ic + '</i><b>' + v + '</b><small>' + l + '</small></div>';
   let h = '<div class="ankgrid">' + k(a.b, 'En yüksek puan', '🏆') + k(a.bw, 'Bir oyunda en çok kelime', '🔤') + k(a.bs, 'Hatasız seri (üst üste)', '🔥') + k(a.wb, 'Bu haftaki en iyi', '📅') + k(a.n, 'Oynanan oyun', '🎮') + k(a.w, 'Toplam kelime', '📚') + '</div>';
   h += '<p class="rmsub anrn">🔤 <b>En çok kelime</b>: tek oyunda toplam doğru kelime sayısı. 🔥 <b>Hatasız seri</b>: yanlış deneme yapmadan art arda bulduğun kelime sayısı; yanlış girince seri sıfırlanır. Seri arttıkça puan çarpanı büyür.</p>';
-  h += '<h3>Rekor ödülleri</h3><div class="anms">' + AN_MS.map((m, i) => { const got = a.ms.indexOf(i) >= 0, t = [m[1].h ? m[1].h + ' 💡' : '', m[1].pc ? m[1].pc + ' 🧩' : '', m[1].sc ? m[1].sc + ' 📜' : ''].filter(Boolean).join(' '); return '<div class="' + (got ? 'got' : '') + '"><b>' + m[0] + '</b><small>puan</small><span>' + pcIco(t) + '</span>' + (got ? '<u>✓</u>' : '') + '</div>'; }).join('') + '</div>';
+  h += '<h3>Rekor ödülleri</h3><div class="anms">' + AN_MS.map((m, i) => { const got = a.ms.indexOf(i) >= 0, t = [m[1].h ? m[1].h + ' 💡' : '', m[1].pc ? m[1].pc + ' ' : '', m[1].sc ? m[1].sc + ' 📜' : ''].filter(Boolean).join(' '); return '<div class="' + (got ? 'got' : '') + '"><b>' + m[0] + '</b><small>puan</small><span>' + pcIco(t) + '</span>' + (got ? '<u>✓</u>' : '') + '</div>'; }).join('') + '</div>';
   h += '<p class="rmsub anrn">Günde ilk ' + AN_RUNRW + ' oyun ödül verir: puan başına papirüs (en çok 10), 15+ kelimede +1 ipucu.</p>';
   if (a.hist.length) h += '<h3>Son oyunlar</h3><div class="anhist">' + a.hist.map(x => { const d = new Date(x.t); return '<div><span>' + String(d.getDate()).padStart(2, '0') + '.' + String(d.getMonth() + 1).padStart(2, '0') + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + '</span><b>' + x.s + '</b><small>' + x.w + ' kelime</small></div>'; }).join('') + '</div>';
   return h;
@@ -19255,7 +19316,7 @@ function renderThemeBtn() {
   b.classList.add('kol'); b.classList.remove('klasik');
   b.innerHTML = kolRz(k.lv, 1) + '<span class="koltx"><b>Koleksiyonum</b><small><em>' + k.n + '</em> öğe · ' + k.pts + ' puan</small><span class="kolbar"><i style="width:' + (k.pts % KOL_PER) / KOL_PER * 100 + '%"></i></span></span><span class="thchev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
 }
-const KOL_CAT = [['th', 'cards', '🖼️', 'Bulmaca temaları'], ['pf', 'pf', '🪪', 'Profil kartları'], ['ns', 'ns', '🌈', 'İsim stilleri'], ['av', 'av', '🧑‍🎨', 'Profil resimleri'], ['em', 'em', '😄', '3B smileyler'], ['fx', 'fx', '🎆', 'Zafer efektleri'], ['bd', 'bd', '🏅', 'Rozet kademeleri'], ['md', 'bd', '🥇', 'Sezon madalyaları']];
+const KOL_CAT = [['th', 'cards', '', 'Bulmaca temaları'], ['pf', 'pf', '', 'Profil kartları'], ['ns', 'ns', '', 'İsim stilleri'], ['av', 'av', '', 'Profil resimleri'], ['em', 'em', '', '3B smileyler'], ['fx', 'fx', '', 'Zafer efektleri'], ['bd', 'bd', '🏅', 'Rozet kademeleri'], ['md', 'bd', '🥇', 'Sezon madalyaları']];
 function owOzHTML() {
   const k = kolData();
   return '<div class="kolhero">' + kolRz(k.lv, 1) + '<span class="kolht"><b>' + KOL_KADEME[kolTier(k.lv) - 1][1] + ' · Seviye ' + k.lv + '</b><small>' + k.n + ' öğe · ' + k.pts + ' puan · sonraki seviyeye ' + (KOL_PER - k.pts % KOL_PER) + ' puan</small><span class="kolbar"><i style="width:' + (k.pts % KOL_PER) / KOL_PER * 100 + '%"></i></span></span></div>' +
@@ -19654,7 +19715,7 @@ function lkHTML() {
   let h = '<div class="rk3h lkhd" style="--h1:#0a3f9e;--h2:#1592d6">' + rkTopH(i >= 0 ? '#' + (i + 1) : '—') + '<div class="rk3s"><span class="rk3si lkh">' + lkSvg + ' <b>Popülerlik</b> · ' + (sz ? (szPrep() ? 'sonuçlar açıklanıyor' : szLeft() > 1 ? szLeft() + ' gün kaldı' : 'son gün') : 'tüm zamanlar') + '</span><button type="button" class="rk3rw" data-a="lkrw">🎁 Ödüller</button></div>' +
     '<div class="rk3m x2" role="tablist">' + [['s', 'Bu sezon'], ['g', 'Genel']].map(t => '<button type="button" role="tab" aria-selected="' + (lkTab === t[0]) + '" class="' + (lkTab === t[0] ? 'on' : '') + '" data-a="lktab" data-v="' + t[0] + '">' + t[1] + '</button>').join('') + '</div></div>';
   if (!L.length) h += '<div class="lkemp">' + lkPic() + (ok || !rkOn() ? '<b>Henüz beğeni alan yok</b><span>Rastgele bir oda oyna. Oyun sonunda ya da profilinden beğenilirsen listeye ilk sen girersin.</span><button type="button" class="btn sm" data-a="lgplay" data-v="r">🏆 Rastgele oda</button>' : lkEr[per] ? '<b>Sıralamaya ulaşılamadı</b><span>İnternet bağlantını kontrol edip yeniden dene.</span><button type="button" class="btn sm" data-a="lkre">Yeniden dene</button>' : '<b>Yükleniyor…</b>') + '</div>';
-  const row = (x, k) => (sz && k === 0 ? dv('1–3. sıra', '🐉 Fantastik ve Premium') : sz && k === 3 ? dv('4–10. sıra', SZ_PACKS.l4.i + ' ' + pw('l4')) : sz && k === 10 ? dv('11–100. sıra', SZ_PACKS.l5.i + ' ' + pw('l5')) : '') +
+  const row = (x, k) => (sz && k === 0 ? dv('1–3. sıra', '' + trIc('prem') + ' Fantastik ve Premium') : sz && k === 3 ? dv('4–10. sıra', SZ_PACKS.l4.i + ' ' + pw('l4')) : sz && k === 10 ? dv('11–100. sıra', SZ_PACKS.l5.i + ' ' + pw('l5')) : '') +
     '<div class="rk3r e5' + (x.me ? ' me' : '') + (k < 10 ? ' t10' : '') + (k < 3 ? ' top top' + (k + 1) : '') + '" data-a="lkpf" data-v="' + rmEsc(x.pid) + '"' + (x.me ? ' id="rkMeRow"' : '') + '><span class="rk3k">' + (k < 3 ? '<span role="img" aria-label="' + (k + 1) + '. sıra">' + ['🥇', '🥈', '🥉'][k] + '</span>' : k + 1) + '</span><span class="rk3a">' + (avHas(x.av) ? avatarSvg(x.av, 46) : '<i class="rkini">?</i>') + '</span><span class="rk5c"><span class="rk3nm">' + nsHTML(x.n, x.ns, !x.me) + '</span></span><span class="rk3v lkv">' + lkSvg + nf(x.p) + '</span></div>';
   h += '<div class="rk3l">' + L.slice(0, 100).map(row).join('') + '</div>';
   const up = i > 0 ? L[Math.min(i, L.length) - 1] : null;
@@ -19693,8 +19754,8 @@ function guideHTML() {
     sec('👍', 'Beğeni ve popülerlik', 'Rakiplerinin seni ne kadar sevdiği', lkInfoH()) +
     sec('🗺️', 'Yol puanı', 'Sezon Yolu seviyeni artırır', SG_INFO()) +
     sec('⭐', 'Yıldızlar', 'İpucu ve hataya göre 1–5', '<p>Hatasız ve ipucusuz biten bulmaca 5 yıldızdır. <b>İlk ipucu yıldız düşürmez</b>, çekiç hiç düşürmez. Zor bulmacada daha çok hata hakkın olur.</p>' + tb(['6 kelimede serbest hata', '1', '2', '3', '4', '5'], [['Zorluk'].concat([1, 2, 3, 4, 5].map(k => String(k + 1)))]) + '<button type="button" class="qlink" data-a="starinfo">Ayrıntılı hesap</button>') +
-    sec('📜', 'Papirüs ve parşömen', 'Oyunun parası', '<p>' + PC_PER + ' 🧩 papirüs = 1 📜 parşömen · ' + GP_SC.toLocaleString('tr-TR') + ' 📜 = 1 Altın Parşömen.</p>' + tb(['Nereden?', 'Ne kadar?'], [['Klasik bulmaca (ilk çözüm)', '3–10 🧩'], ['Her 20. bulmaca', '+1 📜'], ['Bonus kelime (' + PC_BP + ' puanda)', '1 🧩'], ['Klasik Yol, her seviye', '5 🧩'], ['Klasik Yol, her 5 seviye', '1 📜'], ['Günlük ve haftalık görev', '🧩 📜 🔨'], ['Dart hedefi', '8–21 🧩 · iki vuruşta bir 💡']])) +
-    sec('🔨', 'Çekiç ve ipucu', 'Takılınca yardım', '<p><b>💡 İpucu</b> bir harf açar. Bir bulmacayı ilk kez bitirince zorluğuna göre ipucu kazanırsın: seviye 1 yok, 2–3 için 1, 4–5 için 2.</p><p><b>🔨 Çekiç</b> seçtiğin kutuyu açar ya da bombayı etkisiz bırakır; yalnız klasik bulmacada çalışır. En çok ' + HAM_MAX + ' çekiç taşınır.</p>');
+    sec('📜', 'Papirüs ve parşömen', 'Oyunun parası', '<p>' + PC_PER + '  papirüs = 1 📜 parşömen · ' + GP_SC.toLocaleString('tr-TR') + ' 📜 = 1 Altın Parşömen.</p>' + tb(['Nereden?', 'Ne kadar?'], [['Klasik bulmaca (ilk çözüm)', '3–10 '], ['Her 20. bulmaca', '+1 📜'], ['Bonus kelime (' + PC_BP + ' puanda)', '1 '], ['Klasik Yol, her seviye', '5 '], ['Klasik Yol, her 5 seviye', '1 📜'], ['Günlük ve haftalık görev', ' 📜 '], ['Dart hedefi', '8–21  · iki vuruşta bir 💡']])) +
+    sec('', 'Çekiç ve ipucu', 'Takılınca yardım', '<p><b>💡 İpucu</b> bir harf açar. Bir bulmacayı ilk kez bitirince zorluğuna göre ipucu kazanırsın: seviye 1 yok, 2–3 için 1, 4–5 için 2.</p><p><b> Çekiç</b> seçtiğin kutuyu açar ya da bombayı etkisiz bırakır; yalnız klasik bulmacada çalışır. En çok ' + HAM_MAX + ' çekiç taşınır.</p>');
 }
 XV_T.guide = ['Puan ve ödüller', guideHTML];
 { const _xg4 = XA; XA = function (a, v) {
@@ -19702,7 +19763,7 @@ XV_T.guide = ['Puan ve ödüller', guideHTML];
   if (a === 'sginfo') { miniWin('Sezon Yolu nasıl işler?', SG_INFO()); return true; }
   if (a === 'szgo') { rkMode = 's'; rkTab = v === 's' ? 's' : v === 'a' ? 'a' : 'p'; if (view !== 'rank') { vHist.push(view); vLast = 'rank'; } view = 'rank'; renderSheet(); const c = sheetEl.querySelector('.card'); if (c) c.scrollTop = 0; return true; }
   if (a === 'quest' || a === 'shopgo') { view = a === 'quest' ? 'quest' : 'shop'; renderSheet(); return true; }
-  if (a === 'hamsc') { const q = String(v).split(':'), n = +q[0] || 1, c = +q[1] || 1; if (hamOf() + n > HAM_MAX) { toast('En fazla ' + HAM_MAX + ' çekiç taşıyabilirsin · sende ' + hamOf(), 2800); return true; } if (!shPay(c)) return true; S.ham = hamOf() + n; shDone('🔨 +' + n + ' çekiç · −' + c + ' parşömen'); try { hamUpd(); } catch (e) { /* oyun ekranı */ } return true; }
+  if (a === 'hamsc') { const q = String(v).split(':'), n = +q[0] || 1, c = +q[1] || 1; if (hamOf() + n > HAM_MAX) { toast('En fazla ' + HAM_MAX + ' çekiç taşıyabilirsin · sende ' + hamOf(), 2800); return true; } if (!shPay(c)) return true; S.ham = hamOf() + n; shDone(' +' + n + ' çekiç · −' + c + ' parşömen'); try { hamUpd(); } catch (e) { /* oyun ekranı */ } return true; }
   const r4 = _xg4.apply(this, arguments);
   if (/^(rkmode|rktab|szrw|badges|stats|klv|season|settings)$/.test(a)) { const c = sheetEl.querySelector('.card'); if (c) c.scrollTop = 0; sheetEl.scrollTop = 0; }   // yeni ekran/sekme baştan başlar
   return r4; }; }
