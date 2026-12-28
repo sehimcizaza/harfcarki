@@ -1,7 +1,7 @@
 {
-  "htmlVersion": 482,
+  "htmlVersion": 483,
   "htmlUrl": "harf-carki.html",
   "apkVersionCode": 3,
   "apkUrl": "https://github.com/sehimcizaza/harfcarki/releases/latest",
-  "notes": "Yılbaşı teması yeniden çizildi"
+  "notes": "Sayı Çarkı ve Görevler açılma hatası giderildi"
 }

@@ -4324,7 +4324,7 @@ const _W = i => { const b = atob(window.HCR['w' + i]), u = new Uint8Array(b.leng
 
 (function () {
   'use strict';
-  const HTML_VERSION = 482;
+  const HTML_VERSION = 483;
 const MEAN = _W(0);
 const EXTRA = _W(1);
 const DICT = _W(2);
@@ -15785,6 +15785,7 @@ const lgRw = (r, t) => LG_RW[r - 1] ? Math.round(LG_RW[r - 1] * LG_MUL[t]) : 0;
 let lgNet = null, lgBusy = 0, lgErr = '', lgAt = 0, lgJt = 0;
 function lgS() {
   const wk = lgWk(); let z = S.lg; if (!z || typeof z !== 'object') z = S.lg = { wk, t: 0, p: 0, g: null, old: null, h: [] };
+  if (!Array.isArray(z.h)) z.h = [];
   if (wk > z.wk) {
     if (z.old) lgFin(z.old, z.old.net || []);   // iki hafta geçmiş: eskisini eldeki listeyle kapat
     if (z.p > 0) z.old = { wk: z.wk, t: z.t, p: z.p, g: z.g, net: lgNet && lgNet.wk === z.wk ? lgNet.list : [], at: Date.now() };
@@ -16874,6 +16875,8 @@ function qState() {
   }
   if (Q.w !== w) { Q.w = w; Q.wp = 0; Q.wc = 0; Q.wp2 = 0; Q.wc2 = 0; Q.we = {}; }
   if (!Q.we || typeof Q.we !== 'object') Q.we = {};
+  if (!Q.p || typeof Q.p !== 'object') Q.p = {}; if (!Q.c || typeof Q.c !== 'object') Q.c = {};
+  if (!Array.isArray(Q.ids) || !Q.ids.length) { Q.d = ''; return qState(); }
   return Q;
 }
 const qList = () => qState().ids.map(id => Q_POOL.find(q => q[0] === id)).filter(Boolean);
@@ -17340,6 +17343,8 @@ function scrSt() {
   if (!z || typeof z !== 'object') {   // ilk açılış: eski seviyelerin yıldızları genel puana sayılır
     const st = scSt().st; z = S.scr = { g: Object.keys(st).reduce((a, L) => a + scrPts(st[L] | 0, scTargetRating(+L)), 0), w: { k: '', v: 0 }, m: { k: '', v: 0 }, h: {}, ms: [], put: {} };
   }
+  // sunucu boş {} ve [] alanlarını saklamaz: hesaptan geri yüklenen kayıtta eksik gelirler
+  if (!z.h || typeof z.h !== 'object') z.h = {}; if (!z.put || typeof z.put !== 'object') z.put = {}; if (!Array.isArray(z.ms)) z.ms = []; z.g = z.g | 0;
   ['w', 'm'].forEach(t => { const k = scrKey(t), o = z[t] || (z[t] = { k: '', v: 0 }); if (o.k !== k) { if (o.k && o.v > 0) z.h[o.k] = o.v; o.k = k; o.v = 0; } });
   return z;
 }
