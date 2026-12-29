@@ -4405,7 +4405,7 @@ const _W = i => { const b = atob(window.HCR['w' + i]), u = new Uint8Array(b.leng
 
 (function () {
   'use strict';
-  const HTML_VERSION = 504;
+  const HTML_VERSION = 505;
 const MEAN = _W(0);
 const EXTRA = _W(1);
 const DICT = _W(2);
@@ -14475,10 +14475,9 @@ const WHCV = (() => {
   }
   return { frame };
 })();
-// Hareketlerin saatini biz ilerletiriz: ~30 kare. Harf çizerken durmaz; yalnız adımlar parmağa yer bırakacak kadar seyrekleşir.
+// Hareketlerin saatini biz ilerletiriz: en çok ~15 kare (telefon ısınmasın). Harf çizerken durmaz; yalnız adımlar parmağa yer bırakacak kadar seyrekleşir.
 {
-  let clock = 0, turn = 0, last = performance.now(), drag = false, touched = performance.now();
-  ['pointerdown', 'pointermove', 'pointerup'].forEach(ev => document.addEventListener(ev, () => { touched = performance.now(); }, { capture: true, passive: true }));
+  let clock = 0, turn = 0, last = performance.now(), drag = false;
   const svgs = () => [].slice.call(document.querySelectorAll('#scene svg, #g2deco svg')).filter(v => !v.ownerSVGElement && v.pauseAnimations && !v.closest('#whfx') && v.querySelector(AN_SEL));
   const idle = () => { const c = document.body.classList; return document.hidden || c.contains('homeon') || c.contains('fxlite') || themeStill() || !sheetEl.hidden || !doneEl.hidden || c.contains('ovopen') || (roomRun && !rmOv().hidden) || (typeof FRONT === 'object' && !FRONT.ok($('scene'))); };
   let syncAt = 0;
@@ -14494,7 +14493,7 @@ const WHCV = (() => {
     if (!window.__HC_SMIL) {
       try { if (now - syncAt > 450) { syncAt = now; CV.sync(svgs()); } CV.frame(clock, drag ? turn : -1); WHCV.frame(clock); } catch (e) { /* sahne yok */ }
     } else svgs().forEach(v => { try { v.pauseAnimations(); v.setCurrentTime(clock); } catch (e) { /* SMIL yok */ } });
-    requestAnimationFrame(() => setTimeout(() => { const cost = Math.max(0, performance.now() - t0 - 8); const gap = performance.now() - touched > 10000 ? 66 : 42; setTimeout(tick, drag ? Math.max(50, Math.min(160, cost * 4)) : Math.max(8, gap - (performance.now() - now), Math.min(150, cost * 2.5))); }, 0));
+    requestAnimationFrame(() => setTimeout(() => { const cost = Math.max(0, performance.now() - t0 - 8); setTimeout(tick, drag ? Math.max(66, Math.min(160, cost * 4)) : Math.max(8, 66 - (performance.now() - now), Math.min(150, cost * 2.5))); }, 0));
   };
   setTimeout(tick, 600);
   { const _at = applyTheme; applyTheme = function () { const r = _at.apply(this, arguments); syncAt = 0; return r; }; }
