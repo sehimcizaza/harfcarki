@@ -1,7 +1,7 @@
 {
- "htmlVersion": 502,
+ "htmlVersion": 504,
  "htmlUrl": "harf-carki.html",
  "apkVersionCode": 3,
  "apkUrl": "https://github.com/sehimcizaza/harfcarki/releases/latest",
- "notes": "Görüş bildir düğmesi, otomatik hata kaydı, karanlık görünümde soluk isim stilleri düzeltildi."
+ "notes": "Temalı ekranlarda telefon yükü azaltıldı"
 }

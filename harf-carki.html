@@ -3982,6 +3982,9 @@ body.bxf.bxf.bx.bx.themed #grid .cell.on:not(.tk) { background: linear-gradient(
 body.bxw.bxw.themed .wheel { background: radial-gradient(circle at 40% 30%, color-mix(in srgb, #fff 80%, transparent), color-mix(in srgb, var(--bxw) 84%, transparent) 70%); box-shadow: 0 14px 40px rgba(0,0,0,.3), inset 0 0 0 3px var(--bxe), inset 0 0 26px color-mix(in srgb, var(--bxh) 24%, transparent); }
 /* açık yüzlü çarkta karanlık görünümde de harfler koyu kalır */
 body.bxw .wheel { --ink: #13233D; }
+.nrchk { display: flex; gap: 10px; align-items: flex-start; text-align: left; margin: 4px 0 8px; cursor: pointer; }
+.nrchk input { width: 22px; height: 22px; flex: none; margin: 1px 0 0; }
+.nrchk small { display: block; opacity: .75; }
 .fbov { align-items: flex-start; overflow-y: auto; padding-top: max(24px, 6vh); }
 .fbov textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 10px 12px; border-radius: 12px; border: 1.5px solid rgba(128,140,170,.45); background: transparent; color: inherit; resize: vertical; }
 .fbov .fbn { display: block; text-align: right; opacity: .75; }
@@ -4402,7 +4405,7 @@ const _W = i => { const b = atob(window.HCR['w' + i]), u = new Uint8Array(b.leng
 
 (function () {
   'use strict';
-  const HTML_VERSION = 502;
+  const HTML_VERSION = 504;
 const MEAN = _W(0);
 const EXTRA = _W(1);
 const DICT = _W(2);
@@ -14358,29 +14361,72 @@ const CV = (() => {
   }
   const sig = svg => { const r = svg.getBoundingClientRect(); return Math.round(r.left) + ',' + Math.round(r.top) + ',' + Math.round(r.width) + ',' + Math.round(r.height) + ',' + innerWidth + 'x' + innerHeight + ',' + svg.querySelectorAll('image[style*="none"],g[style*="none"]').length + ',' + [].map.call(svg.querySelectorAll('image'), e => e.hasAttribute('data-off') ? 1 : 0).join('') + [].map.call(svg.querySelectorAll('.bzo'), g => (g.getAttribute('transform') || '') + g.style.display).join(); };
   function drop(svg) { const y = L.get(svg); if (!y) return; if (y.cv) y.cv.remove(); (y.move || []).forEach(k => { k.style.visibility = ''; }); svg.style.willChange = ''; L.delete(svg); }
-  let builds = 0;
+  let builds = 0, cropWait = [];
+  // Isınma: her karede tüm ekran yerine yalnız içeriğin gezdiği bölge yeniden çizilir (görüntü aynı kalır).
+  // Bölge, animasyonlar baştan sona küçük bir tuvale üst üste çizilerek bulunur.
+  // Ölçüm takılma yapmasın diye küçük dilimlere bölünür; sonuç aynı tema için saklanır.
+  const CROPS = new Map(); let lastT = 0;
+  function apply(y, r) {
+    const cv = y.cv; if (!r) return;
+    const W = cv.width, H = cv.height, sx = parseFloat(cv.style.width) / W, sy = parseFloat(cv.style.height) / H;
+    cv.style.left = (parseFloat(cv.style.left) + r[0] * sx) + 'px'; cv.style.top = (parseFloat(cv.style.top) + r[1] * sy) + 'px';
+    cv.style.width = (r[2] * sx) + 'px'; cv.style.height = (r[3] * sy) + 'px'; cv.width = r[2]; cv.height = r[3];
+    for (const q of y.parts) { q.base[4] -= r[0]; q.base[5] -= r[1]; }
+    paintLayer(y, lastT);   // boyut değişince tuval silinir: aynı karede yeniden çiz
+  }
+  function paintLayer(y, t) {
+    const cx = y.cx; cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, y.cv.width, y.cv.height);
+    for (const q of y.parts) { cx.setTransform.apply(cx, q.base); try { for (const n of q.tree) draw(cx, n, t, 1); } catch (e) { /* kare atlanır */ } }
+  }
+  function crop(y) {
+    const cv = y.cv, W = cv.width, H = cv.height; if (window.__HC_NOCROP || W * H < 250000) return true;
+    for (const i of IMG.values()) if (!i.complete) return false;   // resim gelmeden ölçülmez
+    const key = (document.body.dataset.theme || '') + '|' + (S && S.theme) + '|' + W + 'x' + H + '|' + y.parts.length + '|' + y.parts.map(q => q.base.map(v => v.toFixed(1)).join()).join(';') + '|' + y.s;
+    if (CROPS.has(key)) { apply(y, CROPS.get(key)); return true; }
+    let T = 0, mn = Infinity;
+    for (const q of y.srcs) q.querySelectorAll('animate,animateTransform,animateMotion,set').forEach(a => { const d = sec(a.getAttribute('dur')); T = Math.max(T, sec(a.getAttribute('begin')) + d); if (d) mn = Math.min(mn, d); });
+    if (!T || mn === Infinity) return true;
+    T = Math.min(T * 2, 240);
+    const K = 6, o = document.createElement('canvas'); o.width = Math.ceil(W / K); o.height = Math.ceil(H / K);
+    const c = o.getContext('2d', { willReadFrequently: true }), step = Math.max(Math.min(mn / 24, .25), T / 720);
+    const done = r => { CROPS.set(key, r); if (CROPS.size > 60) CROPS.delete(CROPS.keys().next().value); if (cv.isConnected) apply(y, r); };
+    let t = 0;
+    const slice = () => {
+      if (!cv.isConnected) return;
+      const t0 = performance.now();
+      try { for (; t <= T && performance.now() - t0 < 6; t += step) for (const q of y.parts) { c.setTransform(q.base[0] / K, q.base[1] / K, q.base[2] / K, q.base[3] / K, q.base[4] / K, q.base[5] / K); for (const n of q.tree) draw(c, n, t, 1); } } catch (e) { return; }
+      if (t <= T) { setTimeout(slice, 40); return; }
+      const d = c.getImageData(0, 0, o.width, o.height).data; let x0 = o.width, y0 = o.height, x1 = -1, y1 = -1;
+      for (let j = 0, k = 3; j < o.height; j++) for (let i = 0; i < o.width; i++, k += 4) if (d[k]) { if (i < x0) x0 = i; if (i > x1) x1 = i; if (j < y0) y0 = j; if (j > y1) y1 = j; }
+      if (x1 < 0) return done(null);
+      const M = 40;   // güvenlik payı
+      x0 = Math.max(0, (x0 * K - M) & ~1); y0 = Math.max(0, (y0 * K - M) & ~1); x1 = Math.min(W, ((x1 + 1) * K + M + 1) & ~1); y1 = Math.min(H, ((y1 + 1) * K + M + 1) & ~1);
+      const w = x1 - x0, h = y1 - y0; done(w < 2 || h < 2 || w * h > .9 * W * H ? null : [x0, y0, w, h]);
+    };
+    setTimeout(slice, 250);
+    return true;
+  }
+  const cropRun = () => { cropWait = cropWait.filter(y => y.cv.isConnected && !crop(y)); };
   return {
     builds: () => builds,
     // verilen kök SVG'leri katmana çevirir; yeri/boyu değişeni yeniden kurar
     sync(list) {
       let same = list.length === L.size;
       if (same) for (const svg of list) { const y = L.get(svg); if (!y || !svg.isConnected || (y.cv && !y.cv.isConnected) || y.s !== sig(svg)) { same = false; break; } }
-      if (same) return;
-      [...L.keys()].forEach(drop); builds++;
+      if (same) { if (cropWait.length) cropRun(); return; }
+      [...L.keys()].forEach(drop); builds++; cropWait = [];
       let prev = null;
       list.forEach(svg => {
         const s = sig(svg); let b = null; try { b = build(svg, prev); } catch (e) { b = null; }
         L.set(svg, b ? Object.assign(b, { s }) : { s });
-        if (!b) prev = null; else if (!b.joined) prev = b;
+        if (!b) prev = null; else if (!b.joined) { prev = b; b.srcs = [svg]; cropWait.push(b); } else if (prev) prev.srcs.push(svg);
       });
+      cropRun();
     },
     // turn verilirse (parmak çarktayken) her adımda yalnız bir tuval
     frame(t, one) {
       const all = [...L.values()].filter(y => y.cv);
-      (one >= 0 && all.length > 1 ? [all[one % all.length]] : all).forEach(y => {
-        const cx = y.cx; cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, y.cv.width, y.cv.height);
-        for (const q of y.parts) { cx.setTransform.apply(cx, q.base); try { for (const n of q.tree) draw(cx, n, t, 1); } catch (e) { /* kare atlanır */ } }
-      });
+      lastT = t; (one >= 0 && all.length > 1 ? [all[one % all.length]] : all).forEach(y => paintLayer(y, t));
       // katmana çevrilemeyenler (maske vb.) eskisi gibi
       L.forEach((y, svg) => { if (!y.tree) try { svg.setCurrentTime(t); } catch (e) { /* yok */ } });
     },
@@ -18660,6 +18706,7 @@ const banText = b => b.u === 0 ? 'süresiz' : new Date(b.u).toLocaleString('tr-T
 function banBlock() { if (!banSelf()) return false; toast('Hesabın ' + banText(banMap[myPid()]) + ' çevrimiçi özelliklerden yasaklandı.', 4500); return true; }
 async function banLoad() {
   if (!rkOn()) return;
+  nrApply().catch(() => {});
   try { const v = await rkReq(RK_DB + '/ban.json'); banMap = v && typeof v === 'object' ? v : {}; if (!sheetEl.hidden && (view === 'rank' || view === 'pf' || view === 'settings')) renderKeep(); } catch (e) { /* ağ yok */ }
 }
 setTimeout(banLoad, 2500); setInterval(() => { try { if (!document.hidden && !playing()) banLoad(); } catch (e) { /* ağ yok */ } }, 20 * 60000);
@@ -18900,7 +18947,7 @@ async function admPlayerPaths(pid) {
   const read = async (x, q) => { try { return await admTry(() => rkReq(RK_DB + x + '.json' + (q || ''))); } catch (e) { miss.push(x + ' ' + admWhy(e)); return undefined; } };
   const keys = async x => Object.keys((await read(x, '?shallow=true')) || {});
   const pf = await read('/pf/' + pid), lb = await read('/lb/' + pid), own = await read('/pid/' + pid);
-  ['pf', 'lb', 'pid', 'urep', 'lk/g', 'sc/g', 'fb', 'err'].forEach(add);
+  ['pf', 'lb', 'pid', 'urep', 'lk/a', 'lk/g', 'sc/g', 'fb', 'err'].forEach(add);
   for (let i = 1; i <= szNow(); i++) { add('sz/' + i); add('lk/' + i); }
   for (let w = 1; w <= anWk(); w++) add('an/' + w);
   SCR_TABS.forEach(([t]) => { const k = scrKey(t); if (k[0] === 'w') for (let w = 1; w <= +k.slice(1); w++) add('sc/w' + w); else if (k[0] === 'm') for (let y = 2026; y * 100 + 1 <= +k.slice(1); y++) for (let m = 1; m <= 12 && y * 100 + m <= +k.slice(1); m++) add('sc/m' + (y * 100 + m)); });
@@ -19014,6 +19061,50 @@ function admInHTML(tab) {
     if (a === 'admindelall' && isAdmin()) { askConfirm({ title: 'Tümü silinsin mi?', text: (v === 'fb' ? 'Bütün görüşler' : 'Bütün hata kayıtları') + ' kalıcı olarak silinir.', yes: 'Tümünü sil', danger: true }, () => { admReq('/' + v, 'DELETE').then(() => { if (v === 'fb') admFb = {}; else admErrs = {}; renderSheet(); }, e => toast(admErr(e), 4000)); }); return true; }
     return _xa.apply(this, arguments);
   };
+}
+/* ---- Yasaklama + isim sıfırlama (tek işlem). /nr/<ID> = { o: eski ad, n: yeni ad, t } ---- */
+let admBanBusy = false;
+async function admBanRun(pid, until, reset) {
+  if (admBanBusy) return; admBanBusy = true;
+  miniClose(); toast(reset ? 'Yasaklanıyor, isim sıfırlanıyor…' : 'Yasaklanıyor…', 20000);
+  let old = '', yeni = '', sorun = '';
+  const put = (path, v) => admTry(() => admReq(path, 'PUT', v));
+  const enc = x => '/' + x.split('/').map(encodeURIComponent).join('/');
+  try {
+    let F = null;
+    if (reset) {
+      F = await admPlayerPaths(pid); old = String(F.n || '');
+      if (old) {
+        yeni = 'Oyuncu' + (1000 + Math.floor(Math.random() * 9000));
+        try { await put('/nr/' + pid, { o: old, n: yeni, t: { '.sv': 'timestamp' } }); }
+        catch (e) { sorun = 'isim sıfırlanamadı (rules güncel mi?)'; yeni = ''; }
+      } else sorun = F.miss.length ? 'isim okunamadı, sıfırlanmadı' : 'kayıtlı ismi yok';
+    }
+    await put('/ban/' + pid, { u: until }); banMap[pid] = { u: until };
+    if (yeni) {
+      // bütün listelerdeki adı değiştir
+      const yol = Object.keys(F.P).filter(x => /^(lb|pf|sz|lk|an|sc|lg)\//.test(x));
+      for (let i = 0; i < 7; i++) { const d = new Date(szT() - i * 864e5); yol.push('dl/' + (d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate()) + '/' + pid); }
+      let kalan = F.miss.length;
+      const bir = async x => { try { const r = await admTry(() => rkReq(RK_DB + enc(x) + '.json')); if (r && r.n !== undefined && r.n !== yeni) await put(enc(x) + '/n', yeni); } catch (e) { kalan++; } };
+      for (let i = 0; i < yol.length; i += 4) await Promise.all(yol.slice(i, i + 4).map(bir));
+      if (nmKey(old)) { try { await put('/nm/' + encodeURIComponent(nmKey(old)), { p: ADM_PID, t: { '.sv': 'timestamp' } }); } catch (e) { kalan++; } }
+      if (kalan) sorun = kalan + ' kayıtta eski ad kalmış olabilir, yeniden dene';
+      if (pfCtx && pfCtx.pid === pid && pfCtx.rec) pfCtx.rec.n = yeni;
+      if (admUrep && admUrep[pid]) Object.values(admUrep[pid]).forEach(r => { r.n = yeni; });
+    }
+    toast('Yasaklandı: ' + pid + ' · ' + banText(banMap[pid]) + (yeni ? ' · isim “' + old + '” → “' + yeni + '”' : '') + (sorun ? ' · ' + sorun : ''), sorun ? 9000 : 5000);
+  } catch (e) { toast(admErr(e), 4500); }
+  admBanBusy = false; if (view === 'pf' || view === 'adm') renderSheet();
+}
+// oyuncu tarafı: adım sıfırlandıysa telefondaki ad da değişir
+async function nrApply() {
+  if (!rkOn() || !S.nick) return;
+  let r = null; try { r = await rkReq(RK_DB + '/nr/' + myPid() + '.json'); } catch (e) { return; }
+  if (!r || !r.o || !r.n || nmKey(S.nick) !== nmKey(r.o) || playing()) return;
+  S.nick = String(r.n).slice(0, 10); nickDraft = null; nickEdit = false; saveState(); renderHome(); if (!sheetEl.hidden) renderKeep();
+  try { nmClaim(S.nick); pfSync(true); idSync(); } catch (e) { /* yasak bitince gönderilir */ }
+  askConfirm({ title: 'İsmin sıfırlandı', text: 'Adın kurallara uygun bulunmadığı için “' + rmEsc(S.nick) + '” olarak değiştirildi. İstersen şimdi yeni bir ad seçebilirsin.', no: 'Sonra', yes: 'Yeni ad seç' }, () => { view = 'settings'; nickEdit = true; sheetEl.hidden = false; renderSheet(); const i = $('nickIn'); if (i) { i.scrollIntoView({ block: 'center' }); i.focus(); } });
 }
 function admRepRows() {
   return Object.keys(admRep || {}).map(w => { const o = admRep[w] && typeof admRep[w] === 'object' ? admRep[w] : {}, ids = Object.keys(o); let t = 0, m = '', k = 'err'; ids.forEach(i => { t = Math.max(t, +o[i].t || 0); if (!m && o[i].m) m = o[i].m; if (o[i].k === 'miss') k = 'miss'; }); return { w, n: ids.length, m, k, t }; }).sort((a, b) => b.n - a.n || b.t - a.t);
@@ -19152,14 +19243,14 @@ const admBanBtn = r => {
       if (!isAdmin()) return true;
       const pid = v, nm = (pfCtx && pfCtx.pid === pid && pfCtx.rec ? pfCtx.rec.n : '') || '';
       const opts = [['1 saat', 36e5], ['1 gün', 864e5], ['7 gün', 7 * 864e5], ['30 gün', 30 * 864e5], ['Süresiz', 0]];
-      miniWin('Yasakla · ' + rmEsc(nm || pid), '<p class="empty">ID: <b>' + rmEsc(pid) + '</b>' + (banOn(pid) ? '<br>Şu an: ' + banText(banMap[pid]) : '') + '</p><div class="owl">' +
+      miniWin('Yasakla · ' + rmEsc(nm || pid), '<p class="empty">ID: <b>' + rmEsc(pid) + '</b>' + (banOn(pid) ? '<br>Şu an: ' + banText(banMap[pid]) : '') + '</p><label class="nrchk"><input type="checkbox" id="admNr" checked><span><b>İsmini de sıfırla</b><small>Ad uygunsuzsa işaretli kalsın. Yeni adı “Oyuncu1234” gibi olur, eski adı geri alamaz.</small></span></label><p class="empty">Süreyi seç:</p><div class="owl">' +
         opts.map(o => '<button type="button" class="btn ghost" data-a="admbanset" data-v="' + rmEsc(pid) + '|' + o[1] + '">' + o[0] + '</button>').join('') + (banOn(pid) ? '<button type="button" class="btn" data-a="admunban" data-v="' + rmEsc(pid) + '">Yasağı kaldır</button>' : '') + '</div>');
       return true;
     }
     if (a === 'admbanset') {
       const [pid, d] = String(v).split('|'), dur = +d, until = dur ? Math.round(szT() + dur) : 0;
       if (!isAdmin() || !/^[A-Z0-9]{6}$/.test(pid)) return true;
-      admReq('/ban/' + pid, 'PUT', { u: until }).then(() => { banMap[pid] = { u: until }; miniClose(); toast('Yasaklandı: ' + pid + ' · ' + banText(banMap[pid]), 3500); if (view === 'pf') renderSheet(); }, e => { miniClose(); toast(admErr(e), 4500); });
+      admBanRun(pid, until, !!($('admNr') && $('admNr').checked));
       return true;
     }
     if (a === 'admunban') {
