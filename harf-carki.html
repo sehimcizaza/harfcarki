@@ -3670,6 +3670,8 @@ body.themed #grid[data-cs="cut"] .cell:not(.on):not(.cat):not(.qh):not(.flash) {
 .scrrw span.got { opacity: .5; text-decoration: line-through; }
 .scrwin { text-align: center; font-size: 17px; line-height: 1.7; }
 .cvfx, #whcv { position: absolute; pointer-events: none; display: block; }
+/* Festival Gecesi: üst süs BULMACA yazısının arkasında kalıyordu; yazıya kendi zemini */
+body.tk-mx_festival #lvlSmall { background: #fffaf0; color: #20143c; border-radius: 6px; padding: 1px 5px; box-shadow: 0 0 0 1px rgba(32,20,60,.18); justify-self: start; align-self: flex-start; width: max-content; position: relative; }
 #whcv { z-index: 3; }
 #scene .scn-in > svg { will-change: auto !important; }
 #whfx[style*="hidden"] *, #whfx[style*="hidden"] *::before, #whfx[style*="hidden"] *::after { animation: none !important; }
@@ -4405,7 +4407,7 @@ const _W = i => { const b = atob(window.HCR['w' + i]), u = new Uint8Array(b.leng
 
 (function () {
   'use strict';
-  const HTML_VERSION = 505;
+  const HTML_VERSION = 506;
 const MEAN = _W(0);
 const EXTRA = _W(1);
 const DICT = _W(2);
@@ -14327,9 +14329,73 @@ const CV = (() => {
     cx.restore();
   }
   const anim_ = e => !!(e.matches && (ANT.test(e.tagName) || e.querySelector('animate,animateTransform,animateMotion,set')));
+  // ===== Deneme (yalnız Festival Gecesi): parçalar bir kez çizilir, ekran kartı yalnız hareket ettirir =====
+  // Animasyonlar aynı; her karede yeniden çizim yok. Tanımadığı bir şey görürse eski tuval yöntemine döner.
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const gpuOn = () => !window.__HC_NOGPU && document.body.classList.contains('tk-mx_festival') && !!Element.prototype.animate;
+  function gpuBuild(svg) {
+    const ctm = svg.getScreenCTM(), r = svg.getBoundingClientRect(), par = svg.parentNode, pr = par.getBoundingClientRect();
+    if (!ctm || !r.width || !r.height || Math.abs(ctm.b) > 1e-6 || Math.abs(ctm.c) > 1e-6) return null;
+    const k = ctm.a, box = document.createElement('div'), anims = [], move = [];
+    const x0 = Math.max(r.left, 0), y0 = Math.max(r.top, 0), bw = Math.min(r.right, innerWidth) - x0, bh = Math.min(r.bottom, innerHeight) - y0;
+    if (bw < 8 || bh < 8) return null;
+    const node0 = parent => { const d = document.createElement('div'); d.style.cssText = 'position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0'; parent.appendChild(d); return d; };
+    const root = node0(box); root.style.transform = 'translate(' + (ctm.e - x0) + 'px,' + (ctm.f - y0) + 'px)';
+    const mat = m => 'matrix(' + [m.a, m.b, m.c, m.d, m.e * k, m.f * k].join(',') + ')';
+    const run = (el, frames, a) => {
+      const dur = sec(a.getAttribute('dur')) * 1000, n = frames.length - 1;
+      // saniyede ~30 adım: hareket akıcı kalır, değişmeyen karede ekran yenilenmez
+      frames.forEach((f, i) => { f.offset = i / n; if (i < n) f.easing = 'steps(' + Math.max(1, Math.round(dur / n * .03)) + ')'; });
+      const an = el.animate(frames, { duration: dur, delay: sec(a.getAttribute('begin')) * 1000, iterations: Infinity, fill: 'both' }); an.pause(); anims.push(an);
+    };
+    const leaf = (e, parent, sx) => {
+      const b = e.getBBox(), sw = (e.getAttribute('stroke') && e.getAttribute('stroke') !== 'none' ? parseFloat(e.getAttribute('stroke-width') || 1) : 0), P = sw / 2 + 2;
+      const h = sx ? sx.max : b.height, top = sx ? sx.bottom - h : b.y;
+      const o = document.createElementNS(SVGNS, 'svg'), c = e.cloneNode(false);
+      o.setAttribute('viewBox', [b.x - P, top - P, b.width + 2 * P, h + 2 * P].join(' '));
+      o.style.cssText = 'position:absolute;overflow:visible;left:' + (b.x - P) * k + 'px;top:' + (top - P) * k + 'px;width:' + (b.width + 2 * P) * k + 'px;height:' + (h + 2 * P) * k + 'px';
+      if (sx) { c.setAttribute('y', top); c.setAttribute('height', h); o.style.transformOrigin = '50% ' + ((h + P) * k) + 'px'; }
+      o.appendChild(c); parent.appendChild(o); return o;
+    };
+    const walk = (e, parent) => {
+      const tag = e.tagName, kids = [].slice.call(e.children), an = kids.filter(c => ANT.test(c.tagName)), sh = kids.filter(c => !ANT.test(c.tagName));
+      let d = parent;
+      const tl = e.transform && e.transform.baseVal, m = tl && tl.numberOfItems ? tl.consolidate().matrix : null;
+      if (tag === 'g') {
+        if (an.length > 1 || (an[0] && (an[0].tagName !== 'animateTransform' || an[0].getAttribute('keyTimes') || an[0].getAttribute('additive') === 'sum'))) throw 0;
+        if (an[0]) {
+          const ty = an[0].getAttribute('type'), v = an[0].getAttribute('values').split(';').map(nums); d = node0(parent);
+          run(d, v.map(x => ({ transform: ty === 'translate' ? 'translate(' + x[0] * k + 'px,' + (x[1] || 0) * k + 'px)' : ty === 'rotate' && x.length === 1 ? 'rotate(' + x[0] + 'deg)' : (() => { throw 0; })() })), an[0]);
+        } else if (m) { d = node0(parent); d.style.transform = mat(m); }
+        sh.forEach(c => walk(c, d));
+      } else if (tag === 'path' || tag === 'rect') {
+        if (m || sh.length) throw 0;
+        if (!an.length) { leaf(e, d); return; }
+        const H = an.find(a => a.getAttribute('attributeName') === 'height'), Y = an.find(a => a.getAttribute('attributeName') === 'y');
+        if (tag !== 'rect' || an.length !== 2 || !H || !Y) throw 0;
+        const hs = H.getAttribute('values').split(';').map(Number), ys = Y.getAttribute('values').split(';').map(Number), bot = ys[0] + hs[0];
+        if (hs.length !== ys.length || ys.some((y, i) => Math.abs(y + hs[i] - bot) > .2)) throw 0;
+        const max = Math.max.apply(null, hs), o = leaf(e, d, { max, bottom: bot });
+        run(o, hs.map(h => ({ transform: 'scaleY(' + (h / max) + ')' })), H);
+      } else throw 0;
+    };
+    try {
+      const kids = [].slice.call(svg.children).filter(c => !SKIP.test(c.tagName));
+      kids.forEach(c => { c.style.visibility = ''; });
+      const first = kids.findIndex(anim_); if (first < 0) return null;
+      kids.slice(first).forEach(c => { move.push(c); walk(c, root); });
+    } catch (e) { anims.forEach(a => a.cancel()); return null; }
+    box.className = 'cvfx gpufx'; box.setAttribute('aria-hidden', 'true');
+    box.style.cssText = 'overflow:hidden;left:' + (x0 - pr.left - par.clientLeft) + 'px;top:' + (y0 - pr.top - par.clientTop) + 'px;width:' + bw + 'px;height:' + bh + 'px';
+    const cs = getComputedStyle(svg); if (cs.zIndex !== 'auto') box.style.zIndex = cs.zIndex; if (+cs.opacity < 1) box.style.opacity = cs.opacity;
+    par.insertBefore(box, svg.nextSibling);
+    move.forEach(c => { c.style.visibility = 'hidden'; }); svg.style.willChange = 'auto';
+    return { svg, cv: box, gpu: anims, move, tree: true };
+  }
   function build(svg, prev) {
     if (svg.querySelector('foreignObject,filter,pattern')) return null;
     try { svg.pauseAnimations(); } catch (e) { /* SMIL yok */ }
+    if (gpuOn()) { const g = gpuBuild(svg); if (g) return g; }
     const kids = [].slice.call(svg.children).filter(c => !SKIP.test(c.tagName));
     kids.forEach(k => { k.style.visibility = ''; });
     const first = kids.findIndex(anim_); if (first < 0) return null;
@@ -14419,18 +14485,20 @@ const CV = (() => {
       list.forEach(svg => {
         const s = sig(svg); let b = null; try { b = build(svg, prev); } catch (e) { b = null; }
         L.set(svg, b ? Object.assign(b, { s }) : { s });
-        if (!b) prev = null; else if (!b.joined) { prev = b; b.srcs = [svg]; cropWait.push(b); } else if (prev) prev.srcs.push(svg);
+        if (!b || b.gpu) prev = null; else if (!b.joined) { prev = b; b.srcs = [svg]; cropWait.push(b); } else if (prev) prev.srcs.push(svg);
       });
       cropRun();
     },
     // turn verilirse (parmak çarktayken) her adımda yalnız bir tuval
     frame(t, one) {
-      const all = [...L.values()].filter(y => y.cv);
+      const all = [...L.values()].filter(y => y.cv && !y.gpu);
       lastT = t; (one >= 0 && all.length > 1 ? [all[one % all.length]] : all).forEach(y => paintLayer(y, t));
       // katmana çevrilemeyenler (maske vb.) eskisi gibi
       L.forEach((y, svg) => { if (!y.tree) try { svg.setCurrentTime(t); } catch (e) { /* yok */ } });
     },
     clear() { [...L.keys()].forEach(drop); },
+    // ekran kartı hareketleri: sahne görünmüyorken dursun
+    hold(on) { L.forEach(y => { if (y.gpu) y.gpu.forEach(a => { if (on) { if (a.playState !== 'paused') a.pause(); } else if (a.playState !== 'running') a.play(); }); }); },
     stats: () => [...L.values()].map(y => y.cv ? [y.cv.width, y.cv.height, y.move.length] : y.joined ? 'birlesik' : 'svg')
   };
 })();
@@ -14484,6 +14552,7 @@ const WHCV = (() => {
   const tick = () => {
     const now = performance.now(), dt = Math.min(.25, (now - last) / 1000); last = now;
     if (idle()) {
+      CV.hold(true);
       // Düşük güç / hareket azaltma: sonradan kurulan süs katmanları da durdurulur
       if (themeStill()) svgs().forEach(v => { try { if (!v.animationsPaused()) v.pauseAnimations(); } catch (e) { /* SMIL yok */ } });
       setTimeout(tick, 400); return;
@@ -14491,7 +14560,7 @@ const WHCV = (() => {
     if (window.__HC_T !== undefined) clock = window.__HC_T; else clock += dt;
     const t0 = performance.now(); turn++;
     if (!window.__HC_SMIL) {
-      try { if (now - syncAt > 450) { syncAt = now; CV.sync(svgs()); } CV.frame(clock, drag ? turn : -1); WHCV.frame(clock); } catch (e) { /* sahne yok */ }
+      try { if (now - syncAt > 450) { syncAt = now; CV.sync(svgs()); } CV.hold(false); CV.frame(clock, drag ? turn : -1); WHCV.frame(clock); } catch (e) { /* sahne yok */ }
     } else svgs().forEach(v => { try { v.pauseAnimations(); v.setCurrentTime(clock); } catch (e) { /* SMIL yok */ } });
     requestAnimationFrame(() => setTimeout(() => { const cost = Math.max(0, performance.now() - t0 - 8); setTimeout(tick, drag ? Math.max(66, Math.min(160, cost * 4)) : Math.max(8, 66 - (performance.now() - now), Math.min(150, cost * 2.5))); }, 0));
   };
