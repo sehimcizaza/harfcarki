@@ -3819,6 +3819,18 @@ body.themed #grid[data-cs="cut"] .cell:not(.on):not(.cat):not(.qh):not(.flash) {
 .nsx.nslite.ns-ev-yilbasi > i:nth-child(3n+2) { color: #11702f; } .nsx.nslite.ns-ev-yilbasi > i:nth-child(3n) { color: #9a5b00; }
 .nsx.nslite.ns-ev-ramazanb { background: #3a1450 !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; color: #fff !important; -webkit-text-fill-color: #fff !important; padding: 0 .4em; border-radius: .4em; text-shadow: none !important; filter: none !important; }
 .nsx.nslite.ns-ev-ramazanb > i { color: #ffe3f1 !important; -webkit-text-fill-color: #ffe3f1 !important; text-shadow: none !important; transform: none !important; }
+/* koyu zeminde (karanlık görünüm ve oyun odaları) açık zemin için koyulaştırılan stiller parlak kalsın */
+:root[data-theme="dark"] .nslite.ns-fc-gumus, :root[data-theme="dark"] .nslite.ns-fc-gumus > i { color: #b4bed6 !important; -webkit-text-fill-color: #b4bed6 !important; }
+:root[data-theme="dark"] .nslite.ns-bz-cikolata, :root[data-theme="dark"] .nslite.ns-bz-cikolata > i { color: #8ea2f0 !important; -webkit-text-fill-color: #8ea2f0 !important; }
+:root[data-theme="dark"] .nsx.nslite.ns-holo { filter: none !important; }
+.roomov .nslite.ns-fc-gumus, .roomov .nslite.ns-fc-gumus > i { color: #b4bed6 !important; -webkit-text-fill-color: #b4bed6 !important; }
+.roomov .nslite.ns-bz-cikolata, .roomov .nslite.ns-bz-cikolata > i { color: #8ea2f0 !important; -webkit-text-fill-color: #8ea2f0 !important; }
+.roomov .nsx.nslite.ns-holo { filter: none !important; }
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) .nslite.ns-fc-gumus, :root:not([data-theme="light"]) .nslite.ns-fc-gumus > i { color: #b4bed6 !important; -webkit-text-fill-color: #b4bed6 !important; }
+:root:not([data-theme="light"]) .nslite.ns-bz-cikolata, :root:not([data-theme="light"]) .nslite.ns-bz-cikolata > i { color: #8ea2f0 !important; -webkit-text-fill-color: #8ea2f0 !important; }
+:root:not([data-theme="light"]) .nsx.nslite.ns-holo { filter: none !important; }
+}
 
 /* hediye */
 #gfOv { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 12px; box-sizing: border-box; background: rgba(10,12,28,.6); }
@@ -3970,6 +3982,13 @@ body.bxf.bxf.bx.bx.themed #grid .cell.on:not(.tk) { background: linear-gradient(
 body.bxw.bxw.themed .wheel { background: radial-gradient(circle at 40% 30%, color-mix(in srgb, #fff 80%, transparent), color-mix(in srgb, var(--bxw) 84%, transparent) 70%); box-shadow: 0 14px 40px rgba(0,0,0,.3), inset 0 0 0 3px var(--bxe), inset 0 0 26px color-mix(in srgb, var(--bxh) 24%, transparent); }
 /* açık yüzlü çarkta karanlık görünümde de harfler koyu kalır */
 body.bxw .wheel { --ink: #13233D; }
+.fbov { align-items: flex-start; overflow-y: auto; padding-top: max(24px, 6vh); }
+.fbov textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 10px 12px; border-radius: 12px; border: 1.5px solid rgba(128,140,170,.45); background: transparent; color: inherit; resize: vertical; }
+.fbov .fbn { display: block; text-align: right; opacity: .75; }
+.fbov .fbm { min-height: 1.3em; margin: 4px 0 8px; }
+.owr .inm { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; }
+.owr.admin-in .owt { min-width: 0; }
+.owr.admin-in small { white-space: normal; }\n.owr.admin-in { text-align: left; }
 body.themed .l.sel { text-shadow: 0 1px 2px rgba(0,0,0,.45), 0 0 6px rgba(0,0,0,.25); }
 body.bxw.bxw.themed .shuf { background: radial-gradient(circle at 36% 30%, color-mix(in srgb, var(--bxh) 60%, #fff), var(--bxh) 64%); color: #fff; } body.bxw.bxw.themed .shuf-n { background: var(--bxe); color: #14202e; }
 /* temasız (Klasik) görünüm */
@@ -4342,6 +4361,25 @@ body.ovopen #home *, body.ovopen #home *::before, body.ovopen #home *::after { a
 
 <div class="toast" id="toast" role="status"></div>
 
+<script>
+(function () {
+  var K = 'hc-errq', n = 0, seen = {};
+  function add(m, w) {
+    try {
+      m = String(m || '').slice(0, 200);
+      if (n >= 5 || !m || seen[m] || /^Script error|ResizeObserver|AbortError|NotAllowedError|Failed to fetch|NetworkError|Load failed|^(Error: )?http\d|play\(\) /.test(m)) return;
+      seen[m] = 1; n++;
+      var q = JSON.parse(localStorage.getItem(K) || '[]'), s = '';
+      try { s = window.__hcScr ? window.__hcScr() : 'açılış'; } catch (e) {}
+      q.push({ m: m, w: String(w || '').slice(0, 30), s: s, v: window.__hcVer || 0, t: Date.now() });
+      localStorage.setItem(K, JSON.stringify(q.slice(-10)));
+      if (window.__hcErrSend) setTimeout(window.__hcErrSend, 2000);
+    } catch (e) {}
+  }
+  window.addEventListener('error', function (e) { if (e && e.message) add(e.message, (e.lineno || '') + ':' + (e.colno || '')); });
+  window.addEventListener('unhandledrejection', function (e) { var r = e && e.reason; add(r && r.message ? r.name + ': ' + r.message : r, 'promise'); });
+})();
+</script>
 <script src="resim-102.js"></script>
 <script src="resim-1.js"></script>
 <script src="resim-2.js"></script>
@@ -4364,7 +4402,7 @@ const _W = i => { const b = atob(window.HCR['w' + i]), u = new Uint8Array(b.leng
 
 (function () {
   'use strict';
-  const HTML_VERSION = 501;
+  const HTML_VERSION = 502;
 const MEAN = _W(0);
 const EXTRA = _W(1);
 const DICT = _W(2);
@@ -15507,7 +15545,7 @@ function renderSheet() {
       h += '<div class="setsec"><h3>Harf seçme alanı</h3><div class="tabs">' + sb('auto', 'Oto') + sb('wide', 'Geniş') + sb('normal', 'Normal') + sb('narrow', 'Dar') + '</div><p class="empty"><b>Oto</b>: az harfli çarklarda geniş, çok harfli çarklarda dar ayarlanır. Yanlışlıkla harf ekleniyorsa <b>Dar</b>, harfler zor yakalanıyorsa <b>Geniş</b> seç.</p></div>'; }
     h += accHTML();
     h += '<div class="setsec"><h3>Yedek</h3><p class="empty">İlerlemeni bir dosyaya kaydedip başka cihaza taşıyabilirsin.</p><div class="btnrow"><button type="button" class="btn ghost sm" data-a="export">Dosyaya kaydet</button><button type="button" class="btn ghost sm" data-a="importpick">Dosyadan yükle</button></div><input type="file" id="impFile" accept=".json,application/json" hidden><div class="empty" id="setMsg1"></div></div>';
-    h += '<div class="setsec"><button type="button" class="setrow" data-a="guide1"><span>Nasıl oynanır? <small style="color:var(--muted)">1 dakikalık deneme</small></span><em class="chev">›</em></button><button type="button" class="setrow" data-a="starinfo"><span>Yıldızlar nasıl verilir?</span><em class="chev">›</em></button></div>';
+    h += '<div class="setsec"><button type="button" class="setrow" data-a="guide1"><span>Nasıl oynanır? <small style="color:var(--muted)">1 dakikalık deneme</small></span><em class="chev">›</em></button><button type="button" class="setrow" data-a="fbopen"><span>Görüş bildir <small style="color:var(--muted)">öneri ya da sorun</small></span><em class="chev">›</em></button><button type="button" class="setrow" data-a="starinfo"><span>Yıldızlar nasıl verilir?</span><em class="chev">›</em></button></div>';
     let appV = ''; try { if (window.AndroidBridge && AndroidBridge.appVersion) appV = ' · uygulama ' + AndroidBridge.appVersion(); } catch (e) { /* köprü yok */ }
     h += '<div class="setsec"><h3>Sürüm</h3><p class="empty" data-a="vertap" style="cursor:pointer">Oyun sürümü: <b>v' + HTML_VERSION + '</b>' + appV + '</p>' + (recOpen && !(typeof isAdmin === 'function' && isAdmin()) ? admRecoverHTML() : '') + '</div>';
     try { if (window.AndroidBridge && AndroidBridge.adPrivacyRequired && AndroidBridge.adPrivacyRequired()) h += '<div class="setsec"><button type="button" class="setrow" data-a="adpriv"><span>Reklam gizlilik ayarları</span><em class="chev">›</em></button></div>'; } catch (e) { /* köprü yok */ }
@@ -18862,7 +18900,7 @@ async function admPlayerPaths(pid) {
   const read = async (x, q) => { try { return await admTry(() => rkReq(RK_DB + x + '.json' + (q || ''))); } catch (e) { miss.push(x + ' ' + admWhy(e)); return undefined; } };
   const keys = async x => Object.keys((await read(x, '?shallow=true')) || {});
   const pf = await read('/pf/' + pid), lb = await read('/lb/' + pid), own = await read('/pid/' + pid);
-  ['pf', 'lb', 'pid', 'urep', 'lk/g', 'sc/g'].forEach(add);
+  ['pf', 'lb', 'pid', 'urep', 'lk/g', 'sc/g', 'fb', 'err'].forEach(add);
   for (let i = 1; i <= szNow(); i++) { add('sz/' + i); add('lk/' + i); }
   for (let w = 1; w <= anWk(); w++) add('an/' + w);
   SCR_TABS.forEach(([t]) => { const k = scrKey(t); if (k[0] === 'w') for (let w = 1; w <= +k.slice(1); w++) add('sc/w' + w); else if (k[0] === 'm') for (let y = 2026; y * 100 + 1 <= +k.slice(1); y++) for (let m = 1; m <= 12 && y * 100 + m <= +k.slice(1); m++) add('sc/m' + (y * 100 + m)); });
@@ -18902,6 +18940,81 @@ async function admPlayerDel(pid, why) {
     }, e => toast('Silinemedi (' + String((e && e.message) || e).slice(0, 110) + ')', 12000));
   });
 }
+/* ---- Görüş bildir ve otomatik hata kaydı ---- */
+window.__hcVer = HTML_VERSION;
+window.__hcScr = () => {
+  const l = [...document.body.children].filter(e => !e.hidden && /fixed/.test(getComputedStyle(e).position) && getComputedStyle(e).display !== 'none' && e.id && !/fx|toast|scene|say|hype/i.test(e.id)).map(e => e.id);
+  return ((l.slice(-2).join('+') || 'oyun') + (sheetEl && !sheetEl.hidden ? ':' + view : '')).slice(0, 40);
+};
+const devInfo = () => { const u = navigator.userAgent, a = u.match(/Android [\d.]+/), c = u.match(/Chrome\/(\d+)/); return ((a ? a[0] : 'diğer') + (c ? ' · WebView ' + c[1] : '')).slice(0, 40); };
+const jPut = o => ({ method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(o) });
+let errBusy = false;
+async function errFlush() {
+  if (errBusy || !rkOn()) return; errBusy = true;
+  try {
+    const q = JSON.parse(localStorage.getItem('hc-errq') || '[]');
+    for (const e of q) {
+      let h = 0; for (let i = 0; i < e.m.length; i++) h = (h * 31 + e.m.charCodeAt(i)) >>> 0;
+      try { await rkReq(RK_DB + '/err/' + myPid() + '/h' + h.toString(36) + '.json', jPut({ t: { '.sv': 'timestamp' }, v: e.v | 0, m: e.m, w: e.w || '', s: e.s || '', d: devInfo() })); }
+      catch (x) { if (!/^http4/.test(String(x && x.message))) throw x; }   // reddedilen kayıt kuyrukta bekletilmez
+      localStorage.setItem('hc-errq', JSON.stringify(JSON.parse(localStorage.getItem('hc-errq') || '[]').filter(y => y.m !== e.m)));
+    }
+  } catch (x) { /* sonra yeniden denenir */ }
+  errBusy = false;
+}
+window.__hcErrSend = errFlush; setTimeout(errFlush, 8000);
+const FB_MAX = 5;
+const fbDay = () => { const d = new Date(); return '' + (d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate()); };
+const fbUsed = () => { try { const a = String(localStorage.getItem('hc-fbn') || '').split(':'); return a[0] === fbDay() ? +a[1] || 0 : 0; } catch (e) { return 0; } };
+function fbOpen() {
+  let o = $('fbOv');
+  if (!o) {
+    o = document.createElement('div'); o.id = 'fbOv'; o.className = 'cfmov fbov'; o.hidden = true; document.body.appendChild(o);
+    o.addEventListener('click', e => { const b = e.target.closest('[data-fb]'); if (b && b.dataset.fb === 'no') o.hidden = true; else if (b && b.dataset.fb === 'send') fbSend(o, b); });
+    o.addEventListener('input', () => { const t = o.querySelector('textarea'); if (t) o.querySelector('.fbn').textContent = t.value.length + '/500'; });
+  }
+  let draft = ''; try { draft = localStorage.getItem('hc-fbd') || ''; } catch (e) { /* yok */ }
+  o.innerHTML = '<div class="cfmbox" role="dialog" aria-modal="true" aria-label="Görüş bildir"><h3>💬 Görüş bildir</h3><p>Beğendiğin, beğenmediğin ya da bozuk gördüğün her şeyi yaz.</p><textarea maxlength="500" rows="5" placeholder="Görüşün…">' + rmEsc(draft) + '</textarea><small class="fbn">' + draft.length + '/500</small><p class="fbm" role="status"></p><div class="cfmbtns"><button type="button" class="btn ghost" data-fb="no">Vazgeç</button><button type="button" class="btn" data-fb="send">Gönder</button></div></div>';
+  o.querySelector('textarea').addEventListener('input', e => { try { localStorage.setItem('hc-fbd', e.target.value); } catch (x) { /* yok */ } });
+  o.hidden = false;
+}
+async function fbSend(o, btn) {
+  const t = o.querySelector('textarea').value.trim().slice(0, 500), msg = o.querySelector('.fbm');
+  if (t.length < 3) { msg.textContent = 'Önce görüşünü yaz.'; return; }
+  const n = fbUsed(); if (n >= FB_MAX) { msg.textContent = 'Bugünlük sınıra ulaştın, yarın yine yazabilirsin.'; return; }
+  if (!rkOn()) { msg.textContent = 'İnternet bağlantısı gerekli.'; return; }
+  btn.disabled = true; msg.textContent = 'Gönderiliyor…';
+  try {
+    await rkReq(RK_DB + '/fb/' + myPid() + '/' + fbDay() + '_' + n + '.json', jPut({ t: { '.sv': 'timestamp' }, m: t, v: HTML_VERSION, n: String(S.nick || '').slice(0, 14), d: devInfo() }));
+  } catch (e) {
+    // aynı gün başka cihazdan / veri silinince sıra numarası dolu olabilir
+    if (/^http4/.test(String(e && e.message))) { try { localStorage.setItem('hc-fbn', fbDay() + ':' + (n + 1)); } catch (x) { /* yok */ } }
+    msg.textContent = 'Gönderilemedi, yazın silinmedi. Biraz sonra yeniden dene.'; btn.disabled = false; return;
+  }
+  try { localStorage.setItem('hc-fbn', fbDay() + ':' + (n + 1)); localStorage.removeItem('hc-fbd'); } catch (e) { /* yok */ }
+  o.hidden = true; toast('✓ Teşekkürler, görüşün iletildi', 3000);
+}
+{
+  const _xa = XA;
+  XA = function (a, v) { if (a === 'fbopen') { fbOpen(); return true; } return _xa.apply(this, arguments); };
+}
+let admFb = null, admErrs = null;
+const admInRows = o => { const r = []; for (const pid in o || {}) for (const k in o[pid]) r.push(Object.assign({ pid, k }, o[pid][k])); return r.sort((a, b) => b.t - a.t); };
+function admInHTML(tab) {
+  const src = tab === 'fb' ? admFb : admErrs; if (!src) return '';
+  const rows = admInRows(src);
+  if (!rows.length) return '<p class="empty">' + (tab === 'fb' ? 'Henüz görüş yok.' : 'Kayıtlı hata yok.') + '</p>';
+  return '<div class="btnrow"><button type="button" class="btn ghost sm danger" data-a="admindelall" data-v="' + tab + '">Tümünü sil</button></div><div class="owl">' + rows.slice(0, 200).map(r =>
+    '<div class="owr admin-in"><span class="owt"><b>' + rmEsc(tab === 'fb' ? (r.n || 'Oyuncu') : r.s || '') + ' · ID ' + rmEsc(r.pid) + '</b><small class="inm">' + rmEsc(r.m) + '</small><small>v' + (r.v | 0) + ' · ' + rmEsc(r.d || '') + (r.w ? ' · ' + rmEsc(r.w) : '') + ' · ' + admDate(r.t) + '</small></span><button type="button" class="btn sm ghost" data-a="admindel" data-v="' + tab + '/' + rmEsc(r.pid) + '/' + rmEsc(r.k) + '" aria-label="Sil">✕</button></div>').join('') + '</div>';
+}
+{
+  const _xa = XA;
+  XA = function (a, v) {
+    if (a === 'admindel' && isAdmin()) { const [tab, pid, k] = v.split('/'); admReq('/' + tab + '/' + encodeURIComponent(pid) + '/' + encodeURIComponent(k), 'DELETE').then(() => { const src = tab === 'fb' ? admFb : admErrs; if (src && src[pid]) delete src[pid][k]; renderSheet(); }, e => toast(admErr(e), 4000)); return true; }
+    if (a === 'admindelall' && isAdmin()) { askConfirm({ title: 'Tümü silinsin mi?', text: (v === 'fb' ? 'Bütün görüşler' : 'Bütün hata kayıtları') + ' kalıcı olarak silinir.', yes: 'Tümünü sil', danger: true }, () => { admReq('/' + v, 'DELETE').then(() => { if (v === 'fb') admFb = {}; else admErrs = {}; renderSheet(); }, e => toast(admErr(e), 4000)); }); return true; }
+    return _xa.apply(this, arguments);
+  };
+}
 function admRepRows() {
   return Object.keys(admRep || {}).map(w => { const o = admRep[w] && typeof admRep[w] === 'object' ? admRep[w] : {}, ids = Object.keys(o); let t = 0, m = '', k = 'err'; ids.forEach(i => { t = Math.max(t, +o[i].t || 0); if (!m && o[i].m) m = o[i].m; if (o[i].k === 'miss') k = 'miss'; }); return { w, n: ids.length, m, k, t }; }).sort((a, b) => b.n - a.n || b.t - a.t);
 }
@@ -18920,8 +19033,9 @@ function admHTML() {
   const nr = admRep ? Object.keys(admRep).length : null, nb = admBans ? Object.keys(admBans).filter(p => admBans[p] && (admBans[p].u === 0 || admBans[p].u > szT())).length : null;
   h += '<div class="setsec"><h3>🗑 Oyuncuyu sil</h3><div class="admf"><input id="admDid" type="text" maxlength="6" autocomplete="off" spellcheck="false" placeholder="Oyuncu ID" style="text-transform:uppercase"><input id="admDwhy" type="text" maxlength="120" autocomplete="off" placeholder="Silme gerekçesi (zorunlu)"><button type="button" class="btn danger" data-a="admpdel">Oyuncuyu sil</button></div>' +
     (admDelLog().length ? '<p class="empty" style="text-align:left">Silme kayıtları (bu telefonda): <b>' + admDelLog().length + '</b></p><div class="owl">' + admDelLog().map(r => '<div class="owr"><span class="owt"><b>' + rmEsc(r.n) + ' · ID ' + rmEsc(r.id) + '</b><small style="white-space:normal">' + rmEsc(r.why) + ' · ' + admDate(r.t) + '</small></span></div>').join('') + '</div>' : '') + '</div>';
-  h += '<div class="setsec"><h3>🎁 Hediye (en çok 5000 📜)</h3><div class="admf"><input id="admGid" type="text" maxlength="6" autocomplete="off" spellcheck="false" placeholder="Oyuncu ID" style="text-transform:uppercase"><input id="admGam" type="number" inputmode="numeric" min="1" max="5000" value="100" placeholder="Miktar"><input id="admGm" type="text" maxlength="80" autocomplete="off" placeholder="Açıklama (isteğe bağlı)"><button type="button" class="btn" data-a="admgiftid">Gönder</button></div><p class="empty">Aynı oyuncuya günde en fazla ' + GIFT_MAX + ' kez.</p></div><p class="empty">Giriş: <b>' + rmEsc(s.em || '') + '</b><br><small>UID: ' + rmEsc(s.uid || '') + '</small></p><div class="admt"><button type="button" class="' + (admTab === 'urep' ? 'on' : '') + '" data-a="admtab" data-v="urep">Oyuncular' + (admUrep ? ' (' + Object.keys(admUrep).length + ')' : '') + '</button><button type="button" class="' + (admTab === 'rep' ? 'on' : '') + '" data-a="admtab" data-v="rep">Bildirilen kelimeler' + (nr !== null ? ' (' + nr + ')' : '') + '</button><button type="button" class="' + (admTab === 'ban' ? 'on' : '') + '" data-a="admtab" data-v="ban">Yasaklılar' + (nb !== null ? ' (' + nb + ')' : '') + '</button></div>';
+  h += '<div class="setsec"><h3>🎁 Hediye (en çok 5000 📜)</h3><div class="admf"><input id="admGid" type="text" maxlength="6" autocomplete="off" spellcheck="false" placeholder="Oyuncu ID" style="text-transform:uppercase"><input id="admGam" type="number" inputmode="numeric" min="1" max="5000" value="100" placeholder="Miktar"><input id="admGm" type="text" maxlength="80" autocomplete="off" placeholder="Açıklama (isteğe bağlı)"><button type="button" class="btn" data-a="admgiftid">Gönder</button></div><p class="empty">Aynı oyuncuya günde en fazla ' + GIFT_MAX + ' kez.</p></div><p class="empty">Giriş: <b>' + rmEsc(s.em || '') + '</b><br><small>UID: ' + rmEsc(s.uid || '') + '</small></p><div class="admt"><button type="button" class="' + (admTab === 'urep' ? 'on' : '') + '" data-a="admtab" data-v="urep">Oyuncular' + (admUrep ? ' (' + Object.keys(admUrep).length + ')' : '') + '</button><button type="button" class="' + (admTab === 'rep' ? 'on' : '') + '" data-a="admtab" data-v="rep">Bildirilen kelimeler' + (nr !== null ? ' (' + nr + ')' : '') + '</button><button type="button" class="' + (admTab === 'ban' ? 'on' : '') + '" data-a="admtab" data-v="ban">Yasaklılar' + (nb !== null ? ' (' + nb + ')' : '') + '</button><button type="button" class="' + (admTab === 'fb' ? 'on' : '') + '" data-a="admtab" data-v="fb">Görüşler' + (admFb ? ' (' + admInRows(admFb).length + ')' : '') + '</button><button type="button" class="' + (admTab === 'err' ? 'on' : '') + '" data-a="admtab" data-v="err">Hatalar' + (admErrs ? ' (' + admInRows(admErrs).length + ')' : '') + '</button></div>';
   if (admBusy) h += '<p class="empty">Yükleniyor…</p>';
+  else if (admTab === 'fb' || admTab === 'err') h += admInHTML(admTab);
   else if (admTab === 'rep' && admRep) {
     const rows = admRepRows();
     h += '<div class="btnrow"><button type="button" class="btn ghost sm" data-a="admdl"' + (rows.length ? '' : ' disabled') + '>Listeyi indir</button><button type="button" class="btn ghost sm danger" data-a="admdelall"' + (rows.length ? '' : ' disabled') + '>Tümünü sil</button></div>';
@@ -18981,6 +19095,8 @@ async function admLoad(tab) {
   try {
     if (tab === 'urep') admUrep = (await admReq('/urep')) || {};
     else if (tab === 'rep') admRep = (await admReq('/rep')) || {};
+    else if (tab === 'fb') admFb = (await admReq('/fb')) || {};
+    else if (tab === 'err') admErrs = (await admReq('/err')) || {};
     else { admBans = (await admReq('/ban')) || {}; banMap = Object.assign({}, admBans); }
   } catch (e) { admMsg = admErr(e); }
   admBusy = false; if (view === 'adm') renderSheet();
@@ -19016,8 +19132,8 @@ const admBanBtn = r => {
       admLogin(em, pw, key).then(() => { admBusy = false; admTab = ''; admLoad('rep'); }, e => { admBusy = false; admMsg = 'Giriş başarısız: ' + String(e.message).replace(/_/g, ' '); renderSheet(); });
       return true;
     }
-    if (a === 'admlogout') { const s = admSess(); admStore(s ? { k: s.k, em: s.em } : null); admTk = { t: '', exp: 0 }; admRep = admBans = admUrep = null; admTab = ''; admMsg = ''; renderSheet(); return true; }
-    if (a === 'admtab') { admLoad(v === 'ban' || v === 'urep' ? v : 'rep'); return true; }
+    if (a === 'admlogout') { const s = admSess(); admStore(s ? { k: s.k, em: s.em } : null); admTk = { t: '', exp: 0 }; admRep = admBans = admUrep = admFb = admErrs = null; admTab = ''; admMsg = ''; renderSheet(); return true; }
+    if (a === 'admtab') { admLoad(['ban', 'urep', 'fb', 'err'].includes(v) ? v : 'rep'); return true; }
     if (a === 'admurdel') { if (isAdmin()) admReq('/urep/' + encodeURIComponent(v), 'DELETE').then(() => { if (admUrep) delete admUrep[v]; renderSheet(); }, e => { admMsg = admErr(e); renderSheet(); }); return true; }
     if (a === 'admdel') { admReq('/rep/' + encodeURIComponent(v), 'DELETE').then(() => { if (admRep) delete admRep[v]; admMsg = ''; renderSheet(); }, e => { admMsg = admErr(e); renderSheet(); }); return true; }
     if (a === 'admpdel') { admPlayerDel((($('admDid') || {}).value || '').trim().toUpperCase(), ($('admDwhy') || {}).value); return true; }
