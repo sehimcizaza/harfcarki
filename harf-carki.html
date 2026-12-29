@@ -4407,7 +4407,7 @@ const _W = i => { const b = atob(window.HCR['w' + i]), u = new Uint8Array(b.leng
 
 (function () {
   'use strict';
-  const HTML_VERSION = 506;
+  const HTML_VERSION = 507;
 const MEAN = _W(0);
 const EXTRA = _W(1);
 const DICT = _W(2);
@@ -14498,7 +14498,9 @@ const CV = (() => {
     },
     clear() { [...L.keys()].forEach(drop); },
     // ekran kartı hareketleri: sahne görünmüyorken dursun
-    hold(on) { L.forEach(y => { if (y.gpu) y.gpu.forEach(a => { if (on) { if (a.playState !== 'paused') a.pause(); } else if (a.playState !== 'running') a.play(); }); }); },
+    hold() { L.forEach(y => { if (y.gpu) y.gpu.forEach(a => { if (a.playState !== 'paused') a.pause(); }); }); },
+    // GPU katmanı kendi başına akmaz: saati tek elden veririz, ekran yalnız o adımda yeniden çizilir
+    anims() { const out = []; L.forEach(y => { if (y.gpu) out.push.apply(out, y.gpu); }); return out; },
     stats: () => [...L.values()].map(y => y.cv ? [y.cv.width, y.cv.height, y.move.length] : y.joined ? 'birlesik' : 'svg')
   };
 })();
@@ -14544,15 +14546,24 @@ const WHCV = (() => {
   return { frame };
 })();
 // Hareketlerin saatini biz ilerletiriz: en çok ~15 kare (telefon ısınmasın). Harf çizerken durmaz; yalnız adımlar parmağa yer bırakacak kadar seyrekleşir.
+let gameOn = false;   // oyun ekranı önde ve hareketli mi
 {
   let clock = 0, turn = 0, last = performance.now(), drag = false;
   const svgs = () => [].slice.call(document.querySelectorAll('#scene svg, #g2deco svg')).filter(v => !v.ownerSVGElement && v.pauseAnimations && !v.closest('#whfx') && v.querySelector(AN_SEL));
   const idle = () => { const c = document.body.classList; return document.hidden || c.contains('homeon') || c.contains('fxlite') || themeStill() || !sheetEl.hidden || !doneEl.hidden || c.contains('ovopen') || (roomRun && !rmOv().hidden) || (typeof FRONT === 'object' && !FRONT.ok($('scene'))); };
-  let syncAt = 0;
+  let syncAt = 0, loops = [], loopAt = 0;
+  // Sonsuz dönen süslemeler (tahta nesneleri, GPU efektleri) serbest bırakılırsa ekran saniyede 60-120 kez yeniden çizilir ve telefon ısınır.
+  // Hepsi duraklatılır, tek saatle birlikte ilerletilir: görüntü aynı, yeniden çizim sayısı ~15.
+  const sur = () => { const el = $('g2sur'); return el && el.getAnimations ? el.getAnimations({ subtree: true }).filter(a => a.effect && a.effect.getTiming().iterations === Infinity) : []; };
+  const step = now => {
+    if (now - loopAt > 450) { loopAt = now; loops = CV.anims().concat(sur()); loops.forEach(a => { try { a.pause(); } catch (e) { /* kaldırılmış */ } }); }
+    loops.forEach(a => { try { a.currentTime = clock * 1000; } catch (e) { /* kaldırılmış */ } });
+  };
   const tick = () => {
     const now = performance.now(), dt = Math.min(.25, (now - last) / 1000); last = now;
-    if (idle()) {
-      CV.hold(true);
+    gameOn = !idle();
+    if (!gameOn) {
+      CV.hold(); sur().forEach(a => { try { if (a.playState !== 'paused') a.pause(); } catch (e) { /* kaldırılmış */ } });
       // Düşük güç / hareket azaltma: sonradan kurulan süs katmanları da durdurulur
       if (themeStill()) svgs().forEach(v => { try { if (!v.animationsPaused()) v.pauseAnimations(); } catch (e) { /* SMIL yok */ } });
       setTimeout(tick, 400); return;
@@ -14560,9 +14571,9 @@ const WHCV = (() => {
     if (window.__HC_T !== undefined) clock = window.__HC_T; else clock += dt;
     const t0 = performance.now(); turn++;
     if (!window.__HC_SMIL) {
-      try { if (now - syncAt > 450) { syncAt = now; CV.sync(svgs()); } CV.hold(false); CV.frame(clock, drag ? turn : -1); WHCV.frame(clock); } catch (e) { /* sahne yok */ }
+      try { if (now - syncAt > 450) { syncAt = now; CV.sync(svgs()); loopAt = 0; } CV.frame(clock, drag ? turn : -1); WHCV.frame(clock); step(now); } catch (e) { /* sahne yok */ }
     } else svgs().forEach(v => { try { v.pauseAnimations(); v.setCurrentTime(clock); } catch (e) { /* SMIL yok */ } });
-    requestAnimationFrame(() => setTimeout(() => { const cost = Math.max(0, performance.now() - t0 - 8); setTimeout(tick, drag ? Math.max(66, Math.min(160, cost * 4)) : Math.max(8, 66 - (performance.now() - now), Math.min(150, cost * 2.5))); }, 0));
+    requestAnimationFrame(() => setTimeout(() => { const cost = Math.max(0, performance.now() - t0 - 8); const w = drag ? Math.max(66, Math.min(160, cost * 4)) : Math.max(8, 66 - (performance.now() - now), Math.min(150, cost * 2.5)); if (!NSQ.join(tick, w)) setTimeout(tick, w); }, 0));
   };
   setTimeout(tick, 600);
   { const _at = applyTheme; applyTheme = function () { const r = _at.apply(this, arguments); syncAt = 0; return r; }; }
@@ -15763,6 +15774,7 @@ function handleAction(a, v) {
   else if (a === 'vib') { S.vib = S.vib === false; saveState(); if (S.vib) buzz(25); renderSheet(); }
   else if (a === 'savenick') {
     const el = $('nickIn'), v = (el ? el.value : '').replace(/\s+/g, ' ').trim().slice(0, 10);
+    if (!isAdmin() && nmRes(v)) { toast(nmResMsg, 3600); return; }
     S.nick = v; nickDraft = null; nickEdit = false; saveState(); renderHome(); renderSheet(); try { pfSync(true); } catch (e) { /* profil */ } idSync();
   }
   else if (a === 'avatar') { if (+v >= PAV_BASE && !pavCan(+v)) { toast((PAVS[+v - PAV_BASE] || {}).c ? '🔒 Bu resim ödül olarak kazanılır' : '🔒 Fantastik profil resmi: sezon sıralaması ve Klasik Yol\'dan kazanılır', 3200); return; } S.avatar = +v; saveState(); renderHome(); miniClose(); renderSheet(); try { pfSync(true); } catch (e) { /* profil */ } idSync(); }
@@ -18418,7 +18430,7 @@ const NSQ = (() => {
   const may = a => { const t = a.effect.target; if (!t.isConnected || !FRONT.ok(t)) return false; const r = t.getBoundingClientRect(); if (r.bottom < -40 || r.top > innerHeight + 40 || r.right < -40 || r.left > innerWidth + 40) return false; return getComputedStyle(t, a.effect.pseudoElement || null).animationPlayState.indexOf('running') >= 0; };
   function collect() {
     soon = 0; const now = performance.now();
-    document.getAnimations().forEach(a => { const f = a.effect, t = f && f.target; if (!a.animationName || a.animationName === 'rmmq' || !t || live.has(a) || a.playState !== 'running' || f.getTiming().iterations !== Infinity) return; const c = a.currentTime; if (c == null) return; const g = f.getTiming(); a.pause(); live.set(a, { t: +c, go: may(a), dl: g.delay, du: g.duration, dr: g.direction, sg: segOf(a), h: '' }); });
+    document.getAnimations().forEach(a => { const f = a.effect, t = f && f.target; if (!a.animationName || a.animationName === 'rmmq' || !t || (t.closest && t.closest('#g2sur')) || live.has(a) || a.playState !== 'running' || f.getTiming().iterations !== Infinity) return; const c = a.currentTime; if (c == null) return; const g = f.getTiming(); a.pause(); live.set(a, { t: +c, go: may(a), dl: g.delay, du: g.duration, dr: g.direction, sg: segOf(a), h: '' }); });
     if (live.size && !on) { on = true; last = now; setTimeout(tick, 16); }
   }
   let chk = 0, odd = false;
@@ -18434,7 +18446,7 @@ const NSQ = (() => {
     live.forEach((v, a) => { if (!v.go) return; go++; v.t += d; const h = phase(v); if (h === 1 ? odd : h && h === v.h) return; v.h = h; try { a.currentTime = v.t; } catch (e) { live.delete(a); } });
     playing = go; pump(now, live.size && go);
     if (!live.size) { on = false; return; }
-    setTimeout(tick, go ? Math.max(8, 33.3 - (performance.now() - now)) : 200);
+    setTimeout(tick, go ? Math.max(8, (gameOn ? 66 : 33.3) - (performance.now() - now)) : 200);   // oyun sırasında 15 kare: ısınmasın
   }
   if (document.getAnimations && window.CSSAnimation) document.addEventListener('animationstart', () => { if (!soon) soon = setTimeout(collect, 60); }, true);
   return { live, collect, join, go: () => { let n = 0; live.forEach(v => { if (v.go) n++; }); return n; } };
@@ -18774,7 +18786,7 @@ const banText = b => b.u === 0 ? 'süresiz' : new Date(b.u).toLocaleString('tr-T
 function banBlock() { if (!banSelf()) return false; toast('Hesabın ' + banText(banMap[myPid()]) + ' çevrimiçi özelliklerden yasaklandı.', 4500); return true; }
 async function banLoad() {
   if (!rkOn()) return;
-  nrApply().catch(() => {});
+  nrApply().catch(() => {}).then(() => { try { nmResFix(); } catch (e) { /* ekran */ } });
   try { const v = await rkReq(RK_DB + '/ban.json'); banMap = v && typeof v === 'object' ? v : {}; if (!sheetEl.hidden && (view === 'rank' || view === 'pf' || view === 'settings')) renderKeep(); } catch (e) { /* ağ yok */ }
 }
 setTimeout(banLoad, 2500); setInterval(() => { try { if (!document.hidden && !playing()) banLoad(); } catch (e) { /* ağ yok */ } }, 20 * 60000);
@@ -18788,20 +18800,29 @@ setTimeout(banLoad, 2500); setInterval(() => { try { if (!document.hidden && !pl
 const NM_TTL = 90 * 864e5;   // ad 90 gün hiç yenilenmezse başkası alabilir
 const nmKey = s => String(s || '').toLocaleLowerCase('tr-TR').replace(/[\s.#$\[\]\/]/g, '');
 let nmBots = null;
+// Yalnız admine ayrılan adlar: mixo…, admin, administrator ve benzer yazımları (büyük/küçük harf, araya işaret, harf yerine rakam)
+function nmRes(s) {
+  const map = { 'ı': 'i', 'ö': 'o', '0': 'o', '1': 'i', '!': 'i', '|': 'i', '3': 'e', '4': 'a', '5': 's', '7': 't', '@': 'a', '$': 's' };
+  const t = String(s || '').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[ı0134!|57@$]/g, c => map[c] || c).replace(/[^a-z]/g, '');
+  return /mixo|mlxo|admin|adrnin|moderator|yonetici/.test(t);
+}
+const nmResMsg = 'Bu ad yalnız yöneticiye ayrılmıştır. Başka bir ad dene.';
 function nmBad(s) {
   const map = { 'ç': 'c', 'ğ': 'g', 'ı': 'i', 'ö': 'o', 'ş': 's', 'ü': 'u', '0': 'o', '1': 'i', '3': 'e', '4': 'a', '5': 's', '@': 'a', '$': 's' };
   const low = String(s || '').toLocaleLowerCase('tr-TR'), leet = low.replace(/[çğıöşü0134 5@$]/g, c => map[c] || '').replace(/[^a-z]/g, ''), words = low.split(/[^a-zçğıöşü]+/);
   if (words.some(w => ['sik', 'am', 'göt', 'piç', 'amk', 'aq', 'oç', 'mal', 'seks', 'sex'].includes(w))) return true;
-  return /orospu|orosbu|siktir|sikik|sikey|sikici|amcik|aminak|yarrak|pezevenk|kahpe|gavat|surtuk|kaltak|ibne|fuck|bitch|pussy|porn|admin|yonetici|moderator|mixodestek/.test(leet);
+  return /orospu|orosbu|siktir|sikik|sikey|sikici|amcik|aminak|yarrak|pezevenk|kahpe|gavat|surtuk|kaltak|ibne|fuck|bitch|pussy|porn/.test(leet);
 }
 async function nmCheck(v) {
   if (!v) return '';
+  const res = nmRes(v);
+  if (res && !isAdmin()) return nmResMsg;
   if (nmBad(v)) return 'Bu ad uygun değil. Başka bir ad dene.';
   const k = nmKey(v);
   if (!k) return 'Ada harf ya da rakam ekle.';
   if (!nmBots) nmBots = new Set(BOT_ROSTER.map(nmKey));
   if (nmBots.has(k)) return '“' + v + '” alınmış. Sonuna rakam ekleyebilirsin.';
-  if (!rkOn()) return '';
+  if (res || !rkOn()) return '';   // ayrılmış adı yönetici her zaman alır
   try {
     const x = await rkReq(RK_DB + '/nm/' + encodeURIComponent(k) + '.json');
     if (x && x.p !== myPid() && Date.now() - (+x.t || 0) < NM_TTL) return '“' + v + '” alınmış. Sonuna rakam ekleyebilirsin.';
@@ -19164,6 +19185,13 @@ async function admBanRun(pid, until, reset) {
     toast('Yasaklandı: ' + pid + ' · ' + banText(banMap[pid]) + (yeni ? ' · isim “' + old + '” → “' + yeni + '”' : '') + (sorun ? ' · ' + sorun : ''), sorun ? 9000 : 5000);
   } catch (e) { toast(admErr(e), 4500); }
   admBanBusy = false; if (view === 'pf' || view === 'adm') renderSheet();
+}
+// ayrılmış bir adı daha önce almış oyuncunun adı kendiliğinden değişir
+function nmResFix() {
+  if (!S.nick || isAdmin() || !nmRes(S.nick) || playing()) return;
+  S.nick = 'Oyuncu' + (100 + Math.floor(Math.random() * 900)); nickDraft = null; nickEdit = false; saveState(); renderHome(); if (!sheetEl.hidden) renderKeep();
+  try { nmClaim(S.nick); pfSync(true); idSync(); } catch (e) { /* sonra gönderilir */ }
+  askConfirm({ title: 'İsmin değişti', text: 'Eski adın yöneticiye ayrıldığı için “' + rmEsc(S.nick) + '” oldu. İstersen şimdi yeni bir ad seçebilirsin.', no: 'Sonra', yes: 'Yeni ad seç' }, () => { view = 'settings'; nickEdit = true; sheetEl.hidden = false; renderSheet(); const i = $('nickIn'); if (i) { i.scrollIntoView({ block: 'center' }); i.focus(); } });
 }
 // oyuncu tarafı: adım sıfırlandıysa telefondaki ad da değişir
 async function nrApply() {
