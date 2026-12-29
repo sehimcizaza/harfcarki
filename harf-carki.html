@@ -4414,7 +4414,7 @@ const _W = i => { const b = atob(window.HCR['w' + i]), u = new Uint8Array(b.leng
 
 (function () {
   'use strict';
-  const HTML_VERSION = 512;
+  const HTML_VERSION = 513;
 const MEAN = _W(0);
 const EXTRA = _W(1);
 const DICT = _W(2);
@@ -16857,10 +16857,10 @@ function shopHTML() {
   { seasonSync(); h += '<button type="button" class="shsg" data-a="season"><i>' + GP_I + '</i><span><b>Altın Parşömen · Sezon Yolu</b><small>' + (S.season.gold ? 'Altın Parşömen açık · seviye ' + S.season.steps + '/' + STEPS_N : '' + sgGoldSum().c + ' kart · toplam ' + sgGoldSum().v.toLocaleString('tr-TR') + ' 📜 değerinde') + '</small></span><em>›</em></button>'; }
   h += '<div class="chtabs ch5 ch7">' + SH_TABS.map(t => '<button type="button" class="' + (shTab === t[0] ? 'on' : '') + '" data-a="shtab" data-v="' + t[0] + '">' + t[1] + '</button>').join('') + '</div>';
   if (shTab === 'fx') {
-    h += '<p class="shh"> Zafer efektleri · ' + WFX.filter(x => gPermHas('fx', x[0]) && !noSell('fx', x[0])).length + '/' + WFX.filter(x => !noSell('fx', x[0])).length + '</p><p class="shnote">Çok oyunculu odada birinci olunca efektin <b>odadaki herkesin ekranında</b> isminle birlikte oynar. İzlemek için karta dokun.</p><div class="shg">' + WFX.slice(10).reverse().concat(WFX.slice(0, 10).reverse()).filter(x => !noSell('fx', x[0])).map(x => '<div class="shi fxs" data-a="shpv" data-v="fx:' + x[0] + '">' + wfxCv(x[0]) + '<small>' + x[1] + '<i class="kolq">' + qTag(poolOf('fx', x[0])) + '</i></small>' + wfxBtn(x[0]) + '</div>').join('') + '</div>'; setTimeout(wfxThumbs, 0);
+    h += '<p class="shh"> Zafer efektleri · ' + WFX.filter(x => gPermHas('fx', x[0]) && !noSell('fx', x[0])).length + '/' + WFX.filter(x => !noSell('fx', x[0])).length + '</p><p class="shnote">Çok oyunculu odada birinci olunca efektin <b>odadaki herkesin ekranında</b> isminle birlikte oynar. İzlemek için karta dokun.</p><div class="shg">' + WFX.slice(10).reverse().concat(WFX.slice(0, 10).reverse()).filter(x => !noSell('fx', x[0])).map(x => '<div class="shi fxs" data-a="shpv" data-v="fx:' + x[0] + '">' + wfxCv(x[0]) + '<small>' + x[1] + '<i class="kolq">' + Q_NAME[poolOf('fx', x[0])] + '</i></small>' + wfxBtn(x[0]) + '</div>').join('') + '</div>'; setTimeout(wfxThumbs, 0);
   } else if (shTab === 'em') {
     h += emPkHTML() + '<p class="shh">✨ Tek tek 3B smileyler · ' + EM3.filter(x => gPermHas('em', x[0]) && !noSell('em', x[0])).length + '/' + EM3.filter(x => !noSell('em', x[0])).length + '</p>' +
-      '<div class="shg">' + EM3.filter(x => !noSell('em', x[0])).sort((a, b) => a[2] - b[2]).map(x => '<div class="shi em3s" data-a="shpv" data-v="em:' + x[0] + '">' + em3Img(x[0]) + '<small>' + x[1] + '<i class="kolq">' + qTag(poolOf('em', x[0])) + '</i></small>' + shBtn('em', x[0]) + '</div>').join('') + '</div><p class="shnote">Dokununca hareketli önizlemesi açılır. Çok oyunculu odalarda, smiley çubuğunun “Hepsi › 3B” bölümünden gönderirsin; aldığın kalıcıdır.</p>';
+      '<div class="shg">' + EM3.filter(x => !noSell('em', x[0])).sort((a, b) => a[2] - b[2]).map(x => '<div class="shi em3s" data-a="shpv" data-v="em:' + x[0] + '">' + em3Img(x[0]) + '<small>' + x[1] + '<i class="kolq">' + Q_NAME[poolOf('em', x[0])] + '</i></small>' + shBtn('em', x[0]) + '</div>').join('') + '</div><p class="shnote">Dokununca hareketli önizlemesi açılır. Çok oyunculu odalarda, smiley çubuğunun “Hepsi › 3B” bölümünden gönderirsin; aldığın kalıcıdır.</p>';
   } else if (shTab !== 'hn') {
     h += '<div class="shq">' + SH_Q.map(q => '<button type="button" class="' + (shQ === q ? 'on' : '') + '" data-a="shq" data-v="' + q + '"><span><i>' + trIc(q) + '</i>' + Q_NAME[q] + '</span><small>' + Q_PRICE[q] + ' 📜</small></button>').join('') + '</div><button type="button" class="qlink" data-a="qinfo">ⓘ Kaliteler nereden kazanılır?</button>';
     const ids = (POOLS[shQ] && POOLS[shQ][shTab]) || [];
