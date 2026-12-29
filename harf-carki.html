@@ -4364,7 +4364,7 @@ const _W = i => { const b = atob(window.HCR['w' + i]), u = new Uint8Array(b.leng
 
 (function () {
   'use strict';
-  const HTML_VERSION = 500;
+  const HTML_VERSION = 501;
 const MEAN = _W(0);
 const EXTRA = _W(1);
 const DICT = _W(2);
@@ -18853,9 +18853,15 @@ async function admReq(path, method, body) {
 const admErr = e => /http/.test(String(e && e.message)) ? 'İşlem reddedildi. Rules\'taki UID doğru mu, rules yayınlandı mı?' : /oturum|giriş yok/.test(String(e && e.message)) ? 'Oturum geçersiz, yeniden giriş yap.' : 'İşlem başarısız (ağ?)';
 const admDate = t => t ? new Date(t).toLocaleString('tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
 // Oyuncuyu sunucudan tamamen siler (kopya / hatalı hesap): profil, sıralamalar, lig, beğeni, ad kaydı, ID sahipliği
+const admWhy = e => e && e.name === 'AbortError' ? 'süre aşımı' : String((e && e.message) || e).slice(0, 50);
+// Ağ anlık koparsa üç kez dener
+async function admTry(f) { let err; for (let k = 0; k < 3; k++) { try { return await f(); } catch (e) { err = e; await new Promise(r => setTimeout(r, 500 * (k + 1))); } } throw err; }
 async function admPlayerPaths(pid) {
-  const P = {}, add = x => { P[x + '/' + pid] = null; }, keys = async x => Object.keys((await rkReq(RK_DB + x + '.json?shallow=true')) || {});
-  const pf = await rkReq(RK_DB + '/pf/' + pid + '.json'), lb = await rkReq(RK_DB + '/lb/' + pid + '.json');
+  const P = {}, miss = [], add = x => { P[x + '/' + pid] = null; };
+  // okunamayan liste aramayı durdurmaz; hangisinin okunamadığı söylenir
+  const read = async (x, q) => { try { return await admTry(() => rkReq(RK_DB + x + '.json' + (q || ''))); } catch (e) { miss.push(x + ' ' + admWhy(e)); return undefined; } };
+  const keys = async x => Object.keys((await read(x, '?shallow=true')) || {});
+  const pf = await read('/pf/' + pid), lb = await read('/lb/' + pid), own = await read('/pid/' + pid);
   ['pf', 'lb', 'pid', 'urep', 'lk/g', 'sc/g'].forEach(add);
   for (let i = 1; i <= szNow(); i++) { add('sz/' + i); add('lk/' + i); }
   for (let w = 1; w <= anWk(); w++) add('an/' + w);
@@ -18863,23 +18869,22 @@ async function admPlayerPaths(pid) {
   for (let t = 0; t < 5; t++) for (let g = 0; g < 60; g++) { const x = '/lg/' + lgWk() + '/' + t + '-' + g, k = await keys(x); if (!k.length) break; if (k.indexOf(pid) >= 0) add(x.slice(1)); }
   (await keys('/lkr/' + pid)).forEach(k => { P['lkr/' + pid + '/' + k] = null; });
   const n = (pf && pf.n) || (lb && lb.n) || '';
-  if (nmKey(n)) { const c = await rkReq(RK_DB + '/nm/' + encodeURIComponent(nmKey(n)) + '.json'); if (c && c.p === pid) P['nm/' + nmKey(n)] = null; }
-  return { P, n, found: !!(pf || lb) };
+  if (nmKey(n)) { const c = await read('/nm/' + encodeURIComponent(nmKey(n))); if (c && c.p === pid) P['nm/' + nmKey(n)] = null; }
+  // hiçbiri okunamadıysa "yok" sayılmaz
+  return { P, n, miss, found: !(pf === null && lb === null && own === null) };
 }
 // Silme kayıtları yalnız bu (yönetici) telefonda tutulur
 const ADM_DELK = 'hc-dellog';
 const admDelLog = () => { try { const a = JSON.parse(localStorage.getItem(ADM_DELK) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
 // Hata mesajında hangi adımda ne olduğu görünür
 const admFail = (step, e) => toast('Silinemedi (' + step + ': ' + (e && e.name === 'AbortError' ? 'süre aşımı' : String((e && e.message) || e).slice(0, 60)) + ')', 9000);
-// Tek tek siler (toplu istek bazı telefonlarda geçmiyor): önce var olan kayıtlar bulunur, ID sahipliği en sona kalır
+// Tek tek siler; olmayan kaydı silmek zararsızdır. Profil, sıralama ve ID sahipliği en sona kalır: yarıda kalırsa yeniden denenebilsin
 async function admPlayerWipe(pid, P) {
-  const all = Object.keys(P), has = [];
-  for (let i = 0; i < all.length; i += 6) await Promise.all(all.slice(i, i + 6).map(async x => {
-    if (x === 'urep/' + pid || (await rkReq(RK_DB + '/' + x.split('/').map(encodeURIComponent).join('/') + '.json?shallow=true')) !== null) has.push(x);
-  }));
-  // profil ve sıralama kaydı en sona: yarıda kalırsa aynı ID ile yeniden denenebilsin
-  const son = ['lb/' + pid, 'pf/' + pid, 'pid/' + pid]; has.sort((a, b) => son.indexOf(a) - son.indexOf(b));
-  for (const x of has) { try { await admReq('/' + x.split('/').map(encodeURIComponent).join('/'), 'DELETE'); } catch (e) { e.message = x + ' ' + e.message; throw e; } }
+  const son = ['lb/' + pid, 'pf/' + pid, 'pid/' + pid], ilk = Object.keys(P).filter(x => son.indexOf(x) < 0), bad = [];
+  const del = async x => { try { await admTry(() => admReq('/' + x.split('/').map(encodeURIComponent).join('/'), 'DELETE')); } catch (e) { bad.push(x + ' ' + admWhy(e)); } };
+  for (let i = 0; i < ilk.length; i += 4) await Promise.all(ilk.slice(i, i + 4).map(del));
+  if (!bad.length) for (const x of son) { await del(x); if (bad.length) break; }
+  if (bad.length) throw new Error(bad.length + ' kayıt kaldı, ilki: ' + bad[0]);
 }
 async function admPlayerDel(pid, why) {
   if (!isAdmin()) return;
@@ -18889,12 +18894,12 @@ async function admPlayerDel(pid, why) {
   let x; try { await admToken(); } catch (e) { toast(admErr(e), 5000); return; }
   try { x = await admPlayerPaths(pid); } catch (e) { admFail('arama', e); return; }
   if (!x.found) { toast('Bu ID ile oyuncu bulunamadı', 3000); return; }
-  askConfirm({ title: 'Oyuncu silinsin mi?', text: (x.n || 'Oyuncu') + ' (ID ' + pid + ') sıralamalardan ve sunucudan kalıcı olarak silinir. Geri alınamaz. Gerekçe: ' + rmEsc(why), yes: 'Sil', danger: true }, () => {
+  askConfirm({ title: 'Oyuncu silinsin mi?', text: (x.n || 'Oyuncu') + ' (ID ' + pid + ') sıralamalardan ve sunucudan kalıcı olarak silinir. Geri alınamaz. Gerekçe: ' + rmEsc(why) + (x.miss.length ? ' · Okunamayan: ' + rmEsc(x.miss.slice(0, 2).join(', ')) : ''), yes: 'Sil', danger: true }, () => {
     toast('Siliniyor…', 4000);
     admPlayerWipe(pid, x.P).then(() => {
       try { localStorage.setItem(ADM_DELK, JSON.stringify([{ t: Date.now(), id: pid, n: x.n || 'Oyuncu', why }].concat(admDelLog()).slice(0, 500))); } catch (e) { toast('Silindi ama kayıt yazılamadı', 4000); renderSheet(); return; }
       toast('✓ Oyuncu silindi, kayıt tutuldu', 3000); renderSheet();
-    }, e => admFail('silme', e));
+    }, e => toast('Silinemedi (' + String((e && e.message) || e).slice(0, 110) + ')', 12000));
   });
 }
 function admRepRows() {
