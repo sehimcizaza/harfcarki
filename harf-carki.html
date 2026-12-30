@@ -4387,6 +4387,7 @@ body.ovopen #home *, body.ovopen #home *::before, body.ovopen #home *::after { a
       if (window.__hcErrSend) setTimeout(window.__hcErrSend, 2000);
     } catch (e) {}
   }
+  window.__hcNote = add;
   window.addEventListener('error', function (e) { if (e && e.message) add(e.message, (e.lineno || '') + ':' + (e.colno || '')); });
   window.addEventListener('unhandledrejection', function (e) { var r = e && e.reason; add(r && r.message ? r.name + ': ' + r.message : r, 'promise'); });
 })();
@@ -4414,7 +4415,7 @@ const _W = i => { const b = atob(window.HCR['w' + i]), u = new Uint8Array(b.leng
 
 (function () {
   'use strict';
-  const HTML_VERSION = 514;
+  const HTML_VERSION = 515;
 const MEAN = _W(0);
 const EXTRA = _W(1);
 const DICT = _W(2);
@@ -9360,7 +9361,7 @@ function rmOnMsg(from, d) {
     return;
   }
   if (d.t === 'tq') { if (R.synced) R.mesh.send(from, { t: 'tr', a: d.a, b: rnow() }); return; }
-  if (d.t === 'tr') { const t1 = lnow(), rtt = t1 - d.a; if (rtt >= 0 && rtt < R.offRtt + 30) { R.off = Math.round(d.b - (d.a + t1) / 2); R.offRtt = Math.min(R.offRtt, rtt); R.synced = true; rmSaveLocal(); } return; }
+  if (d.t === 'tr') { const t1 = lnow(), rtt = t1 - d.a; if (rtt >= 0 && rtt < R.offRtt + 30) { const eski = R.off; R.off = Math.round(d.b - (d.a + t1) / 2); if (R.g && Math.abs(R.off - eski) > 1000) rmDiag('saat farkı oyunda değişti', eski + '→' + R.off + ' ms, gecikme ' + Math.round(rtt)); R.offRtt = Math.min(R.offRtt, rtt); R.synced = true; rmSaveLocal(); } return; }
   if (d.t === 'frq' || d.t === 'fra') { frRecv(from, d, true); return; }
   if (d.t === 'frk') { if (d.p && d.m) frDone(d.p, d.m); return; }
   if (d.t === 'join') { rmDoorJoin(from, d); return; }
@@ -9656,6 +9657,11 @@ function rmPuzzleFor(g, n) {
   }
   return c.p[n];
 }
+// Oda tanı kaydı (admin panelindeki hata kaydına düşer): her tür oturumda bir kez
+const rmDiagSeen = {};
+function rmDiag(kind, info) { try { if (rmDiagSeen[kind] || !window.__hcNote) return; rmDiagSeen[kind] = 1; window.__hcNote('ODA: ' + kind + ' · ' + info, 'oda'); } catch (e) { /* kayıt yok */ } }
+let rmClk = 0;
+function rmClockWatch() { const d = Date.now() - performance.now(); if (rmClk && Math.abs(d - rmClk) > 1500 && !document.hidden) rmDiag('telefon saati atladı', Math.round(d - rmClk) + ' ms'); rmClk = d; }
 // Ana döngü: oda saatine bakıp hangi turda/aşamada olduğumuzu belirler
 function rmStep() {
   if (roomRun) { try { rmCerCheck(); } catch (e) { /* seremoni yok */ } }
@@ -9668,17 +9674,22 @@ function rmStep() {
   const me = rmMyRec();
   if (me.gid !== g.gid) { me.gid = g.gid; me.r = {}; me.again = 0; me.againAt = 0; me.left = false; rmBump(me); }
   if (!g.mem.some(m => m.pid === R.me)) { rmFinish('menu', g.k > 1 ? 'Diğer oyuncular yeni oyuna başladı.' : 'Bu odada oyun çoktan başladı.'); return; }
-  const n = rmRoundOf(g, now);
+  rmClockWatch();
+  let n = rmRoundOf(g, now);
+  if (R.curGid === g.gid && n < R.cur) { rmDiag('tur geri sarmak istedi', R.cur + '→' + n + ' fark=' + R.off); n = R.cur; }   // oynanan turdan geriye dönülmez (saat kayması)
   if (n > g.rounds) { if (R.view !== 'final') rmToFinal(); else { rmEvents(); rmReTick(); } return; }
   if (R.cur !== n || R.curGid !== g.gid) rmEnterRound(g, n, now);
   const cdEnd = g.S[n] + rmCdS(g, n) * 1000, E = rmEnd(g, n), x = me.r[n];
-  if (now < cdEnd) {
+  const began = R.began === g.gid + ':' + n;   // bu turda oyun başladıysa geri sayım ekranına bir daha dönülmez
+  if (began && now < cdEnd) rmDiag('geri sayıma dönmek istedi', 'tur ' + n + ' kalan=' + Math.round(cdEnd - now) + ' fark=' + R.off);
+  if (now < cdEnd && !began) {
     if (R.view !== 'cd') { R.view = 'cd'; rmRender(); }
     const el = $('rmCd'), cdTx = String(Math.max(0, Math.ceil((cdEnd - now) / 1000))); if (el && el.textContent !== cdTx) el.textContent = cdTx;
   } else if (x && x.fin) {
     if (R.view !== 'wait2') { R.view = 'wait2'; locked = true; stopTimer(); rmRender(); }
     { const lf = $('rmLeft'); const lt = fmtTime(Math.max(0, E - now)); if (lf && lf.textContent !== lt) lf.textContent = lt; }
   } else if (now < E) {
+    R.began = g.gid + ':' + n;
     if (R.view !== 'play') { R.view = 'play'; rmRender(); locked = false; finished = false; if (g.sc) { scRoomStart(g, n, g.S[n] + rmStep1(g, n)); sfx.ok(); } else { startTimer(Math.max(1000, (g.S[n] + rmStep1(g, n)) - now)); sfx.ok(); updateHeader(); } }
   }
   if (g.rc && R.view === 'play') rmRaceTick(g, n);
@@ -9686,6 +9697,7 @@ function rmStep() {
 }
 function rmEnterRound(g, n, now) {
   rmSeen(g, n);
+  if (R.began === g.gid + ':' + n) rmDiag('tur yeniden açıldı', 'tur ' + n + ' cur=' + R.cur);
   const me = rmMyRec();
   // önceki tur bitmeden yeni tura çekildiysem: o anki puanımla kapat
   if (R.cur && R.curGid === g.gid && R.cur < n) { const px = me.r[R.cur]; if (px && !px.fin) { px.fin = true; px.finAt = Math.min(now, rmEnd(g, R.cur)); rmBump(me); } }
@@ -9958,6 +9970,7 @@ function rmSaveLocal() {
 function rmForget() { try { localStorage.removeItem(RM_KEY); } catch (e) { /* depolama yok */ } }
 // Uygulama kapanıp açıldı / sayfa yenilendi: oyun sürüyorsa kaldığın yere dön
 function rmResume() {
+  setTimeout(() => { if (roomRun && R.g) rmDiag('uygulama yeniden açıldı', 'odaya geri dönüldü'); }, 1500);
   let s = null; try { s = JSON.parse(localStorage.getItem(RM_KEY) || 'null'); } catch (e) { s = null; }
   if (!s || !/^\d{4,6}$/.test(s.code) || !/^[A-Z0-9]{6}$/.test(s.me) || Date.now() - (s.at || 0) > rmCfg().resume) { rmForget(); return; }
   if (s.fin) { rmForget(); return; }   // oyun bitmişti
