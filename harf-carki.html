@@ -4414,7 +4414,7 @@ const _W = i => { const b = atob(window.HCR['w' + i]), u = new Uint8Array(b.leng
 
 (function () {
   'use strict';
-  const HTML_VERSION = 513;
+  const HTML_VERSION = 514;
 const MEAN = _W(0);
 const EXTRA = _W(1);
 const DICT = _W(2);
@@ -10963,10 +10963,16 @@ async function rkUrl(url) {
   await rkClaim(w);
   return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'auth=' + encodeURIComponent(w.t);
 }
+var acTok = '', acOff = false;
 async function rkReq(url, opt) {
   if (opt && opt.method && opt.method !== 'GET' && url.indexOf(RK_DB) === 0 && url.indexOf('auth=') < 0 && url.indexOf('/now/') < 0) url = await rkUrl(url);
   const ac = typeof AbortController === 'function' ? new AbortController() : null, t = ac && setTimeout(() => ac.abort(), 9000);
-  try { const r = await fetch(url, Object.assign({ signal: ac && ac.signal }, opt || {})); if (!r.ok) throw new Error('http' + r.status); return await r.json(); } finally { t && clearTimeout(t); }
+  try { const o = Object.assign({ signal: ac && ac.signal }, opt || {}); let r;
+    if (acTok && !acOff && url.indexOf(RK_DB) === 0) {
+      try { r = await fetch(url, Object.assign({}, o, { headers: Object.assign({ 'X-Firebase-AppCheck': acTok }, o.headers || {}) })); }
+      catch (e) { if (ac && ac.signal.aborted) throw e; r = await fetch(url, o); acOff = true; }
+    } else r = await fetch(url, o);
+    if (!r.ok) throw new Error('http' + r.status); return await r.json(); } finally { t && clearTimeout(t); }
 }
 // Sunucu kuralı değerlerin düşmesine izin vermez (hile engeli): ilerleme sıfırlanmış/azalmışsa yazma reddedilir ve ESKİ ad+puan sunucuda kalır.
 // Reddedilirse kaydı silip güncel kaydı yeniden yazarız (ilk yazım sınırları yine geçerli).
@@ -18622,6 +18628,45 @@ if (false) window.__HC = { frRequest: (...a) => frRequest(...a), frPush: () => f
   setSpin(c) { spinCat = c; spinReady = true; }, get mode() { return mode; }, get words() { return words; }, get bonusAll() { return bonusAll; }, get catSetCur() { return catSetCur; }, setDeadline(t) { deadline = t; }, tickTimer, shareText, BADGES, bookIdx: () => bookIdx };
 if (window.__HC) window.__HC.rmRender = rmRender;
 if (window.__HC) window.__HC.testWord = w => { const used = new Set(); sel = [...w].map(ch => { const k = letters.findIndex((l, i) => !used.has(i) && l.ch === ch); used.add(k); return k; }); submit(); };
+// ---- v514: Firebase (bildirim, App Check, Analytics, Crashlytics). Yalnız yeni uygulama kabuğunda çalışır; eski APK ve tarayıcıda hiçbir şey yapmaz. ----
+const SEND_INV_URL = 'https://europe-west1-harfcarki.cloudfunctions.net/sendInvite';
+const fbApp = () => { try { return !!(window.AndroidBridge && AndroidBridge.pushToken); } catch (e) { return false; } };
+const fbCall = (fn, ...a) => { try { if (fbApp()) AndroidBridge[fn](...a); } catch (e) { /* kabuk yok */ } };
+const hcEv = (name, params) => fbCall('logEvent', name, JSON.stringify(params || {}));
+window.hcPushToken = async tok => {
+  if (!rkOn() || !tok) return;
+  try { await rkReq(RK_DB + '/fcm/' + myPid() + '.json', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(String(tok).slice(0, 600)) }); } catch (e) { /* sonraki açılışta */ }
+};
+window.hcAppCheck = tok => { acTok = String(tok || ''); };
+window.hcPushCheck = () => {
+  try {
+    const s = fbApp() ? AndroidBridge.pushPending() : ''; if (!s) return;
+    const d = JSON.parse(s), ad = String(d.ad || 'Arkadaşın').slice(0, 14);
+    if (!/^\d{6}$/.test(d.code || '') || roomRun) return;
+    if (Date.now() - (+d.at || 0) > RINV_MS) { toast('Davetin süresi dolmuş', 3000); return; }
+    miniWin('Oda daveti', '<div class="rinv"><p><b>' + rmEsc(ad) + '</b> seni odasına çağırıyor.</p><button type="button" class="btn" data-a="rinvjoin" data-v="' + d.code + '">Katıl</button><button type="button" class="btn ghost sm" data-a="qmdone">Şimdi değil</button></div>');
+  } catch (e) { /* bozuk bildirim */ }
+};
+async function pushInvite(to, code) {
+  if (!rkOn()) return;
+  try {
+    const w = await rkWho(); if (!w) return; await rkClaim(w);
+    await fetch(SEND_INV_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + w.t }, body: JSON.stringify({ from: myPid(), to, code }) });
+  } catch (e) { /* bildirim gitmezse oyun içi davet yine çalışır */ }
+}
+{ const _rs = rinvSend; rinvSend = function (pid) { const code = R.code; const r = _rs.apply(this, arguments); if (S.fr && S.fr[pid] && code) { pushInvite(pid, code); hcEv('oda_daveti'); } return r; }; }
+// bildirim izni, ilk kez arkadaş davet penceresi açılınca sorulur (açılışta değil)
+{ const _rw = rinvWin; rinvWin = function () { fbCall('askNotify'); return _rw.apply(this, arguments); }; }
+if (fbApp()) {
+  let lastView = '';
+  { const _r = renderSheet; renderSheet = function () { const r = _r.apply(this, arguments); if (view !== lastView) { lastView = view; hcEv('screen_view', { screen_name: view }); } return r; }; }
+  { const _o = onSolved; onSolved = function () { hcEv('bulmaca_cozuldu'); return _o.apply(this, arguments); }; }
+  { const _s = rmStart; rmStart = function () { hcEv('oda_oyunu'); return _s.apply(this, arguments); }; }
+  window.addEventListener('error', e => fbCall('logError', String(e.message) + ' @' + e.lineno));
+  window.addEventListener('unhandledrejection', e => { const m = String(e.reason && e.reason.message || e.reason); if (!/^http\d|abort|fetch|network/i.test(m)) fbCall('logError', m); });
+  setTimeout(() => { fbCall('pushToken'); fbCall('appCheck'); window.hcPushCheck(); }, 2500);
+  setInterval(() => fbCall('appCheck'), 20 * 60000);
+}
 if (window.__HC) { window.__HC.cer = { show: cerShow, best: cerBest, sets: () => cerQ.length }; window.__HC.ch = { chPuzzle, chListen, chRetry, chInvite, chLists, chBadge, chPlayInv, chPrune, chRemove, chStore, chView, chCard, get code() { return chLastCode; }, chOpen, chStart, chDecode, chEncode, get run() { return chalRun; } }; window.__HC.rmResume = rmResume; window.__HC.rmPs = rmPs; window.__HC.rnow = rnow; window.__HC.rmPuzzleFor = rmPuzzleFor; window.__HC.askExit = askExit; window.__HC.exitTimed = exitTimed; window.__HC.motiv = motiv; window.__HC.setSpin2 = c => { spinCat = c; }; Object.defineProperty(window.__HC, 'gateInfo', { get: () => [gateHints, gateSecsCur, curDiff, words.length] }); }
 if (window.__HC) { window.__HC.finale = finale; window.__HC.finaleStop = finaleStop; }
 
