@@ -4458,7 +4458,7 @@ const _W = i => { const b = atob(window.HCR['w' + i]), u = new Uint8Array(b.leng
 
 (function () {
   'use strict';
-  const HTML_VERSION = 518;
+  const HTML_VERSION = 519;
 const MEAN = _W(0);
 const EXTRA = _W(1);
 const DICT = _W(2);
@@ -8826,7 +8826,7 @@ let roomRun = false;
 const R = {
   mesh: null, code: '', door: false, me: '', view: 'menu', err: '', mem: [], lv: 0, closed: false, recs: {}, g: null,
   off: 0, offRtt: 1e9, synced: false, ps: [], n: 0, rounds: RM_ROUNDS_DEF, res: null, final: null, rewarded: false,
-  tick: 0, hbT: 0, cache: {}, cur: 0, playing: 0, reSeen: {}, reGone: 0, ser: { g: [], w: {} }, notes: {}, away: {}, seenFin: {}, alone: 0, netBad: 0, peerTry: 0, gossipT: 0
+  tick: 0, hbT: 0, cache: {}, cur: 0, playing: 0, reSeen: {}, reGone: 0, ser: { g: [], w: {} }, notes: {}, away: {}, seenFin: {}, alone: 0, netBad: 0, peerTry: 0, netTry: 0, gossipT: 0
 };
 const rmNsOf = pid => (pid === R.me ? nsCur() : ((R && R.recs && R.recs[pid] && R.recs[pid].ns) || (rmIsBot(pid) ? rkBotNs(pid) : '')));
 // GEÇİCİ: botlara rastgele isim stili (önizleme). 31.12.2026 sonrası kendiliğinden kapanır; kaldırmak için bu satırı ve rkBotNs çağrılarını sil.
@@ -9559,7 +9559,7 @@ function rmOnMsg(from, d) {
 function rmNetUp(myPeer, onOpen) {
   if (R.mesh) { try { R.mesh.close(); } catch (e) { /* kapalı */ } }
   const mesh = meshStart(myPeer, {
-    open: () => { if (R.mesh !== mesh) return; R.peerTry = 0; onOpen && onOpen(); rmLinks(); },
+    open: () => { if (R.mesh !== mesh) return; R.peerTry = 0; R.netTry = 0; onOpen && onOpen(); rmLinks(); },
     conn: id => { if (R.mesh !== mesh) return; mesh.send(id, rmState()); if (!R.door) [0, 300, 800].forEach(t => setTimeout(() => { if (R.mesh === mesh) mesh.send(id, { t: 'tq', a: lnow() }); }, t)); },
     msg: (id, d) => { if (R.mesh === mesh) rmOnMsg(id, d); },
     lost: () => { if (R.mesh === mesh) rmLinks(); },
@@ -9574,7 +9574,16 @@ function rmNetUp(myPeer, onOpen) {
         return;
       }
       if (t === 'lib') { if (!roomRun || R.view === 'wait') rmFinish('menu', 'Bağlantı kitaplığı yüklenemedi. İnternet açık mı?'); return; }
-      if (R.view === 'wait' && !R.g && !R.mem.length) rmFinish('menu', 'Bağlantı kurulamadı (' + t + '). İnternet açık mı?');
+      if (R.view === 'wait' && !R.g && !R.mem.length) {
+        // geçici sunucu / ağ hatası: hemen vazgeçme, artan aralıkla 3 kez daha dene (aynı bağlantının ikinci hatası sayılmaz)
+        if (mesh.tekrar) return;
+        if (['network', 'server-error', 'socket-error', 'socket-closed'].includes(t) && R.netTry < 3) {
+          mesh.tekrar = true; R.netTry++;
+          setTimeout(() => { if (roomRun && R.mesh === mesh && R.view === 'wait') rmNetUp(myPeer, onOpen); }, 1500 * R.netTry);
+          return;
+        }
+        rmFinish('menu', 'Bağlantı kurulamadı (' + t + '). İnternet açık mı?');
+      }
     }
   });
   R.mesh = mesh;
@@ -9604,7 +9613,7 @@ function rmHeartbeat() {
   }, rmCfg().hb);
   clearInterval(R.tick); R.tick = setInterval(rmStep, 250);
 }
-document.addEventListener('visibilitychange', () => { if (!document.hidden && roomRun) { const me = R.recs[R.me]; if (me) me.alive = rnow(); rmLinks(); rmGossip(true); rmStep(); } });
+document.addEventListener('visibilitychange', () => { rmClk = 0; if (!document.hidden && roomRun) { const me = R.recs[R.me]; if (me) me.alive = rnow(); rmLinks(); rmGossip(true); rmStep(); } });
 
 // ---------- Lobi ----------
 function rmCreate(retry, pub, rc) {
@@ -9828,8 +9837,8 @@ function rmPuzzleFor(g, n) {
 // Oda tanı kaydı (admin panelindeki hata kaydına düşer): her tür oturumda bir kez
 const rmDiagSeen = {};
 function rmDiag(kind, info) { try { if (rmDiagSeen[kind] || !window.__hcNote) return; rmDiagSeen[kind] = 1; window.__hcNote('ODA: ' + kind + ' · ' + info, 'oda'); } catch (e) { /* kayıt yok */ } }
-let rmClk = 0;
-function rmClockWatch() { const d = Date.now() - performance.now(); if (rmClk && Math.abs(d - rmClk) > 1500 && !document.hidden) rmDiag('telefon saati atladı', Math.round(d - rmClk) + ' ms'); rmClk = d; }
+var rmClk = 0;   // arka plana geçince ve odadan çıkınca sıfırlanır (bekleme süresi saat kayması sanılmasın)
+function rmClockWatch() { if (document.hidden) { rmClk = 0; return; } const d = Date.now() - performance.now(); if (rmClk && Math.abs(d - rmClk) > 1500) rmDiag('telefon saati atladı', Math.round(d - rmClk) + ' ms'); rmClk = d; }
 // Ana döngü: oda saatine bakıp hangi turda/aşamada olduğumuzu belirler
 function rmStep() {
   if (roomRun) { try { rmCerCheck(); } catch (e) { /* seremoni yok */ } }
@@ -10035,7 +10044,8 @@ function rmReset() {
   if (scRoomOn) { try { scRoomStop(); } catch (e) { /* sayı çarkı */ } }
   clearInterval(R.tick); clearInterval(R.hbT); clearTimeout(R.gossipT);
   if (R.mesh) { const m = R.mesh; R.mesh = null; setTimeout(() => { try { m.close(); } catch (e) { /* kapalı */ } }, 200); }
-  Object.assign(R, { botPlan: null, frOut: {}, frIn: {}, lobbyAt: 0, scan: null, code: '', door: false, me: '', mem: [], lv: 0, closed: false, recs: {}, g: null, off: 0, offRtt: 1e9, synced: false, ps: [], n: 0, res: null, final: null, rewarded: false, cur: 0, curGid: 0, notes: {}, away: {}, seenFin: {}, netBad: 0, peerTry: 0, reSeen: {}, reGone: 0, ser: { g: [], w: {} } });
+  rmClk = 0;
+  Object.assign(R, { netTry: 0, botPlan: null, frOut: {}, frIn: {}, lobbyAt: 0, scan: null, code: '', door: false, me: '', mem: [], lv: 0, closed: false, recs: {}, g: null, off: 0, offRtt: 1e9, synced: false, ps: [], n: 0, res: null, final: null, rewarded: false, cur: 0, curGid: 0, notes: {}, away: {}, seenFin: {}, netBad: 0, peerTry: 0, reSeen: {}, reGone: 0, ser: { g: [], w: {} } });
   rmNetBanner(false);
 }
 // Odadan çık: kasıtlı (ayrıldım bilgisini gönder) ya da oda kapandı
