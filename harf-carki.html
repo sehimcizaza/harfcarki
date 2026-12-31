@@ -2930,6 +2930,14 @@ body.fxlite #wheelRing .wd { animation: none; opacity: .75; }
 @media (prefers-reduced-motion: reduce) { .anflip .anT, .andarr, .anpi, .andw .andar { animation: none; } .anflip .anT.b { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .anT, .anFly, .anban, .antm i.low, .anT.new, .andots em.hot { animation: none !important; } }
 @media (max-height: 700px) { .anT { --tw: clamp(34px, 10vw, 44px); } .ankr button { height: 38px; } .ango { height: 42px; } .anbox { gap: 6px; } .ancard2 { padding: 6px 10px 8px; } .anscore b { font-size: 26px; } }
+.gnfl { display: block; font-weight: 700; } .gnfl.on { color: #d9480f; } .gnfl.you { color: #c2255c; }
+.chtabs.gnsub { display: flex; margin-top: 8px; } .chtabs.gnsub button { flex: 1 1 0; min-width: 0; white-space: nowrap; }
+.frlist .frrow.gnrk { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; } .frrow.gnrk .frav { flex: none; } .frrow.gnrk .frnm { flex: 1 1 0; min-width: 0; text-align: left; } .frrow.gnrk .frnm b { font-size: 14px; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .gnmsg { margin: 8px 0; text-align: center; font-size: 14px; }
+.frrow.gnrk .gnno { flex: none; width: 22px; text-align: center; font: 800 15px var(--f-display); font-style: normal; } .frrow.gnrk.me { outline: 2px solid var(--accent, #5b7cfa); outline-offset: -2px; }
+.gnpt { flex: none; margin-left: auto; text-align: right; display: grid; } .gnpt b { font: 800 16px var(--f-display); } .gnpt small { font-size: 11px; opacity: .75; }
+.srw { display: grid; gap: 8px; justify-items: center; text-align: center; } .srw p { margin: 0; } .srfl { font-size: 54px; line-height: 1; }
+#srBar { display: flex; align-items: center; gap: 8px; width: 100%; flex: none; min-height: 42px; margin: 0 0 8px; padding: 6px 14px; border: 0; border-radius: 14px; background: linear-gradient(90deg, #f4612a, #d6336c); color: #fff; font: 800 15px var(--f-display); cursor: pointer; text-align: left; }
+#srBar span { font-size: 20px; } #srBar b { flex: 1; } #srBar i { font-style: normal; font-size: 22px; }
 /* ===== v410: bildirim, seramoni, sıralama, rozet, görev, yol, mağaza, menü, Anagram, Sayı Çarkı ===== */
 .toast { display: flex; align-items: center; gap: 10px; width: max-content; max-width: min(92vw, 420px); min-width: min(64vw, 240px); box-sizing: border-box; padding: 9px 14px 9px 9px; border-radius: 18px; text-align: left; background: #16213a; color: #fff; box-shadow: 0 10px 28px rgba(8,14,34,.38), inset 0 0 0 1.5px rgba(255,255,255,.14); --tk: #7ca3ff; }
 .toast.show { pointer-events: auto; cursor: pointer; }
@@ -4415,7 +4423,7 @@ const _W = i => { const b = atob(window.HCR['w' + i]), u = new Uint8Array(b.leng
 
 (function () {
   'use strict';
-  const HTML_VERSION = 515;
+  const HTML_VERSION = 516;
 const MEAN = _W(0);
 const EXTRA = _W(1);
 const DICT = _W(2);
@@ -10427,7 +10435,7 @@ function friendsList() {
   const L = Object.entries(S.fr || {}).sort((a, b) => (b[1].seen || 0) - (a[1].seen || 0));
   if (!L.length) return emArt('arkadas') + '<p class="empty">Henüz arkadaşın yok. Aşağıdan ID ile ekle ya da odada oyuncunun yanındaki <b>+</b> tuşunu kullan.</p>';
   return '<button type="button" class="btn chbig" data-a="chal">⚔ Meydan okumalar' + (chBadge() ? ' <i class="chnew">' + chBadge() + '</i>' : '') + '</button><div class="frlist">' + L.map(([pid, f]) => { const v = (S.vs && S.vs[pid]) || {}; const g = v.g || 0;
-    return '<div class="frrow"><span class="frav" data-a="pf" data-v="' + pid + '">' + avatarSvg(f.av | 0, 40) + '</span><span class="frnm" data-a="pf" data-v="' + pid + '"><b>' + frName(pid, f) + '</b><small>ID ' + pid + ' · ' + g + ' oyun' + (g ? ' · ' + (v.w || 0) + ' galibiyet' : '') + '</small></span>' +
+    return '<div class="frrow"><span class="frav" data-a="pf" data-v="' + pid + '">' + avatarSvg(f.av | 0, 40) + '</span><span class="frnm" data-a="pf" data-v="' + pid + '"><b>' + frName(pid, f) + '</b><small>ID ' + pid + ' · ' + g + ' oyun' + (g ? ' · ' + (v.w || 0) + ' galibiyet' : '') + '</small>' + frFlameH(pid) + '</span>' +
       '<button type="button" class="rmvsb frch" data-a="frch" data-v="' + pid + '" aria-label="Meydan oku">⚔</button><button type="button" class="rmvsb" data-a="frvs" data-v="' + pid + '">VS</button><button type="button" class="frdel' + (frDelArm === pid ? ' arm' : '') + '" data-a="frdel" data-v="' + pid + '" aria-label="Arkadaşı sil">' + (frDelArm === pid ? 'Sil?' : '✕') + '</button></div>'; }).join('') + '</div>';
 }
 let frTab = 'f';
@@ -10456,7 +10464,9 @@ function frShare() {
 }
 function friendsHTML() {
   const Q = Object.entries(S.frq || {}), inn = Q.filter(x => x[1].dir === 'in'), out = Q.filter(x => x[1].dir === 'out');
-  const tabs = '<div class="chtabs"><button type="button" class="' + (frTab === 'f' ? 'on' : '') + '" data-a="frtab" data-v="f">Arkadaşlar</button><button type="button" class="' + (frTab === 'q' ? 'on' : '') + '" data-a="frtab" data-v="q">İstekler' + (inn.length ? ' <i class="chnew">' + inn.length + '</i>' : '') + '</button></div>';
+  const tabs = '<div class="chtabs"><button type="button" class="' + (frTab === 'f' ? 'on' : '') + '" data-a="frtab" data-v="f">Arkadaşlar</button><button type="button" class="' + (frTab === 's' ? 'on' : '') + '" data-a="frtab" data-v="s">Sıralama</button><button type="button" class="' + (frTab === 'q' ? 'on' : '') + '" data-a="frtab" data-v="q">İstekler' + (inn.length ? ' <i class="chnew">' + inn.length + '</i>' : '') + '</button></div>';
+  gnLoad();
+  if (frTab === 's') return tabs + frRankH();
   if (frTab !== 'q') return tabs + friendsList() + frIdHTML();
   const row = (f, btns, sub) => '<div class="frrow"><span class="frav">' + avatarSvg(f.av | 0, 40) + '</span><span class="frnm"><b>' + rmEsc(f.n || 'Oyuncu') + '</b><small>' + sub + '</small></span>' + btns + '</div>';
   let h = tabs;
@@ -10473,12 +10483,135 @@ XV_T.friends = ['Arkadaşlar', friendsHTML];
     if (a === 'frvs') { rmVs(v); return true; }
     if (a === 'frfind') { frFind(); return true; }
     if (a === 'frshare') { frShare(); return true; }
-    if (a === 'frtab') { frTab = v === 'q' ? 'q' : 'f'; renderSheet(); return true; }
+    if (a === 'frtab') { frTab = v === 'q' || v === 's' ? v : 'f'; renderSheet(); return true; }
+    if (a === 'frrk') { frRk = v === 'd' ? 'd' : 'w'; renderSheet(); return true; }
+    if (a === 'srok') { srRescue(); return true; }
     if (a === 'frok' || a === 'frno') { frAnswer(v, a === 'frok'); return true; }
     if (a === 'frcan') { frCancel(v); renderSheet(); return true; }
     if (a === 'frdel') { if (frDelArm === v) { frDelArm = ''; delete S.fr[v]; saveState(); toast('Arkadaş silindi'); } else { frDelArm = v; setTimeout(() => { if (frDelArm === v) { frDelArm = ''; if (view === 'friends') renderSheet(); } }, 3000); } renderSheet(); return true; }
     return _xa.apply(this, arguments);
   };
+}
+
+// ---- Arkadaş bağı: ortak seri · arkadaş sıralaması · seri kurtarma ----
+// Sunucu: /gun/<oyuncu> = { t, w (lig haftası), p (haftalık puan), e (son oynanan gün no), b (e'den geriye 1/0 günler) }
+const gnDn = k => Math.floor(Date.UTC(Math.floor(k / 10000), Math.floor(k / 100) % 100 - 1, k % 100) / 864e5);
+function gnDays() {
+  if (!Array.isArray(S.gd)) { S.gd = []; const n = curStreak(); if (n && S.last) for (let i = n - 1; i >= 0; i--) S.gd.push(gnDn(+S.last) - i); }
+  return S.gd;
+}
+function gnAdd(d) { const a = gnDays(); if (!a.includes(d)) { a.push(d); a.sort((x, y) => x - y); if (a.length > 400) a.splice(0, a.length - 400); } }
+function gnPack() {
+  const a = gnDays(), e = a.length ? a[a.length - 1] : 0, set = new Set(a); let b = '';
+  if (e) for (let d = e; d >= a[0] && b.length < 400; d--) b += set.has(d) ? '1' : '0';
+  return { e, b };
+}
+const gnSet = x => { const s = new Set(); if (x && typeof x.b === 'string' && x.e > 0) for (let i = 0; i < x.b.length && i < 400; i++) if (x.b[i] === '1') s.add(x.e - i); return s; };
+// Ortak seri: ikinizin de oynadığı art arda günler; bugün henüz tamamlanmadıysa dünden sayılır (seri hâlâ yaşıyor)
+function gnShared(mine, theirs, today) {
+  const both = d => mine.has(d) && theirs.has(d); let d = both(today) ? today : today - 1, n = 0;
+  while (both(d)) { n++; d--; }
+  return { n, me: mine.has(today), fr: theirs.has(today) };
+}
+const gnC = {}; let gnBusy = false, gnAt = 0, gnSent = '', gnT = 0, frRk = 'w';
+async function gnPub() {
+  if (!rkOn()) return;
+  const z = lgS(), k = gnPack(), o = { w: z.wk | 0, p: z.p | 0, e: k.e, b: k.b }, sig = myPid() + JSON.stringify(o);
+  if (sig === gnSent) return;
+  try { await rkReq(RK_DB + '/gun/' + myPid() + '.json', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ t: { '.sv': 'timestamp' } }, o)) }); gnSent = sig; } catch (e) { /* ağ ya da kural: sonra denenir */ }
+}
+const gnPubSoon = () => { clearTimeout(gnT); gnT = setTimeout(gnPub, 3000); };
+async function gnLoad(force) {
+  if (!rkOn() || gnBusy || (!force && Date.now() - gnAt < 60000)) return;
+  const ids = Object.keys(S.fr || {}).filter(p => /^[A-Z0-9]{6}$/.test(p)).slice(0, 60); if (!ids.length) return;
+  gnBusy = true; const day = todayKey();
+  try {
+    await gnPub();
+    await Promise.all(ids.map(async p => {
+      try {
+        const [g, d] = await Promise.all([rkReq(RK_DB + '/gun/' + p + '.json'), rkReq(RK_DB + '/dl/' + day + '/' + p + '.json')]);
+        gnC[p] = { g: g && typeof g === 'object' ? g : null, d: d && typeof d === 'object' ? d : null, day };
+      } catch (e) { /* bu arkadaş sonra */ }
+    }));
+    gnAt = Date.now();
+  } finally { gnBusy = false; }
+  if (view === 'friends' && !sheetEl.hidden) renderSheet();
+}
+const gnOf = pid => gnShared(new Set(gnDays()), gnSet(gnC[pid] && gnC[pid].g), gnDn(todayKey()));
+function frFlameH(pid) {
+  if (!gnC[pid]) return '';
+  const x = gnOf(pid);
+  const t = x.n ? '🔥 ' + x.n + ' gün ortak seri' : x.me ? 'Ortak seri: sırada o' : x.fr ? 'Ortak seri: sıra sende!' : 'Ortak seri: ikiniz de bugün çözün';
+  return '<small class="gnfl' + (x.n ? ' on' : x.fr && !x.me ? ' you' : '') + '">' + t + (x.n ? (x.me && x.fr ? ' ✓' : x.me ? ' · sırada o' : x.fr ? ' · sıra sende!' : '') : '') + '</small>';
+}
+function frRankH() {
+  const wk = lgS().wk | 0, day = todayKey(), h = (S.dlh && S.dlh[day]) || null;
+  const rows = [{ me: 1, pid: myPid(), n: S.nick || 'Oyuncu', av: myAvatar(), w: lgS().p | 0, d: h && h.done ? h.p | 0 : null }];
+  Object.entries(S.fr || {}).forEach(([pid, f]) => { const c = gnC[pid] || {}, g = c.g, d = c.day === day ? c.d : null; rows.push({ pid, n: f.n, av: f.av, f, w: g && g.w === wk ? g.p | 0 : 0, d: d ? d.p | 0 : null }); });
+  const val = r => frRk === 'w' ? r.w : r.d == null ? -1 : r.d;
+  rows.sort((a, b) => val(b) - val(a) || (a.me ? -1 : b.me ? 1 : 0));
+  const tab = (v, t) => '<button type="button" class="' + (frRk === v ? 'on' : '') + '" data-a="frrk" data-v="' + v + '">' + t + '</button>';
+  let out = '<div class="chtabs gnsub">' + tab('w', 'Bu hafta') + tab('d', 'Günün bulmacası') + '</div>';
+  if (rows.length < 2) return out + '<p class="empty">Sıralama için arkadaş ekle: Arkadaşlar sekmesinde ID ile ekleyebilirsin.</p>';
+  const me = rows.findIndex(r => r.me), up = rows[me - 1];
+  if (val(rows[me]) >= 0) out += '<p class="gnmsg">' + (me === 0 ? (val(rows[1]) === val(rows[0]) ? 'Zirvede eşitlik var!' : '👑 Arkadaşlarının önündesin') : '<b>' + rmEsc(up.n || 'Oyuncu') + '</b> ' + (val(up) - val(rows[me]) ? fmtN(val(up) - val(rows[me])) + ' puan önünde' : 'ile eşitsin')) + '</p>';
+  else out += '<p class="gnmsg">Bugünün bulmacasını çöz, listeye gir.</p>';
+  return out + '<div class="frlist">' + rows.map((r, i) => '<div class="frrow gnrk' + (r.me ? ' me' : '') + '"><i class="gnno">' + (val(r) < 0 ? '–' : i + 1) + '</i><span class="frav"' + (r.me ? '' : ' data-a="pf" data-v="' + r.pid + '"') + '>' + avatarSvg(r.av | 0, 38) + '</span><span class="frnm"><b>' + (r.me ? 'Sen' : frName(r.pid, r.f)) + '</b></span><span class="gnpt">' + (val(r) < 0 ? '<small>çözmedi</small>' : '<b>' + fmtN(val(r)) + '</b><small>puan</small>') + '</span></div>').join('') + '</div>';
+}
+// ---- Seri kurtarma: tek gün kaçırıldıysa, ertesi gün parşömenle ----
+const SR_COST = 20, SR_MAX = 2, SR_MIN = 3;
+const srKeyAgo = n => { const d = new Date(); d.setDate(d.getDate() - n); return dayKey(d); };
+const srUsed = () => (S.brkM && S.brkM.m === Math.floor(todayKey() / 100) ? S.brkM.c | 0 : 0);
+function srOffer() {
+  if (srUsed() >= SR_MAX) return null;
+  if (S.brk && S.brk.on === todayKey()) return { n: S.brk.n, played: true };
+  if (S.last === String(srKeyAgo(2)) && (S.streak | 0) >= SR_MIN) return { n: S.streak | 0, played: false };
+  return null;
+}
+function srRescue() {
+  const o = srOffer(); if (!o) return false;
+  if (scrollsOf() < SR_COST) { toast('Parşömen yetmiyor: ' + SR_COST + ' gerekli, sende ' + scrollsOf(), 3000); return false; }
+  const c = srUsed();
+  S.bonusPts = (S.bonusPts || 0) - SR_COST * SCROLL_PTS;
+  S.brkM = { m: Math.floor(todayKey() / 100), c: c + 1 };
+  gnAdd(gnDn(srKeyAgo(1)));
+  if (o.played) { S.streak = o.n + 1; S.last = String(todayKey()); } else S.last = String(yesterdayKey());
+  S.bestStreak = Math.max(S.bestStreak | 0, S.streak);
+  delete S.brk; saveState(); gnPubSoon(); try { sfx.ok(); } catch (e) { /* ses yok */ }
+  miniClose(); toast('🔥 Serin kurtarıldı: ' + S.streak + ' gün', 3000); try { renderHome(); } catch (e) { /* ana sayfa */ }
+  return true;
+}
+function srWin() {
+  const o = srOffer(); if (!o) return;
+  miniWin('Serini kurtar', '<div class="srw"><div class="srfl">🔥</div><p><b>' + o.n + ' günlük serin</b> dün oynamadığın için koptu.</p><p>Bugün kurtarabilirsin. Yarın hakkın kalmaz.</p><button type="button" class="btn" data-a="srok">Kurtar · ' + SR_COST + ' 📜</button><small>Sende ' + scrollsOf().toLocaleString('tr-TR') + ' 📜 · bu ay kalan hak: ' + (SR_MAX - srUsed()) + '</small></div>');
+}
+function srHome() {
+  const o = srOffer(), ev = $('evBanner'); let bar = $('srBar');
+  if (!o) { if (bar) bar.remove(); return; }
+  if (!bar) {
+    if (!ev) return;
+    bar = document.createElement('button'); bar.type = 'button'; bar.id = 'srBar'; bar.addEventListener('click', srWin); ev.parentNode.insertBefore(bar, ev);
+  }
+  bar.innerHTML = '<span>🔥</span><b>' + o.n + ' günlük serini kurtar</b><i>›</i>';
+}
+// Günde bir kez, ana sayfada başka pencere yokken kendiliğinden sor
+function srAsk(deneme) {
+  if (!srOffer() || S.brkAsk === todayKey()) return;
+  if (homeEl.hidden || window.__hcScr() !== 'home') { if (deneme < 20) setTimeout(() => srAsk(deneme + 1), 1500); return; }
+  S.brkAsk = todayKey(); saveState(); srWin();
+}
+{
+  const _ts = touchStreak;
+  touchStreak = function () {
+    gnDays();
+    const t = String(todayKey()), once = S.last !== t;
+    if (once && S.last === String(srKeyAgo(2)) && (S.streak | 0) >= SR_MIN) S.brk = { n: S.streak | 0, on: todayKey() };
+    const r = _ts.apply(this, arguments);
+    gnAdd(gnDn(todayKey())); if (once) gnPubSoon();
+    return r;
+  };
+  setTimeout(() => { try { gnDays(); gnPub(); srHome(); srAsk(0); } catch (e) { /* sonra */ } }, 5000);
+  setTimeout(() => { try { const _rh = renderHome; renderHome = function () { const r = _rh.apply(this, arguments); try { srHome(); } catch (e) { /* kutu yok */ } return r; }; const _la = lgAdd; lgAdd = function () { const r = _la.apply(this, arguments); gnPubSoon(); return r; }; } catch (e) { /* sarma yok */ } }, 0);
 }
 
 // ---- Arkadaşa meydan oku: aynı bulmaca kodla paylaşılır, skorlar karşılaştırılır (sunucu yok) ----
