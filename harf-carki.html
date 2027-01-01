@@ -3062,6 +3062,14 @@ body.fxlite #wheelRing .wd { animation: none; opacity: .75; }
 .rmemo { width: 66px; height: 66px; right: 4px; top: -24px; padding: 0; box-sizing: border-box; background: none; box-shadow: none; animation: emPop .5s cubic-bezier(.25,1.7,.45,1); } .rmemo::before, .rmemo::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 3px solid #ffc62e; opacity: 0; animation: emRing .75s ease-out .1s; } .rmemo.msg::before, .rmemo.msg::after { display: none; }
 .rmemo.msg { width: auto; height: auto; min-height: 38px; top: -16px; display: flex; align-items: center; gap: 6px; padding: 4px 13px 4px 6px; border-radius: 19px 19px 5px 19px; background: #fff; font: 800 14px/1.1 var(--f-display); } .rmemo.msg i { flex: none; width: 34px; height: 34px; font-style: normal; }
 @keyframes emPop { 0% { transform: scale(.1) rotate(-25deg); opacity: 0; } 60% { transform: scale(1.18) rotate(6deg); opacity: 1; } 100% { transform: none; } } @keyframes emRing { 0% { transform: scale(.7); opacity: .9; } 100% { transform: scale(1.8); opacity: 0; } }
+/* ===== v522 KURAL: sayfa ve liste ekranları içerik az olsa da EN ÜSTTEN başlar (ortalanmaz).
+   Yeni tam ekran sayfa eklenirse aynı kural geçerli. Yalnız küçük onay / ödül pencereleri ortada kalır. */
+#sheet.overlay { align-items: flex-start; }
+.roomov { place-items: start center; align-content: start; }
+.roomov .rmbox.v-menu, .roomov .rmbox.v-wait { margin-block: 0; }
+#roomOv.topgap, #roomOv.topgap[data-hl] { padding-top: max(14px, calc(env(safe-area-inset-top) + 8px)); }
+/* lobi / bekleme / oyun sonu: bildirimler altta çıkar (üstte boş yer ayırmaya gerek kalmaz) */
+body:has(> #roomOv.topgap:not([hidden])) .rmnotes { top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); }
 /* ===== v521 sıralamada arkadaş görünümü */
 .rk3fr { margin-left: auto; flex: none; width: 40px; height: 40px; border: 0; border-radius: 13px; padding: 4px; display: grid; place-items: center; background: rgba(0,0,0,.26); cursor: pointer; }
 .rk3fr > * { width: 100%; height: 100%; object-fit: contain; display: block; }
@@ -4466,7 +4474,7 @@ const _W = i => { const b = atob(window.HCR['w' + i]), u = new Uint8Array(b.leng
 
 (function () {
   'use strict';
-  const HTML_VERSION = 521;
+  const HTML_VERSION = 522;
 const MEAN = _W(0);
 const EXTRA = _W(1);
 const DICT = _W(2);
