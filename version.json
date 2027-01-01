@@ -1,7 +1,1 @@
-{
- "htmlVersion": 523,
- "htmlUrl": "harf-carki.html",
- "apkVersionCode": 3,
- "apkUrl": "https://github.com/sehimcizaza/harfcarki/releases/latest",
- "notes": "mixo'nun elleri yenilendi."
-}
+{"htmlVersion": 525, "htmlUrl": "harf-carki.html", "apkVersionCode": 3, "apkUrl": "https://github.com/sehimcizaza/harfcarki/releases/latest", "notes": "Açık odada oyun en geç 60 saniyede başlıyor, gerçek oyuncular öncelikli."}
