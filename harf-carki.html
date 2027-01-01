@@ -4458,7 +4458,7 @@ const _W = i => { const b = atob(window.HCR['w' + i]), u = new Uint8Array(b.leng
 
 (function () {
   'use strict';
-  const HTML_VERSION = 519;
+  const HTML_VERSION = 520;
 const MEAN = _W(0);
 const EXTRA = _W(1);
 const DICT = _W(2);
@@ -9582,6 +9582,7 @@ function rmNetUp(myPeer, onOpen) {
           setTimeout(() => { if (roomRun && R.mesh === mesh && R.view === 'wait') rmNetUp(myPeer, onOpen); }, 1500 * R.netTry);
           return;
         }
+        odTry = null;   // sunucu / ağ sorunu odanın suçu değil: başka oda aramadan uyar
         rmFinish('menu', 'Bağlantı kurulamadı (' + t + '). İnternet açık mı?');
       }
     }
@@ -9609,7 +9610,9 @@ function rmHeartbeat() {
     if (!roomRun) { clearInterval(R.hbT); return; }
     const me = R.recs[R.me]; if (me) me.alive = rnow();
     rmLinks(); rmGossip(true); rmSaveLocal(); rmEvents();
-    if (R.door && rmIsPub(R.code) && !R.g && R.mem.length === 1 && R.mesh && ++rmProbeN % 3 === 0) { const mr = rmPubRank(R.code); rmPubList(rmIsSc(R.code) ? 'sc' : rmIsRc(R.code)).forEach(x => { if (x.r < mr) R.mesh.connect(rmPeer(x.c, '', true)); }); }
+    odSync();
+    if (odOk && R.door && rmIsPub(R.code) && !R.g && R.mem.length === 1 && ++odN % 2 === 1) odBirles();
+    if (!odOk && R.door && rmIsPub(R.code) && !R.g && R.mem.length === 1 && R.mesh && ++rmProbeN % 3 === 0) { const mr = rmPubRank(R.code); rmPubList(rmIsSc(R.code) ? 'sc' : rmIsRc(R.code)).forEach(x => { if (x.r < mr) R.mesh.connect(rmPeer(x.c, '', true)); }); }
   }, rmCfg().hb);
   clearInterval(R.tick); R.tick = setInterval(rmStep, 250);
 }
@@ -9618,17 +9621,83 @@ document.addEventListener('visibilitychange', () => { rmClk = 0; if (!document.h
 // ---------- Lobi ----------
 function rmCreate(retry, pub, rc) {
   if (pub) { if (!retry) rmPubK = 0; else rmPubK++; if (rmPubK >= RM_SLOTS) { rmFinish('menu', 'Şu an tüm açık odalar dolu. Biraz sonra dene ya da oda kur.'); return; } }
-  rmReset(); R.door = true; R.code = pub ? rmPubCode(rmWin(), rmPubK, rc) : rc === 'sc' ? rmScCode() : rc ? rmRcCode() : netCode(); if (!pub && !rc) while (/^[56789]/.test(R.code)) R.code = netCode(); R.me = myPid(); R.view = 'wait'; R.err = ''; R.synced = true; R.off = 0; roomRun = true; rmRender();
+  rmReset(); R.door = true; R.code = pub ? (odOk ? odKod(rc) : rmPubCode(rmWin(), rmPubK, rc)) : rc === 'sc' ? rmScCode() : rc ? rmRcCode() : netCode(); if (!pub && !rc) while (/^[56789]/.test(R.code)) R.code = netCode(); R.me = myPid(); R.view = 'wait'; R.err = ''; R.synced = true; R.off = 0; roomRun = true; rmRender();
   rmNetUp(rmPeer(R.code, R.me, true), () => {
     R.mem = [{ pid: R.me, name: rmNick(), av: rmAv(), peer: rmPeer(R.code, R.me, true) }]; R.lv = 1; rmMyRec();
-    R.view = 'lobby'; R.lobbyAt = rnow(); rmHeartbeat(); rmSaveLocal(); rmRender();
+    R.view = 'lobby'; R.lobbyAt = rnow(); rmHeartbeat(); rmSaveLocal(); rmRender(); odN = 0; odSync();
   });
 }
-// Rastgele oda: 16 açık yuvayı yokla; açık (başlamamış, dolmamış) en kalabalık odaya gir, yoksa kendin açık oda kur
+// ---------- Açık oda listesi (Firebase: odalar/{tür}/{kod} = {u,t,k,n}) ----------
+// Oda sahibi lobideyken kaydını tazeler, oyun başlayınca / çıkınca siler. Arayan yalnız listeyi okur.
+// Liste okunamazsa (kural yok / ağ yok) eski yöntem (16 yuvayı yoklama) yedek olarak çalışır.
+const OD_TAZE = 15000, OD_BAYAT = 60000;
+var odOk = false, odCur = null, odQ = Promise.resolve(), odOff = 0, odTry = null, odN = 0;
+const odBad = new Set();
+const odKind = rc => rc === 'sc' ? 'sc' : rc ? 'rc' : 'kl';
+const odUrl = (k, c) => RK_DB + '/odalar/' + k + (c ? '/' + c : '') + '.json';
+const odSure = (p, ms) => new Promise((ok, no) => { const t = setTimeout(() => no(new Error('sure')), ms); p.then(v => { clearTimeout(t); ok(v); }, e => { clearTimeout(t); no(e); }); });
+const odKod = rc => (rc === 'sc' ? '5' : rc ? '8' : '7') + String(Math.floor(Math.random() * 100000)).padStart(5, '0');
+// Girilebilecek odalar (önce en kalabalık, sonra en eski). Okunamazsa null.
+async function odList(rc) {
+  if (!rkOn()) return null;
+  try {
+    const kind = odKind(rc), t0 = Date.now();
+    const [all, ts] = await odSure(Promise.all([
+      rkReq(odUrl(kind)),
+      rkReq(RK_DB + '/now/' + myPid() + '.json', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: '{".sv":"timestamp"}' })
+    ]), 4000);
+    if (typeof ts === 'number') odOff = ts - Math.round((t0 + Date.now()) / 2);
+    const now = Date.now() + odOff, out = [], eski = [];
+    Object.entries(all || {}).forEach(([c, x]) => {
+      if (!x || !rmIsPub(c)) return;
+      if (now - x.t > OD_BAYAT) { eski.push(c); return; }
+      if (now - x.t <= OD_TAZE && x.n < RM_MAX && !odBad.has(c)) out.push({ c, n: x.n | 0, k: +x.k || 0 });
+    });
+    eski.slice(0, 5).forEach(c => odIs(() => rkReq(odUrl(kind, c), { method: 'DELETE' })));   // kapanmış uygulamalardan kalanlar
+    return out.sort((a, b) => (b.n - a.n) || (a.k - b.k) || (a.c < b.c ? -1 : 1));
+  } catch (e) { return null; }
+}
+// yazma / silme sırayla yapılır (silinen kayıt geç kalan bir yazımla geri gelmesin)
+function odIs(f) { odQ = odQ.then(f).catch(() => {}); return odQ; }
+function odDrop() { const o = odCur; if (!o) return; odCur = null; odIs(() => rkReq(odUrl(o.kind, o.code), { method: 'DELETE' })); }
+function odSync() {
+  const acik = odOk && roomRun && R.door && rmIsPub(R.code) && !R.g && !R.closed && R.view === 'lobby';
+  if (!acik) { odDrop(); return; }
+  const kind = rmKind(R.code) || 'kl', now = Date.now();
+  if (odCur && odCur.code !== R.code) odDrop();
+  if (!odCur) odCur = { code: R.code, kind, k: now + odOff, n: 0, at: 0 };
+  const o = odCur, n = R.mem.length;
+  if (o.n === n && now - o.at < 4500) return;
+  o.n = n; o.at = now;
+  odIs(async () => {
+    if (odCur !== o) return;
+    const w = await rkWho(); if (!w) return;
+    await rkReq(odUrl(o.kind, o.code), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ u: w.uid, t: { '.sv': 'timestamp' }, k: o.k, n: Math.max(1, Math.min(10, n)) }) });
+  });
+}
+// Aynı anda oda açıp yalnız kalanlar birleşir: daha eski açılmış odaya geçilir
+async function odBirles() {
+  const code = R.code, o = odCur; if (!o) return;
+  const rc = rmIsSc(code) ? 'sc' : rmIsRc(code), L = await odList(rc);
+  if (!L || odCur !== o || R.code !== code || !R.door || R.g || R.mem.length !== 1 || R.view !== 'lobby') return;
+  const x = L.find(y => y.c !== code && (y.k < o.k || (y.k === o.k && y.c < code)));
+  if (x) odKatil(x.c, rc);
+}
+function odKatil(code, rc) { odTry = { code, rc }; rmJoin(code); }
+// Rastgele oda: listedeki açık (başlamamış, dolmamış) en kalabalık odaya gir, yoksa kendin açık oda kur
 function rmQuick(rc) {
   rmReset(); R.door = false; R.me = myPid(); R.view = 'wait'; R.err = ''; roomRun = true; R.scan = { c: {}, done: false, rc: rc === 'sc' ? 'sc' : rc ? 'rc' : '' };
   rmRender();
   const sc = R.scan;
+  odTry = null;
+  odList(rc).then(L => {
+    if (R.scan !== sc || !roomRun) return;
+    odOk = !!L;
+    if (!L) rmScanUp(rc, sc); else if (L.length) odKatil(L[0].c, rc); else rmCreate(false, true, rc);
+  });
+}
+// yedek yöntem: liste okunamadıysa 16 açık yuvayı tek tek yokla
+function rmScanUp(rc, sc) {
   rmNetUp('hc2-scan-' + R.me + Math.random().toString(36).slice(2, 5).toUpperCase(), () => {
     rmPubList(rc).forEach(x => R.mesh.connect(rmPeer(x.c, '', true)));
     setTimeout(() => {
@@ -9646,7 +9715,7 @@ function rmJoin(code) {
     const dp = rmPeer(code, '', true);
     const ask = () => { if (R.view !== 'wait' || R.mesh == null) return; if (R.mesh.has(dp)) R.mesh.send(dp, { t: 'join', pid: R.me, name: rmNick(), av: rmAv() }); else { R.mesh.connect(dp); setTimeout(ask, 400); } };
     ask();
-    setTimeout(() => { if (R.view === 'wait' && roomRun && R.code === code) rmFinish('menu', 'Oda bulunamadı. Kodu ve interneti kontrol et.'); }, 14000);
+    setTimeout(() => { if (R.view === 'wait' && roomRun && R.code === code) rmFinish('menu', 'Oda bulunamadı. Kodu ve interneti kontrol et.'); }, odTry && odTry.code === code ? 7000 : 14000);
     rmHeartbeat();
   });
 }
@@ -9660,7 +9729,7 @@ function rmDoorJoin(from, d) {
     R.mem.push({ pid: d.pid, name: rmEsc(d.name || 'Oyuncu').slice(0, 14), av: d.av | 0, peer: from });
     rmNote(rmEsc(d.name || 'Oyuncu') + ' odaya katıldı', 'ok');
   } else { known.peer = from; known.name = rmEsc(d.name || known.name).slice(0, 14); known.av = d.av | 0; }
-  R.lv++; rmGossip(true); rmRender();
+  R.lv++; rmGossip(true); rmRender(); odSync();
   if (rmIsPub(R.code) && R.mem.length >= RM_MAX) rmAutoStart();   // açık oda doldu: geri sayım kendiliğinden başlar
 }
 // Oyun başında odadaki gerçek oyuncuların ısılarının ortalaması bir kez hesaplanır ve oyuna yazılır (herkeste aynı)
@@ -9767,7 +9836,7 @@ function rmStart(bots) {
 function rmStartGo(bots, pz) {
   const c = rmCfg();
   R.g = { k: 1, gid: (Math.random() * 4e9) >>> 0 || 7, mem: R.mem.map(m => Object.assign({}, m)).concat(bots), heat: rmRoomHeat(), lt: rmLeadTheme(R.mem), rc: rmIsRc(R.code) ? 1 : 0, sc: rmIsSc(R.code) ? 1 : 0, rounds: rmIsSc(R.code) ? RM_SC_ROUNDS : (rmIsRc(R.code) && !(window.__HC_RM && window.__HC_RM.rounds)) ? RM_RC_ROUNDS : c.rounds, cd: c.cd, cd1: 15 + c.lead / 1000, play: c.play, early: c.early, S: { 1: rnow() + c.lead } };
-  rmAttach(R.g, pz); rmGossip(true); rmStep();
+  rmAttach(R.g, pz); rmGossip(true); odDrop(); rmStep();
 }
 
 // ---------- Takvim ----------
@@ -10041,6 +10110,7 @@ function rmTimeUp() { locked = true; rmReport(false, true); sfx.lose(); R.view =
 
 // ---------- Çıkış / sıfırlama / oturum kurtarma ----------
 function rmReset() {
+  try { odDrop(); } catch (e) { /* liste yok */ }
   if (scRoomOn) { try { scRoomStop(); } catch (e) { /* sayı çarkı */ } }
   clearInterval(R.tick); clearInterval(R.hbT); clearTimeout(R.gossipT);
   if (R.mesh) { const m = R.mesh; R.mesh = null; setTimeout(() => { try { m.close(); } catch (e) { /* kapalı */ } }, 200); }
@@ -10050,6 +10120,10 @@ function rmReset() {
 }
 // Odadan çık: kasıtlı (ayrıldım bilgisini gönder) ya da oda kapandı
 function rmFinish(to, msg) {
+  if (odTry) {
+    const t = odTry; odTry = null;
+    if (msg && roomRun && R.view === 'wait' && R.code === t.code) { odBad.add(t.code); rmQuickTry = true; rmQuick(t.rc); return; }   // listedeki oda cevap vermedi / doldu
+  }
   const was = roomRun;
   rmLtClear(); rmForget(); rmReset(); roomRun = false; stopTimer(); rmBar().hidden = true;
   R.err = msg || ''; R.view = 'menu';
