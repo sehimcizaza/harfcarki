@@ -1,1 +1,7 @@
-{"htmlVersion": 532, "htmlUrl": "harf-carki.html", "apkVersionCode": 3, "apkUrl": "https://github.com/sehimcizaza/harfcarki/releases/latest", "notes": "Klasik ve İsim Şehir: rastgele oda. İsim Şehir: davet, smiley, 15 saniye."}
+{
+ "htmlVersion": 533,
+ "htmlUrl": "harf-carki.html",
+ "apkVersionCode": 3,
+ "apkUrl": "https://github.com/sehimcizaza/harfcarki/releases/latest",
+ "notes": "İsim Şehir lobisi yenilendi, cevap ve kelime listeleri kısaldı, süre 10 saniye, okunurluk düzeltildi."
+}

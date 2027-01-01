@@ -3195,19 +3195,52 @@ body.ison .miniov { z-index: 130; } body.ison .vsov { z-index: 131; }
 .isov .btn:disabled { opacity: .55; }
 .isov .isinv { display: flex; gap: 8px; }
 .isov .isinv .btn { flex: 1 1 0; padding-left: 6px; padding-right: 6px; font-size: 14px; }
-.isov .iswait { text-align: center; color: #1c2046; }
-.isov .iswait small { font-weight: 800; letter-spacing: .08em; opacity: .6; }
-.isov .iswait p { margin: 4px 0; font: 800 19px/1.2 var(--f-display); }
-.isov .iswait b { display: block; font: 900 40px/1.1 var(--f-display); color: #5b21d6; }
-.isov .iswait b i { font-style: normal; }
-.isov .iswait span { font-size: 13px; opacity: .75; }
-.isov { --rk: #1c2340; --rs: #ffffff; --rs2: rgba(255,255,255,.12); --rl: rgba(255,255,255,.18); --rsh: 0 2px 8px rgba(0,0,0,.14); }
+.isov { --rk: #fff; --rk2: rgba(255,255,255,.72); --rs: #ffffff; --rs2: rgba(255,255,255,.12); --rl: rgba(255,255,255,.18); --rsh: 0 2px 8px rgba(0,0,0,.14); --surface: #fff; --ink: #1c2340; --line: #d6d8ee; }
 .isov .rmq, .isov .rmqmsg { flex: none; }
+.isov .isrule > button { display: flex; width: 100%; align-items: center; justify-content: space-between; border: 0; padding: 4px 0; margin: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.isov .isrule > button i { font-style: normal; font-size: 20px; }
+.isov .isrule.open > button i { transform: rotate(180deg); }
+.isov .isrule [hidden] { display: none; }
 .isov .rmslot { color: #fff; border-color: rgba(255,255,255,.45); }
 .isov .rmslot i, .isov .rmslot span { color: #fff; opacity: 1; }
 .isov .rmslot i { background: rgba(255,255,255,.16); }
-.isov .rmq button, .isov .rmqmsg button { color: var(--rk); }
+.isov .rmq button, .isov .rmqmsg button, .isov .rmq .rmem button.rmqm { color: #1c2340; background: #fff; }
 body.ison #rmEs { z-index: 132; }
+.islob, .islob * { box-sizing: border-box; min-width: 0; }
+.islob[hidden] { display: none; }
+.islob *, .islob *::before, .islob *::after { animation: none !important; transition: none !important; }
+.islob .rmtab, .islob .rmslot { flex: none; }
+.islob .btn { width: 100%; margin: 0; }
+.islob .btn:disabled { opacity: .55; }
+.islob .isinv { display: flex; gap: 8px; }
+.islob .isinv .btn { flex: 1 1 0; padding-left: 6px; padding-right: 6px; font-size: 14px; }
+.islob .isnot { color: var(--rk2); }
+.islob .isharf.dev { justify-self: center; margin: 4px auto; width: 128px; height: 128px; font-size: 82px; border-radius: 30px; }
+.islob .rmbig .isclk { background: none; font: inherit; height: auto; min-width: 48px; color: #fff; }
+.islob .rmhr .isclk { min-width: 40px; height: 30px; font-size: 16px; }
+.islob .isdock { position: sticky; bottom: 0; z-index: 4; padding: 4px 0 max(2px, env(safe-area-inset-bottom)); background: var(--isdock, #fbf7f1); border-radius: 18px; }
+:root[data-theme="dark"] .islob { --isdock: #201c3a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .islob { --isdock: #201c3a; } }
+.islob .isrule { text-align: left; padding: 8px 12px; border-radius: 14px; background: var(--rs); box-shadow: var(--rsh); color: var(--rk); }
+.islob .isrule > button { display: flex; width: 100%; align-items: center; justify-content: space-between; border: 0; padding: 2px 0; margin: 0; background: none; color: inherit; font: 800 14px/1.3 var(--f-display); cursor: pointer; }
+.islob .isrule > button i { font-style: normal; font-size: 18px; }
+.islob .isrule.open > button i { transform: rotate(180deg); }
+.islob .isrule [hidden] { display: none; }
+.islob .isrule p { color: var(--rk2); margin: 6px 0 0; }
+.isrk { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+.isrk1, .iscell { display: flex; align-items: center; gap: 5px; min-width: 0; border-radius: 9px; background: var(--rs); color: var(--rk); }
+.isrk1 { padding: 6px 8px; box-shadow: var(--rsh); border: 1.5px solid transparent; } .isrk1.me { border-color: var(--rhl); }
+.isrk1 i { font: 900 13px/1 var(--f-display); font-style: normal; } .isrk1 span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 13px/1.3 var(--f-ui); } .isrk1 b { font: 900 16px/1 var(--f-display); }
+.isc { display: grid; gap: 3px; } .isc h4 { margin: 2px 0 0; font: 800 12px/1.2 var(--f-display); color: var(--rk2); text-align: left; }
+.isg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 4px; }
+.iscell { padding: 3px 7px; text-align: left; } .iscell.me { box-shadow: inset 2px 0 0 var(--rhl); }
+.iscell small { flex: none; max-width: 46px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 10px/1.2 var(--f-ui); color: var(--rk2); }
+.iscell b { flex: 1; font: 800 12.5px/1.25 var(--f-display); overflow-wrap: anywhere; } .iscell b.no { opacity: .7; text-decoration: line-through; }
+.iscell i { font: 900 12px/1 var(--f-display); font-style: normal; color: var(--rk2); } .iscell i.p5 { color: #e8590c; } .iscell i.p10 { color: var(--rok); } .iscell i.p15 { color: var(--rhl); }
+/* klasik oda sonu kelime listesi: bulmaca başına tek satır bloğu */
+.roomov .rmwl { gap: 4px; } .roomov .rmwl .rr { grid-template-columns: 30px minmax(0, 1fr); align-items: start; gap: 6px; padding: 5px 7px; border-radius: 12px; }
+.roomov .rmwl .rh { flex-direction: column; justify-content: flex-start; gap: 1px; } .roomov .rmwl .rh span { font-size: 15px; } .roomov .rmwl .rh small { font-size: 10px; }
+.roomov .rmwl .rc { gap: 3px; } .roomov .rmwl button.rmw { padding: 3px 7px; font-size: 11.5px; letter-spacing: .2px; border-radius: 8px; }
 .isov .btn.ghost { background: #fff; color: #1c2046; border: 1.5px solid #c9cbe8; }
 .isbox { color: #1c2046; padding: 14px; border-radius: 18px; background: #fff; box-shadow: 0 3px 12px rgba(40,30,110,.12); text-align: center; display: grid; gap: 8px; }
 .isbig { margin: 0; font: 800 18px/1.35 var(--f-display); text-align: center; }
@@ -3253,9 +3286,9 @@ body.ison #rmEs { z-index: 132; }
 .iscat h4 { margin: 0 0 4px; font: 800 13px/1.2 var(--f-display); color: #5b2bd0; }
 .isrow { display: grid; grid-template-columns: 82px minmax(0, 1fr) 30px; align-items: center; gap: 6px; padding: 3px 0; border-top: 1px solid #eceefa; }
 .isrow span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 12px/1.3 var(--f-ui); color: #6b6f99; }
-.isrow b { font: 800 15px/1.25 var(--f-display); overflow-wrap: anywhere; } .isrow b.no { color: #a0a3bf; text-decoration: line-through; }
+.isrow b { font: 800 15px/1.25 var(--f-display); overflow-wrap: anywhere; } .isrow b.no { color: #656987; text-decoration: line-through; }
 .isrow.me span { color: #c0267e; }
-.isrow i { justify-self: end; font: 900 14px/1 var(--f-display); font-style: normal; color: #a0a3bf; } .isrow i.p5 { color: #e8590c; } .isrow i.p10 { color: #2f9e44; } .isrow i.p15 { color: #5b2bd0; }
+.isrow i { justify-self: end; font: 900 14px/1 var(--f-display); font-style: normal; color: #6b6f8f; } .isrow i.p5 { color: #e8590c; } .isrow i.p10 { color: #2f9e44; } .isrow i.p15 { color: #5b2bd0; }
 @media (max-height: 640px) {
   .isov.yaz .ishd { padding-top: 6px; padding-bottom: 6px; }
   .iswrite { padding-top: 5px; gap: 4px; } .iswrite .isharf { width: 38px; height: 38px; font-size: 26px; border-radius: 11px; }
@@ -4569,7 +4602,7 @@ const _W = i => { const b = atob(window.HCR['w' + i]), u = new Uint8Array(b.leng
 
 (function () {
   'use strict';
-  const HTML_VERSION = 532;
+  const HTML_VERSION = 533;
 const MEAN = _W(0);
 const EXTRA = _W(1);
 const DICT = _W(2);
@@ -10628,8 +10661,8 @@ function rmKeepWords(o, h) {
   return true;
 }
 function rmWordListH(g) {
-  let h = '<h3>Kelimeler</h3><p class="rmsub">Anlamını görmek için kelimeye dokun.</p><div class="rmwl">';
-  for (let k = 1; k <= g.rounds; k++) { const ws = rmWordsOf(k), mine = rmMine(k); if (ws.length) h += '<div class="rr"><div class="rh"><span>' + k + '. bulmaca</span><small>' + ws.filter(w => mine.has(w)).length + '/' + ws.length + ' buldun</small></div><div class="rc">' + ws.map(w => '<button type="button" class="rmw' + (mine.has(w) ? ' f' : '') + '" data-rm="wm" data-v="' + rmEsc(w) + '">' + rmEsc(w) + '</button>').join('') + '</div></div>'; }
+  let h = '<h3>Kelimeler</h3><p class="rmsub">Yeşiller senin buldukların. Anlamı için dokun.</p><div class="rmwl">';
+  for (let k = 1; k <= g.rounds; k++) { const ws = rmWordsOf(k), mine = rmMine(k); if (ws.length) h += '<div class="rr"><div class="rh" title="' + k + '. bulmaca"><span>' + k + '.</span><small>' + ws.filter(w => mine.has(w)).length + '/' + ws.length + '</small></div><div class="rc">' + ws.map(w => '<button type="button" class="rmw' + (mine.has(w) ? ' f' : '') + '" data-rm="wm" data-v="' + rmEsc(w) + '">' + rmEsc(w) + '</button>').join('') + '</div></div>'; }
   return h + '</div>';
 }
 // Her kelime listesinde anlamla birlikte 'Bildir' düğmesi (bulmaca sonu ekranıyla aynı bildirim hattı)
@@ -10901,7 +10934,7 @@ const IS_B64 = [
 'niIsIkzEsE1PTiBTSUtBQ0HEnkkiLCJNQVNBIExBTUJBU0kiLCJNQVNBIMOWUlTDnFPDnCIsIk1BWU8iLCJNRVlWRSBTSUtBQ0HEnkkiLCJNVVRGQUsgw5ZOTMOcxJ7DnCIsIk5PVCBERUZURVLEsCIsIk9EQSBLQVBJU0kiLCJPSkUiLCJPTVVaIMOHQU5UQVNJIiwiT1lVTiBIQU1VUlUiLCLDlkzDh8OcIEtBQkkiLCLDllJHw5wgxLBQxLAiLCJQQU5UT0xPTiBBU0tJU0kiLCJQQVJBIEtBU0FTSSIsIlBBUkTDllPDnCIsIlBFUlZBWiIsIlBFxZ5LxLBSIiwiUExBSiBIQVZMVVNVIiwiUFVEUkEiLCJSxLBNRUwiLCJTQUFUIEtBWUnFnkkiLCJTQUJBSExJSyIsIlNBw4cgVE9LQVNJIiwiU0FLTEFNQSBLQUJJIiwiU0FMw4dBIEtBVkFOT1pVIiwiU0FNQU4gU8OcUMOcUkdFIiwiU0VSVsSwUyBLQcWeScSeSSIsIlNJUklLIiwiU09CQSBCT1JVU1UiLCJTUE9SIEFZQUtLQUJJIiwiU1UgTUFUQVJBU0kiLCJTw5xUIMWexLDFnkVTxLAiLCLFnkFSQVAgS0FERUjEsCIsIsWeRU1TxLBZRUzEsEsiLCJUQUhUQSBLQcWeSUsiLCJUQUtJTSDDh0FOVEFTSSIsIlRBTlPEsFlPTiBBTEVUxLAiLCJUQVJUSSBBTEVUxLAiLCJURUxFRk9OIEtJTElGSSIsIlRJUkHFniBCScOHQcSeSSIsIlRJUkHFniBNQUvEsE5FU8SwIiwiVcOHVVJUTUEgxLBQxLAiLCLDnFTDnCBCRVrEsCIsIllBxJ4gVEVORUtFU8SwIiwiWUFTVElLIEtJTElGSSIsIllBVEFLIMOHQVLFnkFGSSIsIllFTUVLIE1BU0FTSSIsIllPUkdBTiBZw5xaw5wiLCJZw5xOIFlVTUHEnkkiLCJaSU1QQVJBIEtBxJ5JREkiXX0='
 ].join('');
 // ===== İsim Şehir: yalnız arkadaş odası, en fazla 6 kişi. Odayı kuranın telefonu hakemdir (durumu o tutar, diğerleri ona gönderir). =====
-const IS_MAX = 6, IS_ROUNDS = 5, IS_WRITE = 90, IS_LAST = 15, IS_SCORE = 20, IS_LEN = 15;
+const IS_MAX = 6, IS_ROUNDS = 5, IS_WRITE = 90, IS_LAST = 10, IS_SCORE = 20, IS_LEN = 15;
 const IS_CATS = [['isim', 'İsim'], ['sehir', 'Şehir / Ülke'], ['hayvan', 'Hayvan'], ['bitki', 'Bitki'], ['esya', 'Eşya']];
 const IS_HARF = 'ABCÇDEFGHİKLMOPRSŞTYZ';
 const IS_ES = [['ABD', 'AMERİKA'], ['BİRLEŞİK', 'İNGİLTERE'], ['BOSNA', 'BOSNAHERSEK'], ['ÇEK', 'ÇEKYA'], ['SUUDİ', 'ARABİSTAN', 'SUUDİARABİSTAN'], ['MARAŞ', 'KAHRAMANMARAŞ'], ['AFYON', 'AFYONKARAHİSAR'], ['URFA', 'ŞANLIURFA'], ['ANTEP', 'GAZİANTEP'], ['MAKEDONYA', 'KUZEYMAKEDONYA'], ['BAE', 'BİRLEŞİKARAP'], ['ÇINGIRAKLI', 'ÇINGIRAKLIYILAN']];
@@ -11254,18 +11287,30 @@ function isTick() {
   }
   if (IS.host && st.phase === 'write') isBotWrite(now);
   if (IS.host && IS.pub && st.phase === 'lobby') { isBotLobby(now); if (!IS) return; isOdSync(); if (st.mem.length === 1 && now - (IS.mergeAt || 0) > 6000) { IS.mergeAt = now; isMerge(); } }
-  const w = $('isWait'); if (w) { const x = String(Math.max(0, Math.ceil(((IS.host ? IS.lobbyAt + IS_END : IS.waitEnd) - now) / 1000))); if (w.textContent !== x) w.textContent = x; }
+  const w = $('isWait'); if (w) { const v = isLeft(), x = String(v); if (w.textContent !== x) { w.textContent = x; const a = $('isArc'); if (a) a.setAttribute('stroke-dashoffset', (RM_RING * (1 - Math.min(1, v / (IS_END / 1000)))).toFixed(1)); } }
   const t = $('isTime'); if (t) { const s = String(Math.max(0, Math.ceil((IS.endAt - now) / 1000))); if (t.textContent !== s) { t.textContent = s; t.classList.toggle('az', +s <= 10 && st.phase === 'write'); } }
 }
 
 // ---------- ekran ----------
 const isName = p => { const m = IS.st.mem.find(x => x.pid === p); return m ? rmEsc(m.name) : 'Oyuncu'; };
 const isHead = (title, right) => '<div class="ishd"><button type="button" class="navb" data-is="back" aria-label="Geri">' + BACK_SVG + '</button><b>' + title + '</b><span>' + (right || '') + '</span></div>';
+// yazma ekranı dışındaki aşamalar çok oyunculu sezon odasıyla aynı kart, renk ve düzeni kullanır
+const isHero = (lbl, right, body) => '<div class="rmhd"><div class="rmht"><button type="button" class="rmx navb x" data-is="back" aria-label="Geri">' + EXIT_SVG + '</button><span class="rmhl">' + lbl + '</span><span class="rmhr">' + (right || '') + '</span></div>' + (body || '') + '</div>';
+const isLeft = () => Math.max(0, Math.ceil(((IS.host ? IS.lobbyAt + IS_END : IS.waitEnd) - lnow()) / 1000));
+const isRing = () => '<div class="rmcd2"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="bg" cx="22" cy="22" r="19"/><circle class="fg" id="isArc" cx="22" cy="22" r="19" transform="rotate(-90 22 22)" stroke-dasharray="' + RM_RING.toFixed(1) + '" stroke-dashoffset="' + (RM_RING * (1 - Math.min(1, isLeft() / (IS_END / 1000)))).toFixed(1) + '"/></svg><b id="isWait">' + isLeft() + '</b><span>saniye içinde oyun başlayacak</span></div>';
+const isDock = () => '<div class="isdock">' + rmQuickH() + '</div>';
+const isRules = () => '<div class="isrule' + (IS.rules ? ' open' : '') + '"><button type="button" data-is="rules" aria-expanded="' + !!IS.rules + '"><b>Nasıl oynanır?</b><i>▾</i></button><div' + (IS.rules ? '' : ' hidden') + '><p>Gelen harfle 5 kutuyu doldur. İlk bitiren “Bitti”ye basar, diğerlerine 10 saniye kalır.</p><p>Yalnız Türkçe listede olan cevaplar sayılır. Şehir: Türkiye’nin illeri ve ülkeler.</p><p>Farklı cevap 10, aynı cevap 5, o kutuyu yalnız sen doldurduysan 15 puan.</p></div></div>';
+// tur sonucu: sıralama ve cevaplar iki sütunda (liste kısa kalsın)
+function isScoreH() {
+  const st = IS.st, tot = m => st.tot[m.pid] | 0, L = st.mem.slice().sort((a, b) => tot(b) - tot(a)), me = m => (m.pid === IS.me ? ' me' : '');
+  return '<div class="isrk">' + L.map(m => '<div class="isrk1' + me(m) + '"><i>' + (1 + L.filter(x => tot(x) > tot(m)).length) + '.</i><span>' + rmEsc(m.name) + '</span><b>' + tot(m) + '</b></div>').join('') + '</div>'
+    + IS_CATS.map((c, i) => '<div class="isc"><h4>' + c[1] + '</h4><div class="isg">' + st.mem.map(m => { const w = (st.ans[m.pid] || [])[i] || '', p = ((st.res[m.pid] || {}).p || [])[i] | 0; return '<div class="iscell' + me(m) + '"><small>' + rmEsc(m.name) + '</small><b class="' + (p ? '' : 'no') + '">' + (w || '—') + '</b><i class="p' + p + '">' + p + '</i></div>'; }).join('') + '</div></div>').join('');
+}
 const isClock = () => '<i class="isclk" id="isTime">' + Math.max(0, Math.ceil((IS.endAt - lnow()) / 1000)) + '</i>';
 function isRender() {
   if (!IS) return;
   const o = isOv(), st = IS.st;
-  const sig = JSON.stringify([IS.err, IS.gone, IS.ask, IS.joined, S.qe, S.qm, st && [st.phase, st.round, st.mem, st.phase === 'write' ? IS.done : st.fin]]);
+  const sig = JSON.stringify([IS.err, IS.gone, IS.ask, IS.joined, IS.rules, S.qe, S.qm, st && [st.phase, st.round, st.mem, st.phase === 'write' ? IS.done : st.fin]]);
   if (sig === IS.sig) { isWho(); return; }
   IS.sig = sig;
   let h = '';
@@ -11275,33 +11320,37 @@ function isRender() {
   } else if (!st || !IS.joined) {
     h = isHead('İsim Şehir') + '<div class="isbody"><div class="isbox"><p class="isbig">Bağlanılıyor…</p><div class="rmspin"></div></div></div>';
   } else if (st.phase === 'lobby') {
-    const n = st.mem.filter(m => m.on).length;
-    h = isHead('İsim Şehir', st.mem.length + '/' + (IS.pub ? RM_MAX : IS_MAX)) + '<div class="isbody">' + (IS.pub ? '<div class="isbox iswait"><small>RASTGELE ODA</small><p>Oyuncular toplanıyor</p><b><i id="isWait">60</i> sn</b><span>4 kişi olunca oyun kendiliğinden başlar</span></div>'
-        : '<div class="isbox iscode"><small>ODA KODU</small><b>' + IS.code + '</b></div>')
-      + isCards(st.mem) + (st.mem.length < 2 ? '<div class="rmslot"><i>+</i><span>' + (IS.pub ? 'Oyuncu bekleniyor' : 'Arkadaşın bekleniyor') + '</span></div>' : '')
-      + (IS.pub ? '' : (IS.host ? '<button type="button" class="btn g" data-is="start"' + (n < 2 ? ' disabled' : '') + '>' + (n < 2 ? 'Arkadaşını bekliyorsun' : 'Başlat') + '</button>' : '<p class="isnot">Odayı kuran başlatacak…</p>')
+    const n = st.mem.filter(m => m.on).length, slot = t => '<div class="rmslot"><i>+</i><span>' + t + '</span></div>';
+    h = (IS.pub
+        ? isHero('AÇIK ODA', st.mem.length + '/' + RM_MAX, '<h2>Oyuncular toplanıyor</h2>' + isRing() + '<p class="rmhs">4 kişi olunca oyun kendiliğinden başlar</p>')
+        : isHero('İSİM ŞEHİR · ODA KODU', st.mem.length + '/' + IS_MAX, '<div class="rmcode" data-is="share" title="Kodu paylaş">' + IS.code + '</div><p class="rmhs">Arkadaşların bu kodu girerek katılır</p>'))
+      + isCards(st.mem) + (IS.pub ? slot('Oyuncu bekleniyor').repeat(Math.max(0, RM_MAX - st.mem.length)) : st.mem.length < 2 ? slot('Arkadaşın bekleniyor') : '')
+      + (IS.pub ? '' : (IS.host ? '<button type="button" class="btn" data-is="start"' + (n < 2 ? ' disabled' : '') + '>' + (n < 2 ? 'Arkadaşların bekleniyor…' : 'Başlat') + '</button>' : '<p class="isnot">Odayı kuran başlatacak…</p>')
         + '<div class="isinv"><button type="button" class="btn ghost sm" data-is="share">🔗 Kodu paylaş</button><button type="button" class="btn ghost sm" data-rm="finv">👥 Davet et</button></div>')
-      + isBar()
-      + '<div class="isbox isrule"><b>Nasıl oynanır?</b><p>Gelen harfle 5 kutuyu doldur. İlk bitiren “Bitti”ye basar, diğerlerine 15 saniye kalır.</p><p>Yalnız Türkçe listede olan cevaplar sayılır. Şehir: Türkiye’nin illeri ve ülkeler.</p><p>Farklı cevap 10, aynı cevap 5, o kutuyu yalnız sen doldurduysan 15 puan.</p></div></div>';
+      + isDock() + isRules();
   } else if (st.phase === 'cd') {
-    h = isHead('Tur ' + st.round + '/' + IS_ROUNDS) + '<div class="isbody isorta"><p class="isbig">Harfin geliyor</p><div class="isharf dev">' + st.letter + '</div>' + isClock() + '</div>';
+    h = isHero('TUR ' + st.round + '/' + IS_ROUNDS + ' · İSİM ŞEHİR', '', '<div class="rmcdr"><div class="rmbig">' + isClock() + '</div><div><h2>Hazırlan!</h2><p class="rmhs">Harfin geliyor</p></div></div>')
+      + '<div class="isharf dev">' + st.letter + '</div>' + isCards(st.mem);
   } else if (st.phase === 'write') {
     h = isHead('Tur ' + st.round + '/' + IS_ROUNDS, isClock()) + '<div class="iswrite"><div class="isust"><div class="isharf">' + st.letter + '</div><p id="isWho"></p></div><div class="isfs">'
       + IS_CATS.map((c, i) => '<button type="button" class="isf' + (IS.sel === i && !IS.done ? ' on' : '') + '" data-is="f" data-v="' + i + '"><small>' + c[1] + '</small><b id="isV' + i + '">' + IS.my[i] + '</b></button>').join('')
       + '</div>' + (IS.done ? '<p class="isnot">Bitirdin. Diğerleri bekleniyor…</p>' : '<button type="button" class="btn g isdone" id="isDone" data-is="done">Bitti</button>') + '</div>'
       + (IS.done ? '' : '<div class="iskb">' + IS_KB.map((r, i) => '<div>' + [...r].map(k => '<button type="button" data-is="k" data-v="' + k + '">' + k + '</button>').join('') + (i === 2 ? '<button type="button" class="w" data-is="del" aria-label="Sil">⌫</button>' : '') + '</div>').join('') + '<div><button type="button" class="sp" data-is="sp">boşluk</button><button type="button" class="nx" data-is="next">Sonraki kutu ›</button></div></div>');
   } else if (st.phase === 'collect') {
-    h = isHead('Tur ' + st.round + '/' + IS_ROUNDS) + '<div class="isbody isorta"><p class="isbig">Süre doldu, cevaplar toplanıyor…</p><div class="rmspin"></div></div>';
+    h = isHero('TUR ' + st.round + '/' + IS_ROUNDS, '', '<h2>Süre doldu</h2><p class="rmhs">Cevaplar toplanıyor…</p>');
   } else if (st.phase === 'score') {
-    h = isHead('Tur ' + st.round + '/' + IS_ROUNDS + ' · ' + st.letter, isClock()) + '<div class="isbody">' + isRank()
-      + IS_CATS.map((c, i) => '<div class="iscat"><h4>' + c[1] + '</h4>' + st.mem.map(m => { const w = (st.ans[m.pid] || [])[i] || '', p = ((st.res[m.pid] || {}).p || [])[i] | 0; return '<div class="isrow' + (m.pid === IS.me ? ' me' : '') + '"><span>' + rmEsc(m.name) + '</span><b class="' + (p ? '' : 'no') + '">' + (w || '—') + '</b><i class="p' + p + '">' + p + '</i></div>'; }).join('') + '</div>').join('')
-      + (IS.host && !IS.pub ? '<button type="button" class="btn g" data-is="next2">' + (st.round >= IS_ROUNDS ? 'Sonucu göster' : 'Sıradaki tur') + '</button>' : '<p class="isnot">Sıradaki tur birazdan…</p>') + isBar() + '</div>';
+    h = isHero('TUR ' + st.round + '/' + IS_ROUNDS + ' · HARF ' + st.letter, isClock()) + isScoreH()
+      + (IS.host && !IS.pub ? '<button type="button" class="btn" data-is="next2">' + (st.round >= IS_ROUNDS ? 'Sonucu göster' : 'Sıradaki tur') + '</button>' : '<p class="isnot">Sıradaki tur birazdan…</p>') + isDock();
   } else if (st.phase === 'final') {
-    h = isHead('Oyun bitti') + '<div class="isbody">' + isRank() + (IS.pub ? '<button type="button" class="btn g" data-is="again">Yeni oyun bul</button>' : IS.host ? '<button type="button" class="btn g" data-is="start"' + (st.mem.filter(m => m.on).length < 2 ? ' disabled' : '') + '>Tekrar oyna</button>' : '<p class="isnot">Odayı kuran yeniden başlatabilir.</p>') + '<button type="button" class="btn ghost" data-is="quit">Odadan çık</button>' + isBar() + '</div>';
+    h = isHero('OYUN SONU', '', '<h2>İsim Şehir bitti</h2>') + isRank() + (IS.pub ? '<button type="button" class="btn" data-is="again">Yeni oyun bul</button>' : IS.host ? '<button type="button" class="btn" data-is="start"' + (st.mem.filter(m => m.on).length < 2 ? ' disabled' : '') + '>Tekrar oyna</button>' : '<p class="isnot">Odayı kuran yeniden başlatabilir.</p>') + '<button type="button" class="btn ghost" data-is="quit">Odadan çık</button>' + isDock();
   }
   if (IS.ask) h += '<div class="isask"><div><p>' + (IS.host ? 'Çıkarsan oda kapanır.' : 'Oyundan çıkılsın mı?') + '</p><button type="button" class="btn" data-is="quit">Çık</button><button type="button" class="btn ghost" data-is="stay">Kal</button></div></div>';
+  const oda = !!(st && IS.joined && !IS.err && !IS.gone && st.phase !== 'write');
+  if (oda) { h = '<div class="rmbox lob v-' + (st.phase === 'final' ? 'final' : 'lobby') + '">' + h + '</div>'; rmSeason(o); }
+  o.className = oda ? 'roomov islob topgap' : 'isov';
   o.classList.toggle('yaz', !!(st && st.phase === 'write' && !IS.err && !IS.gone));
   o.innerHTML = h + '<i class="overlay" style="display:none!important"></i>';
+  if (oda) o.querySelectorAll('svg').forEach(x => { try { x.pauseAnimations(); } catch (e) { /* eski tarayıcı */ } });
   isWho();
 }
 function isRank() {
@@ -11343,6 +11392,7 @@ function isClick(e) {
   else if (a === 'f') { if (!IS.done) isSel(+v); }
   else if (a === 'done') isBitti();
   else if (a === 'start') isStart();
+  else if (a === 'rules') { IS.rules = !IS.rules; isRender(); }
   else if (a === 'again') { isClose(); adEnd(() => isQuick()); }
   else if (a === 'next2') { if (IS.host && IS.st.phase === 'score') isNextRound(); }
   else if (a === 'back') isBack();
@@ -20080,9 +20130,9 @@ var FRONT = (() => {
   document.querySelectorAll('.overlay, .thmodal').forEach(el => mo.observe(el, { attributes: true, attributeFilter: ['hidden'] }));
   sync();
   // Yalnız ekranı tamamen kaplayanlar (yarı saydam küçük pencerelerin arkasında ana sayfa görünmeye devam eder)
-  const kapat = () => homeEl.classList.toggle('kapali', !!document.querySelector('#sheet:not([hidden]), #done:not([hidden]), body > .roomov:not([hidden])'));
+  const kapat = () => homeEl.classList.toggle('kapali', !!document.querySelector('#sheet:not([hidden]), #done:not([hidden]), body > .roomov:not([hidden]):not(#isOv)'));
   const km = new MutationObserver(kapat), gor = new Set();
-  const bak = () => document.querySelectorAll('#sheet, #done, body > .roomov').forEach(el => { if (!gor.has(el)) { gor.add(el); km.observe(el, { attributes: true, attributeFilter: ['hidden'] }); } });
+  const bak = () => document.querySelectorAll('#sheet, #done, body > .roomov:not(#isOv)').forEach(el => { if (!gor.has(el)) { gor.add(el); km.observe(el, { attributes: true, attributeFilter: ['hidden'] }); } });
   new MutationObserver(() => { bak(); kapat(); }).observe(document.body, { childList: true });
   bak(); kapat();
 }
