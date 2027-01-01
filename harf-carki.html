@@ -4474,7 +4474,7 @@ const _W = i => { const b = atob(window.HCR['w' + i]), u = new Uint8Array(b.leng
 
 (function () {
   'use strict';
-  const HTML_VERSION = 522;
+  const HTML_VERSION = 523;
 const MEAN = _W(0);
 const EXTRA = _W(1);
 const DICT = _W(2);
@@ -6290,9 +6290,11 @@ function mxMouth(m) {
 }
 const mxGift = '<g transform="translate(180 256) scale(.86)"><rect x="-32" y="-14" width="64" height="44" rx="8" fill="#c93866"/><rect x="-32" y="-14" width="64" height="38" rx="8" fill="#ff6d95"/><rect x="-8" y="-14" width="16" height="44" fill="#ffd75e"/><rect x="-37" y="-23" width="74" height="16" rx="6" fill="#ff93b0"/><rect x="-8" y="-23" width="16" height="16" fill="#ffe28a"/><path d="M0-24C-24-46-36-24 0-24C36-24 24-46 0-24Z" fill="#ffd75e" stroke="#e8ab2c" stroke-width="3" stroke-linejoin="round"/></g>';
 const mxConf = [[66, 62], [104, 40], [150, 78], [214, 74], [258, 42], [298, 64], [54, 104], [308, 104]].map((q, i) => { const c = ['#ffc845', '#ff7dbb', '#5fd6b0', '#7f97f5', '#ff9270', '#a87cf3'][i % 6]; return i % 2 ? '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="6" fill="' + c + '"/>' : '<rect x="' + (q[0] - 7) + '" y="' + (q[1] - 4) + '" width="14" height="9" rx="2" fill="' + c + '" transform="rotate(' + i * 31 + ' ' + q[0] + ' ' + q[1] + ')"/>'; }).join('');
-const mxThumb = '<g transform="translate(286 150)"><path d="M-7-4L-3-21Q0-28 6-24 9-21 7-14L6-7z" fill="#8a9cf5" stroke="#5a6dd8" stroke-width="3" stroke-linejoin="round"/><circle r="13.500" fill="#8a9cf5"/><path d="M-8 1h12M-7 6h10" stroke="#5a6dd8" stroke-width="2.600" stroke-linecap="round"/></g>';
+// el: gövdenin önünde de seçilsin diye koyu kenarlı; içinde 3 parmak izi
+const mxHand = (x, y) => '<g transform="translate(' + x + ' ' + y + ')"><circle r="15.500" fill="#8a9cf5" stroke="#4a5ac6" stroke-width="3"/><g fill="#f4f6ff"><ellipse cx="-7.400" cy="1" rx="3" ry="4.300" transform="rotate(-28 -7.400 1)"/><ellipse cx="0" cy="-3" rx="3.200" ry="4.700"/><ellipse cx="7.400" cy="1" rx="3" ry="4.300" transform="rotate(28 7.400 1)"/></g></g>';
+const mxThumb = '<g transform="translate(286 150)"><path d="M-7-4L-3-21Q0-28 6-24 9-21 7-14L6-7z" fill="#8a9cf5" stroke="#4a5ac6" stroke-width="3" stroke-linejoin="round"/>' + mxHand(0, 0) + '</g>';
 // el: [x, y, kontrol x, kontrol y]
-const MX_L = [66, 216, 88, 196], MX_R = [292, 128, 290, 190], MX_UL = [74, 112, 72, 190], MX_UR = [286, 112, 288, 190], MX_DL = [90, 246, 78, 214], MX_DR = [270, 246, 282, 214];
+const MX_L = [66, 216, 88, 196], MX_R = [287, 128, 288, 190], MX_UL = [74, 112, 72, 190], MX_UR = [286, 112, 288, 190], MX_DL = [90, 246, 78, 214], MX_DR = [270, 246, 282, 214];
 const MXP = {   // duruş: [göz, ağız, sol el, sağ el, {on: kollar önde, bk: arka süs, ft: ön süs}]
   selam: ['', '', MX_L, MX_R, {}], parti: ['mutlu', 'kahkaha', MX_UL, MX_UR, { bk: mxConf }], hediye: ['asagi', 'tebessum', [150, 254, 84, 228], [210, 254, 276, 228], { on: 1, ft: mxGift }],
   saskin: ['saskin', 'o', [118, 206, 84, 228], [242, 206, 276, 228], { on: 1, ft: '<g stroke="#7f97f5" stroke-width="7" stroke-linecap="round"><path d="M88 100L72 84M108 88L102 68M272 100L288 84M252 88L258 68"/></g>' }],
@@ -6305,15 +6307,24 @@ const MXP = {   // duruş: [göz, ağız, sol el, sağ el, {on: kollar önde, bk
   gul: ['mutlu', 'kahkaha', [140, 246, 72, 236], [220, 246, 288, 236], { on: 1, ft: '<path d="M112 176q-13 9-7 19t15 0q2-8-8-19zM248 176q13 9 7 19t-15 0q-2-8 8-19z" fill="#6fd0ff" stroke="#fff" stroke-width="2"/>' }],
   kirp: ['kirp', 'dil', MX_L, MX_DR, {}], yildiz: ['yildiz', 'kahkaha', MX_UL, MX_UR, { bk: mxStar(100, 74, 1.3, '#ffc845') + mxStar(262, 72, 1.6, '#ffc845') + mxStar(180, 88, 1, '#ff9270') }],
   sampiyon: ['mutlu', 'kahkaha', MX_UL, MX_UR, { bk: '<g transform="translate(180 128)"><path d="M-44 6L-52-40L-24-20L0-52L24-20L52-40L44 6Z" fill="#d8901a" stroke="#d8901a" stroke-width="7" stroke-linejoin="round" transform="translate(0 4)"/><path d="M-44 6L-52-40L-24-20L0-52L24-20L52-40L44 6Z" fill="#ffcf4d" stroke="#ffcf4d" stroke-width="7" stroke-linejoin="round"/><circle cx="-52" cy="-42" r="7" fill="#ff7dbb"/><circle cy="-54" r="8" fill="#ff7dbb"/><circle cx="52" cy="-42" r="7" fill="#ff7dbb"/></g>' }],
-  sun: ['', 'kahkaha', MX_DL, [302, 206, 284, 182], {}], sunk: ['kirp', '', MX_DL, [302, 206, 284, 182], {}],
+  sun: ['', 'kahkaha', MX_DL, [296, 206, 280, 182], {}], sunk: ['kirp', '', MX_DL, [296, 206, 280, 182], {}],
   tut: ['asagi', '', [122, 200, 84, 226], [238, 200, 276, 226], { on: 1 }]
 };
-const mxArm = (sx, h, k) => '<g class="' + k + '"><path d="M' + sx + ' 194Q' + h[2] + ' ' + h[3] + ' ' + h[0] + ' ' + h[1] + '" fill="none" stroke="#5a6dd8" stroke-width="17" stroke-linecap="round"/><circle cx="' + h[0] + '" cy="' + h[1] + '" r="13.500" fill="#8a9cf5"/></g>';
+// kol her duruşta mixo'nun sırtından çıkar; el öne gelecekse yalnız dirsekten sonrası gövdenin önüne çizilir
+const mxKol = d => '<path d="' + d + '" fill="none" stroke="#5a6dd8" stroke-width="17" stroke-linecap="round"/>';
+const mxArm = (sx, h, k, on) => {
+  const sol = sx < 180;
+  if (!on || (sol ? h[0] <= 106 : h[0] >= 254))   // el gövdenin dışında: kolun tamamı arkada
+    return ['<g class="' + k + '">' + mxKol('M' + sx + ' 194Q' + h[2] + ' ' + h[3] + ' ' + h[0] + ' ' + h[1]) + mxHand(h[0], h[1]) + '</g>', ''];
+  const X = x => sol ? x : 360 - x, hx = X(h[0]), hy = h[1], ey = hy < 215 ? hy + 16 : (194 + hy) / 2 + 8;   // yumuşak dirsek, gövdenin yanından dolanır
+  return ['<g class="' + k + '">' + mxKol('M' + sx + ' 194C' + X(94) + ' 190 ' + X(82) + ' ' + (ey - 16) + ' ' + X(84) + ' ' + ey) + '</g>',
+    '<g class="' + k + '">' + mxKol('M' + X(84) + ' ' + ey + 'C' + X(86) + ' ' + (ey + 22) + ' ' + X(Math.max(92, hx - 20)) + ' ' + (hy + 12) + ' ' + h[0] + ' ' + hy) + mxHand(h[0], hy) + '</g>'];
+};
 const mxG = p => {   // yalnız çizim (kendi SVG'si olmadan): 360×300 uzayı
-  const P = MXP[p] || MXP.selam, o = P[4], ar = mxArm(114, P[2], 'mxl') + mxArm(246, P[3], 'mxr');
-  return '<ellipse cx="180" cy="286" rx="88" ry="11" fill="url(#mxS)"/><g class="mxb">' + (o.bk || '') + '<path d="M142 270a14 12 0 0 0 28 0v-12h-28zM190 270a14 12 0 0 0 28 0v-12h-28z" fill="#3f4fb4"/>' + (o.on ? '' : ar) +
+  const P = MXP[p] || MXP.selam, o = P[4], L = mxArm(114, P[2], 'mxl', o.on), R = mxArm(246, P[3], 'mxr', o.on);
+  return '<ellipse cx="180" cy="286" rx="88" ry="11" fill="url(#mxS)"/><g class="mxb">' + (o.bk || '') + '<path d="M142 270a14 12 0 0 0 28 0v-12h-28zM190 270a14 12 0 0 0 28 0v-12h-28z" fill="#3f4fb4"/>' + L[0] + R[0] +
     '<rect x="106" y="133" width="148" height="140" rx="42" fill="#4655bd"/><rect x="106" y="122" width="148" height="140" rx="42" fill="url(#mxB) #8398f2"/><rect x="113" y="129" width="134" height="126" rx="36" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3.500"/>' +
-    '<ellipse cx="129" cy="206" rx="11" ry="7" fill="#ff8fae" opacity=".75"/><ellipse cx="231" cy="206" rx="11" ry="7" fill="#ff8fae" opacity=".75"/><g class="mxe">' + mxEyes(P[0]) + '</g>' + mxMouth(P[1]) + (o.on ? '' : '') + (o.ft || '') + (o.on ? ar : '') + '</g>';
+    '<ellipse cx="129" cy="206" rx="11" ry="7" fill="#ff8fae" opacity=".75"/><ellipse cx="231" cy="206" rx="11" ry="7" fill="#ff8fae" opacity=".75"/><g class="mxe">' + mxEyes(P[0]) + '</g>' + mxMouth(P[1]) + (o.ft || '') + L[1] + R[1] + '</g>';
 };
 let mxRoomC = '';
 function mxRoom() {   // mixo'nun mekânı: sakin zemin (bulmaca bölgesi boş ve koyu), çarkın yanında mixo
