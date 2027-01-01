@@ -3179,6 +3179,76 @@ svg.sm { display: block; overflow: visible; } .sm g { transform-box: view-box; }
 .rmsp.sm .rmspbg.art::after { display: block; content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,10,28,.88), rgba(8,10,28,.7) 58%, rgba(8,10,28,.1)); } .rmsp.sm .rmspbg.art .rmai { z-index: 1; top: 50%; translate: 0 -50%; }
 .rmsp.sm .rmai.a0 { right: 8px; width: 38px; height: 38px; } .rmsp.sm .rmai.a1 { right: 48px; width: 30px; height: 30px; rotate: -10deg; } .rmsp.sm .rmai.a2 { display: none; }
 .rmsp:not(.sm) .rmspbg.bn::after { display: block; background: linear-gradient(90deg, rgba(8,10,28,.74), rgba(8,10,28,.55) 60%, rgba(8,10,28,.08)); }
+.isov { position: fixed; inset: 0; z-index: 95; overflow: auto; background: #eef0fb; color: #1c2046; display: flex; flex-direction: column; }
+.isov[hidden] { display: none; }
+.isov .rmspin { border-color: #c9cbe8; border-top-color: #c0267e; }
+.isov, .isov * { box-sizing: border-box; min-width: 0; }
+.ishd { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 10px; flex: none; padding: max(10px, env(safe-area-inset-top)) 12px 10px; background: linear-gradient(135deg, #5b2bd0, #c0267e); color: #fff; }
+.ishd b { flex: 1; font: 800 18px/1.2 var(--f-display); }
+.ishd > span { display: flex; align-items: center; font: 900 15px/1 var(--f-display); }
+.isclk { display: grid; place-items: center; min-width: 46px; height: 38px; padding: 0 8px; border-radius: 12px; background: rgba(0,0,0,.28); color: #fff; font: 900 20px/1 var(--f-display); font-style: normal; font-variant-numeric: tabular-nums; }
+.isclk.az { background: #e03131; }
+.isbody { width: 100%; max-width: 440px; margin: 0 auto; padding: 12px 12px calc(20px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 9px; }
+.isbody.isorta { flex: 1; justify-content: center; align-items: center; text-align: center; }
+.isov .btn { width: 100%; margin: 0; }
+.isov .btn:disabled { opacity: .55; }
+.isov .btn.ghost { background: #fff; color: #1c2046; border: 1.5px solid #c9cbe8; }
+.isbox { padding: 14px; border-radius: 18px; background: #fff; box-shadow: 0 3px 12px rgba(40,30,110,.12); text-align: center; display: grid; gap: 8px; }
+.isbig { margin: 0; font: 800 18px/1.35 var(--f-display); text-align: center; }
+.isnot { margin: 2px 0; font: 700 14px/1.35 var(--f-ui); text-align: center; color: #555a86; }
+.iscode small { font: 800 11.5px/1 var(--f-ui); letter-spacing: .12em; color: #6b6f99; }
+.iscode > b { font: 900 38px/1 var(--f-display); letter-spacing: .12em; color: #5b2bd0; }
+.isrule { text-align: left; gap: 4px; } .isrule p { margin: 0; font: 600 13px/1.4 var(--f-ui); color: #3d4270; }
+.ispl { display: flex; align-items: center; gap: 10px; padding: 7px 12px; border-radius: 16px; background: #fff; box-shadow: 0 2px 8px rgba(40,30,110,.1); }
+.ispl.me { outline: 2px solid #c0267e; }
+.ispl > b { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 800 16px/1.3 var(--f-display); }
+.ispl em { font: 900 15px/1 var(--f-display); font-style: normal; color: #5b2bd0; }
+.ispl > i { width: 24px; flex: none; text-align: center; font: 900 14px/1 var(--f-display); font-style: normal; }
+.isav { flex: none; display: grid; place-items: center; border-radius: 50%; overflow: hidden; }
+.isav svg, .isav img { width: 100%; height: 100%; display: block; border-radius: 50%; }
+.isrank { display: grid; gap: 6px; } .isrank.big { gap: 9px; } .isrank.big .ispl:first-child { background: #fff3c4; }
+.isharf { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; background: linear-gradient(160deg, #ffd43b, #ff8a1f); color: #3a1c00; font: 900 36px/1 var(--f-display); box-shadow: 0 4px 12px rgba(255,140,30,.4); }
+.isharf.dev { width: 150px; height: 150px; border-radius: 36px; font-size: 96px; }
+.isorta .isclk { background: #5b2bd0; }
+.isov.yaz { overflow: hidden; }
+.iswrite { flex: 1; min-height: 0; overflow: auto; width: 100%; max-width: 440px; margin: 0 auto; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
+.isust { display: flex; align-items: center; gap: 12px; } .isust p { margin: 0; flex: 1; font: 700 14px/1.35 var(--f-ui); color: #3d4270; }
+.isfs { display: grid; gap: 5px; }
+.isf { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: center; gap: 8px; min-height: 44px; padding: 4px 10px; border: 2px solid transparent; border-radius: 13px; background: #fff; text-align: left; box-shadow: 0 2px 7px rgba(40,30,110,.1); color: inherit; }
+.isf.on { border-color: #c0267e; background: #fff7fc; }
+.isf small { font: 800 11.5px/1.15 var(--f-ui); color: #6b6f99; }
+.isf b { min-height: 22px; font: 800 18px/22px var(--f-display); white-space: pre; overflow: hidden; }
+.isf.on b::after { content: ""; display: inline-block; width: 2px; height: 18px; margin-left: 2px; vertical-align: -3px; background: #c0267e; }
+.isov .btn.isdone { flex: none; }
+.iskb { flex: none; width: 100%; padding: 6px 3px calc(6px + env(safe-area-inset-bottom)); background: #d6d9ee; display: grid; gap: 5px; }
+.iskb > div { display: flex; justify-content: center; gap: 3px; width: 100%; max-width: 520px; margin: 0 auto; }
+.iskb button { flex: 1 1 0; max-width: 42px; height: 44px; padding: 0; border: 0; border-radius: 8px; background: #fff; color: #1c2046; font: 800 17px/1 var(--f-ui); box-shadow: 0 2px 0 #a9adcf; touch-action: manipulation; }
+.iskb button:active { background: #ffd43b; }
+.iskb button.w { flex-grow: 1.8; max-width: 66px; background: #b9bddc; }
+.iskb button.sp { flex: 3; max-width: 240px; font-size: 14px; }
+.iskb button.nx { flex: 2; max-width: 170px; font-size: 14px; background: #5b2bd0; color: #fff; }
+.isq { display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 12px; border-radius: 15px; background: #fff; box-shadow: 0 2px 8px rgba(40,30,110,.1); }
+.isq > div { flex: 1; display: grid; gap: 2px; } .isq small { font: 700 11.5px/1.3 var(--f-ui); color: #6b6f99; overflow-wrap: anywhere; } .isq b { font: 800 19px/1.2 var(--f-display); overflow-wrap: anywhere; }
+.isq em { font: 700 12px/1.2 var(--f-ui); color: #6b6f99; }
+.isq span { display: flex; gap: 7px; flex: none; }
+.isq button { width: 46px; height: 46px; border-radius: 13px; border: 2px solid #c9cbe8; background: #fff; font: 900 22px/1 var(--f-ui); color: #6b6f99; }
+.isq button.y.on { background: #2f9e44; border-color: #2f9e44; color: #fff; } .isq button.n.on { background: #e03131; border-color: #e03131; color: #fff; }
+.iscat { padding: 8px 10px; border-radius: 15px; background: #fff; box-shadow: 0 2px 8px rgba(40,30,110,.1); }
+.iscat h4 { margin: 0 0 4px; font: 800 13px/1.2 var(--f-display); color: #5b2bd0; }
+.isrow { display: grid; grid-template-columns: 82px minmax(0, 1fr) 30px; align-items: center; gap: 6px; padding: 3px 0; border-top: 1px solid #eceefa; }
+.isrow span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 12px/1.3 var(--f-ui); color: #6b6f99; }
+.isrow b { font: 800 15px/1.25 var(--f-display); overflow-wrap: anywhere; } .isrow b.no { color: #a0a3bf; text-decoration: line-through; }
+.isrow.me span { color: #c0267e; }
+.isrow i { justify-self: end; font: 900 14px/1 var(--f-display); font-style: normal; color: #a0a3bf; } .isrow i.p5 { color: #e8590c; } .isrow i.p10 { color: #2f9e44; } .isrow i.p15 { color: #5b2bd0; }
+@media (max-height: 640px) {
+  .isov.yaz .ishd { padding-top: 6px; padding-bottom: 6px; }
+  .iswrite { padding-top: 5px; gap: 4px; } .iswrite .isharf { width: 38px; height: 38px; font-size: 26px; border-radius: 11px; }
+  .iswrite .isfs { gap: 3px; } .iswrite .isf { min-height: 34px; padding-top: 2px; padding-bottom: 2px; } .iswrite .isf b { font-size: 16px; }
+  .iswrite .isdone { min-height: 36px; padding-top: 6px; padding-bottom: 6px; }
+  .iskb { gap: 4px; padding-top: 4px; } .iskb button { height: 38px; }
+}
+.isask { position: fixed; inset: 0; z-index: 9; display: grid; place-items: center; padding: 24px; background: rgba(15,12,40,.65); }
+.isask > div { width: 100%; max-width: 300px; display: grid; gap: 9px; padding: 18px; border-radius: 20px; background: #fff; text-align: center; font: 800 16px/1.4 var(--f-display); } .isask p { margin: 0 0 4px; }
 /* kazanan */
 .rmwin { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 2px 0; } .rmwin .rmspa { width: 58px; height: 58px; overflow: visible; position: relative; } .rmwin .rmspa svg, .rmwin .rmspa .pav { border-radius: 50%; } .rmwin .rmspa::before { content: "👑"; position: absolute; left: 50%; top: -21px; transform: translateX(-50%) rotate(-8deg); font-size: 24px; z-index: 1; } .rmwin > span:last-child { display: grid; gap: 4px; justify-items: start; text-align: left; min-width: 0; } .rmwin b.wn { font: 800 24px/1.15 var(--f-display); } .rmwin small { font: 700 13px/1.2 var(--f-ui); opacity: .95; }
 .rmbox.v-final .rmhd h2 { margin-bottom: 14px; }
@@ -4483,7 +4553,7 @@ const _W = i => { const b = atob(window.HCR['w' + i]), u = new Uint8Array(b.leng
 
 (function () {
   'use strict';
-  const HTML_VERSION = 525;
+  const HTML_VERSION = 526;
 const MEAN = _W(0);
 const EXTRA = _W(1);
 const DICT = _W(2);
@@ -9671,7 +9741,7 @@ document.addEventListener('visibilitychange', () => { rmClk = 0; if (!document.h
 // ---------- Lobi ----------
 function rmCreate(retry, pub, rc) {
   if (pub) { if (!retry) rmPubK = 0; else rmPubK++; if (rmPubK >= RM_SLOTS) { rmFinish('menu', 'Şu an tüm açık odalar dolu. Biraz sonra dene ya da oda kur.'); return; } }
-  rmReset(); R.door = true; R.code = pub ? (odOk ? odKod(rc) : rmPubCode(rmWin(), rmPubK, rc)) : rc === 'sc' ? rmScCode() : rc ? rmRcCode() : netCode(); if (!pub && !rc) while (/^[56789]/.test(R.code)) R.code = netCode(); R.me = myPid(); R.view = 'wait'; R.err = ''; R.synced = true; R.off = 0; roomRun = true; rmRender();
+  rmReset(); R.door = true; R.code = pub ? (odOk ? odKod(rc) : rmPubCode(rmWin(), rmPubK, rc)) : rc === 'sc' ? rmScCode() : rc ? rmRcCode() : netCode(); if (!pub && !rc) while (/^[356789]/.test(R.code)) R.code = netCode(); R.me = myPid(); R.view = 'wait'; R.err = ''; R.synced = true; R.off = 0; roomRun = true; rmRender();
   rmNetUp(rmPeer(R.code, R.me, true), () => {
     R.mem = [{ pid: R.me, name: rmNick(), av: rmAv(), peer: rmPeer(R.code, R.me, true) }]; R.lv = 1; rmMyRec();
     R.view = 'lobby'; R.lobbyAt = rnow(); rmHeartbeat(); rmSaveLocal(); rmRender(); odN = 0; odSync();
@@ -10619,7 +10689,7 @@ function rmRender0() {
   let h = '<div class="rmbox v-' + v + (v === 'lobby' ? ' lob' : '') + '">';
   if (v === 'menu') {
     h += '<h2>Arkadaşlarınla Oyna</h2><p class="rmsub rmone">' + RM_PRIV + ' kişiye kadar · ' + rmCfg().rounds + ' bulmaca · ' + (window.__HC_RM && window.__HC_RM.play ? rmCfg().play + ' sn' : RM_PLAYS[0] + '–' + RM_PLAYS[RM_PLAYS.length - 1] + ' sn') + '</p>' + (R.err ? '<div class="rmerr">' + R.err + '</div>' : '') +
-      '<div class="rm4">' + [['#3949c9', '#7a4be0', '<img class="rmim" alt="" src="' + stUrl('bulmaca') + '">', 'Klasik oda', '5 ortak bulmaca · en çok puanı topla', [['create', 'Oda kur']]], ['#c2410c', '#f08a24', '<img class="rmim" alt="" src="' + mnUrl('bayrak') + '">', 'Kelime Yarışı', 'Ortak tahta · kelimeyi ilk bulan puanı alır', [['rcquick', 'Rastgele yarış'], ['rccreate', 'Oda kur', 1]]], ['#0e7c74', '#2aa7c8', '<img class="rmim" alt="" src="' + qaUrl('cark') + '">', 'Sayı Çarkı', '5 tur · hedefe yaklaştıkça puan', [['scquick', 'Rastgele yarış'], ['sccreate', 'Oda kur', 1]]]].map(c => '<div class="rm4c" style="--a:' + c[0] + ';--b:' + c[1] + '"><div><i>' + c[2] + '</i><span><b>' + c[3] + '</b><small>' + c[4] + '</small></span></div><div class="rm4b">' + c[5].map(b => '<button type="button" class="btn' + (b[2] ? ' g' : '') + '" data-rm="' + b[0] + '">' + b[1] + '</button>').join('') + '</div></div>').join('') + '<div class="rm4j"><b>🔑 Oda kodun mu var?</b><div class="rmjoin"><input id="rmCode" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="off"><button type="button" class="btn" data-rm="join">Katıl</button></div></div></div>' +
+      '<div class="rm4">' + [['#3949c9', '#7a4be0', '<img class="rmim" alt="" src="' + stUrl('bulmaca') + '">', 'Klasik oda', '5 ortak bulmaca · en çok puanı topla', [['create', 'Oda kur']]], ['#c2410c', '#f08a24', '<img class="rmim" alt="" src="' + mnUrl('bayrak') + '">', 'Kelime Yarışı', 'Ortak tahta · kelimeyi ilk bulan puanı alır', [['rcquick', 'Rastgele yarış'], ['rccreate', 'Oda kur', 1]]], ['#0e7c74', '#2aa7c8', '<img class="rmim" alt="" src="' + qaUrl('cark') + '">', 'Sayı Çarkı', '5 tur · hedefe yaklaştıkça puan', [['scquick', 'Rastgele yarış'], ['sccreate', 'Oda kur', 1]]], ['#6d28d9', '#db2777', '<img class="rmim" alt="" src="' + isIconUrl() + '">', 'İsim Şehir', 'Klavyeyle yaz · 5 tur · 6 kişiye kadar', [['iscreate', 'Oda kur']]]].map(c => '<div class="rm4c" style="--a:' + c[0] + ';--b:' + c[1] + '"><div><i>' + c[2] + '</i><span><b>' + c[3] + '</b><small>' + c[4] + '</small></span></div><div class="rm4b">' + c[5].map(b => '<button type="button" class="btn' + (b[2] ? ' g' : '') + '" data-rm="' + b[0] + '">' + b[1] + '</button>').join('') + '</div></div>').join('') + '<div class="rm4j"><b>🔑 Oda kodun mu var?</b><div class="rmjoin"><input id="rmCode" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="off"><button type="button" class="btn" data-rm="join">Katıl</button></div></div></div>' +
       '<p class="rmsub rmfr">Arkadaş oyunları sezon sıralamasını etkilemez; klasik puan, ' + pcIco('') + ' ödülü ve görev ilerlemesi kazandırır.</p><details class="rmhow"><summary>Nasıl işler?</summary><p>Her kelime harf sayısı × 2 puan (zor kelime daha çok). Kelimeyi <b>erken bulursan en çok %60 ek puan</b> alırsın; geç bulsan da kelimenin tam puanı sende kalır. Bulmacayı tamamlarsan <b>bitirme payı</b> eklenir (erken bitirmek daha çok); tamamlayamazsan bulduğun kelimelerin oranına göre bir kısmını alırsın, yani son kelimede takılmak seni cezalandırmaz. Hatalı kelimelerde kelime sayısının yarısı kadarı bedava, fazlası puanı azıcık düşürür. Bonus kelime harf sayısına göre küçük bir ek puandır. <b>Rastgele ve arkadaş odasında puan hesabı aynı</b>; fark ödülde: rastgele oda sezon puanı, arkadaş odası klasik puan ve papirüs kazandırır. Puan eşitse önce az hata yapan, sonra daha çok süre kalan öne geçer. Bulmaca süreleri giderek uzar (' + RM_PLAYS.join(', ') + ' sn); <b>herkes bitirirse beklemeden</b> sonraki bulmacaya geçilir. Bağlantın koparsa oyun seni beklemez ama yerin korunur, geri döndüğünde kaldığın turdan devam edersin. Odayı kuranın telefonu kapansa da oyun sürer.</p><p><b>🏁 Kelime Yarışı:</b> herkes <b>aynı tahtaya</b> bakar; bir kelimeyi <b>ilk bulan</b> o kelimenin puanını alır, kelime onun renginde dolar. Başkasının harfleriyle tamamen dolan kelime, onu tamamlayanın olur. Tüm kelimeler alınınca tur biter (' + RM_RC_ROUNDS + ' tur, ' + RM_PLAYS_RC.join(', ') + ' sn). Bonus kelimeler herkese ayrı sayılır. <b>Rastgele yarış</b> sezon puanı ve sıralama kazandırır; <b>yarış odası</b> (kodlu) arkadaş odası gibi sezonu etkilemez.</p></details>' +
       '';
     h = navB('data-rm="close"') + h;
@@ -10727,7 +10797,8 @@ function rmClick(e) {
   else if (a === 'sccreate') adGate(() => rmCreate(false, false, 'sc'));
   else if (a === 'rcquick') { rmQuickTry = true; adGate(() => rmQuick(true)); }
   else if (a === 'quick') adGate(() => rmQuick());
-  else if (a === 'join') { const jc = ($('rmCode') || {}).value || ''; if (/^\d{6}$/.test(jc)) adGate(() => rmJoin(jc)); else rmJoin(jc); }
+  else if (a === 'iscreate') adGate(() => isCreate());
+  else if (a === 'join') { const jc = ($('rmCode') || {}).value || ''; if (/^3\d{5}$/.test(jc)) adGate(() => isJoin(jc)); else if (/^\d{6}$/.test(jc)) adGate(() => rmJoin(jc)); else rmJoin(jc); }
   else if (a === 'start') rmStart();
   else if (a === 'close') { rmOv().hidden = true; }
   else if (a === 'cancel') rmFinish('menu', '');
@@ -10742,6 +10813,374 @@ function rmClick(e) {
   else if (a === 'addf') rmAddFr(b.dataset.pid);
   else if (a === 'copy' || a === 'share') { const t = 'mixo odası: ' + R.code; try { if (navigator.share) navigator.share({ text: t }).catch(() => {}); else navigator.clipboard.writeText(t).then(() => toast('Kod kopyalandı'), () => toast('Kod: ' + R.code)); } catch (x) { toast('Kod: ' + R.code); } }
 }
+const IS_B64 = [
+'eyJpc2ltIjpbIkFCRFVMTEFIIiwiQUJEVVJSQUhNQU4iLCJBQkTDnExLQUTEsFIiLCJBQsSwRMSwTiIsIkFERU0iLCJBRMSwTCIsIkFExLBMRSIsIkFETkFOIiwiQUbEsEZFIiwiQUZSQSIsIkFHQUgiLCJBSE1FVCIsIkFIVSIsIkFLxLBGIiwiQUtJTiIsIkFMQUFUVMSwTiIsIkFMRVlOQSIsIkFMxLAiLCJBTMSwQ0FOIiwiQUzEsMWeQU4iLCJBTFAiLCJBTFBBWSIsIkFMUEVSIiwiQUxQRVJFTiIsIkFMVEFOIiwiQUxUQVkiLCJBTcSwTkUiLCJBTklMIiwiQVJEQSIsIkFSxLBGIiwiQVLEsEZFIiwiQVJNQcSeQU4iLCJBUlpVIiwiQVNJTSIsIkFTxLBZRSIsIkFTTEkiLCJBU0xJSEFOIiwiQVNVTUFOIiwiQVRBIiwiQVRBS0FOIiwiQVRBTEFZIiwiQVTEsExMQSIsIkFUxLBZRSIsIkFZw4dBIiwiQVlEQU4iLCJBWURJTiIsIkFZRkVSIiwiQVlHw5xMIiwiQVlIQU4iLCJBWUxBIiwiQVlMxLBOIiwiQVlOVVIiLCJBWVNFTCIsIkFZU1UiLCJBWVNVTiIsIkFZxZ5FIiwiQVnFnkVHw5xMIiwiQVnFnkVOIiwiQVlURU4iLCJBWkFEIiwiQVrEsFpFIiwiQVpSQSIsIkJBSEFESVIiLCJCQUhBUiIsIkJBSEFUVMSwTiIsIkJBSFLEsCIsIkJBSFLEsFlFIiwiQkFOVSIsIkJBUknFniIsIkJBUktJTiIsIkJBUkFOIiwiQkFSVFUiLCJCQcWeQUsiLCJCQVRVSEFOIiwiQkFUVEFMIiwiQkFUVVJBTFAiLCJCQVlSQU0iLCJCRUTEsEEiLCJCRUTEsFJIQU4iLCJCRURSxLAiLCJCRUjDh0VUIiwiQkVIxLBZRSIsIkJFS8SwUiIsIkJFTEfEsE4iLCJCRUxNQSIsIkJFTkfEsFNVIiwiQkVOR8OcIiwiQkVOQU4iLCJCRVJFTiIsIkJFUkbEsE4iLCJCRVLEsEwiLCJCRVLEsFZBTiIsIkJFUksiLCJCRVJLQU4iLCJCRVJLQVkiLCJCRVJLRSIsIkJFUk5BIiwiQkVSUkEiLCJCRVJSQUsiLCJCRVJSxLBOIiwiQkVTxLBNIiwi',
+'QkVTVEUiLCJCRVTDnEwiLCJCRVlBWklUIiwiQkVZSEFOIiwiQkVZWkEiLCJCxLBIVEVSIiwiQsSwTEFMIiwiQsSwTEdFIiwiQsSwTEfEsE4iLCJCxLBOQUzEsCIsIkLEsE5OVVIiLCJCxLBSQ0UiLCJCxLBSR8OcTCIsIkLEsFJPTCIsIkLEsFJTRU4iLCJCVcSeUkEiLCJCVcSeTEVNIiwiQlVLRVQiLCJCVUxVVCIsIkJVUkFLIiwiQlVSQ1UiLCJCVVJIQU4iLCJCVVNFIiwiQsOcxZ5SQSIsIkLDnExFTlQiLCJCw5xOWUFNxLBOIiwiQ0FCQkFSIiwiQ0FGRVIiLCJDQUjEsERFIiwiQ0FIxLBUIiwiQ0FOIiwiQ0FOQU4iLCJDQU5EQU4iLCJDQU5FUiIsIkNBTkfDnEwiLCJDQU5TRUwiLCJDQU5TVSIsIkNBVsSwREFOIiwiQ0FWxLBUIiwiQ0VCUkHEsEwiLCJDRUxBTCIsIkNFTEFMRVRUxLBOIiwiQ0VMxLBMIiwiQ0VMxLBMRSIsIkNFTSIsIkNFTUFMIiwiQ0VNxLBMIiwiQ0VNxLBMRSIsIkNFTVJFIiwiQ0VOQVAiLCJDRU5HxLBaIiwiQ0VOSyIsIkNFTk5FVCIsIkNFUkVOIiwiQ0VWQVQiLCJDRVZBSMSwUiIsIkNFVkRFVCIsIkNFVkhFUiIsIkNFWURBIiwiQ0VZSEFOIiwiQ0VZSFVOIiwiQ0VZTEFOIiwiQ8SwSEFEIiwiQ8SwSEFOIiwiQ8SwSEFOR8SwUiIsIkPEsFZBTiIsIkNPxZ5LVU4iLCJDVU1BIiwiQ1VNQUzEsCIsIkNVTUhVUiIsIkPDnE5FWVQiLCLDh0HEnkFOIiwiw4dBxJ5BVEFZIiwiw4dBxJ5EQcWeIiwiw4dBxJ5MQSIsIsOHQcSeTEFSIiwiw4dBxJ5MQVlBTiIsIsOHQcSeUkkiLCLDh0FLSVIiLCLDh0VMxLBLIiwiw4dFVMSwTiIsIsOHRVbEsEsiLCLDh8Sww4dFSyIsIsOHxLDEnkRFTSIsIsOHxLBMRU0iLCLDh8SwTEFZIiwiw4fEsE1FTiIsIsOHSU5BUiIsIsOHT0xQQU4iLCJEQU1MQSIsIkRBVlVUIiwiREVGTkUiLCJERU1FVCIsIkRFTcSwUiIsIkRFTsSwWiIsIkRFUsSwTiIsIkRF',
+'UllBIiwiREVTVEFOIiwiREVWUsSwTSIsIkTEsERFTSIsIkTEsExBIiwiRMSwTEFOIiwiRMSwTEFSQSIsIkTEsExBWSIsIkTEsExCRVIiLCJExLBMRUsiLCJExLBMRU0iLCJExLBOw4dFUiIsIkRPxJ5BIiwiRE/EnkFOIiwiRE/EnlUiLCJET8SeVUtBTiIsIkRPUlVLIiwiRFVSQU4iLCJEVVJNVcWeIiwiRFVSU1VOIiwiRFVSVSIsIkRVWUdVIiwiRMOWTkTDnCIsIkTDlk5FIiwiRFVEVSIsIkTDnE5ZQSIsIkVCUlUiLCJFQlVCRUvEsFIiLCJFQ0UiLCJFQ0VNIiwiRUNSxLBOIiwiRURBIiwiRURBTlVSIiwiRUTEsFAiLCJFRMSwQkUiLCJFRkUiLCJFRlNBTkUiLCJFR0UiLCJFR0VNRU4iLCJFS8SwTiIsIkVLUkVNIiwiRUxBIiwiRUxBTlVSIiwiRUzDh8SwTiIsIkVMxLBGIiwiRUzEsEZTVSIsIkVMTUFTIiwiRUxWQU4iLCJFTUVMIiwiRU3EsE5FIiwiRU3EsE4iLCJFTcSwUiIsIkVNxLBSSEFOIiwiRU1SQUgiLCJFTVJFIiwiRU1SVUxMQUgiLCJFTkRFUiIsIkVORVMiLCJFTkfEsE4iLCJFTlNBUiIsIkVOVkVSIiwiRVJBWSIsIkVSQ0FOIiwiRVJDw5xNRU5UIiwiRVJEQUwiLCJFUkRFTSIsIkVSRMSwTsOHIiwiRVJET8SeQU4iLCJFUkVOIiwiRVJHxLBOIiwiRVJHw5xOIiwiRVJIQU4iLCJFUktBTiIsIkVSS8SwTiIsIkVSTUFOIiwiRVJPTCIsIkVSU0FOIiwiRVJTxLBOIiwiRVJTT1kiLCJFUlRBTiIsIkVSVFXEnlJVTCIsIkVTTEVNIiwiRVPEsE4iLCJFU01BIiwiRVNSQSIsIkXFnlJFRiIsIkVWUkVOIiwiRVZSxLBNIiwiRVlMRU0iLCJFWUzDnEwiLCJFWU1FTiIsIkVZw5xQIiwiRVpFTCIsIkVaR8SwIiwiRkFExLBNRSIsIkZBRElMIiwiRkFIUsSwIiwiRkFIUsSwWUUiLCJGQUhSRVRUxLBOIiwiRkHEsEsiLCJGQVJVSyIsIkZBVMSwSCIsIkZBVE1BIiwiRkFUTUFOVVIiLCJGQVrEsExFVCIs',
+'IkZBWkxJIiwiRkVIxLBNRSIsIkZFSE3EsCIsIkZFUkFIIiwiRkVSQVkiLCJGRVJEQSIsIkZFUkTEsCIsIkZFUkhBVCIsIkZFUkhBTiIsIkZFUkhVTkRFIiwiRkVSxLBEIiwiRkVSxLBUIiwiRkVSxLBERSIsIkZFUsSwRFVOIiwiRkVSTUFOIiwiRkVSUlVIIiwiRkVUSMSwIiwiRkVUSMSwWUUiLCJGRVZaxLAiLCJGRVZaxLBZRSIsIkZFWVpBIiwiRkVZWlVMTEFIIiwiRsSwREFOIiwiRsSwR0VOIiwiRsSwS1JFVCIsIkbEsEtSxLAiLCJGxLBMxLBaIiwiRsSwUkRFVlMiLCJGVU5EQSIsIkZVUktBTiIsIkbDnFNVTiIsIkZVTFlBIiwiR0FGRkFSIiwiR0FGVVIiLCJHQUzEsFAiLCJHQU1aRSIsIkdBTsSwIiwiR0FZRSIsIkdBWkFORkVSIiwiR0FaxLAiLCJHRU5DQVkiLCJHxLBaRU0iLCJHT05DQSIsIkfDlktOVVIiLCJHw5ZLQVkiLCJHw5ZLQkVSSyIsIkfDlkvDh0UiLCJHw5ZLw4dFTiIsIkfDlktIQU4iLCJHw5ZLTUVOIiwiR8OWS1NFTCIsIkfDlktTVSIsIkfDlktUVcSeIiwiR8OWTsOcTCIsIkfDllJLRU0iLCJHw5ZaREUiLCJHw5xMIiwiR8OcTEFZIiwiR8OcTEJFTiIsIkfDnExCQUhBUiIsIkfDnExDQU4iLCJHw5xMw4fEsE4iLCJHw5xMREVOIiwiR8OcTERFUkVOIiwiR8OcTEVSIiwiR8OcTEZFTSIsIkfDnExIQU4iLCJHw5xMxLBaQVIiLCJHw5xMxLBTVEFOIiwiR8OcTEzDnCIsIkfDnExOVVIiLCJHw5xMUEVSxLAiLCJHw5xMU8OcTSIsIkfDnEzFnkFIIiwiR8OcTMWeRU4iLCJHw5xMVEVOIiwiR8OcTMSwWiIsIkfDnEzEsE4iLCJHw5xMU0VSRU4iLCJHw5xMU0VOIiwiR8OcTcOcxZ4iLCJHw5xOQVkiLCJHw5xORVIiLCJHw5xORcWeIiwiR8OcTkfDllIiLCJHw5xOTlVSIiwiR8OcUkFZIiwiR8OcUkLDnFoiLCJHw5xSQ0FOIiwiR8OcUkhBTiIsIkfDnFJLQU4iLCJHw5xSU0VMIiwiR8Oc',
+'VkVOIiwiR8OcWsSwREUiLCJHw5xaxLBOIiwiSEFCxLBCRSIsIkhBQsSwTCIsIkhBQ0VSIiwiSEFDSSIsIkhBRMSwU0UiLCJIQUbEsFpFIiwiSEFGU0EiLCJIQUtBTiIsIkhBS0tJIiwiSEFMRFVOIiwiSEFMxLBMIiwiSEFMxLBNIiwiSEFMxLBNRSIsIkhBTMSwUyIsIkhBTMSwVCIsIkhBTFVLIiwiSEFNRMSwIiwiSEFNxLBERSIsIkhBTcSwVCIsIkhBTVpBIiwiSEFOREFOIiwiSEFOREUiLCJIQU7EsEZFIiwiSEFOSU0iLCJIQVJVTiIsIkhBU0FOIiwiSEFTUkVUIiwiSEHFnsSwTSIsIkhBVMSwQ0UiLCJIQVRVTiIsIkhBVlZBIiwiSEFZQVQiLCJIQVlEQVIiLCJIQVlSxLAiLCJIQVlSxLBZRSIsIkhBWVJVTk7EsFNBIiwiSEFaQUwiLCJIQVpBUiIsIkjEsENSQU4iLCJIxLBEQVlFVCIsIkjEsEtNRVQiLCJIxLBMQUwiLCJIxLBMTcSwIiwiSMSwTU1FVCIsIkjEsFJBIiwiSFVMVVPEsCIsIkjDnExZQSIsIkjDnE1FWVJBIiwiSMOcU0VZxLBOIiwiSMOcU0FNRVRUxLBOIiwiSMOcU07DnCIsIkjDnFNOxLBZRSIsIklMR0lOIiwiSVJNQUsiLCJJxZ5JTCIsIknFnklLIiwiScWeSUxBWSIsIknFnklOIiwiSVRJUiIsIsSwQlJBSMSwTSIsIsSwRMSwTCIsIsSwRFLEsFMiLCLEsEhTQU4iLCLEsEtCQUwiLCLEsExBWURBIiwixLBMSEFNxLAiLCLEsExIQU4iLCLEsExLQVkiLCLEsExLRVIiLCLEsExLTlVSIiwixLBMS8SwTSIsIsSwTFlBUyIsIsSwTVJBTiIsIsSwTkPEsCIsIsSwUkVNIiwixLBSRkFOIiwixLBTQSIsIsSwU0hBSyIsIsSwU01BxLBMIiwixLBTTUVUIiwixLBaWkVUIiwixLBQRUsiLCLEsENMQUwiLCJKQUxFIiwiSsOcTMSwREUiLCJLQUFOIiwiS0FERVIiLCJLQUTEsFIiLCJLQURSxLBZRSIsIktBxJ5BTiIsIktBTcSwTCIsIktBTcSwTEUiLCJLQU1VUkFOIiwiS0FSREVMRU4iLCJLQVNJ',
+'TSIsIktBWUEiLCJLQVlIQU4iLCJLQVpJTSIsIktFTUFMIiwiS0VNQUxFVFTEsE4iLCJLRU5BTiIsIktFUkVNIiwiS0VSxLBNQU4iLCJLRVLEsE0iLCJLRVZTRVIiLCJLRVrEsEJBTiIsIktJVkFOw4ciLCJLSVlNRVQiLCJLxLBSQVoiLCJLT1JBWSIsIktPUkhBTiIsIktPUktVVCIsIkvDlktTQUwiLCJLVULEsExBWSIsIktVRFJFVCIsIktVTVJVIiwiS1VSVFVMVcWeIiwiS1VUQVkiLCJLVVRMVSIsIkvDnEJSQSIsIkvDnFLFnkFEIiwiS8OcUsWeQVQiLCJMQUxFIiwiTEFMRVpBUiIsIkxBTcSwQSIsIkxBVMSwRkUiLCJMQVTEsEYiLCJMRU1BTiIsIkxFTcSwIiwiTEVSWkFOIiwiTEVWRU5UIiwiTEVZTEEiLCJMxLBOQSIsIkzDnFRGxLAiLCJMw5xURsSwWUUiLCJNQUPEsFQiLCJNQUjEsFIiLCJNQUhNVVQiLCJNQUjEsERFIiwiTUFLQlVMRSIsIk1FSE1FVCIsIk1FSFRBUCIsIk1FS8SwTiIsIk1FTEFIQVQiLCJNRUxEQSIsIk1FTEVLIiwiTUVMxLBIQSIsIk1FTMSwSCIsIk1FTMSwS0UiLCJNRUzEsFMiLCJNRUzEsFNBIiwiTUVMVEVNIiwiTUVOREVSRVMiLCJNRU5FS8WeRSIsIk1FUkFMIiwiTUVSQ0FOIiwiTUVSxLDDhyIsIk1FUlQiLCJNRVJUQ0FOIiwiTUVSVkUiLCJNRVJZRU0iLCJNRVNVVCIsIk1FVEUiLCJNRVRFSEFOIiwiTUVUxLBOIiwiTUVWTEFOQSIsIk1FVkzDnERFIiwiTUVWTMOcVCIsIk3EsE5FIiwiTcSwUkHDhyIsIk3EsFJBWSIsIk3EsFRIQVQiLCJNVUFNTUVSIiwiTVVBWlpFWiIsIk1VQUxMQSIsIk1VSEFNTUVEIiwiTVVIQVJSRU0iLCJNVUjEsFRUxLBOIiwiTVVIU8SwTiIsIk1VSFRFUkVNIiwiTVVLQURERVMiLCJNVVJBVCIsIk1VU0EiLCJNVVNUQUZBIiwiTVVUTFUiLCJNVVpBRkZFUiIsIk3DnENBSMSwVCIsIk3DnEJFUlJBIiwiTcOcR0UiLCJNw5xHRU5VUiIsIk3D',
+'nEpEQVQiLCJNw5xKR0FOIiwiTcOcS0VSUkVNIiwiTcOcTcSwTiIsIk3DnE1UQVoiLCJNw5xORVZWRVIiLCJNw5xOxLBSIiwiTcOcTsSwUkUiLCJNw5xTTMOcTSIsIk3DnFpFWVlFTiIsIk5BQ8SwIiwiTkFDxLBZRSIsIk5BRMSwREUiLCJOQUTEsFIiLCJOQUbEsFoiLCJOQUfEsEhBTiIsIk5BSMSwREUiLCJOQcSwTCIsIk5BxLBMRSIsIk5BxLBNIiwiTkHEsE1FIiwiTkFMQU4iLCJOQU1JSyIsIk5BUsSwTiIsIk5BU1VIIiwiTkFaQU4iLCJOQVpJTSIsIk5BWsSwRkUiLCJOQVrEsEsiLCJOQVpMSSIsIk5BWk3EsCIsIk5BWk3EsFlFIiwiTkVCQUhBVCIsIk5FQsSwIiwiTkVDQVTEsCIsIk5FQ0RFVCIsIk5FQ8SwUCIsIk5FQ0xBIiwiTkVDTUVUVMSwTiIsIk5FQ03EsCIsIk5FRMSwTSIsIk5FRMSwTUUiLCJORURSRVQiLCJORUbEsFNFIiwiTkVGRVMiLCJORUjEsFIiLCJORUpBVCIsIk5FUkfEsFMiLCJORVJNxLBOIiwiTkVTTMSwSEFOIiwiTkXFnkUiLCJORcWeRVQiLCJORVbEsE4iLCJORVZSQSIsIk5FVlpBVCIsIk5FWkFIQVQiLCJORVrEsEhFIiwiTsSwREEiLCJOxLBHQVIiLCJOxLBIQUwiLCJOxLBIQVQiLCJOxLBMIiwiTsSwTEFZIiwiTsSwTEfDnE4iLCJOxLBMw5xGRVIiLCJOxLBNRVQiLCJOxLBTQSIsIk7EsFNBTiIsIk7EsFlBWsSwIiwiTsSwWkFNRVRUxLBOIiwiTlVSIiwiTlVSQU4iLCJOVVJBWSIsIk5VUkNBTiIsIk5VUkRBTiIsIk5VUkVUVMSwTiIsIk5VUkfDnEwiLCJOVVJIQU4iLCJOVVLEsCIsIk5VUsSwWUUiLCJOVVLFnkVOIiwiTlVSU0VMIiwiTlVSVEVOIiwiTsOcS0hFVCIsIk9Hw5xOIiwiT8SeVVoiLCJPxJ5VWkhBTiIsIk9LQU4iLCJPS1RBWSIsIk9MQ0FZIiwiT0xHVU4iLCJPTkFUIiwiT05VUiIsIk9Sw4dVTiIsIk9SSEFOIiwiT1JLVU4iLCJPU01BTiIsIk9aQU4i',
+'LCLDlk1FUiIsIsOWTcOcUiIsIsOWTkRFUiIsIsOWTkVSIiwiw5ZWw5xOw4ciLCLDlllLw5wiLCLDllpDQU4iLCLDllpERU4iLCLDllpFUiIsIsOWWkdFIiwiw5ZaR8OcIiwiw5ZaR8OcTCIsIsOWWkfDnE4iLCLDllpHw5xSIiwiw5ZaSEFOIiwiw5ZaS0FOIiwiw5ZaTEVNIiwiw5ZaVMOcUksiLCJQQUvEsFpFIiwiUEFQQVRZQSIsIlBFTMSwTiIsIlBFTMSwTlNVIiwiUEVNQkUiLCJQRVLEsEhBTiIsIlBFUlJBTiIsIlBFUlbEsE4iLCJQRVRFSyIsIlBJTkFSIiwiUE9ZUkFaIiwiUE9MQVQiLCJSQULEsEEiLCJSQUdJUCIsIlJBSMSwTSIsIlJBSMSwTUUiLCJSQUhNQU4iLCJSQUhNxLAiLCJSQcSwRiIsIlJBTUFaQU4iLCJSQU5BIiwiUkFTxLBNIiwiUkHFnsSwVCIsIlJBVUYiLCJSQVnEsEhBIiwiUkFaSVlFIiwiUkVDQcSwIiwiUkVDRVAiLCJSRUZFVCIsIlJFRsSwSyIsIlJFRsSwS0EiLCJSRUhBIiwiUkVNWsSwIiwiUkVNWsSwWUUiLCJSRVNVTCIsIlJFxZ5BVCIsIlJFxZ7EsFQiLCJSRVlIQU4iLCJSRVpaQU4iLCJSSURWQU4iLCJSSUZBVCIsIlJJWkEiLCJST0rEsE4iLCJSVUtFTiIsIlJVSMSwIiwiUlVLxLBZRSIsIlLDnE1FWVNBIiwiUsOcVkVZREEiLCJSw5xZQSIsIlLDnFNURU0iLCJSw5zFnlTDnCIsIlLDnFpHQVIiLCJTQUFERVQiLCJTQUJBSEFUIiwiU0FCQUhBVFTEsE4iLCJTQULEsEhBIiwiU0FCxLBUIiwiU0FCUsSwIiwiU0FCUsSwWUUiLCJTQUPEsERFIiwiU0FERVQiLCJTQURJSyIsIlNBRMSwIiwiU0FExLBZRSIsIlNBRFVMTEFIIiwiU0FGQSIsIlNBRsSwWUUiLCJTQUhSQSIsIlNBxLBNIiwiU0HEsFQiLCJTQUvEsE5FIiwiU0FMxLBIIiwiU0FMxLBIQSIsIlNBTMSwTSIsIlNBTMSwTUUiLCJTQU1FVCIsIlNBTcSwIiwiU0FNxLBZRSIsIlNBTkVNIiwiU0FOxLBZRSIsIlNB',
+'UlAiLCJTQVRJIiwiU0FWQcWeIiwiU0XDh8SwTCIsIlNFw4dLxLBOIiwiU0VEQSIsIlNFREFUIiwiU0VERUYiLCJTRUZBIiwiU0VIRVIiLCJTRUhSQSIsIlNFTEFIQVRUxLBOIiwiU0VMQU3EsCIsIlNFTENBTiIsIlNFTMOHVUsiLCJTRUxEQSIsIlNFTEVOIiwiU0VMxLBNIiwiU0VMxLBOIiwiU0VMTUEiLCJTRUxWxLAiLCJTRU1BIiwiU0VNxLBIIiwiU0VNxLBIQSIsIlNFTVJBIiwiU0VOQSIsIlNFTkVNIiwiU0VOTlVSIiwiU0VSQVAiLCJTRVJBWSIsIlNFUkNBTiIsIlNFUkRBUiIsIlNFUkVOIiwiU0VSR0VOIiwiU0VSSEFOIiwiU0VSSEFUIiwiU0VSS0FOIiwiU0VSUMSwTCIsIlNFUlJBIiwiU0VSVEHDhyIsIlNFUlZFVCIsIlNFVkNBTiIsIlNFVkRBIiwiU0VWR8SwIiwiU0VWxLBMIiwiU0VWxLBMQVkiLCJTRVbEsE0iLCJTRVbEsE7DhyIsIlNFWUbEsCIsIlNFWUhBTiIsIlNFWcSwVCIsIlNFWkHEsCIsIlNFWkVOIiwiU0VaRVIiLCJTRVpHxLBOIiwiU0lERElLIiwiU0lESUtBIiwiU0lMQSIsIlPEsEJFTCIsIlPEsE1HRSIsIlPEsE5BTiIsIlPEsE5FTSIsIlNPTkVSIiwiU09OR8OcTCIsIlNPTkFZIiwiU1UiLCJTVUFUIiwiU1VERSIsIlNVREVOQVoiLCJTVUxUQU4iLCJTVU5BIiwiU1VOQVkiLCJTVVpBTiIsIlPDnEhFWUxBIiwiU8OcTEVZTUFOIiwiU8OcTUVSIiwiU8OcTUVZUkEiLCJTw5xNRVlZRSIsIlPDnFJFWVlBIiwixZ5BQkFOIiwixZ5BRMSwIiwixZ5BRkFLIiwixZ5BSMSwS0EiLCLFnkFIxLBOIiwixZ5BSFNFTkVNIiwixZ5BS8SwUiIsIsWeQU3EsEwiLCLFnkFOUyIsIsWeQVrEsFlFIiwixZ5FQk5FTSIsIsWeRUbEsEsiLCLFnkVITVVTIiwixZ5FSE5BWiIsIsWeRUtFUiIsIsWeRUxBTEUiLCLFnkVNU0VUVMSwTiIsIsWeRU5BWSIsIsWeRU5FUiIsIsWeRU5Hw5xMIiwixZ5F',
+'Tk9MIiwixZ5FUkFGRVRUxLBOIiwixZ5FUkVGIiwixZ5FUsSwRkUiLCLFnkVSxLBGIiwixZ5FUk3EsE4iLCLFnkVWS0VUIiwixZ5FVlZBTCIsIsWeRVlEQSIsIsWeRVlNQSIsIsWexLBNQUwiLCLFnsSwTkFTxLAiLCLFnsSwUsSwTiIsIsWeVUxFIiwixZ7DnEtSQU4iLCLFnsOcS1LDnCIsIsWew5xLUsSwWUUiLCJUQUhBIiwiVEFIxLBSIiwiVEFIU8SwTiIsIlRBTEFUIiwiVEFMSEEiLCJUQUzEsFAiLCJUQU1FUiIsIlRBTkVSIiwiVEFOSlUiLCJUQU5TRUwiLCJUQU5TVSIsIlRBUklLIiwiVEFSS0FOIiwiVEFZRlVOIiwiVEFZRlVSIiwiVEFZTEFOIiwiVEFZWUFSIiwiVEFZWcSwUCIsIlRFT01BTiIsIlRFVkbEsEsiLCJURVpDQU4iLCJUxLBKRU4iLCJUxLBNVVIiLCJUxLBNVcOHxLBOIiwiVE9QUkFLIiwiVE9MR0EiLCJUT0xVTkFZIiwiVFVCQSIsIlRVxJ5CQSIsIlRVxJ7Dh0UiLCJUVcSeUlVMIiwiVFXEnlJBIiwiVFVOQSIsIlRVTkFIQU4iLCJUVU5BWSIsIlRVTkNBWSIsIlRVTkNFUiIsIlRVUkFOIiwiVFVSR0FZIiwiVFVSR1VUIiwiVFVSSEFOIiwiVFVUS1UiLCJUw5xMQVkiLCJUw5xMxLBOIiwiVMOcUktBTiIsIlTDnFJLRVIiLCJVRlVLIiwiVcSeVVIiLCJVTEHFniIsIlVMVsSwIiwiVU1BWSIsIlVNVVQiLCJVTVVSIiwiVVRLVSIsIlVZR0FSIiwiw5xMS8OcIiwiw5xNxLBUIiwiw5xNTcOcIiwiw5xNTcOcSEFOIiwiw5xOQUwiLCLDnE5TQUwiLCLDnE5axLBMRSIsIsOcWkVZxLBSIiwiVkFIxLBERSIsIlZBSMSwVCIsIlZBU0bEsCIsIlZBU0bEsFlFIiwiVkVDRMSwIiwiVkVEQVQiLCJWRUTEsEEiLCJWRUZBIiwiVkVIQsSwIiwiVkVMxLAiLCJWRVlTRUwiLCJWRVlTxLAiLCJWxLBMREFOIiwiVk9MS0FOIiwiVlVSQUwiLCJZQUTEsEdBUiIsIllBxJ5JWiIsIllBxJ5NVVIiLCJZQUhZ',
+'QSIsIllBS1VQIiwiWUFMw4dJTiIsIllBTElOIiwiWUFNQU4iLCJZQVNFTcSwTiIsIllBU8SwTiIsIllBxZ5BUiIsIllBVlVaIiwiWUVMxLBaIiwiWUVORVIiLCJZRcWexLBNIiwiWcSwxJ7EsFQiLCJZSUxESVoiLCJZSUxESVJBWSIsIllJTERJUklNIiwiWUlMTUFaIiwiWU9OQ0EiLCJZVVJEQUfDnEwiLCJZVVNVRiIsIlnDnENFTCIsIlnDnEtTRUwiLCJaQUZFUiIsIlpBSMSwREUiLCJaQVLEsEZFIiwiWkVIUkEiLCJaRUtBxLAiLCJaRUtFUsSwWUEiLCJaRUvEsCIsIlpFS8SwWUUiLCJaRUzEsEhBIiwiWkVSREEiLCJaRVJSxLBOIiwiWkVZTkVMIiwiWkVZTkVQIiwiWsSwSE7EsCIsIlrEsFlBIiwiWlVIQUwiLCJaw5xCRVlERSIsIlrDnExFWUhBIiwiWsOcTEbEsEtBUiIsIlrDnE1SQSIsIlrDnE1Sw5xUIiwiSk9ITiIsIk1BUlkiLCJEQVbEsEQiLCJBREFNIiwiQU5OQSIsIkVWQSIsIkxFTyIsIk1BWCIsIkVNTUEiLCJMQVJBIiwiS0VWxLBOIiwiRlJBTksiLCJHRU9SR0UiLCJIRU5SWSIsIkpBQ0siLCJKVUzEsEEiLCJLQVRFIiwiTEFVUkEiLCJNQVLEsEEiLCJOxLBOQSIsIk9TQ0FSIiwiUEFVTCIsIlNBUkEiLCJTT0bEsEEiLCJUT00iLCJWxLBDVE9SIiwiS0FIUkFNQU4iLCJDRVNVUiIsIsWeQUhBUCIsIkbEsEtSxLBZRSIsIkfDnFJPTCIsIkhBS8SwTUUiLCJLVVRMQVkiLCJNRVRBTkVUIiwiw5ZNUsSwWUUiLCJUVcSeQkVSSyIsIllBUkVOIiwiU0VSREFMIiwiWVVOVVMiXSwic2VoaXIiOlsiQURBTkEiLCJBRElZQU1BTiIsIkFGWU9OIiwiQUZZT05LQVJBSMSwU0FSIiwiQcSeUkkiLCJBS1NBUkFZIiwiQU1BU1lBIiwiQU5LQVJBIiwiQU5UQUxZQSIsIkFSREFIQU4iLCJBUlRWxLBOIiwiQVlESU4iLCJCQUxJS0VTxLBSIiwiQkFSVElOIiwiQkFUTUFOIiwiQkFZQlVSVCIsIkLEsExF',
+'Q8SwSyIsIkLEsE5Hw5ZMIiwiQsSwVEzEsFMiLCJCT0xVIiwiQlVSRFVSIiwiQlVSU0EiLCLDh0FOQUtLQUxFIiwiw4dBTktJUkkiLCLDh09SVU0iLCJERU7EsFpMxLAiLCJExLBZQVJCQUtJUiIsIkTDnFpDRSIsIkVExLBSTkUiLCJFTEFaScSeIiwiRVJaxLBOQ0FOIiwiRVJaVVJVTSIsIkVTS8SwxZ5FSMSwUiIsIkdBWsSwQU5URVAiLCJHxLBSRVNVTiIsIkfDnE3DnMWeSEFORSIsIkhBS0tBUsSwIiwiSEFUQVkiLCJJxJ5ESVIiLCLEsFNQQVJUQSIsIsSwU1RBTkJVTCIsIsSwWk3EsFIiLCJLQUhSQU1BTk1BUkHFniIsIk1BUkHFniIsIktBUkFCw5xLIiwiS0FSQU1BTiIsIktBUlMiLCJLQVNUQU1PTlUiLCJLQVlTRVLEsCIsIktJUklLS0FMRSIsIktJUktMQVJFTMSwIiwiS0lSxZ5FSMSwUiIsIkvEsEzEsFMiLCJLT0NBRUzEsCIsIktPTllBIiwiS8OcVEFIWUEiLCJNQUxBVFlBIiwiTUFOxLBTQSIsIk1BUkTEsE4iLCJNRVJTxLBOIiwiTVXEnkxBIiwiTVXFniIsIk5FVsWeRUjEsFIiLCJOxLDEnkRFIiwiT1JEVSIsIk9TTUFOxLBZRSIsIlLEsFpFIiwiU0FLQVJZQSIsIlNBTVNVTiIsIlPEsMSwUlQiLCJTxLBOT1AiLCJTxLBWQVMiLCLFnkFOTElVUkZBIiwiVVJGQSIsIsWeSVJOQUsiLCJURUvEsFJEQcSeIiwiVE9LQVQiLCJUUkFCWk9OIiwiVFVOQ0VMxLAiLCJVxZ5BSyIsIlZBTiIsIllBTE9WQSIsIllPWkdBVCIsIlpPTkdVTERBSyIsIkFEQVBBWkFSSSIsIkFLw4dBS09DQSIsIkFLSMSwU0FSIiwiQUtTVSIsIkFLxZ5FSMSwUiIsIkFMQcOHQVRJIiwiQUxBTllBIiwiQUzEsEHEnkEiLCJBTUFTUkEiLCJBTkFNVVIiLCJBTlRBS1lBIiwiQVJIQVbEsCIsIkFSTkFWVVRLw5ZZIiwiQVRBxZ5FSMSwUiIsIkFWQU5PUyIsIkFZVkFMSUsiLCJCQUJBRVNLxLAiLCJCQUZSQSIsIkJBTkRJUk1B',
+'IiwiQkVSR0FNQSIsIkJFxZ7EsEtUQcWeIiwiQkVZS09aIiwiQkVZT8SeTFUiLCJCRVlQQVpBUkkiLCJCxLBHQSIsIkJPRFJVTSIsIkJPUk5PVkEiLCJCT1lBQkFUIiwiQk9aQ0FBREEiLCJCT1rDnFnDnEsiLCJCVUNBSyIsIkJVTEFOQ0FLIiwiQlVSSEFOxLBZRSIsIkLDnFnDnEtBREEiLCJDRVlIQU4iLCJDxLBERSIsIkPEsFpSRSIsIsOHQVLFnkFNQkEiLCLDh0FUQUxDQSIsIsOHQVlFTMSwIiwiw4dFUktFWkvDllkiLCLDh0XFnk1FIiwiw4fEsE5FIiwiw4dPUkxVIiwiw4dVQlVLIiwiREFUw4dBIiwiREVWRUzEsCIsIkRFVlJFSyIsIkTEsETEsE0iLCJExLBLxLBMxLAiLCJExLBOQVIiLCJExLBWUsSwxJ7EsCIsIkRPxJ5VQkFZQVpJVCIsIkTDllJUWU9MIiwiRMOcWsSww4fEsCIsIkVEUkVNxLBUIiwiRcSexLBSRMSwUiIsIkVMQsSwU1RBTiIsIkVNxLBSREHEniIsIkVSQkFBIiwiRVJDxLDFniIsIkVSREVLIiwiRVJERU1MxLAiLCJFUkXEnkzEsCIsIkVSR0FOxLAiLCJFUk1FTkVLIiwiRVNFTkxFUiIsIkVUxLBNRVNHVVQiLCJFWcOcUCIsIkZBVFNBIiwiRkVUSMSwWUUiLCJGSU5ESUtMSSIsIkbEsE7EsEtFIiwiRk/Dh0EiLCJHRUJaRSIsIkdFTMSwQk9MVSIsIkdFTUzEsEsiLCJHRVJFREUiLCJHRVJaRSIsIkdFWVZFIiwiR8OWTEJBxZ5JIiwiR8OWTEPDnEsiLCJHw5ZORU4iLCJHw5ZSRU1FIiwiR8OcRMOcTCIsIkhFTkRFSyIsIkhPUEEiLCLEsFNLRU5ERVJVTiIsIsSwTkVCT0xVIiwixLBORUfDlkwiLCLEsFBTQUxBIiwixLBaTsSwSyIsIktBRElLw5ZZIiwiS0FExLBSTMSwIiwiS0FIVEEiLCJLQU1BTiIsIktBTkRJUkEiLCJLQVJBQ0FCRVkiLCJLQVJBU1UiLCJLQVJBVEHFniIsIktBUsWeSVlBS0EiLCJLQVJUQUwiLCJLQcWeIiwiS0FWQUsiLCJLRcOHxLDDllJFTiIsIktFTEvE',
+'sFQiLCJLRU1FUiIsIktFTUFIIiwiS0XFnkFOIiwiS0XFnkFQIiwiS0laSUxDQUhBTUFNIiwiS8SwxJ5JIiwiS09OQUsiLCJLT1JLVVRFTMSwIiwiS09aQU4iLCJLVUxBIiwiS1XFnkFEQVNJIiwiS8OcUkUiLCJMQVBTRUvEsCIsIkzEsENFIiwiTMOcTEVCVVJHQVoiLCJNQcOHS0EiLCJNQUxBWkfEsFJUIiwiTUFMS0FSQSIsIk1BTFRFUEUiLCJNQU1BSyIsIk1BTkFWR0FUIiwiTUFSTUFSxLBTIiwiTUVORU1FTiIsIk1FUlrEsEZPTiIsIk3EsERZQVQiLCJNxLBMQVMiLCJNVUNVUiIsIk1VREFOWUEiLCJNVURVUk5VIiwiTVVSQUTEsFlFIiwiS0VNQUxQQcWeQSIsIk1VVCIsIk1VVEvEsCIsIk5BTExJSEFOIiwiTkFaxLBMTMSwIiwiTsSwWsSwUCIsIk5VU0FZQsSwTiIsIk9GIiwiT0xUVSIsIk9SSEFOR0FaxLAiLCJPUlRBQ0EiLCJPU01BTkNJSyIsIk9TTUFORUzEsCIsIsOWREVNxLDFniIsIsOWUkVOIiwiUEFMVSIsIlBBU8SwTkxFUiIsIlBBVE5PUyIsIlBBWkFSIiwiUEFaQVJDSUsiLCJQRU5ExLBLIiwiUEVSVEVLIiwiUElOQVJCQcWeSSIsIlBPTEFUTEkiLCJQT1pBTlRJIiwiUMOcTMOcTcOcUiIsIlJFWUhBTkxJIiwiU0FGUkFOQk9MVSIsIlNBTMSwSEzEsCIsIlNBTUFOREHEniIsIlNBTkRJS0xJIiwiU0FQQU5DQSIsIlNBUklLQU1JxZ4iLCJTQVJJWUVSIiwiU0FSVUhBTkxJIiwiU0VGRVLEsEjEsFNBUiIsIlNFTMOHVUsiLCJTRVLEsEsiLCJTRVlExLDFnkVIxLBSIiwiU8SwTMSwRktFIiwiU8SwTMSwVlLEsCIsIlPEsExWQU4iLCJTxLBNQVYiLCJTxLBOQ0FOIiwiU8SwVkVSRUsiLCJTT01BIiwiU8OWxJ7DnFQiLCJTw5ZLRSIsIlNVTFVPVkEiLCJTVU5HVVJMVSIsIlNVUlXDhyIsIlNVU1VSTFVLIiwiU1XFnkVIUsSwIiwiU8OcUk1FTkUiLCLFnkFSS8OWWSIsIsWeQVbFnkFUIiwi',
+'xZ5FUkVGTMSwS0/Dh0jEsFNBUiIsIsWexLBMRSIsIsWexLDFnkzEsCIsIlRBUlNVUyIsIlRBVFZBTiIsIlRBVsWeQU5MSSIsIlRFUk1FIiwiVMSwUkUiLCJUxLBSRUJPTFUiLCJUT1NZQSIsIlRVUkdVVExVIiwiVFVSSEFMIiwiVFVaTEEiLCJVTFVCRVkiLCJVTFVERVJFIiwiVUxVS0nFnkxBIiwiVVJMQSIsIlVaVU5Lw5ZQUsOcIiwiw5xNUkFOxLBZRSIsIsOcU0vDnERBUiIsIsOcTllFIiwiw5xSR8OcUCIsIlZBS0ZJS0VCxLBSIiwiVkFSVE8iLCJWRVrEsFJLw5ZQUsOcIiwiVsSwUkFOxZ5FSMSwUiIsIlbEsFpFIiwiWUFIWUFMSSIsIllBTFZBw4ciLCJZQVRBxJ5BTiIsIllBWUxBREHEnkkiLCJZRU7EsENFIiwiWUVOxLDFnkVIxLBSIiwiWUVSS8OWWSIsIllFxZ7EsExZVVJUIiwiWUlMRElaRUzEsCIsIllPTVJBIiwiWVVOQUsiLCJZVVNVRkVMxLAiLCJZw5xLU0VLT1ZBIiwiWkFSQSIsIlpFWVTEsE5CVVJOVSIsIlrEsExFIiwiQUJVSkEiLCJBRMSwUyBBQkFCQSIsIkFLUkEiLCJBTU1BTiIsIkFNU1RFUkRBTSIsIkFORE9SUkEiLCJBVMSwTkEiLCJBU1RBTkEiLCJBxZ5LQUJBVCIsIkJBxJ5EQVQiLCJCQUvDnCIsIkJBTUFLTyIsIkJBTkdLT0siLCJCQVJTRUxPTkEiLCJCQVNFTCIsIkJFUk4iLCJCRVlSVVQiLCJCxLDFnktFSyIsIkJPR09UQSIsIkJPU1RPTiIsIkJSQVPEsEzEsEEiLCJCUkFUxLBTTEFWQSIsIkJSw5xLU0VMIiwiQlVEQVBFxZ5URSIsIkJVRU5PUyBBxLBSRVMiLCJCw5xLUkXFniIsIkNFTkVWUkUiLCJDRVpBWcSwUiIsIkNIxLBDQUdPIiwiREFLQVIiLCJEQUtLQSIsIkRFTEjEsCIsIkRPSEEiLCJEVUJBxLAiLCJEVUJMxLBOIiwiRFXFnkFOQkUiLCJFUsSwVkFOIiwiRkxPUkFOU0EiLCJGUkFOS0ZVUlQiLCJHQVpaRSIsIkdST1pOxLAiLCJIQU1CVVJHIiwiSEFOT8Sw',
+'IiwiSEFWQU5BIiwiSEVMU8SwTkvEsCIsIkjEsFJPxZ7EsE1BIiwixLBTTEFNQUJBRCIsIkpBS0FSVEEiLCJLQULEsEwiLCJLQUjEsFJFIiwiS0FMS8OcVEEiLCJLQVJBw4fEsCIsIktBVE1BTkRVIiwiS0FaQUJMQU5LQSIsIkvEsEVWIiwiS8SwxZ7EsE5FViIsIkvEsE7FnkFTQSIsIktPUEVOSEFHIiwiS8OWTE4iLCJLVUTDnFMiLCJLVVZFWVQiLCJMQUhFWSIsIkxFRktPxZ5BIiwiTEXEsFBaxLBHIiwiTMSwTUEiLCJMxLBaQk9OIiwiTMSwVkVSUE9PTCIsIkxKVUJMSkFOQSIsIkxPTkRSQSIsIkxPUyBBTkdFTEVTIiwiTMOcS1NFTUJVUkciLCJNQURSxLBEIiwiTUFOQU1BIiwiTUFOQ0hFU1RFUiIsIk1BTsSwTEEiLCJNQVJBS0XFniIsIk1BUlPEsExZQSIsIk1FRMSwTkUiLCJNRUtLRSIsIk1FS1PEsEtPIiwiTUVMQk9VUk5FIiwiTcSwTEFOTyIsIk3EsE5TSyIsIk1PR0FExLDFnlUiLCJNT05BS08iLCJNT05URVbEsERFTyIsIk1PTlRSRUFMIiwiTU9TS09WQSIsIk1VTUJBxLAiLCJNw5xOxLBIIiwiTkHEsFJPQsSwIiwiTkFQT0zEsCIsIk5FVyBZT1JLIiwiTsSwQ0UiLCJPU0xPIiwiT1RUQVdBIiwiUEFSxLBTIiwiUEVLxLBOIiwiUE9ER09SxLBDQSIsIlBSQUciLCJQUsSwxZ5UxLBORSIsIlJBQkFUIiwiUkFLS0EiLCJSxLBHQSIsIlLEsE8iLCJSxLBZQUQiLCJST01BIiwiUk9UVEVSREFNIiwiU0FOIE1BUsSwTk8iLCJTQU5UxLBBR08iLCJTQVJBWUJPU05BIiwiU0VMQU7EsEsiLCJTRU1FUktBTlQiLCJTRVVMIiwiU8SwTkdBUFVSIiwiU09GWUEiLCJTVE9DS0hPTE0iLCJTVFJBWkJVUkciLCJTWURORVkiLCLFnkFNIiwixZ5BTkdIQVkiLCJUQUhSQU4iLCJUQcSwUEXEsCIsIlRBTEzEsE5OIiwiVEHFnktFTlQiLCJURUJSxLBaIiwiVEVMIEFWxLBWIiwiVMSwRkzEsFMiLCJUxLBSQU4i',
+'LCJUT0tZTyIsIlRPUk9OVE8iLCJUUkFCTFVTIiwiVFVOVVMiLCLDnFNLw5xQIiwiVkFEVVoiLCJWQUxFVFRBIiwiVkFMRU5DxLBBIiwiVkFSxZ5PVkEiLCJWRU5FRMSwSyIsIlZBTkNPVVZFUiIsIlZFUk9OQSIsIlbEsExOxLBVUyIsIlbEsFlBTkEiLCJXQVNIxLBOR1RPTiIsIllBTkdPTiIsIlpBR1JFQiIsIlrDnFLEsEgiLCJCVUhBUkEiLCJIQUxFUCIsIk1VU1VMIiwiS0VSS8OcSyIsIkVSQsSwTCIsIkfDnE3DnExDxLBORSIsIk1PU1RBUiIsIlBSxLBaUkVOIiwiR8SwUk5FIiwiTUFHT1NBIiwiR8OcWkVMWVVSVCIsIsSwU0tFTEUiLCJBRkdBTsSwU1RBTiIsIkFMTUFOWUEiLCJBTUVSxLBLQSIsIkFOR09MQSIsIkFSSkFOVMSwTiIsIkFSTkFWVVRMVUsiLCJBVlVTVFJBTFlBIiwiQVZVU1RVUllBIiwiQVpFUkJBWUNBTiIsIkJBSEFNQUxBUiIsIkJBSFJFWU4iLCJCQU5HTEFERcWeIiwiQkFSQkFET1MiLCJCRUzDh8SwS0EiLCJCRUzEsFpFIiwiQkVMQVJVUyIsIkJFTsSwTiIsIkJIVVRBTiIsIkLEsFJMRcWexLBLIiwiQk9MxLBWWUEiLCJCT1NOQSIsIkJPU05BIEhFUlNFSyIsIkJPVFNWQU5BIiwiQlJFWsSwTFlBIiwiQlJVTkXEsCIsIkJVTEdBUsSwU1RBTiIsIkJVUkvEsE5BIEZBU08iLCJCVVJVTkTEsCIsIkPEsEJVVMSwIiwiw4dBRCIsIsOHRUsiLCLDh0VLWUEiLCLDh8SwTiIsIkRBTsSwTUFSS0EiLCJET03EsE7EsEsiLCJET03EsE7EsEtBIiwiRUtWQURPUiIsIkVLVkFUT1IiLCJFTkRPTkVaWUEiLCJFUsSwVFJFIiwiRVJNRU7EsFNUQU4iLCJFU1RPTllBIiwiRVNWQVTEsE7EsCIsIkVUxLBZT1BZQSIsIkZBUyIsIkbEsErEsCIsIkbEsExExLDFnsSwIiwiRsSwTMSwUMSwTkxFUiIsIkbEsEzEsFNUxLBOIiwiRsSwTkxBTkTEsFlBIiwiRlJBTlNBIiwiR0FCT04iLCJHQU1CxLBZ',
+'QSIsIkdBTkEiLCJHxLBORSIsIkdSRU5BREEiLCJHVUFURU1BTEEiLCJHVVlBTkEiLCJHw5xORVkgQUZSxLBLQSIsIkfDnE5FWSBLT1JFIiwiR8OcTkVZIFNVREFOIiwiR8OcUkPEsFNUQU4iLCJIQcSwVMSwIiwiSElSVkFUxLBTVEFOIiwiSMSwTkTEsFNUQU4iLCJIT0xMQU5EQSIsIkhPTkRVUkFTIiwiSVJBSyIsIsSwTkfEsExURVJFIiwixLBSQU4iLCLEsFJMQU5EQSIsIsSwU1BBTllBIiwixLBTUkHEsEwiLCLEsFNWRcOHIiwixLBTVsSww4dSRSIsIsSwVEFMWUEiLCLEsFpMQU5EQSIsIkpBTUHEsEtBIiwiSkFQT05ZQSIsIktBTUJPw4dZQSIsIktBTUVSVU4iLCJLQU5BREEiLCJLQVJBREHEniIsIktBVEFSIiwiS0FaQUvEsFNUQU4iLCJLRU5ZQSIsIktJUkdJWsSwU1RBTiIsIktJQlJJUyIsIktLVEMiLCJLxLBSxLBCQVTEsCIsIktPTE9NQsSwWUEiLCJLT01PUkxBUiIsIktPTkdPIiwiS09SRSIsIktPU09WQSIsIktPU1RBIFLEsEtBIiwiS1VaRVkgS09SRSIsIkvDnEJBIiwiTEFPUyIsIkxFU09USE8iLCJMRVRPTllBIiwiTMSwQkVSWUEiLCJMxLBCWUEiLCJMxLBIVEVOxZ5UQVlOIiwiTMSwVFZBTllBIiwiTMOcQk5BTiIsIk1BQ0FSxLBTVEFOIiwiTUFEQUdBU0tBUiIsIk1BS0VET05ZQSIsIk1BTEFWxLAiLCJNQUxExLBWTEVSIiwiTUFMRVpZQSIsIk1BTMSwIiwiTUFMVEEiLCJNQVVSxLBUxLBVUyIsIk1FS1PEsEtBIiwiTUlTSVIiLCJNT8SeT0zEsFNUQU4iLCJNT0xET1ZBIiwiTU9SxLBUQU5ZQSIsIk1PWkFNQsSwSyIsIk1ZQU5NQVIiLCJOQU3EsEJZQSIsIk5BVVJVIiwiTkVQQUwiLCJOxLBKRVIiLCJOxLBKRVJZQSIsIk7EsEtBUkFHVUEiLCJOT1JWRcOHIiwiT1JUQSBBRlLEsEtBIiwiw5ZaQkVLxLBTVEFOIiwiUEFLxLBTVEFOIiwiUEFMQVUiLCJQQU5BTUEiLCJQQVBVQSIs',
+'IlBBUkFHVUFZIiwiUEVSVSIsIlBPTE9OWUEiLCJQT1JURUvEsFoiLCJST01BTllBIiwiUlVBTkRBIiwiUlVTWUEiLCJTQU1PQSIsIlNFTkVHQUwiLCJTRVnFnkVMTEVSIiwiU0lSQsSwU1RBTiIsIlNMT1ZBS1lBIiwiU0xPVkVOWUEiLCJTT01BTMSwIiwiU1LEsCBMQU5LQSIsIlNVREFOIiwiU1VSxLBOQU0iLCJTVVLEsFlFIiwiU1VVRMSwIiwiQVJBQsSwU1RBTiIsIsWexLBMxLAiLCJUQUPEsEvEsFNUQU4iLCJUQU5aQU5ZQSIsIlRBWUxBTkQiLCJUQVlWQU4iLCJUT0dPIiwiVE9OR0EiLCJUUsSwTsSwREFEIiwiVMOcUkvEsFlFIiwiVMOcUktNRU7EsFNUQU4iLCJUVVZBTFUiLCJVR0FOREEiLCJVS1JBWU5BIiwiVU1NQU4iLCJVUlVHVUFZIiwiw5xSRMOcTiIsIlZBTlVBVFUiLCJWQVTEsEtBTiIsIlZFTkVaVUVMQSIsIlbEsEVUTkFNIiwiWUVNRU4iLCJZRU7EsCBaRUxBTkRBIiwiWVVOQU7EsFNUQU4iLCJaQU1CxLBZQSIsIlrEsE1CQUJWRSIsIkFCRCIsIkJBRSIsIsSwU0tPw4dZQSIsIkdBTExFUiIsIkdSw5ZOTEFORCIsIlTEsEJFVCIsIkhPTkcgS09ORyIsIlBPUlRPIFLEsEtPIl0sImhheXZhbiI6WyJBxJ5Bw4dLQUtBTiIsIkFIVEFQT1QiLCJBS0JBQkEiLCJBS1JFUCIsIkFMQUJBTElLIiwiQUxCQVRST1MiLCJBTkFLT05EQSIsIkFOVMSwTE9QIiwiQVJJIiwiQVJNQUTEsExMTyIsIkFTTEFOIiwiQVQiLCJBVEXFnkLDlkNFxJ7EsCIsIkFUTUFDQSIsIkFZSSIsIkFZSUJBTEnEnkkiLCJCQUJVTiIsIkJBTElLIiwiQkFMxLBOQSIsIkJBUkFLVURBIiwiQkHEnkEiLCJCQVlLVcWeIiwiQklMRElSQ0lOIiwiQsSwWk9OIiwiQk9BIiwiQk/EnkEiLCJCT0tCw5ZDRcSexLAiLCJCVUZBTE8iLCJCVUtBTEVNVU4iLCJCVVpBxJ5JIiwiQsOWQ0VLIiwiQsOcTELDnEwiLCJDQU1JWiIsIkNB',
+'TkFWQVIiLCJDRVlMQU4iLCJDRU5ORVRLVcWeVSIsIkNJUkNJUiBCw5ZDRcSexLAiLCJDxLBWQ8SwViIsIsOHQUtBTCIsIsOHQVlMQUsiLCLDh0VLxLBSR0UiLCLDh0lOR0lSQUtMSSIsIsOHxLBOw4fEsExMQSIsIsOHxLBQVVJBIiwiw4fEsFRBIiwiw4fEsFlBTiIsIsOHVUxMVUsiLCJEQU5BIiwiREFOQUJVUk5VIiwiREVOxLBaIEFUSSIsIkRFTsSwWkFOQVNJIiwiREVOxLBaS0FQTFVNQkHEnkEiLCJERU7EsFpZSUxESVpJIiwiREVWRSIsIkRFVkVLVcWeVSIsIkTEsE5HTyIsIkTEsE5PWk9SIiwiRE/EnkFOIiwiRE9NVVoiLCJEVUdPTkciLCJFSkRFUkhBIiwiRcWeRUsiLCJFTkdFUkVLIiwiRVJLRcOHIiwiRkFSRSIsIkbEsEwiLCJGTEFNxLBOR08iLCJGT0siLCJHRUzEsE5DxLBLIiwiR0VZxLBLIiwiR0VSR0VEQU4iLCJHxLBCT04iLCJHT1LEsEwiLCJHw5ZLRE/EnkFOIiwiR8OcVkVSQ8SwTiIsIkfDnFZFIiwiR8SwTkUgRE9NVVpVIiwiSEFMxLBCVVQiLCJIQU1BTSBCw5ZDRcSexLAiLCJIQU1TxLAiLCJIQU1TVEVSIiwiSMSwTkTEsCIsIkhPUk9aIiwiSMSwUE9QT1RBTSIsIklTVEFLT1oiLCLEsELEsELEsEsiLCLEsEdVQU5BIiwixLBCxLBTIiwixLBORUsiLCLEsFNUQVZSxLBUIiwixLBTVMSwUsSwRFlFIiwixLBQRUtCw5ZDRcSexLAiLCJKQUdVQVIiLCJKQVBPTiBCQUxJxJ5JIiwiS0FMS0FOIiwiS0FOQVJZQSIsIktBTkdVUlUiLCJLQVBMQU4iLCJLQVBMVU1CQcSeQSIsIktBUkFCQVRBSyIsIktBUkFDQSIsIktBUkdBIiwiS0FSxLBERVMiLCJLQVJJTkNBIiwiS0FSVEFMIiwiS0FUSVIiLCJLQVoiLCJLRUTEsCIsIktFw4fEsCIsIktFTEVCRUsiLCJLRUtMxLBLIiwiS0VORSIsIktFUlRFTktFTEUiLCJLSVJMQU5HScOHIiwiS8SwUlDEsCIsIktPQkFZIiwiS09CUkEiLCJLT0FM',
+'QSIsIktPw4ciLCJLT0tBUkNBIiwiS09ZVU4iLCJLw5ZQRUsiLCJLw5ZQRUtCQUxJxJ5JIiwiS8OWU1RFQkVLIiwiS1VNUlUiLCJLVU5EVVoiLCJLVVJCQcSeQSIsIktVUlQiLCJLVcWeIiwiS1VaR1VOIiwiS1VaVSIsIktVxJ5VIiwiTEFNQSIsIkxFVlJFSyIsIkxFTVVSIiwiTEVPUEFSIiwiTEVZTEVLIiwiTMOcRkVSIiwiTUFLxLAiLCJNQU5EQSIsIk1BTVVUIiwiTUFSVEkiLCJNQVlNVU4iLCJNRVJDQU4iLCJNRVJTxLBOIEJBTEnEnkkiLCJNRVpHxLBUIiwiTcSwRMSwTEzEsCIsIk3EsERZRSIsIk1PUlMiLCJNVUhBQkJFVCBLVcWeVSIsIk5BTkRVIiwiTkFSVkFMIiwiT8SeTEFLIiwiT0tBUMSwIiwiT1JGT1oiLCJPUkFOR1VUQU4iLCJPUkvEsE5PUyIsIk9STsSwVE9SRU5LIiwiw5ZLw5xaIiwiw5ZSREVLIiwiw5ZSw5xNQ0VLIiwiw5ZUTEXEnkVOIiwiUEFMQU1VVCIsIlBBTkRBIiwiUEFOVEVSIiwiUEFQQcSeQU4iLCJQQVJTIiwiUEVMxLBLQU4iLCJQRU5HVUVOIiwiUMSwUkFOQSIsIlDEsFRPTiIsIlDEsFJFIiwiUE9SU1VLIiwiUFVNQSIsIlBPTsSwIiwiUkFLVU4iLCJSRU4gR0VZxLDEnsSwIiwiUsSwTkdBIiwiU0FLQSIsIlNBS1NBxJ5BTiIsIlNBTEFNQU5ERVIiLCJTQUxZQU5HT1oiLCJTQU1VUiIsIlNBTlNBUiIsIlNBUkRBTFlBIiwiU0FaQU4iLCJTRVLDh0UiLCJTScSeSVIiLCJTScSeSVJDSUsiLCJTxLBOQ0FQIiwiU8SwTkVLIiwiU8SwVlLEsFPEsE5FSyIsIlNPTFVDQU4iLCJTT01PTiIsIlNVIFNBTVVSVSIsIlPDnEzDnE4iLCJTw5xMw5xLIiwiU0lSVExBTiIsIsWeQUjEsE4iLCLFnkVCRUsiLCLFnkVNUEFOWkUiLCJUQUhUQUtVUlVTVSIsIlRBVsWeQU4iLCJUQVZVSyIsIlRBVlVTIEtVxZ5VIiwiVEFQxLBSIiwiVEFSQU5UVUxBIiwiVEVLxLBSIiwiVMSwTEvEsCIs',
+'IlTEsE1TQUgiLCJUVVJOQSIsIlRVS0FOIiwiVE9OIEJBTEnEnkkiLCJUT1NCQcSeQSIsIlRBWSIsIlXEnlVSIELDlkNFxJ7EsCIsIlVMVUtBUkdBIiwiw5xWRVnEsEsiLCJWQcWeQUsiLCJWQVRPWiIsIllBQkFOIERPTVVaVSIsIllBQkFOQVJJU0kiLCJZQVJBU0EiLCJZQVlJTiBCQUxJxJ5JIiwiWUVOR0XDhyIsIllJTEFOIiwiWVVOVVMiLCJZVVNVRsOHVUsiLCJaRUJSQSIsIlrDnFJBRkEiLCJaQVJHQU5BIiwiS0FQxLBCQVJBIiwiS0FSQUtVUlQiLCJLQVJBU8SwTkVLIiwiS0VMQVlOQUsiLCJLRVNFTMSwIFNJw4dBTiIsIlNJw4dBTiIsIk9LWUFOVVMgQkFMScSeSSIsIlNVQVlHSVJJIiwiTcSwUktFVCIsIlRFTUJFTCBIQVlWQU4iLCJWT01CQVQiLCJEQcSeIEtFw4fEsFPEsCIsIllBQkFOIEtFw4fEsFPEsCJdLCJiaXRraSI6WyJBw4dFTFlBIiwiQURBw4dBWUkiLCJBSFVEVURVIiwiQUtBU1lBIiwiQUxJw4ciLCJBTE9FIFZFUkEiLCJBTkFTT04iLCJBTkFOQVMiLCJBUkRJw4ciLCJBUk1VVCIsIkFSUEEiLCJBU01BIiwiQVNMQU5BxJ5aSSIsIkFZw4fEsMOHRcSexLAiLCJBWVZBIiwiQVZPS0FETyIsIkJBREVNIiwiQkFLTEEiLCJCQU1CVSIsIkJBTVlBIiwiQkFPQkFCIiwiQkFSQlVOWUEiLCJCRUdPTllBIiwiQkVaRUxZRSIsIkLEsEJFUiIsIkLEsEJFUsSwWUUiLCJCw5bEnsOcUlRMRU4iLCJCUk9LT0zEsCIsIkJVxJ5EQVkiLCJCVVLDh0FLIiwiQ0VWxLBaIiwiQ0VOTkVUIEVMTUFTSSIsIkPEsFZBTlBFUsOHRU3EsCIsIsOHQU0iLCLDh0FZIiwiw4dBUktJRkVMRUsiLCLDh0FWREFSIiwiw4fEsMSeREVNIiwiw4fEsExFSyIsIsOHSU5BUiIsIsOHw5ZSRUtPVFUiLCLDh1VIQSIsIsOHQcSeTEEiLCJEQcSeIMOHxLBMRcSexLAiLCJEQVJJIiwiREVGTkUiLCJERVJFT1RVIiwiREVW',
+'RUTEsEtFTsSwIiwiRE9NQVRFUyIsIkRVVCIsIkVCRUfDnE1FQ8SwIiwiRcSeUkVMVMSwIiwiRUpERVIgTUVZVkVTxLAiLCJFTE1BIiwiRU5HxLBOQVIiLCJFUkdVVkFOIiwiRVLEsEsiLCJGQVNVTFlFIiwiRkVTTEXEnkVOIiwiRklORElLIiwiRklTVElLIiwiRlJFTksgw5xaw5xNw5wiLCJGVU5EQSIsIkdBUkRFTllBIiwiR0VMxLBOQ8SwSyIsIkdFTMSwTlBBUk1BxJ5JIiwiR0xBWcOWTCIsIkdSRVlGVVJUIiwiR8OcTCIsIkfDnFJHRU4iLCJIQU5JTUVMxLAiLCJIQVJEQUwiLCJIQcWeSEHFniIsIkhBVlXDhyIsIkhJWUFSIiwiSMSwTkTEsEJBIiwiSFVSTUEiLCJIxLBCxLBTS1VTIiwiSUhMQU1VUiIsIklTUEFOQUsiLCJJU0lSR0FOIiwiSVRJUiIsIsSwxJ5ERSIsIsSwTkPEsFIiLCLEsFLEsFMiLCLEsFNPVCIsIkpBUE9OIEfDnEzDnCIsIktBQkFLIiwiS0FGVVIiLCJLQUhWRSIsIktBS1TDnFMiLCJLQU1FTFlBIiwiS0FNScWeIiwiS0FOVEFST04iLCJLQVJBQsSwQkVSIiwiS0FSQU5GxLBMIiwiS0FSREVMRU4iLCJLQVJOQUJBSEFSIiwiS0FSUFVaIiwiS0FWQUsiLCJLQVZVTiIsIktBWUlOIiwiS0FZSVNJIiwiS0VLxLBLIiwiS0VORVbEsFIiLCJLRVJFVsSwWiIsIktFU1RBTkUiLCJLRVRFTiIsIkvEsFJBWiIsIkvEsFbEsCIsIkvEsMWeTsSwxZ4iLCJLSVpJTENJSyIsIktSxLBaQU5URU0iLCJLVcWeQlVSTlUiLCJLVcWeS09OTUFaIiwiS8OWS05BUiIsIkxBQkFEQSIsIkxBSEFOQSIsIkxBTEUiLCJMQVZBTlRBIiwiTEVZTEFLIiwiTMSwTU9OIiwiTE9UVVMiLCJNQU5EQUzEsE5BIiwiTUFOR08iLCJNQU5PTFlBIiwiTUFOVEFSIiwiTUFSVUwiLCJNQVlEQU5PWiIsIk1BWkkiLCJNRUzEsFNBIiwiTUVORUvFnkUiLCJNRVJDxLBNRUsiLCJNRVJTxLBOIiwiTUXFnkUiLCJNxLBNT1pB',
+'IiwiTUlTSVIiLCJNT1IgU0FMS0lNIiwiTVXFnk1VTEEiLCJNVVoiLCJNVcWeS0FUIiwiTkFORSIsIk5BUiIsIk5BUkVOQ8SwWUUiLCJORVJHxLBTIiwiTsSwTMOcRkVSIiwiTk9IVVQiLCJPUlRBTkNBIiwiT1JLxLBERSIsIk9UIiwiw5ZLU0VPVFUiLCJQQUxNxLBZRSIsIlBBTVVLIiwiUEFOQ0FSIiwiUEFQQVRZQSIsIlBBUEFZQSIsIlBBVEFURVMiLCJQQVRMSUNBTiIsIlBBWkkiLCJQRUzEsE4iLCJQRVRVTllBIiwiUElSQVNBIiwiUMSwUsSwTsOHIiwiUE9SVEFLQUwiLCJSRVlIQU4iLCJSRVpFTkUiLCJST0tBIiwiU0FGUkFOIiwiU0FMQVRBTElLIiwiU0FLVVJBIiwiU0FSRFVOWUEiLCJTQVJJTVNBSyIsIlNBUk1BxZ5JSyIsIlNFRMSwUiIsIlNFTFbEsCIsIlNFTcSwWk9UVSIsIlNPxJ5BTiIsIlPDlsSew5xUIiwiU1VTQU0iLCJTw5xNQsOcTCIsIsWeQUtBWUlLIiwixZ5BTEdBTSIsIsWeRUZUQUzEsCIsIsWeRVJCRVTDh8SwT1RVIiwixZ7EsE3FnsSwUiIsIlRBUsOHSU4iLCJUQVJIVU4iLCJURVJFIiwiVMOcVMOcTiIsIlRVUlAiLCJUVVJVTsOHIiwiw5xWRVoiLCLDnFrDnE0iLCJWQU7EsExZQSIsIlbEsMWeTkUiLCJZQUJBTk1FUlPEsE7EsCIsIllBU0VNxLBOIiwiWUVSIEVMTUFTSSIsIllPTkNBIiwiWU9TVU4iLCJZVUxBRiIsIlpBS0tVTSIsIlpBTUJBSyIsIlpFTkNFRsSwTCIsIlpFUkRFw4dBTCIsIlpFWVTEsE4iLCJLQVJBw4dBTSIsIktJWklMQcSeQcOHIiwiTEFExLBOIiwiTUVZQU4iLCJNRUxFS09UVSIsIlNJxJ5MQSIsIlRVUk5BIFlFTcSwxZ7EsCIsIllFTsSwRMOcTllBIiwiQU5EVVoiXSwiZXN5YSI6WyJBQkFKVVIiLCJBw4dBQ0FLIiwiQUbEsMWeIiwiQUjEsFpFIiwiQUpBTkRBIiwiQUtPUkRFT04iLCJBS1ZBUllVTSIsIkFMQsOcTSIsIkFOQUhUQVIiLCJBTkFI',
+'VEFSTElLIiwiQU5URU4iLCJBUEzEsEsiLCJBU0tJIiwiQVNBTlPDllIiLCJBVEHFniIsIkFUS0kiLCJBVsSwWkUiLCJBWUFLS0FCSSIsIkFZTkEiLCJCQVJEQUsiLCJCQUxPTiIsIkJBTFRBIiwiQkFOVCIsIkJBU0vDnEwiLCJCQVNUT04iLCJCQVRUQU7EsFlFIiwiQkFWVUwiLCJCQVlSQUsiLCJCRcWexLBLIiwiQknDh0FLIiwiQsSwQkVST04iLCJCxLBMRVrEsEsiLCJCxLBMR8SwU0FZQVIiLCJCxLBTxLBLTEVUIiwiQsSwU1RVUsSwIiwiQkxVWiIsIkJPUlUiLCJCT1QiLCJCVVpET0xBQkkiLCJCVVpMVUsiLCJDQU0iLCJDRVRWRUwiLCJDRUtFVCIsIkNFWlZFIiwiQ0lNQklaIiwiQ8OcWkRBTiIsIkPEsELEsE5MxLBLIiwiw4dBRElSIiwiw4dBS0kiLCLDh0FLTUFLIiwiw4dBTlRBIiwiw4dBTiIsIsOHQVLFnkFGIiwiw4dBVEFMIiwiw4dBWURBTkxJSyIsIsOHRUvEsMOHIiwiw4dFUsOHRVZFIiwiw4fEsFbEsCIsIsOHxLBaTUUiLCLDh09SQVAiLCLDh8OWUCBLT1ZBU0kiLCLDh1VWQUwiLCJEQUtUxLBMTyIsIkRBTUJJTCIsIkRBVlVMIiwiREVGVEVSIiwiREVSR8SwIiwiREVTVEVLIiwiREVURVJKQU4iLCJExLBLxLDFniBNQUvEsE5FU8SwIiwiRMSwxZ4gRklSw4dBU0kiLCJET0xBUCIsIkRPU1lBIiwiRMOWxZ5FSyIsIkRVVkFLIiwiRMOcUkLDnE4iLCJEw5xEw5xLIiwiRMOcxJ5NRSIsIkVMIEZFTkVSxLAiLCJFTETEsFZFTiIsIkVMRUsiLCJFTELEsFNFIiwiRU1axLBLIiwiRcWeQVJQIiwiRVRFSyIsIkVUQUpFUiIsIkZFTkVSIiwiRsSwTkNBTiIsIkZJUsOHQSIsIkZJUklOIiwiRsSwTFRSRSIsIkZVTEFSIiwiRkzDnFQiLCJHQVJESVJPUCIsIkdBWkVURSIsIkdFTcSwIiwiR8SwWVPEsCIsIkfEsFRBUiIsIkfDlk1MRUsiLCJHw5ZaTMOcSyIsIkfDnMSew5xNIiwiSEFMQVQiLCJI',
+'QUxJIiwiSEFNQUsiLCJIQVLEsFRBIiwiSEFWTFUiLCJIQVZBTiIsIkhPUEFSTMOWUiIsIkhPUlRVTSIsIkhVTsSwIiwiSVNJVElDSSIsIklaR0FSQSIsIsSwQlLEsEsiLCLEsMSeTkUiLCLEsExBw4ciLCLEsFBMxLBLIiwixLBQIiwixLBTS0VNTEUiLCJKQUxVWsSwIiwiSkVORVJBVMOWUiIsIkrEsExFVCIsIkrDlkxFIiwiS0HEnklUIiwiS0FMRU0iLCJLQUxFTVRJUkHFniIsIktBTE9SxLBGRVIiLCJLQU1FUkEiLCJLQU5FUEUiLCJLQVBBSyIsIktBUEkiLCJLQcWeSUsiLCJLQVNLIiwiS0FTRSIsIktBWkFLIiwiS0FaQU4iLCJLQVpNQSIsIktFTUVSIiwiS0VQw4dFIiwiS0VSUEVURU4iLCJLRVNFIiwiS0VNQU4iLCJLxLBMxLBNIiwiS8SwTMSwVCIsIkvEsEJSxLBUIiwiS8SwVEFQIiwiS0zEsE1BIiwiS09MVFVLIiwiS09MWUUiLCJLT01PRMSwTiIsIktPVkEiLCJLUkFWQVQiLCJLVU1BTkRBIiwiS1VNQkFSQSIsIkvDnFBFIiwiS8OcUCIsIkvDnFJFSyIsIkxBTUJBIiwiTEFTVMSwSyIsIkxBVkFCTyIsIkxFxJ5FTiIsIkxFR08iLCJMRVZIQSIsIkzEsEYiLCJNQUtBUyIsIk1BS0FSQSIsIk1BTkRBTCIsIk1BTkdBTCIsIk1BU0tPVCIsIk1BU0EiLCJNQcWeQSIsIk1BVEFSQSIsIk1FUkTEsFZFTiIsIk1FTkTEsEwiLCJNxLBLU0VSIiwiTcSwS1JPRk9OIiwiTUlLTkFUSVMiLCJNxLBOREVSIiwiTU9OxLBUw5ZSIiwiTVVNIiwiTVVTTFVLIiwiTVVURkFLIFJPQk9UVSIsIk5BQ0FLIiwiTkFSR8SwTEUiLCJOQUwiLCJORVZSRVPEsE0iLCJORVkiLCJOxLBIQUxFIiwiT0NBSyIsIk9LIiwiT0xUQSIsIk9LTEFWQSIsIk9ZVU5DQUsiLCJPUkFLIiwiw5ZEw5xMIiwiw5ZMw4dFSyIsIsOWTkzDnEsiLCLDllJUw5wiLCLDllJTIiwiUEFCVcOHIiwiUEHDh0FWUkEiLCJQQUtFVCIsIlBBTFRPIiwi',
+'UEFOVE9MT04iLCJQQVJBIiwiUEFTUEFTIiwiUEVMRVLEsE4iLCJQRU5DRVJFIiwiUEVOU0UiLCJQRVJERSIsIlBFUkdFTCIsIlDEsEpBTUEiLCJQxLBMIiwiUMSwUEVUIiwiUMSwWUFOTyIsIlBMQUsiLCJQT1NUQSBLVVRVU1UiLCJQUsSwWiIsIlBVU1VMQSIsIlJBRiIsIlJBRFlPIiwiUkVOREUiLCJSRVPEsE0iLCJST0JPVCIsIlLDlk1PUksiLCJSVUoiLCJTQUFUIiwiU0FCVU4iLCJTQUJVTkxVSyIsIlNBTkRBTFlFIiwiU0FORElLIiwiU0FLU0kiLCJTRUhQQSIsIlNFUEVUIiwiU8SwTEfEsCIsIlPEsE7EsCIsIlPEsE5FTUEiLCJTT1BBIiwiU09GUkEiLCJTT0JBIiwiU8OcUMOcUkdFIiwiU8OcUkFIxLAiLCJTw5xaR0XDhyIsIlNFTUFWRVIiLCLFnkFMIiwixZ5BTURBTiIsIsWeQVBLQSIsIsWeRU1TxLBZRSIsIsWexLDFnkUiLCLFnsSwTFRFIiwixZ5PUlQiLCLFnsSwRk9OWUVSIiwiVEFCQUsiLCJUQUJVUkUiLCJUQUJMTyIsIlRBSFRBIiwiVEFLVsSwTSIsIlRBUkFLIiwiVEFTIiwiVEFWQSIsIlRFRiIsIlRFTEVGT04iLCJURUxFVsSwWllPTiIsIlRFTkNFUkUiLCJURVBTxLAiLCJURVJBWsSwIiwiVEVSTMSwSyIsIlRFU0LEsEgiLCJURVNURVJFIiwiVE9LQSIsIlRPUCIsIlRPUk5BVsSwREEiLCJUw5ZSUMOcIiwiVFVWQUwiLCJUw5xQIiwiVURVTiIsIlVEIiwiVVNUVVJBIiwiVcOHVVJUTUEiLCJVWkFUTUEgS0FCTE9TVSIsIsOcVMOcIiwiw5zDh0FZQUsiLCLDnE7EsFRFIiwiVkFaTyIsIlZBTMSwWiIsIlZBTkEiLCJWQU5UxLBMQVTDllIiLCJWxLBEQSIsIlbEsFRSxLBOIiwiWUFTVElLIiwiWUFUQUsiLCJZQVkiLCJZRUxFSyIsIllFTFBBWkUiLCJZT1JHQU4iLCJZw5xaw5xLIiwiWUFaSUNJIiwiWkFSRiIsIlrEsEwiLCJaxLBOQ8SwUiIsIlpJTUJBIiwiWklNUEFSQSIsIkvD',
+'nFJEQU4iLCJLVUxBS0xJSyIsIktMQVZZRSIsIkZBUkUiLCJZQVpJIFRBSFRBU0kiLCJGQVJBxZ4iLCJUT1NUIE1BS8SwTkVTxLAiLCJTVSBJU0lUSUNJU0kiLCLFnkFSSiBBTEVUxLAiLCLFnkFSSiIsIsOcVMOcIE1BU0FTSSIsIkVMIMOHQU5UQVNJIiwiQU1QVUwiLCJEVVkiXX0='
+].join('');
+// ===== İsim Şehir: yalnız arkadaş odası, en fazla 6 kişi. Odayı kuranın telefonu hakemdir (durumu o tutar, diğerleri ona gönderir). =====
+const IS_MAX = 6, IS_ROUNDS = 5, IS_WRITE = 90, IS_LAST = 10, IS_VOTE = 30, IS_SCORE = 20, IS_LEN = 15;
+const IS_CATS = [['isim', 'İsim'], ['sehir', 'Şehir / Ülke'], ['hayvan', 'Hayvan'], ['bitki', 'Bitki'], ['esya', 'Eşya']];
+const IS_HARF = 'ABCÇDEFGHİKLMOPRSŞTYZ';
+const IS_ES = [['ABD', 'AMERİKA'], ['BİRLEŞİK', 'İNGİLTERE'], ['BOSNA', 'BOSNAHERSEK'], ['ÇEK', 'ÇEKYA'], ['SUUDİ', 'ARABİSTAN', 'SUUDİARABİSTAN'], ['MARAŞ', 'KAHRAMANMARAŞ'], ['AFYON', 'AFYONKARAHİSAR'], ['MAKEDONYA', 'KUZEYMAKEDONYA'], ['BAE', 'BİRLEŞİKARAP'], ['ÇINGIRAKLI', 'ÇINGIRAKLIYILAN']];
+const IS_KB = ['QWERTYUIOPĞÜ', 'ASDFGHJKLŞİ', 'ZXCVBNMÖÇ'];
+const isNorm = w => String(w || '').toLocaleUpperCase('tr').replace(/Â/g, 'A').replace(/Î/g, 'İ').replace(/Û/g, 'U').replace(/[^A-ZÇĞİÖŞÜ ]/g, '').replace(/\s+/g, ' ').trim().slice(0, IS_LEN);
+const isKey = w => isNorm(w).replace(/ /g, '');
+let isSet = null, isCanon = null;
+function isDict() {
+  if (isSet) return isSet;
+  const u = Uint8Array.from(atob(IS_B64), c => c.charCodeAt(0)), L = JSON.parse(new TextDecoder().decode(u));
+  isSet = IS_CATS.map(c => new Set(L[c[0]].map(w => w.replace(/ /g, ''))));
+  isCanon = {}; IS_ES.forEach(g => g.forEach(w => { isCanon[w] = g[0]; isSet.forEach(s => { if (g.some(x => s.has(x))) s.add(w); }); }));
+  return isSet;
+}
+const isStatus = (c, w, letter) => { const k = isKey(w); return !k ? 'bos' : k[0] !== letter ? 'harf' : isDict()[c].has(k) ? 'ok' : 'sor'; };
+const isCan = w => { const k = isKey(w); isDict(); return isCanon[k] || k; };
+
+let IS = null;   // { host, code, me, mesh, st, endAt, my, sel, peers, ... }
+function isOv() {
+  let o = $('isOv');
+  if (!o) { o = document.createElement('div'); o.id = 'isOv'; o.className = 'isov'; o.hidden = true; document.body.appendChild(o); o.addEventListener('click', isClick); }
+  return o;
+}
+const isPeer = (code, pid) => pid ? 'is1-' + code + '-' + pid : 'is1-' + code;
+const isMe = () => ({ name: String(rmNick() || 'Oyuncu').slice(0, 14), av: rmAv() });
+function isOpen(host, code) {
+  isClose();
+  rmOv().hidden = true; R.view = 'menu';
+  IS = { host, code, me: myPid(), mesh: null, st: null, endAt: 0, my: ['', '', '', '', ''], sel: 0, myR: 0, done: false, peers: {}, seen: {}, hostSeen: lnow(), lastBeat: 0, err: '', ask: false, sig: '', played: false, joined: false };
+  if (host) IS.st = { phase: 'lobby', round: 0, letter: '', used: '', mem: [], fin: {}, ans: {}, q: [], votes: {}, res: {}, tot: {} };
+  const o = isOv(); o.hidden = false; isRender();
+  const me = IS, mesh = meshStart(isPeer(code, host ? '' : IS.me), {
+    open: () => { if (IS !== me) return; if (me.host) { const p = isMe(); if (!me.st.mem.length) me.st.mem = [{ pid: me.me, name: p.name, av: p.av, on: true }]; me.joined = true; isRender(); } else isKnock(); },
+    conn: id => { if (IS !== me) return; if (me.host) { if (me.peers[id]) mesh.send(id, isPack()); } else isSendJoin(); },
+    msg: (id, d) => { if (IS === me && d && typeof d === 'object') { if (me.host) isHostMsg(id, d); else isGuestMsg(id, d); } },
+    lost: id => { if (IS !== me) return; if (me.host) { const pid = me.peers[id], m = pid && me.st.mem.find(x => x.pid === pid); if (m) { m.on = false; isDrop(); isCast(); } } },
+    fail: () => {},
+    error: t => { if (IS !== me) return; if (t === 'unavailable-id' && me.host) { isOpen(true, isCode()); return; } if (!me.joined) { me.err = 'Bağlantı kurulamadı. İnternetini kontrol et.'; isRender(); } }
+  });
+  IS.mesh = mesh;
+  IS.timer = setInterval(isTick, 250);
+  if (!host) setTimeout(() => { if (IS === me && !me.joined && !me.err) { me.err = 'Oda bulunamadı. Kodu ve interneti kontrol et.'; isRender(); } }, 14000);
+}
+const isCode = () => '3' + String(Math.floor(Math.random() * 100000)).padStart(5, '0');
+const isCreate = () => isOpen(true, isCode());
+const isJoin = code => isOpen(false, code);
+function isClose() {
+  if (!IS) return;
+  clearInterval(IS.timer);
+  try { if (IS.host) IS.mesh.ids().forEach(id => IS.mesh.send(id, { t: 'kapandi' })); else IS.mesh.send(isPeer(IS.code), { t: 'leave' }); } catch (e) { /* bağlantı yok */ }
+  const m = IS.mesh; setTimeout(() => { try { m.close(); } catch (e) { /* kapalı */ } }, 120);
+  IS = null; const o = isOv(); o.hidden = true; o.innerHTML = '';
+}
+function isQuit() { const played = !!(IS && IS.played); isClose(); if (played) adEnd(openRoomMenu); else openRoomMenu(); }
+
+// ---------- misafir ----------
+function isKnock() { const me = IS, dp = isPeer(me.code); const go = () => { if (IS !== me || me.joined || me.err) return; if (me.mesh.has(dp)) isSendJoin(); else me.mesh.connect(dp); setTimeout(go, 500); }; go(); }
+function isSendJoin() { if (!IS || IS.host) return; const p = isMe(); IS.mesh.send(isPeer(IS.code), { t: 'join', pid: IS.me, name: p.name, av: p.av }); }
+function isGuestMsg(id, d) {
+  if (id !== isPeer(IS.code)) return;
+  IS.hostSeen = lnow();
+  if (d.t === 'deny') { IS.err = String(d.why || 'Odaya girilemedi.').slice(0, 80); IS.joined = false; isRender(); return; }
+  if (d.t === 'kapandi') { IS.gone = true; isRender(); return; }
+  if (d.t !== 'st' || !d.st || !Array.isArray(d.st.mem)) return;
+  if (!d.st.mem.some(m => m.pid === IS.me)) return;
+  IS.joined = true; IS.gone = false; isApply(d.st, d.left);
+}
+function isApply(st, left) {
+  IS.st = st; IS.endAt = lnow() + Math.max(0, left | 0);
+  isPhaseSync();
+  isRender();
+}
+// yeni tur başlayınca kendi cevaplarını temizle; süre bitince son hâlini gönder
+function isPhaseSync() {
+  const st = IS.st;
+  if ((st.phase === 'cd' || st.phase === 'write') && IS.myR !== st.round) { IS.myR = st.round; IS.my = ['', '', '', '', '']; IS.sel = 0; IS.done = false; IS.played = true; }
+  if (st.phase === 'lobby') { IS.myR = 0; IS.done = false; }
+  if (st.phase === 'collect' && IS.sentFinal !== st.round) { IS.sentFinal = st.round; isSendAns(); }
+  if (st.phase !== IS.prevPhase) { IS.prevPhase = st.phase; IS.ask = false; try { if (st.phase === 'write') { sfx.ok(); buzz(30); } } catch (e) { /* ses yok */ } const o = isOv(); o.scrollTop = 0; }
+}
+function isSendAns() {
+  if (!IS || !IS.st) return;
+  const d = { t: 'ans', r: IS.st.round, a: IS.my.slice(), done: IS.done };
+  if (IS.host) isTakeAns(IS.me, d); else IS.mesh.send(isPeer(IS.code), d);
+}
+function isSendVote(qid, v) {
+  const d = { t: 'vote', r: IS.st.round, q: qid, v };
+  if (IS.host) isTakeVote(IS.me, d);
+  else { (IS.st.votes[IS.me] = IS.st.votes[IS.me] || {})[qid] = v; IS.mesh.send(isPeer(IS.code), d); isRender(); }
+}
+
+// ---------- hakem (odayı kuran) ----------
+const isOnline = () => IS.st.mem.filter(m => m.on);
+function isHostMsg(id, d) {
+  const st = IS.st;
+  if (d.t === 'join') {
+    if (!/^[A-Z0-9]{6}$/.test(d.pid) || d.pid === IS.me) return;
+    let m = st.mem.find(x => x.pid === d.pid);
+    if (!m) {
+      if (st.phase !== 'lobby') { IS.mesh.send(id, { t: 'deny', why: 'Oyun çoktan başladı.' }); return; }
+      if (st.mem.length >= IS_MAX) { IS.mesh.send(id, { t: 'deny', why: 'Oda dolu (en fazla ' + IS_MAX + ' kişi).' }); return; }
+      m = { pid: d.pid }; st.mem.push(m);
+      try { sfx.ok(); } catch (e) { /* ses yok */ }
+    }
+    m.name = rmEsc(d.name || 'Oyuncu').slice(0, 14); m.av = d.av | 0; m.on = true;
+    IS.peers[id] = d.pid; IS.seen[d.pid] = lnow(); isCast(); return;
+  }
+  const pid = IS.peers[id]; if (!pid) return;
+  IS.seen[pid] = lnow();
+  const m = st.mem.find(x => x.pid === pid); if (m && !m.on && d.t !== 'leave') { m.on = true; isCast(); }
+  if (d.t === 'leave') { delete IS.peers[id]; if (m) { if (st.phase === 'lobby') st.mem = st.mem.filter(x => x !== m); else m.on = false; isDrop(); isCast(); } }
+  else if (d.t === 'ans') isTakeAns(pid, d);
+  else if (d.t === 'vote') isTakeVote(pid, d);
+}
+function isDrop() { if (IS.st.phase === 'write') isAllDone(); else if (IS.st.phase === 'vote') isAllVoted(); }
+function isTakeAns(pid, d) {
+  const st = IS.st; if ((st.phase !== 'write' && st.phase !== 'collect') || d.r !== st.round || !Array.isArray(d.a)) return;
+  st.ans[pid] = IS_CATS.map((c, i) => isNorm(d.a[i]));
+  if (d.done && !st.fin[pid] && st.phase === 'write') {
+    st.fin[pid] = 1;
+    if (Object.keys(st.fin).length === 1) IS.endAt = Math.min(IS.endAt, lnow() + IS_LAST * 1000);
+    isAllDone(); isCast();
+  }
+}
+function isAllDone() { const st = IS.st; if (st.phase === 'write' && isOnline().every(m => st.fin[m.pid])) isGo('collect', 1.2); }
+function isTakeVote(pid, d) {
+  const st = IS.st; if (st.phase !== 'vote' || d.r !== st.round) return;
+  const q = st.q.find(x => x.id === d.q); if (!q || q.by.includes(pid)) return;
+  (st.votes[pid] = st.votes[pid] || {})[q.id] = d.v ? 1 : 0;
+  isAllVoted(); isCast();
+}
+function isAllVoted() {
+  const st = IS.st; if (st.phase !== 'vote') return;
+  if (st.q.every(q => isOnline().every(m => q.by.includes(m.pid) || (st.votes[m.pid] || {})[q.id] !== undefined))) isScore();
+}
+function isGo(phase, secs) { IS.st.phase = phase; IS.endAt = lnow() + secs * 1000; isPhaseSync(); isCast(); }
+function isStart() {
+  const st = IS.st; if (!IS.host || isOnline().length < 2) return;
+  if (st.phase === 'lobby' || st.phase === 'final') { st.mem = st.mem.filter(m => m.on); st.round = 0; st.tot = {}; }
+  isNextRound();
+}
+function isNextRound() {
+  const st = IS.st;
+  if (st.round >= IS_ROUNDS) { isGo('final', 0); return; }
+  st.round++;
+  let pool = [...IS_HARF].filter(h => !st.used.includes(h)); if (!pool.length) { st.used = ''; pool = [...IS_HARF]; }
+  st.letter = pool[Math.floor(Math.random() * pool.length)]; st.used += st.letter;
+  st.ans = {}; st.fin = {}; st.q = []; st.votes = {}; st.res = {};
+  isGo('cd', 3);
+}
+function isEval() {
+  const st = IS.st, q = [];
+  IS_CATS.forEach((c, i) => st.mem.forEach(m => {
+    const w = (st.ans[m.pid] || [])[i] || ''; if (isStatus(i, w, st.letter) !== 'sor') return;
+    const id = i + ':' + isCan(w), x = q.find(y => y.id === id); if (x) x.by.push(m.pid); else q.push({ id, c: i, w, by: [m.pid] });
+  }));
+  st.q = q.filter(x => isOnline().some(m => !x.by.includes(m.pid)));
+  st.auto = q.filter(x => !st.q.includes(x)).map(x => x.id);
+  if (st.q.length) isGo('vote', IS_VOTE); else isScore();
+}
+function isScore() {
+  const st = IS.st, ok = {};
+  st.q.forEach(q => {
+    let y = 0, n = 0; Object.keys(st.votes).forEach(p => { const v = st.votes[p][q.id]; if (v === 1) y++; else if (v === 0) n++; });
+    ok[q.id] = y >= n;
+    if (ok[q.id] && y > 0 && /^[A-ZÇĞİÖŞÜ]{2,24}$/.test(q.w)) isReport(q.w, IS_CATS[q.c][1]);
+  });
+  (st.auto || []).forEach(id => { ok[id] = true; });
+  st.res = {}; st.mem.forEach(m => { st.res[m.pid] = { p: [0, 0, 0, 0, 0] }; });
+  IS_CATS.forEach((c, i) => {
+    const v = [];
+    st.mem.forEach(m => { const w = (st.ans[m.pid] || [])[i] || '', s = isStatus(i, w, st.letter); if (s === 'ok' || (s === 'sor' && ok[i + ':' + isCan(w)])) v.push([m.pid, isCan(w)]); });
+    v.forEach(([pid, k]) => { st.res[pid].p[i] = v.length === 1 ? 15 : v.filter(x => x[1] === k).length > 1 ? 5 : 10; });
+  });
+  st.mem.forEach(m => { st.tot[m.pid] = (st.tot[m.pid] | 0) + st.res[m.pid].p.reduce((a, b) => a + b, 0); });
+  isGo('score', IS_SCORE);
+}
+// oylamada kabul edilen yeni kelime yöneticiye sessizce bildirilir (listeler büyüsün); günlük 25 sınırı bulmaca bildirimleriyle ortak
+function isReport(w, cat) {
+  try {
+    if (!rkOn() || banBlock()) return;
+    if (!S.wrs || typeof S.wrs !== 'object') S.wrs = {};
+    const day = Math.floor(Date.now() / 864e5), L = S.wrl && S.wrl.d === day ? S.wrl : (S.wrl = { d: day, n: 0 });
+    if (S.wrs[w] || L.n >= 25) return;
+    S.wrs[w] = 1; L.n++; if (!Array.isArray(S.wq)) S.wq = [];
+    S.wq.push({ w, m: 'İsim Şehir: ' + cat, k: 'miss' }); if (S.wq.length > 60) S.wq.shift();
+    saveState(); wrFlush();
+  } catch (e) { /* bildirilemedi */ }
+}
+// yazma sırasında başkasının cevabı gönderilmez
+function isPack() {
+  const st = IS.st, hide = st.phase === 'cd' || st.phase === 'write' || st.phase === 'collect';
+  return { t: 'st', left: Math.max(0, IS.endAt - lnow()), st: Object.assign({}, st, { ans: hide ? {} : st.ans }) };
+}
+function isCast() { if (!IS || !IS.host) return; const p = isPack(); Object.keys(IS.peers).forEach(id => IS.mesh.send(id, p)); isRender(); }
+
+function isTick() {
+  if (!IS || !IS.st) return;
+  const now = lnow(), st = IS.st;
+  if (now - IS.lastBeat >= 2000) {
+    IS.lastBeat = now;
+    if (IS.host) {
+      let ch = false; st.mem.forEach(m => { if (m.pid !== IS.me && m.on && now - (IS.seen[m.pid] || 0) > 12000) { m.on = false; ch = true; } });
+      if (ch) { if (st.phase === 'lobby') st.mem = st.mem.filter(m => m.on); isDrop(); }
+      isCast();
+    } else if (IS.joined) {
+      const dp = isPeer(IS.code);
+      if (IS.mesh.has(dp)) IS.mesh.send(dp, { t: 'p' }); else IS.mesh.connect(dp);
+      if (!IS.gone && now - IS.hostSeen > 25000) { IS.gone = true; isRender(); }
+      else if (now - IS.hostSeen > 7000) isSendJoin();
+    }
+  }
+  if (IS.host && st.phase !== 'lobby' && st.phase !== 'final' && now >= IS.endAt) {
+    if (st.phase === 'cd') isGo('write', IS_WRITE);
+    else if (st.phase === 'write') isGo('collect', 1.2);
+    else if (st.phase === 'collect') isEval();
+    else if (st.phase === 'vote') isScore();
+    else if (st.phase === 'score') isNextRound();
+  }
+  const t = $('isTime'); if (t) { const s = String(Math.max(0, Math.ceil((IS.endAt - now) / 1000))); if (t.textContent !== s) { t.textContent = s; t.classList.toggle('az', +s <= 10 && st.phase === 'write'); } }
+}
+
+// ---------- ekran ----------
+const isName = p => { const m = IS.st.mem.find(x => x.pid === p); return m ? rmEsc(m.name) : 'Oyuncu'; };
+const isAv = (m, s) => '<span class="isav" style="width:' + s + 'px;height:' + s + 'px">' + (avHas(m.av) ? avatarSvg(m.av, s) : '') + '</span>';
+const isHead = (title, right) => '<div class="ishd"><button type="button" class="navb" data-is="back" aria-label="Geri">' + BACK_SVG + '</button><b>' + title + '</b><span>' + (right || '') + '</span></div>';
+const isClock = () => '<i class="isclk" id="isTime">' + Math.max(0, Math.ceil((IS.endAt - lnow()) / 1000)) + '</i>';
+function isRender() {
+  if (!IS) return;
+  const o = isOv(), st = IS.st;
+  const sig = JSON.stringify([IS.err, IS.gone, IS.ask, IS.joined, st && [st.phase, st.round, st.mem, st.phase === 'write' ? IS.done : st.fin, st.phase === 'vote' ? [st.q, st.votes] : 0]]);
+  if (sig === IS.sig) { isWho(); return; }
+  IS.sig = sig;
+  let h = '';
+  if (IS.err || IS.gone) {
+    const final = IS.gone && st && st.round ? isRank() : '';
+    h = isHead('İsim Şehir') + '<div class="isbody"><div class="isbox"><p class="isbig">' + (IS.err || 'Odayı kuran ayrıldı.') + '</p>' + final + '<button type="button" class="btn" data-is="quit">Tamam</button></div></div>';
+  } else if (!st || !IS.joined) {
+    h = isHead('İsim Şehir') + '<div class="isbody"><div class="isbox"><p class="isbig">Bağlanılıyor…</p><div class="rmspin"></div></div></div>';
+  } else if (st.phase === 'lobby') {
+    const n = st.mem.filter(m => m.on).length;
+    h = isHead('İsim Şehir', st.mem.length + '/' + IS_MAX) + '<div class="isbody"><div class="isbox iscode"><small>ODA KODU</small><b>' + IS.code + '</b><button type="button" class="btn sm" data-is="share">Kodu paylaş</button></div>'
+      + (IS.host ? '<button type="button" class="btn g" data-is="start"' + (n < 2 ? ' disabled' : '') + '>' + (n < 2 ? 'Arkadaşını bekliyorsun' : 'Başlat') + '</button>' : '<p class="isnot">Odayı kuran başlatacak…</p>')
+      + st.mem.map(m => '<div class="ispl">' + isAv(m, 40) + '<b>' + rmEsc(m.name) + '</b>' + (m.pid === IS.me ? '<em>sen</em>' : '') + '</div>').join('')
+      + '<div class="isbox isrule"><b>Nasıl oynanır?</b><p>Gelen harfle 5 kutuyu doldur. İlk bitiren “Bitti”ye basar, diğerlerine 10 saniye kalır.</p><p>Listede olmayan cevapları arkadaşların onaylar.</p><p>Farklı cevap 10, aynı cevap 5, o kutuyu yalnız sen doldurduysan 15 puan.</p></div></div>';
+  } else if (st.phase === 'cd') {
+    h = isHead('Tur ' + st.round + '/' + IS_ROUNDS) + '<div class="isbody isorta"><p class="isbig">Harfin geliyor</p><div class="isharf dev">' + st.letter + '</div>' + isClock() + '</div>';
+  } else if (st.phase === 'write') {
+    h = isHead('Tur ' + st.round + '/' + IS_ROUNDS, isClock()) + '<div class="iswrite"><div class="isust"><div class="isharf">' + st.letter + '</div><p id="isWho"></p></div><div class="isfs">'
+      + IS_CATS.map((c, i) => '<button type="button" class="isf' + (IS.sel === i && !IS.done ? ' on' : '') + '" data-is="f" data-v="' + i + '"><small>' + c[1] + '</small><b id="isV' + i + '">' + IS.my[i] + '</b></button>').join('')
+      + '</div>' + (IS.done ? '<p class="isnot">Bitirdin. Diğerleri bekleniyor…</p>' : '<button type="button" class="btn g isdone" id="isDone" data-is="done">Bitti</button>') + '</div>'
+      + (IS.done ? '' : '<div class="iskb">' + IS_KB.map((r, i) => '<div>' + [...r].map(k => '<button type="button" data-is="k" data-v="' + k + '">' + k + '</button>').join('') + (i === 2 ? '<button type="button" class="w" data-is="del" aria-label="Sil">⌫</button>' : '') + '</div>').join('') + '<div><button type="button" class="sp" data-is="sp">boşluk</button><button type="button" class="nx" data-is="next">Sonraki kutu ›</button></div></div>');
+  } else if (st.phase === 'collect') {
+    h = isHead('Tur ' + st.round + '/' + IS_ROUNDS) + '<div class="isbody isorta"><p class="isbig">Süre doldu, cevaplar toplanıyor…</p><div class="rmspin"></div></div>';
+  } else if (st.phase === 'vote') {
+    const mine = st.votes[IS.me] || {};
+    h = isHead('Oylama · ' + st.letter, isClock()) + '<div class="isbody"><p class="isnot">Listede olmayan cevaplar. Sayılsın mı?</p>' + st.q.map(q => {
+      const own = q.by.includes(IS.me), v = mine[q.id];
+      return '<div class="isq"><div><small>' + IS_CATS[q.c][1] + ' · ' + q.by.map(isName).join(', ') + '</small><b>' + q.w + '</b></div>' + (own ? '<em>senin cevabın</em>' : '<span><button type="button" class="y' + (v === 1 ? ' on' : '') + '" data-is="v" data-q="' + q.id + '" data-v="1" aria-label="Sayılsın">✓</button><button type="button" class="n' + (v === 0 ? ' on' : '') + '" data-is="v" data-q="' + q.id + '" data-v="0" aria-label="Sayılmasın">✕</button></span>') + '</div>';
+    }).join('') + '</div>';
+  } else if (st.phase === 'score') {
+    h = isHead('Tur ' + st.round + '/' + IS_ROUNDS + ' · ' + st.letter, isClock()) + '<div class="isbody">' + isRank()
+      + IS_CATS.map((c, i) => '<div class="iscat"><h4>' + c[1] + '</h4>' + st.mem.map(m => { const w = (st.ans[m.pid] || [])[i] || '', p = ((st.res[m.pid] || {}).p || [])[i] | 0; return '<div class="isrow' + (m.pid === IS.me ? ' me' : '') + '"><span>' + rmEsc(m.name) + '</span><b class="' + (p ? '' : 'no') + '">' + (w || '—') + '</b><i class="p' + p + '">' + p + '</i></div>'; }).join('') + '</div>').join('')
+      + (IS.host ? '<button type="button" class="btn g" data-is="next2">' + (st.round >= IS_ROUNDS ? 'Sonucu göster' : 'Sıradaki tur') + '</button>' : '<p class="isnot">Sıradaki tur birazdan…</p>') + '</div>';
+  } else if (st.phase === 'final') {
+    h = isHead('Oyun bitti') + '<div class="isbody">' + isRank(true) + (IS.host ? '<button type="button" class="btn g" data-is="start"' + (st.mem.filter(m => m.on).length < 2 ? ' disabled' : '') + '>Tekrar oyna</button>' : '<p class="isnot">Odayı kuran yeniden başlatabilir.</p>') + '<button type="button" class="btn ghost" data-is="quit">Odadan çık</button></div>';
+  }
+  if (IS.ask) h += '<div class="isask"><div><p>' + (IS.host ? 'Çıkarsan oda kapanır.' : 'Oyundan çıkılsın mı?') + '</p><button type="button" class="btn" data-is="quit">Çık</button><button type="button" class="btn ghost" data-is="stay">Kal</button></div></div>';
+  o.classList.toggle('yaz', !!(st && st.phase === 'write' && !IS.err && !IS.gone));
+  o.innerHTML = h + '<i class="overlay" style="display:none!important"></i>';
+  isWho();
+}
+function isRank(big) {
+  const st = IS.st, L = st.mem.slice().sort((a, b) => (st.tot[b.pid] | 0) - (st.tot[a.pid] | 0)), top = st.tot[(L[0] || {}).pid] | 0;
+  return '<div class="isrank' + (big ? ' big' : '') + '">' + L.map(m => { const t = st.tot[m.pid] | 0, sira = 1 + L.filter(x => (st.tot[x.pid] | 0) > t).length; return '<div class="ispl' + (m.pid === IS.me ? ' me' : '') + '"><i>' + (big && t === top && top ? '👑' : sira + '.') + '</i>' + isAv(m, big ? 44 : 30) + '<b>' + rmEsc(m.name) + '</b><em>' + t + '</em></div>'; }).join('') + '</div>';
+}
+function isWho() {
+  const w = $('isWho'); if (!w || !IS.st) return;
+  const f = IS.st.mem.filter(m => IS.st.fin[m.pid]).map(m => rmEsc(m.name));
+  const h = f.length ? '<b>' + f.join(', ') + '</b> bitirdi!' : '“' + IS.st.letter + '” ile başlayan cevaplar yaz';
+  if (w.innerHTML !== h) w.innerHTML = h;
+}
+function isEdit(fn) {
+  if (!IS || !IS.st || IS.st.phase !== 'write' || IS.done) return;
+  const i = IS.sel, v = fn(IS.my[i]);
+  if (v === IS.my[i]) return;
+  IS.my[i] = v; const e = $('isV' + i); if (e) e.textContent = v;
+  isSendAns();
+}
+const isType = ch => isEdit(v => v.length >= IS_LEN || (ch === ' ' && (!v || v.endsWith(' '))) ? v : v + ch);
+function isSel(i) { IS.sel = (i + IS_CATS.length) % IS_CATS.length; isOv().querySelectorAll('.isf').forEach((b, k) => b.classList.toggle('on', k === IS.sel)); }
+function isBitti() {
+  if (!IS || !IS.st || IS.st.phase !== 'write' || IS.done) return;
+  const bos = IS.my.findIndex(x => !x.trim());
+  if (bos >= 0) { toast('Bitirmek için 5 kutuyu da doldur'); isSel(bos); return; }
+  IS.done = true; isSendAns(); isRender();
+}
+function isClick(e) {
+  const b = e.target.closest('[data-is]'); if (!b || !IS) return;
+  const a = b.dataset.is, v = b.dataset.v;
+  if (a === 'k') { buzz(8); isType(v); }
+  else if (a === 'del') isEdit(x => x.slice(0, -1));
+  else if (a === 'sp') isType(' ');
+  else if (a === 'next') isSel(IS.sel + 1);
+  else if (a === 'f') { if (!IS.done) isSel(+v); }
+  else if (a === 'done') isBitti();
+  else if (a === 'v') isSendVote(b.dataset.q, +v);
+  else if (a === 'start') isStart();
+  else if (a === 'next2') { if (IS.host && IS.st.phase === 'score') isNextRound(); }
+  else if (a === 'back') isBack();
+  else if (a === 'stay') { IS.ask = false; isRender(); }
+  else if (a === 'quit') isQuit();
+  else if (a === 'share') { const t = 'mixo İsim Şehir odası: ' + IS.code; try { if (navigator.share) navigator.share({ text: t }).catch(() => {}); else navigator.clipboard.writeText(t).then(() => toast('Kod kopyalandı'), () => toast('Kod: ' + IS.code)); } catch (x) { toast('Kod: ' + IS.code); } }
+}
+function isBack() {
+  if (!IS) return;
+  if (IS.err || IS.gone || !IS.joined || (IS.st && IS.st.phase === 'final')) { isQuit(); return; }
+  IS.ask = !IS.ask; isRender();
+}
+window.addEventListener('keydown', e => {
+  if (!IS || isOv().hidden) return;
+  if (e.key === 'Escape') { e.stopImmediatePropagation(); isBack(); return; }
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  e.stopImmediatePropagation();
+  if (!IS.st || IS.st.phase !== 'write') return;
+  if (e.key === 'Backspace') { e.preventDefault(); isEdit(x => x.slice(0, -1)); }
+  else if (e.key === 'Enter' || e.key === 'Tab') { e.preventDefault(); isSel(IS.sel + 1); }
+  else if (e.key === ' ') { e.preventDefault(); isType(' '); }
+  else if (e.key.length === 1) { const c = e.key.toLocaleUpperCase('tr'); if (/^[A-ZÇĞİÖŞÜ]$/.test(c)) isType(c); }
+}, true);
+// menü ikonu: not defteri, kalem ve harf
+const IS_ICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="9 6 86 92" width="200" height="200"><defs><linearGradient id="k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e8e6ff"/></linearGradient><linearGradient id="h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd43b"/><stop offset="1" stop-color="#ff8a1f"/></linearGradient></defs>'
+  + '<g transform="rotate(-7 48 52)"><rect x="16" y="12" width="62" height="78" rx="9" fill="#000" opacity=".18" transform="translate(3 4)"/><rect x="16" y="12" width="62" height="78" rx="9" fill="url(#k)"/><path d="M26 48h42M26 61h42M26 74h28" stroke="#b9b2ee" stroke-width="3.6" stroke-linecap="round"/><path d="M26 12v-4M37 12v-4M48 12v-4M59 12v-4M70 12v-4" stroke="#5b4bc4" stroke-width="4.5" stroke-linecap="round"/>'
+  + '<rect x="24" y="19" width="22" height="22" rx="6" fill="#6d28d9"/><path d="M35 25.5v11" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/><circle cx="35" cy="21.9" r="1.9" fill="#fff"/><rect x="49" y="19" width="22" height="22" rx="6" fill="#db2777"/><path d="M64.5 25.5c-3-2.6-9-1.6-9 1.7 0 4.2 9 2 9 6.2 0 3.6-6.5 4.2-9.4 1.4" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M58.5 39.6l1.6-.3 1.6.3-1.6 2z" fill="#fff"/></g>'
+  + '<g transform="rotate(38 70 66)"><rect x="63" y="30" width="14" height="52" rx="3" fill="url(#h)"/><path d="M63 82h14l-7 14z" fill="#f3c9a0"/><path d="M67.4 90.8h5.2L70 96z" fill="#33304a"/><rect x="63" y="30" width="14" height="10" rx="3" fill="#ff6b8b"/><rect x="63" y="38" width="14" height="4" fill="#c9ccd6"/><path d="M70 43v36" stroke="#fff" stroke-width="2.4" opacity=".5"/></g></svg>';
+const isIconUrl = () => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(IS_ICON);
 function openRoomMenu() { rmQuickTry = false; R.view = 'menu'; R.err = ''; rmRender(); }
 
 $('homeRoom').addEventListener('click', openRoomMenu);
@@ -14158,7 +14597,7 @@ function ttOffer() {
   try {
     ttSeenInit();
     const vis = id => { const e = $(id); return e && !e.hidden; };
-    if (homeEl.hidden || document.hidden || !sheetEl.hidden || !doneEl.hidden || S.szNew || ['miniOv', 'rvOv', 'cfmOv', 'roomOv', 'scOv', 'anOv', 'loginOv'].some(vis) || document.querySelector('.greetov:not([hidden])')) return;
+    if (homeEl.hidden || document.hidden || !sheetEl.hidden || !doneEl.hidden || S.szNew || ['miniOv', 'rvOv', 'cfmOv', 'roomOv', 'isOv', 'scOv', 'anOv', 'loginOv'].some(vis) || document.querySelector('.greetov:not([hidden])')) return;
     const P = pfSet(), fresh = ttReal().filter(t => P.seen.indexOf(t.key) < 0); if (!fresh.length) return;
     fresh.forEach(t => P.seen.push(t.key)); saveState();
     const cur = pfTitles().find(t => t.key === P.tt);
@@ -16141,7 +16580,7 @@ function rvPush(it) {
 }
 // çok oyunculu sonuç: önce kazanan ve zafer efekti, sonra ödüller
 const rmAnnHold = () => { try { return !!(roomRun && R.view === 'final' && R.g && (R.annGid !== R.g.gid || Date.now() < R.annUntil || $('wfx'))); } catch (e) { return false; } };
-const rvBusy = () => { try { if (rmAnnHold()) return true; if (typeof roomRun !== 'undefined' && roomRun && R && ['cd', 'play', 'wait2'].indexOf(R.view) >= 0) return true; const m = $('miniOv'); return homeEl.hidden && !finished && sheetEl.hidden && !(m && !m.hidden); } catch (e) { return false; } };   // oyun sürerken açılış bekler
+const rvBusy = () => { try { if (rmAnnHold() || IS) return true; if (typeof roomRun !== 'undefined' && roomRun && R && ['cd', 'play', 'wait2'].indexOf(R.view) >= 0) return true; const m = $('miniOv'); return homeEl.hidden && !finished && sheetEl.hidden && !(m && !m.hidden); } catch (e) { return false; } };   // oyun sürerken açılış bekler
 function rvRun() {
   if (rvCur || !rvQ.length) return;
   if (rvBusy()) { rvT = setTimeout(rvRun, 1500); return; }
@@ -20793,7 +21232,7 @@ $('owPane').addEventListener('click', e => {
 renderThemeBtn();
 // Telefonun geri tuşu: kabuk '.overlay:not([hidden])' arar ve Escape gönderir. En öndeki pencere bulunur ve kendi geri/kapat tuşuna basılır.
 {
-  const WIN = '.rmmeanb, #cfmOv, #rvOv, #adOv, #miniOv, #gdOv, #gfOv, #anOv, #scOv, #roomOv, #vsOv, #greetOv, #loginOv, #dlCardOv, #thModal, .overlay';
+  const WIN = '.rmmeanb, #cfmOv, #rvOv, #adOv, #miniOv, #gdOv, #gfOv, #anOv, #scOv, #roomOv, #isOv, #vsOv, #greetOv, #loginOv, #dlCardOv, #thModal, .overlay';
   const CLOSERS = ['[data-cf="no"]', '[data-mini="back"]', '[data-an="back"]', '[data-an="quit"]', '[data-an="close"]', '[data-sc="back"]', '[data-sc="quit"]', '[data-sc="leave"]', '[data-sc="close"]', '[data-rm="back"]', '[data-rm="leave"]', '.rmleave', '[data-rm="close"]', '[data-rm="cancel"]', '[data-gf="back"]', '[data-g="back"]', '[data-g="skip"]', '[data-lg="later"]', '[data-es="x"]', '[data-st="no"]', '[aria-label^="Geri"]', '[aria-label="Kapat"]', '.minix', '.rmx'];
   const seen = el => el && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden';
   const topWin = () => {
