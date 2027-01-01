@@ -3062,6 +3062,14 @@ body.fxlite #wheelRing .wd { animation: none; opacity: .75; }
 .rmemo { width: 66px; height: 66px; right: 4px; top: -24px; padding: 0; box-sizing: border-box; background: none; box-shadow: none; animation: emPop .5s cubic-bezier(.25,1.7,.45,1); } .rmemo::before, .rmemo::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 3px solid #ffc62e; opacity: 0; animation: emRing .75s ease-out .1s; } .rmemo.msg::before, .rmemo.msg::after { display: none; }
 .rmemo.msg { width: auto; height: auto; min-height: 38px; top: -16px; display: flex; align-items: center; gap: 6px; padding: 4px 13px 4px 6px; border-radius: 19px 19px 5px 19px; background: #fff; font: 800 14px/1.1 var(--f-display); } .rmemo.msg i { flex: none; width: 34px; height: 34px; font-style: normal; }
 @keyframes emPop { 0% { transform: scale(.1) rotate(-25deg); opacity: 0; } 60% { transform: scale(1.18) rotate(6deg); opacity: 1; } 100% { transform: none; } } @keyframes emRing { 0% { transform: scale(.7); opacity: .9; } 100% { transform: scale(1.8); opacity: 0; } }
+/* ===== v521 sıralamada arkadaş görünümü */
+.rk3fr { margin-left: auto; flex: none; width: 40px; height: 40px; border: 0; border-radius: 13px; padding: 4px; display: grid; place-items: center; background: rgba(0,0,0,.26); cursor: pointer; }
+.rk3fr > * { width: 100%; height: 100%; object-fit: contain; display: block; }
+.rk3fr.on { background: #fff; box-shadow: 0 0 0 2px #ffcf6e, 0 2px 8px rgba(0,0,0,.28); }
+.frkh { text-align: center; font: 800 13px/1.2 var(--f-ui); opacity: .75; margin: 10px 0 6px; }
+.frkl .rk3v small { font: 700 11px/1 var(--f-ui); opacity: .65; }
+@media (max-width: 380px) { .rk3fr { width: 34px; height: 34px; border-radius: 11px; padding: 3px; } }
+@media (max-width: 345px) { .rk3t { gap: 3px; } .rk3fr { width: 30px; height: 30px; border-radius: 10px; padding: 2px; } }
 /* ===== v518 smiley hareketleri: yalnız .go (gönderilen / ön izlenen) oynar ===== */
 svg.sm { display: block; overflow: visible; } .sm g { transform-box: view-box; } .sm.go .cfx { will-change: transform; }
 .sm.go .bob { animation: smBob var(--t, 1.7s) ease-in-out infinite; } @keyframes smBob { 0%, 100% { transform: none; } 50% { transform: translateY(-2.5px) scale(.985, 1.025); } }
@@ -4458,7 +4466,7 @@ const _W = i => { const b = atob(window.HCR['w' + i]), u = new Uint8Array(b.leng
 
 (function () {
   'use strict';
-  const HTML_VERSION = 520;
+  const HTML_VERSION = 521;
 const MEAN = _W(0);
 const EXTRA = _W(1);
 const DICT = _W(2);
@@ -11575,8 +11583,72 @@ const NS_PALE = new Set('sv-buz bz-yosun bz-pirinc roy ice sv-ay mir sv-kar sv-a
 const rkTopH = meTxt => {
   return '<div class="rk3t"><div class="rk3sw x3 x4" role="tablist">' + [['l', 'Lig'], ['s', 'Sezon'], ['g', 'Klasik'], ['k', 'Popüler']].map(t => '<button type="button" role="tab" aria-selected="' + (rkMode === t[0]) + '" class="' + (rkMode === t[0] ? 'on' : '') + '" data-a="rkmode" data-v="' + t[0] + '">' + t[1] + '</button>').join('') + '</div>' +
     '<button type="button" class="rk3me" data-a="rkme" aria-label="Senin sıran ' + meTxt + '"><small>Sen</small><b>' + meTxt + '</b></button>' +
+    '<button type="button" class="rk3fr' + (rkFr ? ' on' : '') + '" data-a="rkfr" aria-pressed="' + rkFr + '" aria-label="' + (rkFr ? 'Herkesle sırala' : 'Arkadaşlarımla kıyasla') + '">' + mnIc('arkadas') + '</button>' +
     '<button type="button" class="rk3x" data-a="rkx" aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true">' + '<path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>' + '</svg></button></div>';
 };
+// ---------- Sıralamada "yalnız arkadaşlarım" görünümü (Lig, Sezon, Klasik, Popüler) ----------
+var rkFr = false;
+const frkC = {};   // düğüm -> { at, v: { pid: kayıt | null }, err }
+const frkIds = () => Object.keys(S.fr || {}).filter(p => /^[A-Z0-9]{6}$/.test(p) && p !== myPid() && !(typeof banOn === 'function' && banOn(p))).slice(0, 100);
+// Arkadaşların kayıtlarını tek tek okur (dakikada en fazla bir)
+function frkFetch(node) {
+  if (!rkOn()) return;
+  const ids = frkIds(), c = frkC[node] || (frkC[node] = { at: 0, v: {}, err: false, busy: false });
+  if (!ids.length || c.busy || (Date.now() - c.at < 60000 && ids.every(p => p in c.v || c.err))) return;
+  c.busy = true;
+  let bad = 0;
+  Promise.all(ids.filter(p => !/^ZB/.test(p)).map(p => rkReq(RK_DB + '/' + node + '/' + p + '.json').then(v => { c.v[p] = v && typeof v === 'object' ? v : null; }, () => { bad++; })))
+    .then(() => { c.at = Date.now(); c.busy = false; c.err = bad > 0; ids.forEach(p => { if (!(p in c.v) && !c.err) c.v[p] = null; }); if (!sheetEl.hidden && view === 'rank' && rkFr) renderKeep(); });
+}
+// mode: 's' sezon, 'g' klasik, 'k' popüler, 'l' lig
+function frkData(mode) {
+  const key = rkTab === 'p' ? 'p' : rkTab === 's' ? 's' : 'a';
+  const node = mode === 's' ? 'sz/' + szNow() : mode === 'g' ? 'lb' : mode === 'k' ? 'lk/' + lkPer() : 'gun';
+  frkFetch(node);
+  const c = frkC[node] || { v: {} }, wk = lgS().wk | 0;
+  const of = (x) => {   // kayıttan gösterilecek değer (yoksa null)
+    if (!x) return null;
+    if (mode === 'l') return x.w === wk && x.p > 0 ? +x.p : null;
+    if (mode === 'k') return +x.p > 0 ? +x.p : null;
+    if (key === 'a') return +x.a > 0 ? +x.a : null;
+    return +x[key] > 0 ? +x[key] : null;
+  };
+  let mine = null;
+  if (mode === 'l') mine = lgS().p > 0 ? lgS().p | 0 : null;
+  else if (mode === 'k') { const v = lkRows(lkPer()).me.p; mine = v > 0 ? v : null; }
+  else { const m = rkMine(mode); mine = key === 'a' ? (m.ac >= RK_MINAVG ? m.as / m.ac : null) : m[key] > 0 ? m[key] : null; }
+  const rows = [{ me: 1, pid: myPid(), n: (S.nick || 'Sen').replace(/[<>&"]/g, ''), av: Number.isInteger(S.avatar) ? S.avatar : -1, ns: nsCur(), val: mine }];
+  const bots = mode === 's' ? rkPop() : mode === 'g' ? rkPopAll() : null;
+  frkIds().forEach(pid => {
+    const f = S.fr[pid] || {}; let x = c.v[pid], wait = x === undefined && rkOn() && !c.err;
+    if (/^ZB/.test(pid)) { wait = false; x = bots ? bots.find(b => b.pid === pid) || null : null; }
+    let v = of(x); if (v !== null && key === 'a' && (mode === 's' || mode === 'g') && x.bot && !rkAvgOk(x)) v = null;
+    const raw = String((x && x.n) || f.n || 'Oyuncu').replace(/[<>&"]/g, '').slice(0, 14);
+    rows.push(blkM({ pid, n: raw, av: x && Number.isInteger(x.av) ? x.av : f.av | 0, ns: x && NS_BY[x.ns] ? x.ns : '', val: v, wait }));
+  });
+  rows.sort((a, b) => (b.val === null ? -1 : b.val) - (a.val === null ? -1 : a.val) || (a.me ? -1 : b.me ? 1 : 0) || (a.n < b.n ? -1 : 1));
+  return { rows, err: !!c.err, key };
+}
+function frkHTML(mode) {
+  const { rows, err, key } = frkData(mode), me = rows.find(r => r.me), i = rows.indexOf(me);
+  const unit = mode === 'k' ? ' beğeni' : mode === 'l' || key === 'p' ? ' puan' : key === 's' ? ' yıldız' : ' ortalama';
+  const fmt = v => mode === 'k' ? lkSvg + fmtN(v) : mode === 'l' ? fmtN(v) : key === 'p' ? (mode === 'g' ? 'Sv ' + klOf(v) : fmtN(v)) : key === 's' ? stIc('yildiz') + ' ' + fmtN(v) : v.toFixed(3).replace('.', ',');
+  const av = (x, px) => avHas(x.av) ? avatarSvg(x.av, px) : '<i class="rkini">?</i>';
+  const nm = x => { const h = nsHTML(x.n, x.me ? nsCur() : x.ns, !x.me); return NS_PALE.has(x.me ? nsCur() : x.ns) ? '<span class="npl">' + h + '</span>' : h; };
+  if (rows.length < 2) return '<div class="rk3empty">Henüz arkadaşın yok. Arkadaş ekleyince burada onlarla kıyaslanırsın.<br><button type="button" class="btn sm" data-a="frgo">👥 Arkadaş ekle</button></div>';
+  let h = '<div class="frkh">👥 Yalnız sen ve arkadaşların</div>';
+  if (err) h += '<div class="lgn">⚠️ Bazı arkadaşların puanı alınamadı; internetini kontrol et.</div>';
+  h += '<div class="rk3l frkl">' + rows.map((x, k) => {
+    const sira = x.val === null ? '–' : k < 3 ? '<span role="img" aria-label="' + (k + 1) + '. sıra">' + ['🥇', '🥈', '🥉'][k] + '</span>' : k + 1;
+    return '<div class="rk3r e5' + (x.me ? ' me' : '') + (x.val !== null && k < 3 ? ' top top' + (k + 1) : '') + '" data-a="' + (x.me ? 'mypf' : 'pf') + '" data-v="' + rmEsc(x.pid) + '" data-f="rank"' + (x.me ? ' id="rkMeRow"' : '') + '><span class="rk3k">' + sira + '</span><span class="rk3a">' + av(x, 46) + '</span><span class="rk3nm">' + nm(x) + '</span><span class="rk3v">' + (x.val !== null ? fmt(x.val) : x.wait ? '…' : '<small>henüz yok</small>') + '</span></div>';
+  }).join('') + '</div>';
+  let t, pct = 0;
+  const d = v => key === 'a' && (mode === 's' || mode === 'g') ? v.toFixed(3).replace('.', ',') + unit : fmtN(Math.max(1, Math.round(v))) + unit;
+  if (me.val === null) t = mode === 'l' ? 'Bu hafta ilk puanını topla' : mode === 'k' ? 'Henüz beğeni almadın' : key === 'a' ? 'Ortalama için ' + RK_MINAVG + ' bulmaca gerekli' : 'Henüz ' + unit.trim() + ' toplamadın';
+  else if (i === 0) { const nx = rows[1]; t = nx.val === null ? 'Arkadaşlarının önündesin!' : me.val === nx.val ? 'Zirvede eşitlik var!' : 'Öndesin! 2. sıra ' + d(me.val - nx.val) + ' geride'; pct = 100; }
+  else { const up = rows[i - 1]; t = up.val === me.val ? up.n + ' ile eşitsin' : up.n + ' ' + d(up.val - me.val) + ' önünde'; pct = Math.min(99, Math.max(4, me.val / Math.max(1e-9, up.val) * 100)); }
+  return h + '<div class="rk4me" data-a="rkme"><span class="rk4mk">' + (me.val !== null ? '#' + (i + 1) : '–') + '</span><span class="rk3a">' + av(me, 46) + '</span><span class="rk4mt"><b>' + nsHTML(me.n, nsCur(), false) + '</b><small>' + t + '</small><i class="rk4mb"><u style="width:' + pct.toFixed(0) + '%"></u></i></span><span class="rk3v">' + (me.val !== null ? fmt(me.val) : '') + '</span></div>';
+}
 function rankHTML() {
   if (rkMode === 'l') return lgHTML();
   if (rkMode === 'k') return lkHTML();
@@ -11597,6 +11669,7 @@ function rankHTML() {
   if (!sz) h += '<div class="rk3s"><span class="rk3si">⚜️ Klasik Yol · tüm zamanlar</span><button type="button" class="rk3rw" data-a="guide">❓ Nasıl artar?</button></div>';
   else h += '<div class="rk3s"><span class="rk3si">' + szIco(th) + ' <b>' + szNm(sid) + '</b> · ' + (szPrep() ? 'yeni sezon ' + szPrepLeft() + ' gün sonra' : szLeft() > 1 ? szLeft() + ' gün kaldı' : 'son gün') + '</span><button type="button" class="rk3rw" data-a="szrw">🎁 Ödüller</button></div>';
   h += '<div class="rk3m" role="tablist">' + T.map(t => '<button type="button" role="tab" aria-selected="' + (rkTab === t[0]) + '" class="' + (rkTab === t[0] ? 'on' : '') + '" data-a="rktab" data-v="' + t[0] + '">' + t[1] + '</button>').join('') + '</div></div>';
+  if (rkFr) return h + frkHTML(rkMode);
   if (!L.length) h += '<div class="rk3empty">Henüz sıralamada kimse yok.</div>';
   const div = (a, k) => '<div class="rk4dv"><b>' + a + '</b><span>' + SZ_PACKS[k].i + ' ' + SZ_PACKS[k].n.replace(/^.*· /, '') + '</span></div>';
   const row = (x, i) => (sz && i === 0 ? '<div class="rk4dv"><b>1–3. sıra</b><span>' + trIc('prem') + ' Fantastik paketleri</span></div>' : sz && i === 3 ? div('4–10. sıra', 't') : sz && i === 10 ? div('11–100. sıra', 'c') : '') + '<div class="rk3r e5' + (x.me ? ' me' : '') + (i < 10 ? ' t10' : '') + (i < 3 ? ' top top' + (i + 1) : '') + '" ' + act(x) + (x.me ? ' id="rkMeRow"' : '') + '><span class="rk3k">' + (i < 3 ? '<span role="img" aria-label="' + (i + 1) + '. sıra">' + ['🥇', '🥈', '🥉'][i] + '</span>' : i + 1) + '</span><span class="rk3a' + (slX(x) >= 1000 ? ' gd' : '') + '">' + rkAv(x) + '</span><span class="rk5c"><span class="rk3nm">' + nm(x, 1) + '</span>' + ttX(x) + '</span><span class="rk3v">' + rkFmt(x) + '</span></div>';
@@ -11614,6 +11687,11 @@ function rkMeBar(L, me, myIdx, rkAv) {
   return '<div class="rk4me" data-a="rkme"><span class="rk4mk">' + (i >= 0 ? '#' + (i + 1) : '–') + '</span><span class="rk3a">' + rkAv(me) + '</span><span class="rk4mt"><b>' + nsHTML(me.n, nsCur(), false) + '</b><small>' + t + '</small><i class="rk4mb"><u style="width:' + pct.toFixed(0) + '%"></u></i></span><span class="rk3v">' + (i >= 0 ? rkFmt(me) : '') + '</span></div>';
 }
 XV_T.rank = ['Sıralama', rankHTML];
+{ const _xfr = XA; XA = function (a, v) {
+  if (a === 'rkfr') { rkFr = !rkFr; renderSheet(); const c = sheetEl.querySelector('.card'); if (c) c.scrollTop = 0; sheetEl.scrollTop = 0; return true; }
+  if (a === 'frgo') { vHist.push(view); view = 'friends'; vLast = 'friends'; renderSheet(); return true; }
+  if (a === 'szgo') rkFr = false;   // "sıramı göster" bağlantıları genel listeyi açar
+  return _xfr.apply(this, arguments); }; }
 { const _xr = XA; XA = function (a, v) { if (a === 'rkmode') { rkMode = v === 'g' ? 'g' : v === 'l' ? 'l' : 's'; renderSheet(); return true; }
   if (a === 'lginfo') { miniWin('Haftalık Lig', lgInfoH()); return true; }
   if (a === 'lgplay') { closeSheet(); setTimeout(() => $(v === 'r' ? 'homeMulti' : 'homePlay').click(), 60); return true; }
@@ -16734,6 +16812,7 @@ function lgHint(L, i, t) {
 function lgHTML() {
   if (!lgBusy && Date.now() - lgAt > 60000) { lgAt = Date.now(); setTimeout(() => lgSync(true).catch(() => { }), 0); }
   const z = lgS(), t = z.t, L = lgRows(), i = L.findIndex(x => x.me), T = LG_T[t];
+  if (rkFr) return '<div class="rk3h lg" style="--h1:' + T[2] + ';--h2:' + T[1] + '">' + rkTopH('—') + '<div class="rk3s"><span class="rk3si">⏳ Bu haftanın lig puanı · ' + lgLeft() + ' kaldı</span></div></div>' + frkHTML('l');
   let h = '<div class="rk3h lg" style="--h1:' + T[2] + ';--h2:' + T[1] + '">' + rkTopH(i >= 0 ? '#' + (i + 1) : '—') + '<div class="lgh">' + lgImg(t, 92) + '<div><b>' + T[0] + '</b><span>⏳ ' + lgLeft() + ' kaldı</span><p>' + (i >= 0 ? lgHint(L, i, t) : 'Bu hafta henüz puanın yok') + '</p></div></div>' +
     '<div class="lgld">' + LG_T.map((x, k) => '<span class="' + (k === t ? 'on' : k < t ? 'ps' : '') + '">' + lgImg(k, 36) + '<small>' + x[0].replace(' Lig', '') + '</small></span>').join('') + '</div><button type="button" class="lgq" data-a="lginfo">❓ Kurallar ve ödüller</button></div>';
   if (z.old) h += '<div class="lgn">⏳ Geçen haftanın sonucu hesaplanıyor…</div>';
@@ -20978,6 +21057,7 @@ function lkHTML() {
   const pw = n => SZ_PACKS[n].n.replace(/^.*· /, '').replace(' Paketi', ''), dv = (a, t) => '<div class="rk4dv"><b>' + a + '</b><span>' + t + '</span></div>';
   let h = '<div class="rk3h lkhd" style="--h1:#0a3f9e;--h2:#1592d6">' + rkTopH(i >= 0 ? '#' + (i + 1) : '—') + '<div class="rk3s"><span class="rk3si lkh">' + lkSvg + ' <b>Popülerlik</b> · ' + (sz ? (szPrep() ? 'sonuçlar açıklanıyor' : szLeft() > 1 ? szLeft() + ' gün kaldı' : 'son gün') : 'tüm zamanlar') + '</span><button type="button" class="rk3rw" data-a="lkrw">🎁 Ödüller</button></div>' +
     '<div class="rk3m x2" role="tablist">' + [['s', 'Bu sezon'], ['g', 'Genel']].map(t => '<button type="button" role="tab" aria-selected="' + (lkTab === t[0]) + '" class="' + (lkTab === t[0] ? 'on' : '') + '" data-a="lktab" data-v="' + t[0] + '">' + t[1] + '</button>').join('') + '</div></div>';
+  if (rkFr) return h + frkHTML('k');
   if (!L.length) h += '<div class="lkemp">' + lkPic() + (ok || !rkOn() ? '<b>Henüz beğeni alan yok</b><span>Rastgele bir oda oyna. Oyun sonunda ya da profilinden beğenilirsen listeye ilk sen girersin.</span><button type="button" class="btn sm" data-a="lgplay" data-v="r">🏆 Rastgele oda</button>' : lkEr[per] ? '<b>Sıralamaya ulaşılamadı</b><span>İnternet bağlantını kontrol edip yeniden dene.</span><button type="button" class="btn sm" data-a="lkre">Yeniden dene</button>' : '<b>Yükleniyor…</b>') + '</div>';
   const row = (x, k) => (sz && k === 0 ? dv('1–3. sıra', '' + trIc('prem') + ' Fantastik ve Premium') : sz && k === 3 ? dv('4–10. sıra', SZ_PACKS.l4.i + ' ' + pw('l4')) : sz && k === 10 ? dv('11–100. sıra', SZ_PACKS.l5.i + ' ' + pw('l5')) : '') +
     '<div class="rk3r e5' + (x.me ? ' me' : '') + (k < 10 ? ' t10' : '') + (k < 3 ? ' top top' + (k + 1) : '') + '" data-a="lkpf" data-v="' + rmEsc(x.pid) + '"' + (x.me ? ' id="rkMeRow"' : '') + '><span class="rk3k">' + (k < 3 ? '<span role="img" aria-label="' + (k + 1) + '. sıra">' + ['🥇', '🥈', '🥉'][k] + '</span>' : k + 1) + '</span><span class="rk3a">' + (avHas(x.av) ? avatarSvg(x.av, 46) : '<i class="rkini">?</i>') + '</span><span class="rk5c"><span class="rk3nm">' + nsHTML(x.n, x.ns, !x.me) + '</span></span><span class="rk3v lkv">' + lkSvg + nf(x.p) + '</span></div>';
