@@ -1,7 +1,7 @@
 {
- "htmlVersion": 533,
+ "htmlVersion": 534,
  "htmlUrl": "harf-carki.html",
  "apkVersionCode": 3,
  "apkUrl": "https://github.com/sehimcizaza/harfcarki/releases/latest",
- "notes": "İsim Şehir lobisi yenilendi, cevap ve kelime listeleri kısaldı, süre 10 saniye, okunurluk düzeltildi."
+ "notes": "İsim Şehir yeni tasarım, puan ekranında smiley ve mesajlar görünür, küçük yazım hataları kabul edilir."
 }

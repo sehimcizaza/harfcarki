@@ -3179,125 +3179,94 @@ svg.sm { display: block; overflow: visible; } .sm g { transform-box: view-box; }
 .rmsp.sm .rmspbg.art::after { display: block; content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,10,28,.88), rgba(8,10,28,.7) 58%, rgba(8,10,28,.1)); } .rmsp.sm .rmspbg.art .rmai { z-index: 1; top: 50%; translate: 0 -50%; }
 .rmsp.sm .rmai.a0 { right: 8px; width: 38px; height: 38px; } .rmsp.sm .rmai.a1 { right: 48px; width: 30px; height: 30px; rotate: -10deg; } .rmsp.sm .rmai.a2 { display: none; }
 .rmsp:not(.sm) .rmspbg.bn::after { display: block; background: linear-gradient(90deg, rgba(8,10,28,.74), rgba(8,10,28,.55) 60%, rgba(8,10,28,.08)); }
-.isov { position: fixed; inset: 0; z-index: 95; overflow: auto; background: linear-gradient(160deg, #1b1f4a, #2b3a8c 55%, #3b2a7a); color: #fff; display: flex; flex-direction: column; }
-.isov[hidden] { display: none; }
+.isov { position: fixed; inset: 0; z-index: 95; }
+.isov[hidden], .isx[hidden] { display: none; }
 body.ison .miniov { z-index: 130; } body.ison .vsov { z-index: 131; }
-.isov .rmtab, .isov .rmsp, .isov .rmslot { flex: none; } .isov .rmsp.sm { height: 62px; }
-.isov, .isov * { box-sizing: border-box; min-width: 0; }
-.ishd { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 10px; flex: none; padding: max(10px, env(safe-area-inset-top)) 12px 10px; background: linear-gradient(135deg, #5b2bd0, #c0267e); color: #fff; }
-.ishd b { flex: 1; font: 800 18px/1.2 var(--f-display); }
-.ishd > span { display: flex; align-items: center; font: 900 15px/1 var(--f-display); }
-.isclk { display: grid; place-items: center; min-width: 46px; height: 38px; padding: 0 8px; border-radius: 12px; background: rgba(0,0,0,.28); color: #fff; font: 900 20px/1 var(--f-display); font-style: normal; font-variant-numeric: tabular-nums; }
-.isclk.az { background: #e03131; }
-.isbody { width: 100%; max-width: 440px; margin: 0 auto; padding: 12px 12px calc(20px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 9px; }
-.isbody.isorta { flex: 1; justify-content: center; align-items: center; text-align: center; }
-.isov .btn { width: 100%; margin: 0; }
-.isov .btn:disabled { opacity: .55; }
-.isov .isinv { display: flex; gap: 8px; }
-.isov .isinv .btn { flex: 1 1 0; padding-left: 6px; padding-right: 6px; font-size: 14px; }
-.isov { --rk: #fff; --rk2: rgba(255,255,255,.72); --rs: #ffffff; --rs2: rgba(255,255,255,.12); --rl: rgba(255,255,255,.18); --rsh: 0 2px 8px rgba(0,0,0,.14); --surface: #fff; --ink: #1c2340; --line: #d6d8ee; }
-.isov .rmq, .isov .rmqmsg { flex: none; }
-.isov .isrule > button { display: flex; width: 100%; align-items: center; justify-content: space-between; border: 0; padding: 4px 0; margin: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.isov .isrule > button i { font-style: normal; font-size: 20px; }
-.isov .isrule.open > button i { transform: rotate(180deg); }
-.isov .isrule [hidden] { display: none; }
-.isov .rmslot { color: #fff; border-color: rgba(255,255,255,.45); }
-.isov .rmslot i, .isov .rmslot span { color: #fff; opacity: 1; }
-.isov .rmslot i { background: rgba(255,255,255,.16); }
-.isov .rmq button, .isov .rmqmsg button, .isov .rmq .rmem button.rmqm { color: #1c2340; background: #fff; }
 body.ison #rmEs { z-index: 132; }
-.islob, .islob * { box-sizing: border-box; min-width: 0; }
-.islob[hidden] { display: none; }
-.islob *, .islob *::before, .islob *::after { animation: none !important; transition: none !important; }
-.islob .rmtab, .islob .rmslot { flex: none; }
-.islob .btn { width: 100%; margin: 0; }
-.islob .btn:disabled { opacity: .55; }
-.islob .isinv { display: flex; gap: 8px; }
-.islob .isinv .btn { flex: 1 1 0; padding-left: 6px; padding-right: 6px; font-size: 14px; }
-.islob .isnot { color: var(--rk2); }
-.islob .isharf.dev { justify-self: center; margin: 4px auto; width: 128px; height: 128px; font-size: 82px; border-radius: 30px; }
-.islob .rmbig .isclk { background: none; font: inherit; height: auto; min-width: 48px; color: #fff; }
-.islob .rmhr .isclk { min-width: 40px; height: 30px; font-size: 16px; }
-.islob .isdock { position: sticky; bottom: 0; z-index: 4; padding: 4px 0 max(2px, env(safe-area-inset-bottom)); background: var(--isdock, #fbf7f1); border-radius: 18px; }
-:root[data-theme="dark"] .islob { --isdock: #201c3a; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme]) .islob { --isdock: #201c3a; } }
-.islob .isrule { text-align: left; padding: 8px 12px; border-radius: 14px; background: var(--rs); box-shadow: var(--rsh); color: var(--rk); }
-.islob .isrule > button { display: flex; width: 100%; align-items: center; justify-content: space-between; border: 0; padding: 2px 0; margin: 0; background: none; color: inherit; font: 800 14px/1.3 var(--f-display); cursor: pointer; }
-.islob .isrule > button i { font-style: normal; font-size: 18px; }
-.islob .isrule.open > button i { transform: rotate(180deg); }
-.islob .isrule [hidden] { display: none; }
-.islob .isrule p { color: var(--rk2); margin: 6px 0 0; }
-.isrk { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
-.isrk1, .iscell { display: flex; align-items: center; gap: 5px; min-width: 0; border-radius: 9px; background: var(--rs); color: var(--rk); }
-.isrk1 { padding: 6px 8px; box-shadow: var(--rsh); border: 1.5px solid transparent; } .isrk1.me { border-color: var(--rhl); }
-.isrk1 i { font: 900 13px/1 var(--f-display); font-style: normal; } .isrk1 span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 13px/1.3 var(--f-ui); } .isrk1 b { font: 900 16px/1 var(--f-display); }
-.isc { display: grid; gap: 3px; } .isc h4 { margin: 2px 0 0; font: 800 12px/1.2 var(--f-display); color: var(--rk2); text-align: left; }
-.isg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 4px; }
-.iscell { padding: 3px 7px; text-align: left; } .iscell.me { box-shadow: inset 2px 0 0 var(--rhl); }
-.iscell small { flex: none; max-width: 46px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 10px/1.2 var(--f-ui); color: var(--rk2); }
-.iscell b { flex: 1; font: 800 12.5px/1.25 var(--f-display); overflow-wrap: anywhere; } .iscell b.no { opacity: .7; text-decoration: line-through; }
-.iscell i { font: 900 12px/1 var(--f-display); font-style: normal; color: var(--rk2); } .iscell i.p5 { color: #e8590c; } .iscell i.p10 { color: var(--rok); } .iscell i.p15 { color: var(--rhl); }
-/* klasik oda sonu kelime listesi: bulmaca başına tek satır bloğu */
-.roomov .rmwl { gap: 4px; } .roomov .rmwl .rr { grid-template-columns: 30px minmax(0, 1fr); align-items: start; gap: 6px; padding: 5px 7px; border-radius: 12px; }
-.roomov .rmwl .rh { flex-direction: column; justify-content: flex-start; gap: 1px; } .roomov .rmwl .rh span { font-size: 15px; } .roomov .rmwl .rh small { font-size: 10px; }
-.roomov .rmwl .rc { gap: 3px; } .roomov .rmwl button.rmw { padding: 3px 7px; font-size: 11.5px; letter-spacing: .2px; border-radius: 8px; }
-.isov .btn.ghost { background: #fff; color: #1c2046; border: 1.5px solid #c9cbe8; }
-.isbox { color: #1c2046; padding: 14px; border-radius: 18px; background: #fff; box-shadow: 0 3px 12px rgba(40,30,110,.12); text-align: center; display: grid; gap: 8px; }
-.isbig { margin: 0; font: 800 18px/1.35 var(--f-display); text-align: center; }
-.isnot { margin: 2px 0; font: 700 14px/1.35 var(--f-ui); text-align: center; color: #d5d8ff; }
-.iscode small { font: 800 11.5px/1 var(--f-ui); letter-spacing: .12em; color: #6b6f99; }
-.iscode > b { font: 900 38px/1 var(--f-display); letter-spacing: .12em; color: #5b2bd0; }
-.isrule { text-align: left; gap: 4px; } .isrule p { margin: 0; font: 600 13px/1.4 var(--f-ui); color: #3d4270; }
-.ispl { display: flex; align-items: center; gap: 10px; padding: 7px 12px; border-radius: 16px; background: #fff; box-shadow: 0 2px 8px rgba(40,30,110,.1); }
-.ispl.me { outline: 2px solid #c0267e; }
-.ispl > b { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 800 16px/1.3 var(--f-display); }
-.ispl em { font: 900 15px/1 var(--f-display); font-style: normal; color: #5b2bd0; }
-.ispl > i { width: 24px; flex: none; text-align: center; font: 900 14px/1 var(--f-display); font-style: normal; }
-.isav { flex: none; display: grid; place-items: center; border-radius: 50%; overflow: hidden; }
-.isav svg, .isav img { width: 100%; height: 100%; display: block; border-radius: 50%; }
-.isrank { display: grid; gap: 6px; } .isrank.big { gap: 9px; } .isrank.big .ispl:first-child { background: #fff3c4; }
-.isharf { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; background: linear-gradient(160deg, #ffd43b, #ff8a1f); color: #3a1c00; font: 900 36px/1 var(--f-display); box-shadow: 0 4px 12px rgba(255,140,30,.4); }
+.roomov.isx { display: flex; flex-direction: column; align-items: stretch; padding: 0; overflow: hidden; color: var(--rk); }
+.isx, .isx * { box-sizing: border-box; min-width: 0; }
+.isx.p-lobby *, .isx.p-lobby *::before, .isx.p-lobby *::after { animation: none !important; transition: none !important; }
+.iswrap { flex: 1; min-height: 0; width: 100%; max-width: 440px; margin: 0 auto; display: flex; flex-direction: column; padding: max(8px, env(safe-area-inset-top)) 10px max(6px, env(safe-area-inset-bottom)); gap: 7px; }
+.ist { flex: none; display: flex; flex-direction: column; gap: 6px; position: relative; z-index: 6; }
+.isx .ism.rmbox { flex: 0 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 6px; width: 100%; max-width: none; margin: 0; padding: 1px; background: none; border: 0; box-shadow: none; border-radius: 0; animation: none; }
+.isx .ism > * { flex: none; margin-top: 0; margin-bottom: 0; }
+.isx.p-lobby .ism, .isx.p-final .ism { padding-top: 20px; }   /* ilk karttaki smiley kesilmesin */
+.isft { flex: none; display: flex; flex-direction: column; gap: 6px; }
+.isx .btn { width: 100%; margin: 0; } .isx .btn:disabled { opacity: .55; }
+.isinv { display: flex; gap: 8px; } .isx .isinv .btn { flex: 1 1 0; padding-left: 6px; padding-right: 6px; font-size: 14px; }
+.isx .rmq { flex: none; margin: 0; } .isx .rmqmsg { margin-top: 0; }
+.isnot { margin: 2px 0; font: 700 13px/1.35 var(--f-ui); text-align: center; color: var(--rk2); }
+.isbox { padding: 16px; border-radius: 18px; background: var(--rs); box-shadow: var(--rsh); text-align: center; display: grid; gap: 8px; }
+.isbig { margin: 0; font: 800 18px/1.35 var(--f-display); }
+/* üst çubuk */
+.isbar { display: flex; align-items: center; gap: 10px; padding: 7px 9px; border-radius: 18px; color: #fff; background: linear-gradient(135deg, #2b3a8c, #4a5fd0); box-shadow: 0 4px 12px rgba(30,40,110,.25); }
+.isx .isbar .rmx, .isx .rmht .rmx { position: static; flex: none; }
+.isbar > div:not(.isharf) { flex: 1; display: grid; gap: 5px; } .isbar > div > b { font: 800 16px/1.1 var(--f-display); white-space: nowrap; }
+.isdots { display: flex; gap: 4px; } .isdots i { width: 14px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.28); } .isdots i.gec { background: rgba(255,255,255,.75); } .isdots i.sim { background: #ffd43b; }
+.isharf { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: linear-gradient(160deg, #ffd43b, #ff8a1f); color: #3a1c00; font: 900 30px/1 var(--f-display); }
 .isharf.dev { width: 150px; height: 150px; border-radius: 36px; font-size: 96px; }
-.isorta .isclk { background: #5b2bd0; }
-.isov.yaz { overflow: hidden; }
-.iswrite { flex: 1; min-height: 0; overflow: auto; width: 100%; max-width: 440px; margin: 0 auto; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
-.isust { display: flex; align-items: center; gap: 12px; } .isust p { margin: 0; flex: 1; font: 700 14px/1.35 var(--f-ui); color: #e4e6ff; }
+.isclk { flex: none; display: grid; place-items: center; min-width: 42px; height: 36px; padding: 0 6px; border-radius: 11px; background: rgba(0,0,0,.3); color: #fff; font: 900 19px/1 var(--f-display); font-style: normal; font-variant-numeric: tabular-nums; }
+.isclk.az { background: #e03131; }
+.istime { height: 5px; border-radius: 3px; overflow: hidden; background: var(--rs2); } .istime i { display: block; height: 100%; width: 100%; border-radius: 3px; background: #2f9e44; } .istime i.az { background: #e03131; }
+.iscd { text-align: center; display: grid; justify-items: center; gap: 8px; padding: 14px 0; } .iscd p { margin: 0; display: flex; align-items: center; gap: 8px; font: 800 18px/1.2 var(--f-display); } .iscd .isclk { background: #5b2bd0; }
+/* oyuncu şeridi */
+.isstrip { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 84px)); justify-content: center; gap: 4px; }
+.ischip { position: relative; display: grid; justify-items: center; align-content: start; gap: 1px; padding: 5px 2px 4px; border-radius: 13px; background: var(--rs); box-shadow: var(--rsh); border: 1.5px solid transparent; cursor: pointer; }
+.ischip.me { border-color: var(--rhl); } .ischip.gone { opacity: .45; }
+.ischip.fin { border-color: #2f9e44; background: rgba(47,158,68,.18); }
+.isava { display: block; flex: none; width: 34px; height: 34px; border-radius: 50%; overflow: hidden; } .isava svg, .isava img { width: 100%; height: 100%; display: block; border-radius: 50%; }
+.ischip small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 10.5px/1.3 var(--f-ui); color: var(--rk2); }
+.ischip b { font: 900 15px/1.1 var(--f-display); }
+.ischip em { padding: 1px 6px; border-radius: 8px; background: #2f9e44; color: #fff; font: 900 11px/1.35 var(--f-display); font-style: normal; } .ischip em.z { background: var(--rs2); color: var(--rk2); }
+.isx .ischip .rmemo { top: calc(100% - 3px); left: 50%; right: auto; translate: -50% 0; width: 46px; height: 46px; z-index: 8; pointer-events: none; }
+.isx .ischip .rmemo.msg { width: max-content; height: auto; max-width: 180px; }
+.isx .ischip:first-child:not(:only-child) .rmemo.msg { left: 0; translate: none; } .isx .ischip:last-child:not(:only-child) .rmemo.msg { left: auto; right: 0; translate: none; }
+/* kategori renkleri */
+.c0 { --c: #e64980; } .c1 { --c: #1c7ed6; } .c2 { --c: #e8590c; } .c3 { --c: #2f9e44; } .c4 { --c: #7048e8; }
+/* yazma */
+#isWho { margin: 0; text-align: center; font: 700 13px/1.35 var(--f-ui); color: var(--rk2); }
+.isx .ism.iswrite { flex: 1 1 auto; }
 .isfs { display: grid; gap: 5px; }
-.isf { color: #1c2046; display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: center; gap: 8px; min-height: 44px; padding: 4px 10px; border: 2px solid transparent; border-radius: 13px; background: #fff; text-align: left; box-shadow: 0 2px 7px rgba(40,30,110,.1); }
-.isf.on { border-color: #c0267e; background: #fff7fc; }
-.isf small { font: 800 11.5px/1.15 var(--f-ui); color: #6b6f99; }
-.isf b { min-height: 22px; font: 800 18px/22px var(--f-display); white-space: pre; overflow: hidden; }
-.isf.on b::after { content: ""; display: inline-block; width: 2px; height: 18px; margin-left: 2px; vertical-align: -3px; background: #c0267e; }
-.isov .btn.isdone { flex: none; }
-.iskb { flex: none; width: 100%; padding: 7px 2px calc(8px + env(safe-area-inset-bottom)); background: #d6d9ee; display: grid; gap: 7px; }
-.iskb > div { display: flex; justify-content: center; gap: 2px; width: 100%; max-width: 520px; margin: 0 auto; }
-.iskb button { flex: 1 1 0; max-width: 46px; height: clamp(46px, 7.8vh, 62px); padding: 0; border: 0; border-radius: 7px; background: #fff; color: #1c2046; font: 800 23px/1 var(--f-ui); box-shadow: 0 2px 0 #a9adcf; touch-action: manipulation; }
+.isf { display: grid; grid-template-columns: 30px minmax(0, 1fr) 20px; grid-template-areas: "i s e" "i b e"; align-items: center; column-gap: 8px; min-height: 46px; padding: 4px 10px; border: 2px solid transparent; border-left: 5px solid var(--c); border-radius: 13px; background: var(--rs); box-shadow: var(--rsh); color: var(--rk); text-align: left; cursor: pointer; }
+.isf.on { border-color: var(--c); }
+.isf > i { grid-area: i; font-style: normal; font-size: 21px; text-align: center; }
+.isf small { grid-area: s; font: 800 10.5px/1.15 var(--f-ui); color: var(--rk2); }
+.isf b { grid-area: b; min-height: 22px; font: 800 18px/22px var(--f-display); white-space: pre; overflow: hidden; }
+.isf b:empty::before { content: attr(data-h); opacity: .3; }
+.isf.on b::after { content: ""; display: inline-block; width: 2px; height: 18px; margin-left: 2px; vertical-align: -3px; background: var(--c); }
+.isf.on b:empty::before { content: none; }
+.isf em { grid-area: e; font: 900 16px/1 var(--f-ui); font-style: normal; color: #2f9e44; visibility: hidden; } .isf.dolu em { visibility: visible; }
+.iskb { width: 100%; padding: 6px 2px; border-radius: 14px; background: var(--rs2); display: grid; gap: 6px; }
+.iskb > div { display: flex; justify-content: center; gap: 2px; width: 100%; }
+.iskb button { flex: 1 1 0; max-width: 46px; height: clamp(44px, 7.4vh, 60px); padding: 0; border: 0; border-radius: 7px; background: #fff; color: #1c2046; font: 800 22px/1 var(--f-ui); box-shadow: 0 2px 0 rgba(20,20,60,.25); cursor: pointer; }
 .iskb button:active { background: #ffd43b; }
-.iskb button.w { flex-grow: 1.8; max-width: 66px; background: #b9bddc; }
+.iskb button.w { flex-grow: 1.8; max-width: 66px; background: #c3c7e6; }
 .iskb button.sp { flex: 3; max-width: 240px; font-size: 16px; }
 .iskb button.nx { flex: 2; max-width: 170px; font-size: 16px; background: #5b2bd0; color: #fff; }
-.isq { color: #1c2046; display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 12px; border-radius: 15px; background: #fff; box-shadow: 0 2px 8px rgba(40,30,110,.1); }
-.isq > div { flex: 1; display: grid; gap: 2px; } .isq small { font: 700 11.5px/1.3 var(--f-ui); color: #6b6f99; overflow-wrap: anywhere; } .isq b { font: 800 19px/1.2 var(--f-display); overflow-wrap: anywhere; }
-.isq em { font: 700 12px/1.2 var(--f-ui); color: #6b6f99; }
-.isq span { display: flex; gap: 7px; flex: none; }
-.isq button { width: 46px; height: 46px; border-radius: 13px; border: 2px solid #c9cbe8; background: #fff; font: 900 22px/1 var(--f-ui); color: #6b6f99; }
-.isq button.y.on { background: #2f9e44; border-color: #2f9e44; color: #fff; } .isq button.n.on { background: #e03131; border-color: #e03131; color: #fff; }
-.iscat { color: #1c2046; padding: 8px 10px; border-radius: 15px; background: #fff; box-shadow: 0 2px 8px rgba(40,30,110,.1); }
-.iscat h4 { margin: 0 0 4px; font: 800 13px/1.2 var(--f-display); color: #5b2bd0; }
-.isrow { display: grid; grid-template-columns: 82px minmax(0, 1fr) 30px; align-items: center; gap: 6px; padding: 3px 0; border-top: 1px solid #eceefa; }
-.isrow span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 12px/1.3 var(--f-ui); color: #6b6f99; }
-.isrow b { font: 800 15px/1.25 var(--f-display); overflow-wrap: anywhere; } .isrow b.no { color: #656987; text-decoration: line-through; }
-.isrow.me span { color: #c0267e; }
-.isrow i { justify-self: end; font: 900 14px/1 var(--f-display); font-style: normal; color: #6b6f8f; } .isrow i.p5 { color: #e8590c; } .isrow i.p10 { color: #2f9e44; } .isrow i.p15 { color: #5b2bd0; }
-@media (max-height: 640px) {
-  .isov.yaz .ishd { padding-top: 6px; padding-bottom: 6px; }
-  .iswrite { padding-top: 5px; gap: 4px; } .iswrite .isharf { width: 38px; height: 38px; font-size: 26px; border-radius: 11px; }
-  .iswrite .isfs { gap: 3px; } .iswrite .isf { min-height: 34px; padding-top: 2px; padding-bottom: 2px; } .iswrite .isf b { font-size: 16px; }
-  .iswrite .isdone { min-height: 36px; padding-top: 6px; padding-bottom: 6px; }
-  .iskb { gap: 4px; padding-top: 4px; } .iskb button { height: 41px; font-size: 20px; }
+/* puan */
+.isc { display: grid; gap: 4px; padding: 6px 7px 7px; border-radius: 13px; background: var(--rs); box-shadow: var(--rsh); border-left: 5px solid var(--c); }
+.isc h4 { margin: 0; display: flex; align-items: center; gap: 5px; font: 800 12.5px/1.2 var(--f-display); } .isc h4 i { font-style: normal; }
+.isg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 5px; }
+.iscell { display: flex; align-items: center; gap: 5px; padding: 2px 6px 2px 2px; border-radius: 10px; background: var(--rs2); } .iscell.me { box-shadow: inset 0 0 0 1.5px var(--rhl); }
+.iscell .isava { width: 20px; height: 20px; }
+.iscell b { flex: 1; font: 800 12.5px/1.25 var(--f-display); overflow-wrap: anywhere; } .iscell b.no { opacity: .65; text-decoration: line-through; } .iscell u { margin-left: 3px; text-decoration: none; font-size: 10px; color: var(--rk2); }
+.iscell > i { font: 900 12px/1 var(--f-display); font-style: normal; color: var(--rk2); } .iscell > i.p5 { color: #e8590c; } .iscell > i.p10 { color: var(--rok); } .iscell > i.p15 { color: var(--rhl); }
+/* lobi ve kurallar */
+.isx .rmhd { margin: 0; }
+.isrule { text-align: left; padding: 8px 12px; border-radius: 14px; background: var(--rs); box-shadow: var(--rsh); }
+.isrule > button { display: flex; width: 100%; align-items: center; justify-content: space-between; border: 0; padding: 2px 0; margin: 0; background: none; color: inherit; font: 800 14px/1.3 var(--f-display); cursor: pointer; }
+.isrule > button i { font-style: normal; font-size: 18px; } .isrule.open > button i { transform: rotate(180deg); }
+.isrule [hidden] { display: none; } .isrule p { margin: 6px 0 0; font: 600 13px/1.4 var(--f-ui); color: var(--rk2); }
+@media (max-height: 720px) {
+  .iswrap { gap: 5px; } .isbar { padding: 4px 8px; } .isharf { width: 36px; height: 36px; font-size: 25px; }
+  .p-write .isstrip .isava { width: 24px; height: 24px; } .p-write .ischip { padding: 2px; } .p-write .ischip small, .p-write .ischip b { display: none; }
+  .p-write #isWho { display: none; }
+  .isfs { gap: 3px; } .isf { min-height: 36px; padding-top: 1px; padding-bottom: 1px; } .isf small { font-size: 9.5px; line-height: 1; } .isf b { min-height: 19px; font: 800 16px/19px var(--f-display); }
+  .isx .btn.isdone { min-height: 34px; padding-top: 5px; padding-bottom: 5px; }
+  .iskb { gap: 4px; padding-top: 4px; padding-bottom: 4px; } .iskb button { height: 40px; font-size: 20px; }
 }
 .isask { position: fixed; inset: 0; z-index: 9; display: grid; place-items: center; padding: 24px; background: rgba(15,12,40,.65); }
-.isask > div { color: #1c2046; width: 100%; max-width: 300px; display: grid; gap: 9px; padding: 18px; border-radius: 20px; background: #fff; text-align: center; font: 800 16px/1.4 var(--f-display); } .isask p { margin: 0 0 4px; }
+.isask > div { color: #1c2046; width: 100%; max-width: 300px; display: grid; gap: 9px; padding: 18px; border-radius: 20px; background: #fff; text-align: center; font: 800 16px/1.4 var(--f-display); }
 /* kazanan */
 .rmwin { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 2px 0; } .rmwin .rmspa { width: 58px; height: 58px; overflow: visible; position: relative; } .rmwin .rmspa svg, .rmwin .rmspa .pav { border-radius: 50%; } .rmwin .rmspa::before { content: "👑"; position: absolute; left: 50%; top: -21px; transform: translateX(-50%) rotate(-8deg); font-size: 24px; z-index: 1; } .rmwin > span:last-child { display: grid; gap: 4px; justify-items: start; text-align: left; min-width: 0; } .rmwin b.wn { font: 800 24px/1.15 var(--f-display); } .rmwin small { font: 700 13px/1.2 var(--f-ui); opacity: .95; }
 .rmbox.v-final .rmhd h2 { margin-bottom: 14px; }
@@ -4602,7 +4571,7 @@ const _W = i => { const b = atob(window.HCR['w' + i]), u = new Uint8Array(b.leng
 
 (function () {
   'use strict';
-  const HTML_VERSION = 533;
+  const HTML_VERSION = 534;
 const MEAN = _W(0);
 const EXTRA = _W(1);
 const DICT = _W(2);
@@ -10941,15 +10910,52 @@ const IS_ES = [['ABD', 'AMERİKA'], ['BİRLEŞİK', 'İNGİLTERE'], ['BOSNA', 'B
 const IS_KB = ['QWERTYUIOPĞÜ', 'ASDFGHJKLŞİ', 'ZXCVBNMÖÇ'];
 const isNorm = w => String(w || '').toLocaleUpperCase('tr').replace(/Â/g, 'A').replace(/Î/g, 'İ').replace(/Û/g, 'U').replace(/[^A-ZÇĞİÖŞÜ ]/g, '').replace(/\s+/g, ' ').trim().slice(0, IS_LEN);
 const isKey = w => isNorm(w).replace(/ /g, '');
-let isSet = null, isCanon = null;
+let isSet = null, isCanon = null, isText = null;
 function isDict() {
   if (isSet) return isSet;
   const u = Uint8Array.from(atob(IS_B64), c => c.charCodeAt(0)), L = JSON.parse(new TextDecoder().decode(u));
-  isSet = IS_CATS.map(c => new Set(L[c[0]].map(w => w.replace(/ /g, ''))));
+  isText = {};   // boşluklu yazılış (düzeltilen cevabı göstermek için)
+  isSet = IS_CATS.map(c => new Set(L[c[0]].map(w => { const k = w.replace(/ /g, ''); isText[k] = w; return k; })));
   isCanon = {}; IS_ES.forEach(g => g.forEach(w => { isCanon[w] = g[0]; isSet.forEach(s => { if (g.some(x => s.has(x))) s.add(w); }); }));
   return isSet;
 }
-const isStatus = (c, w, letter) => { const k = isKey(w); return !k ? 'bos' : k[0] !== letter ? 'harf' : isDict()[c].has(k) ? 'ok' : 'yok'; };   // oylama yok: yalnız listedeki cevap sayılır
+// küçük yazım hataları: Türkçe noktalı/noktasız harf farkı her uzunlukta (3+), 4–6 harfte 1, 7+ harfte 2 hata kabul edilir
+const isFold = k => k.replace(/[ÇĞİÖŞÜ]/g, ch => ({ 'Ç': 'C', 'Ğ': 'G', 'İ': 'I', 'Ö': 'O', 'Ş': 'S', 'Ü': 'U' })[ch]);
+// harf ekleme, silme, değiştirme ve yan yana iki harfin yer değişmesi birer hata sayılır
+function isDist(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let p2 = null, p1 = [...Array(b.length + 1).keys()];
+  for (let i = 1; i <= a.length; i++) {
+    const c = [i]; let low = i;
+    for (let j = 1; j <= b.length; j++) {
+      let v = Math.min(p1[j] + 1, c[j - 1] + 1, p1[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (p2 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, p2[j - 2] + 1);
+      c.push(v); if (v < low) low = v;
+    }
+    if (low > max) return max + 1;
+    p2 = p1; p1 = c;
+  }
+  return p1[b.length];
+}
+const isNear = {};
+// cevabın listedeki karşılığı ('' = yok); karşılık turun harfiyle başlamak zorunda
+function isFind(c, w, letter) {
+  const k = isKey(w); if (!k) return '';
+  const set = isDict()[c];
+  if (set.has(k)) return k[0] === letter ? k : '';
+  const id = c + letter + k; if (id in isNear) return isNear[id];
+  const f = isFold(k), max = k.length >= 7 ? 2 : k.length >= 4 ? 1 : 0;
+  let best = '', bs = 1e9;
+  if (k.length >= 3) set.forEach(x => {
+    if (x[0] !== letter) return;
+    const g = isFold(x), d = g === f ? 0 : max ? isDist(f, g, max) : 1;
+    if (d > max) return;
+    const score = d * 100 + isDist(k, x, 9) * 10 + Math.abs(x.length - k.length);
+    if (score < bs) { bs = score; best = x; }
+  });
+  return (isNear[id] = best);
+}
+const isStatus = (c, w, letter) => { const k = isKey(w); return !k ? 'bos' : isFind(c, w, letter) ? 'ok' : k[0] !== letter ? 'harf' : 'yok'; };   // oylama yok: yalnız listedeki cevap sayılır
 const isCan = w => { const k = isKey(w); isDict(); return isCanon[k] || k; };
 
 let IS = null;   // { host, code, me, mesh, st, endAt, my, sel, peers, ... }
@@ -11089,9 +11095,12 @@ function isEmoShow(pid, e) {
   const msg = e >= 100, x = msg ? RM_MSG[e - 100] : rmEmSent(e);
   if (!IS.emo) IS.emo = {};
   IS.emo[pid] = { e: x, m: msg, until: Date.now() + 3000, drawn: true };
-  const o = isOv(), rows = () => [...o.querySelectorAll('.rmrow')].filter(r => r.dataset.pid === pid);
-  rows().forEach(r => { const old = r.querySelector('.rmemo'); if (old) old.remove(); r.insertAdjacentHTML('beforeend', '<span class="rmemo' + (msg ? ' msg' : '') + (/em3/.test(x) ? ' x3' : '') + '">' + x + '</span>'); });
-  setTimeout(() => rows().forEach(r => { const y = r.querySelector('.rmemo'); if (y && !(IS && IS.emo[pid] && IS.emo[pid].until > Date.now())) y.remove(); }), 3100);
+  isEmoPut(pid);
+  setTimeout(() => { if (IS && IS.emo && IS.emo[pid] && IS.emo[pid].until <= Date.now()) isOv().querySelectorAll('[data-pid="' + pid + '"] .rmemo').forEach(y => y.remove()); }, 3100);
+}
+function isEmoPut(pid) {
+  const v = IS.emo && IS.emo[pid]; if (!v || v.until <= Date.now()) return;
+  isOv().querySelectorAll('.rmrow[data-pid="' + pid + '"], .ischip[data-pid="' + pid + '"]').forEach(r => { const old = r.querySelector('.rmemo'); if (old) old.remove(); r.insertAdjacentHTML('beforeend', '<span class="rmemo' + (v.m ? ' msg' : '') + (/em3/.test(v.e) ? ' x3' : '') + '">' + v.e + '</span>'); });
 }
 // odayı kuran dağıtır; kendi smileyi dışındakileri herkes görür
 function isEmoSend(pid, e) {
@@ -11167,7 +11176,7 @@ function isPhaseSync() {
   if ((st.phase === 'cd' || st.phase === 'write') && IS.myR !== st.round) { IS.myR = st.round; IS.my = ['', '', '', '', '']; IS.sel = 0; IS.done = false; IS.played = true; }
   if (st.phase === 'lobby') { IS.myR = 0; IS.done = false; }
   if (st.phase === 'collect' && IS.sentFinal !== st.round) { IS.sentFinal = st.round; isSendAns(); }
-  if (st.phase !== IS.prevPhase) { IS.prevPhase = st.phase; IS.ask = false; try { if (st.phase === 'write') { sfx.ok(); buzz(30); } } catch (e) { /* ses yok */ } const o = isOv(); o.scrollTop = 0; }
+  if (st.phase !== IS.prevPhase) { IS.prevPhase = st.phase; IS.ask = false; try { if (st.phase === 'write') { sfx.ok(); buzz(30); } } catch (e) { /* ses yok */ } }
 }
 function isSendAns() {
   if (!IS || !IS.st) return;
@@ -11235,7 +11244,7 @@ function isScore() {
     const v = [];
     st.mem.forEach(m => {
       const w = (st.ans[m.pid] || [])[i] || '', s = isStatus(i, w, st.letter);
-      if (s === 'ok') v.push([m.pid, isCan(w)]);
+      if (s === 'ok') { const x = isFind(i, w, st.letter), r = st.res[m.pid]; if (x !== isKey(w)) (r.w || (r.w = {}))[i] = isText[x] || x; v.push([m.pid, isCan(x)]); }
       else if (s === 'yok' && i !== 1 && !m.bot) { const k = isKey(w); if (/^[A-ZÇĞİÖŞÜ]{3,15}$/.test(k)) isReport(k, c[1]); }
     });
     v.forEach(([pid, k]) => { st.res[pid].p[i] = v.length === 1 ? 15 : v.filter(x => x[1] === k).length > 1 ? 5 : 10; });
@@ -11288,23 +11297,35 @@ function isTick() {
   if (IS.host && st.phase === 'write') isBotWrite(now);
   if (IS.host && IS.pub && st.phase === 'lobby') { isBotLobby(now); if (!IS) return; isOdSync(); if (st.mem.length === 1 && now - (IS.mergeAt || 0) > 6000) { IS.mergeAt = now; isMerge(); } }
   const w = $('isWait'); if (w) { const v = isLeft(), x = String(v); if (w.textContent !== x) { w.textContent = x; const a = $('isArc'); if (a) a.setAttribute('stroke-dashoffset', (RM_RING * (1 - Math.min(1, v / (IS_END / 1000)))).toFixed(1)); } }
+  const br = $('isBar'); if (br && st.phase === 'write') { br.style.width = Math.max(0, Math.min(100, (IS.endAt - now) / (IS_WRITE * 10))) + '%'; br.classList.toggle('az', IS.endAt - now <= IS_LAST * 1000); }
   const t = $('isTime'); if (t) { const s = String(Math.max(0, Math.ceil((IS.endAt - now) / 1000))); if (t.textContent !== s) { t.textContent = s; t.classList.toggle('az', +s <= 10 && st.phase === 'write'); } }
 }
 
 // ---------- ekran ----------
 const isName = p => { const m = IS.st.mem.find(x => x.pid === p); return m ? rmEsc(m.name) : 'Oyuncu'; };
-const isHead = (title, right) => '<div class="ishd"><button type="button" class="navb" data-is="back" aria-label="Geri">' + BACK_SVG + '</button><b>' + title + '</b><span>' + (right || '') + '</span></div>';
-// yazma ekranı dışındaki aşamalar çok oyunculu sezon odasıyla aynı kart, renk ve düzeni kullanır
-const isHero = (lbl, right, body) => '<div class="rmhd"><div class="rmht"><button type="button" class="rmx navb x" data-is="back" aria-label="Geri">' + EXIT_SVG + '</button><span class="rmhl">' + lbl + '</span><span class="rmhr">' + (right || '') + '</span></div>' + (body || '') + '</div>';
+const IS_CI = ['👤', '🏙️', '🐾', '🌿', '📦'];
+const isDots = () => '<span class="isdots">' + Array.from({ length: IS_ROUNDS }, (x, i) => '<i class="' + (i + 1 < IS.st.round ? 'gec' : i + 1 === IS.st.round ? 'sim' : '') + '"></i>').join('') + '</span>';
+const isExit = () => '<button type="button" class="rmx navb x" data-is="back" aria-label="Geri">' + EXIT_SVG + '</button>';
+// üst çubuk: çıkış, başlık ve tur noktaları, harf, süre
+const isTop = (title, sub, right) => '<div class="isbar">' + isExit() + '<div><b>' + title + '</b>' + (sub || '') + '</div>' + (right || '') + '</div>';
+const isHero = (lbl, right, body) => '<div class="rmhd"><div class="rmht">' + isExit() + '<span class="rmhl">' + lbl + '</span><span class="rmhr">' + (right || '') + '</span></div>' + (body || '') + '</div>';
 const isLeft = () => Math.max(0, Math.ceil(((IS.host ? IS.lobbyAt + IS_END : IS.waitEnd) - lnow()) / 1000));
 const isRing = () => '<div class="rmcd2"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="bg" cx="22" cy="22" r="19"/><circle class="fg" id="isArc" cx="22" cy="22" r="19" transform="rotate(-90 22 22)" stroke-dasharray="' + RM_RING.toFixed(1) + '" stroke-dashoffset="' + (RM_RING * (1 - Math.min(1, isLeft() / (IS_END / 1000)))).toFixed(1) + '"/></svg><b id="isWait">' + isLeft() + '</b><span>saniye içinde oyun başlayacak</span></div>';
-const isDock = () => '<div class="isdock">' + rmQuickH() + '</div>';
-const isRules = () => '<div class="isrule' + (IS.rules ? ' open' : '') + '"><button type="button" data-is="rules" aria-expanded="' + !!IS.rules + '"><b>Nasıl oynanır?</b><i>▾</i></button><div' + (IS.rules ? '' : ' hidden') + '><p>Gelen harfle 5 kutuyu doldur. İlk bitiren “Bitti”ye basar, diğerlerine 10 saniye kalır.</p><p>Yalnız Türkçe listede olan cevaplar sayılır. Şehir: Türkiye’nin illeri ve ülkeler.</p><p>Farklı cevap 10, aynı cevap 5, o kutuyu yalnız sen doldurduysan 15 puan.</p></div></div>';
-// tur sonucu: sıralama ve cevaplar iki sütunda (liste kısa kalsın)
+const isRules = () => '<div class="isrule' + (IS.rules ? ' open' : '') + '"><button type="button" data-is="rules" aria-expanded="' + !!IS.rules + '"><b>Nasıl oynanır?</b><i>▾</i></button><div' + (IS.rules ? '' : ' hidden') + '><p>Gelen harfle 5 kutuyu doldur. İlk bitiren “Bitti”ye basar, diğerlerine 10 saniye kalır.</p><p>Yalnız Türkçe listede olan cevaplar sayılır; küçük yazım hataları kabul edilir. Şehir: Türkiye’nin illeri ve ülkeler.</p><p>Farklı cevap 10, aynı cevap 5, o kutuyu yalnız sen doldurduysan 15 puan.</p></div></div>';
+const isPts = m => (((IS.st.res || {})[m.pid] || {}).p || []).reduce((a, b) => a + b, 0);
+// oyuncu şeridi: smiley ve mesajlar bu şeritte belirir, ekran kaysa da yerinde kalır
+function isStrip(score) {
+  const st = IS.st, tot = m => st.tot[m.pid] | 0, L = score ? st.mem.slice().sort((a, b) => tot(b) - tot(a)) : st.mem;
+  return '<div class="isstrip" style="--n:' + L.length + '">' + L.map(m => '<div class="ischip' + (m.pid === IS.me ? ' me' : '') + (m.on ? '' : ' gone') + (st.phase === 'write' && st.fin[m.pid] ? ' fin' : '') + '" data-pid="' + m.pid + '"><span class="isava">' + avatarSvg(m.av | 0, 34) + '</span><small>' + rmEsc(m.name) + '</small><b>' + tot(m) + '</b>' + (score ? '<em class="' + (isPts(m) ? '' : 'z') + '">+' + isPts(m) + '</em>' : '') + '</div>').join('') + '</div>';
+}
+// tur sonucu: her kategori kendi renginde, cevaplar iki sütunda
 function isScoreH() {
-  const st = IS.st, tot = m => st.tot[m.pid] | 0, L = st.mem.slice().sort((a, b) => tot(b) - tot(a)), me = m => (m.pid === IS.me ? ' me' : '');
-  return '<div class="isrk">' + L.map(m => '<div class="isrk1' + me(m) + '"><i>' + (1 + L.filter(x => tot(x) > tot(m)).length) + '.</i><span>' + rmEsc(m.name) + '</span><b>' + tot(m) + '</b></div>').join('') + '</div>'
-    + IS_CATS.map((c, i) => '<div class="isc"><h4>' + c[1] + '</h4><div class="isg">' + st.mem.map(m => { const w = (st.ans[m.pid] || [])[i] || '', p = ((st.res[m.pid] || {}).p || [])[i] | 0; return '<div class="iscell' + me(m) + '"><small>' + rmEsc(m.name) + '</small><b class="' + (p ? '' : 'no') + '">' + (w || '—') + '</b><i class="p' + p + '">' + p + '</i></div>'; }).join('') + '</div></div>').join('');
+  const st = IS.st; let fixed = false;
+  const h = IS_CATS.map((c, i) => '<div class="isc c' + i + '"><h4><i>' + IS_CI[i] + '</i>' + c[1] + '</h4><div class="isg">' + st.mem.map(m => {
+    const r = st.res[m.pid] || {}, w = (st.ans[m.pid] || [])[i] || '', p = (r.p || [])[i] | 0, x = (r.w || {})[i]; if (x) fixed = true;
+    return '<div class="iscell' + (m.pid === IS.me ? ' me' : '') + '"><span class="isava" title="' + rmEsc(m.name) + '">' + avatarSvg(m.av | 0, 20) + '</span><b class="' + (p ? '' : 'no') + '">' + rmEsc(x || w || '—') + (x ? '<u>✎</u>' : '') + '</b><i class="p' + p + '">' + p + '</i></div>';
+  }).join('') + '</div></div>').join('');
+  return h + (fixed ? '<p class="isnot">✎ yazım hatası düzeltildi</p>' : '');
 }
 const isClock = () => '<i class="isclk" id="isTime">' + Math.max(0, Math.ceil((IS.endAt - lnow()) / 1000)) + '</i>';
 function isRender() {
@@ -11313,44 +11334,63 @@ function isRender() {
   const sig = JSON.stringify([IS.err, IS.gone, IS.ask, IS.joined, IS.rules, S.qe, S.qm, st && [st.phase, st.round, st.mem, st.phase === 'write' ? IS.done : st.fin]]);
   if (sig === IS.sig) { isWho(); return; }
   IS.sig = sig;
-  let h = '';
+  // üç bölüm: sabit üst, kayan orta, hemen altında (uzunsa ekranın dibinde) alt çubuk
+  let top = '', mid = '', foot = '', ph = 'msg';
+  const dock = () => rmQuickH();
   if (IS.err || IS.gone) {
     const final = IS.gone && st && st.round ? isRank() : '';
-    h = isHead('İsim Şehir') + '<div class="isbody"><div class="isbox"><p class="isbig">' + (IS.err || 'Odayı kuran ayrıldı.') + '</p>' + final + '<button type="button" class="btn" data-is="quit">Tamam</button></div></div>';
+    top = isTop('İsim Şehir');
+    mid = '<div class="isbox"><p class="isbig">' + (IS.err || 'Odayı kuran ayrıldı.') + '</p></div>' + final;
+    foot = '<button type="button" class="btn" data-is="quit">Tamam</button>';
   } else if (!st || !IS.joined) {
-    h = isHead('İsim Şehir') + '<div class="isbody"><div class="isbox"><p class="isbig">Bağlanılıyor…</p><div class="rmspin"></div></div></div>';
+    top = isTop('İsim Şehir');
+    mid = '<div class="isbox"><p class="isbig">Bağlanılıyor…</p><div class="rmspin"></div></div>';
   } else if (st.phase === 'lobby') {
+    ph = 'lobby';
     const n = st.mem.filter(m => m.on).length, slot = t => '<div class="rmslot"><i>+</i><span>' + t + '</span></div>';
-    h = (IS.pub
-        ? isHero('AÇIK ODA', st.mem.length + '/' + RM_MAX, '<h2>Oyuncular toplanıyor</h2>' + isRing() + '<p class="rmhs">4 kişi olunca oyun kendiliğinden başlar</p>')
-        : isHero('İSİM ŞEHİR · ODA KODU', st.mem.length + '/' + IS_MAX, '<div class="rmcode" data-is="share" title="Kodu paylaş">' + IS.code + '</div><p class="rmhs">Arkadaşların bu kodu girerek katılır</p>'))
-      + isCards(st.mem) + (IS.pub ? slot('Oyuncu bekleniyor').repeat(Math.max(0, RM_MAX - st.mem.length)) : st.mem.length < 2 ? slot('Arkadaşın bekleniyor') : '')
+    top = IS.pub
+      ? isHero('AÇIK ODA · İSİM ŞEHİR', st.mem.length + '/' + RM_MAX, '<h2>Oyuncular toplanıyor</h2>' + isRing())
+      : isHero('İSİM ŞEHİR · ODA KODU', st.mem.length + '/' + IS_MAX, '<div class="rmcode" data-is="share" title="Kodu paylaş">' + IS.code + '</div><p class="rmhs">Arkadaşların bu kodu girerek katılır</p>');
+    mid = isCards(st.mem) + (IS.pub ? slot('Oyuncu bekleniyor').repeat(Math.max(0, RM_MAX - st.mem.length)) : st.mem.length < 2 ? slot('Arkadaşın bekleniyor') : '')
       + (IS.pub ? '' : (IS.host ? '<button type="button" class="btn" data-is="start"' + (n < 2 ? ' disabled' : '') + '>' + (n < 2 ? 'Arkadaşların bekleniyor…' : 'Başlat') + '</button>' : '<p class="isnot">Odayı kuran başlatacak…</p>')
-        + '<div class="isinv"><button type="button" class="btn ghost sm" data-is="share">🔗 Kodu paylaş</button><button type="button" class="btn ghost sm" data-rm="finv">👥 Davet et</button></div>')
-      + isDock() + isRules();
+      + '<div class="isinv"><button type="button" class="btn ghost sm" data-is="share">🔗 Kodu paylaş</button><button type="button" class="btn ghost sm" data-rm="finv">👥 Davet et</button></div>') + isRules();
+    foot = dock();
   } else if (st.phase === 'cd') {
-    h = isHero('TUR ' + st.round + '/' + IS_ROUNDS + ' · İSİM ŞEHİR', '', '<div class="rmcdr"><div class="rmbig">' + isClock() + '</div><div><h2>Hazırlan!</h2><p class="rmhs">Harfin geliyor</p></div></div>')
-      + '<div class="isharf dev">' + st.letter + '</div>' + isCards(st.mem);
+    ph = 'cd';
+    top = isTop('Tur ' + st.round + '/' + IS_ROUNDS, isDots()) + isStrip();
+    mid = '<div class="iscd"><p>Harfin</p><div class="isharf dev">' + st.letter + '</div><p>Hazırlan! ' + isClock() + '</p></div>';
   } else if (st.phase === 'write') {
-    h = isHead('Tur ' + st.round + '/' + IS_ROUNDS, isClock()) + '<div class="iswrite"><div class="isust"><div class="isharf">' + st.letter + '</div><p id="isWho"></p></div><div class="isfs">'
-      + IS_CATS.map((c, i) => '<button type="button" class="isf' + (IS.sel === i && !IS.done ? ' on' : '') + '" data-is="f" data-v="' + i + '"><small>' + c[1] + '</small><b id="isV' + i + '">' + IS.my[i] + '</b></button>').join('')
-      + '</div>' + (IS.done ? '<p class="isnot">Bitirdin. Diğerleri bekleniyor…</p>' : '<button type="button" class="btn g isdone" id="isDone" data-is="done">Bitti</button>') + '</div>'
-      + (IS.done ? '' : '<div class="iskb">' + IS_KB.map((r, i) => '<div>' + [...r].map(k => '<button type="button" data-is="k" data-v="' + k + '">' + k + '</button>').join('') + (i === 2 ? '<button type="button" class="w" data-is="del" aria-label="Sil">⌫</button>' : '') + '</div>').join('') + '<div><button type="button" class="sp" data-is="sp">boşluk</button><button type="button" class="nx" data-is="next">Sonraki kutu ›</button></div></div>');
+    ph = 'write';
+    top = isTop('Tur ' + st.round + '/' + IS_ROUNDS, isDots(), '<div class="isharf">' + st.letter + '</div>' + isClock()) + '<div class="istime"><i id="isBar"></i></div>' + isStrip();
+    mid = '<p id="isWho"></p><div class="isfs">'
+      + IS_CATS.map((c, i) => '<button type="button" class="isf c' + i + (IS.sel === i && !IS.done ? ' on' : '') + (IS.my[i].trim() ? ' dolu' : '') + '" data-is="f" data-v="' + i + '"><i>' + IS_CI[i] + '</i><small>' + c[1] + '</small><b id="isV' + i + '" data-h="' + st.letter + '…">' + IS.my[i] + '</b><em>✓</em></button>').join('')
+      + '</div>' + (IS.done ? '<p class="isnot">Bitirdin. Diğerleri bekleniyor…</p>' : '<button type="button" class="btn g isdone" id="isDone" data-is="done">Bitti</button>');
+    foot = IS.done ? '' : '<div class="iskb">' + IS_KB.map((r, i) => '<div>' + [...r].map(k => '<button type="button" data-is="k" data-v="' + k + '">' + k + '</button>').join('') + (i === 2 ? '<button type="button" class="w" data-is="del" aria-label="Sil">⌫</button>' : '') + '</div>').join('') + '<div><button type="button" class="sp" data-is="sp">boşluk</button><button type="button" class="nx" data-is="next">Sonraki kutu ›</button></div></div>';
   } else if (st.phase === 'collect') {
-    h = isHero('TUR ' + st.round + '/' + IS_ROUNDS, '', '<h2>Süre doldu</h2><p class="rmhs">Cevaplar toplanıyor…</p>');
+    ph = 'collect';
+    top = isTop('Tur ' + st.round + '/' + IS_ROUNDS, isDots()) + isStrip();
+    mid = '<div class="isbox"><p class="isbig">Süre doldu</p><p class="isnot">Cevaplar toplanıyor…</p></div>';
   } else if (st.phase === 'score') {
-    h = isHero('TUR ' + st.round + '/' + IS_ROUNDS + ' · HARF ' + st.letter, isClock()) + isScoreH()
-      + (IS.host && !IS.pub ? '<button type="button" class="btn" data-is="next2">' + (st.round >= IS_ROUNDS ? 'Sonucu göster' : 'Sıradaki tur') + '</button>' : '<p class="isnot">Sıradaki tur birazdan…</p>') + isDock();
+    ph = 'score';
+    top = isTop('Harf ' + st.letter, isDots(), isClock()) + isStrip(true);
+    mid = isScoreH() + (IS.host && !IS.pub ? '' : '<p class="isnot">' + (st.round >= IS_ROUNDS ? 'Sonuç birazdan…' : 'Sıradaki tur birazdan…') + '</p>');
+    foot = (IS.host && !IS.pub ? '<button type="button" class="btn" data-is="next2">' + (st.round >= IS_ROUNDS ? 'Sonucu göster' : 'Sıradaki tur') + '</button>' : '') + dock();
   } else if (st.phase === 'final') {
-    h = isHero('OYUN SONU', '', '<h2>İsim Şehir bitti</h2>') + isRank() + (IS.pub ? '<button type="button" class="btn" data-is="again">Yeni oyun bul</button>' : IS.host ? '<button type="button" class="btn" data-is="start"' + (st.mem.filter(m => m.on).length < 2 ? ' disabled' : '') + '>Tekrar oyna</button>' : '<p class="isnot">Odayı kuran yeniden başlatabilir.</p>') + '<button type="button" class="btn ghost" data-is="quit">Odadan çık</button>' + isDock();
+    ph = 'final';
+    const tot = m => st.tot[m.pid] | 0, en = Math.max(0, ...st.mem.map(tot)), w = st.mem.filter(m => en && tot(m) === en);
+    top = isHero('OYUN SONU · İSİM ŞEHİR', '', '<h2>' + (!w.length ? 'Bu kez puan çıkmadı' : w.length > 1 ? 'Berabere! 🤝' : '🏆 ' + rmEsc(w[0].name) + ' kazandı') + '</h2>');
+    mid = isRank();
+    foot = '<div class="isinv">' + (IS.pub ? '<button type="button" class="btn" data-is="again">Yeni oyun bul</button>' : IS.host ? '<button type="button" class="btn" data-is="start"' + (st.mem.filter(m => m.on).length < 2 ? ' disabled' : '') + '>Tekrar oyna</button>' : '') + '<button type="button" class="btn ghost" data-is="quit">Odadan çık</button></div>' + (IS.pub || IS.host ? '' : '<p class="isnot">Odayı kuran yeniden başlatabilir.</p>') + dock();
   }
-  if (IS.ask) h += '<div class="isask"><div><p>' + (IS.host ? 'Çıkarsan oda kapanır.' : 'Oyundan çıkılsın mı?') + '</p><button type="button" class="btn" data-is="quit">Çık</button><button type="button" class="btn ghost" data-is="stay">Kal</button></div></div>';
-  const oda = !!(st && IS.joined && !IS.err && !IS.gone && st.phase !== 'write');
-  if (oda) { h = '<div class="rmbox lob v-' + (st.phase === 'final' ? 'final' : 'lobby') + '">' + h + '</div>'; rmSeason(o); }
-  o.className = oda ? 'roomov islob topgap' : 'isov';
-  o.classList.toggle('yaz', !!(st && st.phase === 'write' && !IS.err && !IS.gone));
-  o.innerHTML = h + '<i class="overlay" style="display:none!important"></i>';
-  if (oda) o.querySelectorAll('svg').forEach(x => { try { x.pauseAnimations(); } catch (e) { /* eski tarayıcı */ } });
+  const old = o.querySelector('.ism'), keep = old && IS.drawn === ph + (st ? st.round : 0) ? old.scrollTop : 0;
+  IS.drawn = ph + (st ? st.round : 0);
+  o.className = 'roomov isx p-' + ph;
+  rmSeason(o);
+  o.innerHTML = '<div class="iswrap"><div class="ist">' + top + '</div><div class="ism' + (ph === 'write' ? ' iswrite' : '') + ' rmbox lob v-' + (ph === 'final' ? 'final' : 'lobby') + '">' + mid + '</div>' + (foot ? '<div class="isft">' + foot + '</div>' : '') + '</div>'
+    + (IS.ask ? '<div class="isask"><div><p>' + (IS.host ? 'Çıkarsan oda kapanır.' : 'Oyundan çıkılsın mı?') + '</p><button type="button" class="btn" data-is="quit">Çık</button><button type="button" class="btn ghost" data-is="stay">Kal</button></div></div>' : '') + '<i class="overlay" style="display:none!important"></i>';
+  o.querySelector('.ism').scrollTop = keep;
+  if (ph === 'lobby') o.querySelectorAll('svg').forEach(x => { try { x.pauseAnimations(); } catch (e) { /* eski tarayıcı */ } });
+  if (IS.emo) Object.keys(IS.emo).forEach(isEmoPut);
   isWho();
 }
 function isRank() {
@@ -11359,6 +11399,7 @@ function isRank() {
 }
 function isWho() {
   const w = $('isWho'); if (!w || !IS.st) return;
+  isOv().querySelectorAll('.ischip').forEach(c => c.classList.toggle('fin', !!IS.st.fin[c.dataset.pid]));
   const f = IS.st.mem.filter(m => IS.st.fin[m.pid]).map(m => rmEsc(m.name));
   const h = f.length ? '<b>' + f.join(', ') + '</b> bitirdi!' : '“' + IS.st.letter + '” ile başlayan cevaplar yaz';
   if (w.innerHTML !== h) w.innerHTML = h;
@@ -11367,7 +11408,7 @@ function isEdit(fn) {
   if (!IS || !IS.st || IS.st.phase !== 'write' || IS.done) return;
   const i = IS.sel, v = fn(IS.my[i]);
   if (v === IS.my[i]) return;
-  IS.my[i] = v; const e = $('isV' + i); if (e) e.textContent = v;
+  IS.my[i] = v; const e = $('isV' + i); if (e) { e.textContent = v; e.parentElement.classList.toggle('dolu', !!v.trim()); }
   isSendAns();
 }
 const isType = ch => isEdit(v => v.length >= IS_LEN || (ch === ' ' && (!v || v.endsWith(' '))) ? v : v + ch);
